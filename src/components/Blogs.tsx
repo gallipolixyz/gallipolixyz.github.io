@@ -13,6 +13,15 @@ interface Blog {
 }
 
   const blogs: Blog[] = [
+  
+ {
+    slug: 'google-dorking-arama-motorlariyla-osint',
+    title: "Google Dorking: Googlebot'tan İndekslemeye, Arama Operatörlerinden OSINT'e",
+    excerpt: 'Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.',
+    author: 'Yusuf Sercan İşci',
+    tags: ['Google Dorking', 'OSINT', 'Arama Motorları', 'Googlebot'],
+    image: '/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png',
+  },
   {
     slug: 'version-control-git-github',
     title: 'Git and GitHub',
