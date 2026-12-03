@@ -23,6 +23,14 @@ interface Blog {
     image: '/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png',
   },
   {
+    slug: 'oopsie',
+    title: 'HTB Oopsie Write-up',
+    excerpt: 'Bu yazıda HackTheBox platformundaki Oopsie makinesini çözeceğiz.',
+    author: 'Berat Öcal',
+    tags: ['Privilege Escalation', 'PATH Hijacking', 'write-up', 'hackthebox'],
+    image: '/blogs/img/oopsie/oopsie.png',
+  },
+  {
     slug: 'version-control-git-github',
     title: 'Git and GitHub',
     excerpt: 'A beginner-friendly walkthrough of version control with Git and GitHub.',
