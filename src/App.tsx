@@ -13,6 +13,7 @@ import { useGoogleAnalytics } from './hooks/useGoogleAnalytics';
 import CoreTeam from './components/CoreTeam';
 import ComingSoon from './pages/ComingSoon';
 import { Contact } from './pages/Contact';
+import { GallipoliIdDetails } from './components/GallipoliIdDetails';
 
 function App() {
   useGoogleAnalytics();
@@ -33,6 +34,7 @@ function App() {
         <Route path="/events" element={<Events />} />
         <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/teams" element={<CoreTeam />} />
+        <Route path="/id/:username" element={<GallipoliIdDetails />} />
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
