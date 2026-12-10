@@ -94,13 +94,26 @@ const scrollToHash = (hash: string, behavior: ScrollBehavior = 'smooth') => {
   return true;
 };
 
+type ArticleResult = { slug: string; content?: string; headingId?: string; error?: string };
+
+function readInitialArticle(slug: string | null): ArticleResult | null {
+  const payload = document.getElementById('initial-article')?.textContent;
+  if (!slug || !payload) return null;
+  try {
+    const article = JSON.parse(payload) as ArticleResult;
+    return article.slug === slug && typeof article.content === 'string' ? article : null;
+  } catch {
+    return null;
+  }
+}
+
 export const BlogDetails: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { hash } = useLocation();
   const blog = blogs.find((entry) => entry.slug === slug);
   const related = blog ? getRelatedArticles(blog) : [];
   const safeSlug = slug && isValidSlug(slug) ? slug : null;
-  const [result, setResult] = useState<{ slug: string; content?: string; headingId?: string; error?: string } | null>(null);
+  const [result, setResult] = useState<ArticleResult | null>(() => readInitialArticle(safeSlug));
   const [zoom, setZoom] = useState<{ slug: string; src: string } | null>(null);
   const current = result?.slug === safeSlug ? result : null;
   const loading = !!safeSlug && !current;
@@ -110,6 +123,11 @@ export const BlogDetails: FC = () => {
 
   useEffect(() => {
     if (!safeSlug) return;
+    const initialArticle = readInitialArticle(safeSlug);
+    if (initialArticle) {
+      setResult(initialArticle);
+      return;
+    }
     const controller = new AbortController();
     async function fetchBlog(slug: string) {
       try {
@@ -165,7 +183,7 @@ export const BlogDetails: FC = () => {
             {error && (<p role="alert" className="text-center font-mono text-red-300">{error}</p>)}
             {!loading && !error && (
               <ReactMarkdown
-                {...articleMarkdownOptions}
+                {...articleMarkdownOptions(current?.headingId)}
                 urlTransform={articleUrlTransform(safeSlug ?? '')}
                 components={{
                   th: MarkdownHeaderCell,

@@ -35,6 +35,8 @@ The build generates complete HTML for public routes, JSON-LD, both XML sitemaps,
 
 The wildcard in `robots.txt` keeps the public site crawlable. OpenAI and Anthropic document separate crawlers for search and model training. Check their current rules before changing crawler access. [OpenAI crawlers](https://developers.openai.com/api/docs/bots) · [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
 
+For recordings, add the verified YouTube upload timestamp, thumbnail URL and duration in `src/data/videoMetadata.ts`. Recordings without these fields still play on the event page.
+
 After deployment, verify the production sitemap, RSS feed and a sample article without JavaScript. Submit the production sitemaps through the verified Google Search Console and Bing Webmaster Tools properties.
 
 ### Manual Deployment

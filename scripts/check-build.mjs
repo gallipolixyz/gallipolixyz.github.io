@@ -55,6 +55,10 @@ await Promise.all(sitemap.map(async (url) => {
   if (/^\/blog\/[^/]+\/$/.test(pathname)) {
     await access(new URL(`blogs/${pathname.split('/')[2]}.md`, dist));
     assert.match(html, /<article[^>]*>.*?<\/header>\s*<(?:p|h2|blockquote|ul|ol|div|pre)\b/s, `Missing static article body: ${pathname}`);
+    const payload = html.match(/<script id="initial-article" type="application\/json">([^<]+)<\/script>/)?.[1];
+    assert.ok(payload, `Missing inline article content: ${pathname}`);
+    const snapshot = JSON.parse(payload);
+    assert.ok(snapshot.slug === pathname.split('/')[2] && typeof snapshot.content === 'string' && snapshot.content.trim());
     const article = graph.find((node) => node['@type'] === 'BlogPosting');
     assert.ok(article?.author?.name && article.headline && article.url === url.href, `Incomplete Article schema: ${pathname}`);
     if (article.datePublished) {

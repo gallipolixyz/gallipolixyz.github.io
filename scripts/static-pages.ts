@@ -6,7 +6,7 @@ import { blogFeedPath, pageKey, pagePath, siteOrigin } from '../src/data/routes'
 import { getStructuredData, serializeStructuredData } from '../src/data/structuredData';
 import { renderBlogFeed, renderLlmIndex } from './discovery';
 import { escapeHtml } from './html';
-import { renderStaticContent } from './static-content';
+import { readStaticArticle, renderStaticContent } from './static-content';
 import { renderSitemap, renderVideoSitemap } from './sitemap';
 
 export function staticPages(): Plugin {
@@ -73,17 +73,20 @@ export function staticPages(): Plugin {
         if (page.redirectTo) metadata.push(`<meta http-equiv="refresh" content="0;url=${escapeHtml(page.redirectTo)}">`);
         if (path === '/') metadata.push('<link rel="preload" as="image" fetchpriority="high" href="/assets/scene-poster.webp">');
         if (page.kind === 'article') {
-          metadata.push(`<link rel="preload" as="fetch" href="/blogs/${encodeURIComponent(path.slice('/blog/'.length))}.md" crossorigin>`);
           if (articleChunk) metadata.push(`<link rel="modulepreload" href="/${escapeHtml(articleChunk.fileName)}" crossorigin>`);
         }
         const structuredData = getStructuredData(path);
         if (structuredData) metadata.push(`<script id="page-structured-data" type="application/ld+json">${serializeStructuredData(structuredData)}</script>`);
-        const fallback = await renderStaticContent(path, out);
+        const article = page.kind === 'article' ? await readStaticArticle(path, out) : undefined;
+        const fallback = renderStaticContent(path, article);
+        const initialArticle = article
+          ? `<script id="initial-article" type="application/json">${JSON.stringify(article).replace(/</g, '\\u003c')}</script>`
+          : '';
         const html = template
           .replace(/<html lang="[^"]+">/, `<html lang="${page.language}">`)
           .replace(/<title>[^<]+<\/title>/, () => `<title>${title}</title>`)
           .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => metadata.join('\n  '))
-          .replace('<div id="root"></div>', () => `<div id="root">${fallback}</div>`);
+          .replace('<div id="root"></div>', () => `<div id="root">${fallback}</div>${initialArticle}`);
         const filename = path === '/404.html' ? '404.html' : `.${path.replace(/\/$/, '')}/index.html`;
         const target = resolve(out, filename);
         await mkdir(dirname(target), { recursive: true });

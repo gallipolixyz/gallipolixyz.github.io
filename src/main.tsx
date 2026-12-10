@@ -16,12 +16,20 @@ if (metadata.canonical && !metadata.redirectTo) {
   }
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </MotionConfig>
-  </StrictMode>
-);
+function mount(initialArticle?: typeof import('./components/BlogDetails').default) {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <App initialArticle={initialArticle} />
+        </BrowserRouter>
+      </MotionConfig>
+    </StrictMode>
+  );
+}
+
+if (metadata.kind === 'article' && document.getElementById('initial-article')) {
+  void import('./components/BlogDetails').then(({ default: component }) => mount(component), () => mount());
+} else {
+  mount();
+}

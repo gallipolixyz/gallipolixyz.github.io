@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getLanguageAlternates, getMetadataTags, getPageMeta } from '../data/pages';
 import { getStructuredData, serializeStructuredData } from '../data/structuredData';
@@ -6,7 +6,7 @@ import { getStructuredData, serializeStructuredData } from '../data/structuredDa
 export function PageMetadata() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const page = getPageMeta(pathname);
     document.title = page.title;
     document.documentElement.lang = page.language;

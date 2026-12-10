@@ -6,16 +6,18 @@ import { defaultUrlTransform, type Options } from 'react-markdown';
 import { pagePath, siteOrigin } from '../data/routes';
 import { articleHeadings } from './articleHeadings';
 
-export const articleMarkdownOptions = {
-  remarkPlugins: [remarkGfm],
-  rehypePlugins: [[rehypeSanitize, {
-    ...defaultSchema,
-    attributes: {
-      ...defaultSchema.attributes,
-      code: [...(defaultSchema.attributes?.code ?? []), ['className']],
-    },
-  }], rehypeSlug, articleHeadings],
-} satisfies Pick<Options, 'remarkPlugins' | 'rehypePlugins'>;
+export function articleMarkdownOptions(headingId?: string): Pick<Options, 'remarkPlugins' | 'rehypePlugins'> {
+  return {
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [[rehypeSanitize, {
+      ...defaultSchema,
+      attributes: {
+        ...defaultSchema.attributes,
+        code: [...(defaultSchema.attributes?.code ?? []), ['className']],
+      },
+    }], rehypeSlug, [articleHeadings, { reservedId: headingId }]],
+  };
+}
 
 export function parseArticleMarkdown(source: string) {
   const markdown = source.replace(/\r\n/g, '\n').trimStart();

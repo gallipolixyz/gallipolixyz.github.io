@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import { Navigation } from './components/Navigation';
@@ -19,7 +19,8 @@ import { routeAliases } from './data/routes';
 
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
 
-function App() {
+function App({ initialArticle }: { initialArticle?: ComponentType }) {
+  const Article = initialArticle ?? BlogDetails;
   useGoogleAnalytics();
 
   return (
@@ -37,7 +38,7 @@ function App() {
         <Route path="/blog" element={<BlogList />} />
         <Route path="/blog/:slug" element={
           <Suspense fallback={<main id="main-content" tabIndex={-1} className="px-6 pt-28"><p role="status">Loading article…</p></main>}>
-            <BlogDetails />
+            <Article />
           </Suspense>
         } />
         <Route path="/programs" element={<Programs />} />

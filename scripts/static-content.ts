@@ -66,21 +66,25 @@ function shell(body: string) {
   return `<div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5">${navItems.map(([label, url]) => link(label, url)).join('')}</nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10">${body}</main></div>`;
 }
 
-export async function renderStaticContent(path: string, outputDir: string) {
+export async function readStaticArticle(path: string, outputDir: string) {
+  const slug = path.slice('/blog/'.length);
+  const source = await readFile(resolve(outputDir, 'blogs', `${slug}.md`), 'utf8');
+  const article = parseArticleMarkdown(source);
+  if (!article.content.trim()) throw new Error(`Empty article: ${path}`);
+  return { slug, ...article };
+}
+
+export function renderStaticContent(path: string, article?: Awaited<ReturnType<typeof readStaticArticle>>) {
   const page = getPageMeta(path);
   const title = `<h1 class="mb-4 text-4xl font-bold">${e(page.headline)}</h1>`;
   const intro = `${title}<p class="mb-5">${e(page.description)}</p>`;
   if (page.redirectTo) return shell(`${intro}<p>${link('Continue', page.redirectTo)}</p>`);
 
-  if (page.kind === 'article') {
-    const slug = path.slice('/blog/'.length);
-    const source = await readFile(resolve(outputDir, 'blogs', `${slug}.md`), 'utf8');
-    const article = parseArticleMarkdown(source);
-    if (!article.content.trim()) throw new Error(`Empty article: ${path}`);
+  if (article) {
     const markup = renderToStaticMarkup(createElement(ReactMarkdown, {
-      ...articleMarkdownOptions,
+      ...articleMarkdownOptions(article.headingId),
       children: article.content,
-      urlTransform: articleUrlTransform(slug),
+      urlTransform: articleUrlTransform(article.slug),
       components: {
         img: ({ src, alt, title }) => createElement('img', { src, alt: alt ?? '', title, loading: 'lazy', decoding: 'async' }),
         table: ({ children }) => createElement('div', { tabIndex: 0, className: 'overflow-x-auto' }, createElement('table', null, children)),
@@ -88,7 +92,7 @@ export async function renderStaticContent(path: string, outputDir: string) {
         input: ({ type, checked, disabled }) => createElement('input', { type, checked, disabled, 'aria-label': checked ? 'Completed task' : 'Incomplete task', readOnly: true }),
       },
     }));
-    const blog = blogs.find((entry) => entry.slug === slug);
+    const blog = blogs.find((entry) => entry.slug === article.slug);
     const related = blog ? getRelatedArticles(blog) : [];
     const relatedTitle = page.language === 'tr' ? 'İlgili yazılar' : 'Related articles';
     const relatedLinks = related.length ? section('related-articles', relatedTitle, `<ul>${related.map((entry) =>
