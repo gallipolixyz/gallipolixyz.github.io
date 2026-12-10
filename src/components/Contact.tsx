@@ -1,3 +1,5 @@
+import { pageCopy } from '../data/siteCopy';
+import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { ApplicationForm } from './ApplicationForm';
 import { applicationEndpoint } from '../data/applicationConfig';
 import { careerApplicationLink, careerInquiryLink, contactEmail } from '../data/career';
@@ -20,27 +22,31 @@ import { accentStyle, type Accent } from '../utils/accent';
 
 type TabType = 'contact' | 'career' | 'guest';
 
-export function Contact() {
+export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
+  const tr = language === 'tr';
+  const copy = pageCopy[language].contact;
+  const path = sitePaths.contact[language];
   const { hash } = useLocation();
   const activeTab = hash === '#career' ? 'career' : hash === '#guest' ? 'guest' : 'contact';
   const [copyStatus, setCopyStatus] = useState('');
-  const copied = copyStatus === 'Email copied.';
+  const copiedLabel = tr ? 'Adres kopyalandı.' : 'Email copied.';
+  const copied = copyStatus === copiedLabel;
 
   const emailAddress = contactEmail;
-  const guestEmail = `mailto:${emailAddress}?subject=${encodeURIComponent('Gallipoli guest speaker proposal')}&body=${encodeURIComponent('Topic:\nAudience:\nFormat:\nAbout the speaker:\n')}`;
+  const guestEmail = `mailto:${emailAddress}?subject=${encodeURIComponent(tr ? 'Gelibolu konuşma önerisi' : 'Gallipoli guest speaker proposal')}&body=${encodeURIComponent(tr ? 'Konu:\nKimler için:\nNasıl bir yayın düşündün:\nKendinden kısaca bahset:\n' : 'Topic:\nAudience:\nFormat:\nAbout the speaker:\n')}`;
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(emailAddress);
-      setCopyStatus('Email copied.');
+      setCopyStatus(copiedLabel);
     } catch {
-      setCopyStatus(`Copy this address: ${emailAddress}`);
+      setCopyStatus(tr ? `Bu adresi kopyalayabilirsin: ${emailAddress}` : `Copy this address: ${emailAddress}`);
     }
   }
 
   const tabs: { id: TabType; label: string; icon: typeof Mail; accent: Accent }[] = [
-    { id: 'contact', label: 'Contact', icon: Mail, accent: 'cyan' },
-    { id: 'career', label: 'Career', icon: Briefcase, accent: 'amber' },
-    { id: 'guest', label: 'Be a Guest', icon: Mic, accent: 'violet' },
+    { id: 'contact', label: tr ? 'Bize e-postadan ulaşabilirsin' : 'Contact', icon: Mail, accent: 'cyan' },
+    { id: 'career', label: tr ? 'Kariyer' : 'Career', icon: Briefcase, accent: 'amber' },
+    { id: 'guest', label: tr ? 'Konuşma önerisi' : 'Be a Guest', icon: Mic, accent: 'violet' },
   ];
   const activeAccent = tabs.find((tab) => tab.id === activeTab)?.accent ?? 'cyan';
 
@@ -55,7 +61,7 @@ export function Contact() {
             transition={{ duration: 0.5 }}
             className="text-4xl md:text-5xl font-bold font-mono tracking-tight text-ink mb-4"
           >
-            Contact Us_
+            {copy.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -63,8 +69,7 @@ export function Contact() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-muted font-mono text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
           >
-            Whether you want to reach out, apply for our career program, or join our
-            broadcasts as a guest speaker — we'd love to hear from you.
+            {copy.intro}
           </motion.p>
         </header>
 
@@ -76,10 +81,10 @@ export function Contact() {
             return (
               <Link
                 key={tab.id}
-                to={tab.id === 'contact' ? '/contact/' : `/contact/#${tab.id}`}
+                to={tab.id === 'contact' ? path : `${path}#${tab.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 style={accentStyle(tab.accent)}
-                className={`flex flex-col items-center justify-center py-4 px-3 sm:px-6 rounded-xl font-mono text-sm sm:text-base transition-all duration-300 relative group border ${
+                className={`flex flex-col items-center justify-center py-4 px-3 sm:px-6 rounded-xl font-mono text-xs sm:text-base transition-all duration-300 relative group border ${
                   isActive
                     ? 'border-accent bg-panel text-accent'
                     : 'border-line bg-panel text-zinc-400 hover:text-accent hover:border-control hover:bg-accent/5'
@@ -91,7 +96,7 @@ export function Contact() {
                     isActive ? 'text-accent' : 'text-accent/70'
                   }`}
                 />
-                <span className="font-medium tracking-wide">{tab.label}</span>
+                <span className="text-center font-medium sm:tracking-wide">{tab.label}</span>
               </Link>
             );
           })}
@@ -116,11 +121,10 @@ export function Contact() {
               >
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-bold font-mono text-accent mb-2">
-                    Email Us Directly_
+                    {tr ? "Bize e-posta yaz" : "Write to us"}
                   </h2>
                   <p className="text-zinc-300 font-mono text-sm sm:text-base leading-relaxed">
-                    Have a question, sponsorship inquiry, partnership proposal, or feedback? Reach out
-                    directly and we'll get back to you promptly.
+                    {tr ? "Aklındaki soruyu, beraber yapabileceğimiz bir etkinliği ya da bize söylemek istediğin bir şeyi yaz." : "Write to us with a question, a suggestion or an idea for something we could do together."}
                   </p>
                 </div>
 
@@ -131,7 +135,7 @@ export function Contact() {
                   </div>
 
                   <span className="block text-xs font-mono tracking-widest text-accent/70 uppercase mb-2">
-                    EMAIL ADDRESS
+                    {tr ? "E-posta adresimiz" : "Email address"}
                   </span>
 
                   <div className="text-xl sm:text-2xl md:text-3xl font-mono font-semibold text-accent tracking-wider mb-6 selection:bg-accent selection:text-black">
@@ -144,7 +148,7 @@ export function Contact() {
                         className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                     >
                       <Send size={18} />
-                      <span>Send Email</span>
+                      <span>{tr ? "E-posta gönder" : "Send an email"}</span>
                     </a>
 
                     <button
@@ -154,12 +158,12 @@ export function Contact() {
                       {copied ? (
                         <>
                           <Check size={18} className="text-accent animate-pulse" />
-                          <span>Copied!</span>
+                          <span>{tr ? "Kopyalandı!" : "Copied!"}</span>
                         </>
                       ) : (
                         <>
                           <Copy size={18} />
-                          <span>Copy Address</span>
+                          <span>{tr ? "Adresi kopyala" : "Copy email address"}</span>
                         </>
                       )}
                     </button>
@@ -171,20 +175,20 @@ export function Contact() {
                   <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-semibold text-base">
                       <Sparkles size={18} className="text-accent" />
-                      <span>Partnerships & Events</span>
+                      <span>{tr ? "Birlikte ne yapabiliriz?" : "What could we do together?"}</span>
                     </div>
                     <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                      For community sponsorships, hackathon collaborations, or joint workshops.
+                      {tr ? "Bir etkinlik, atölye ya da sponsorluk fikrin varsa anlat." : "Tell us about an event, workshop or sponsorship idea."}
                     </p>
                   </div>
 
                   <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-semibold text-base">
                       <MessageSquare size={18} className="text-accent" />
-                      <span>General Questions</span>
+                      <span>{tr ? "Kafana ne takıldı?" : "What’s on your mind?"}</span>
                     </div>
                     <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                      Feedback, community participation, or questions regarding our open resources.
+                      {tr ? "Topluluğa katılmak ya da bir kaynak hakkında soru sormak istersen bize yaz." : "Ask about joining the community or using one of our resources."}
                     </p>
                   </div>
                 </div>
@@ -192,9 +196,7 @@ export function Contact() {
                 {/* Response Time Alert */}
                 <div className="rounded-xl border border-line bg-panel p-4 text-center">
                   <p className="text-zinc-400 font-mono text-xs sm:text-sm">
-                    We typically respond within{' '}
-                    <span className="text-accent font-bold">24–48 hours</span>. For urgent
-                    matters, please indicate it in your subject line.
+                    {tr ? 'Belirli bir tarihe yetişmesi gereken bir konudan söz ediyorsan e-postanın başlığına yaz.' : 'If there’s a date we should know about, put it in the subject line.'}
                   </p>
                 </div>
               </motion.div>
@@ -212,11 +214,10 @@ export function Contact() {
               >
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-bold font-mono text-accent mb-2">
-                    Career Matching Program_
+                    {tr ? "Kariyer eşleştirme programı" : "Career Matching Program"}
                   </h2>
                   <p className="text-zinc-300 font-mono text-sm sm:text-base leading-relaxed">
-                    Join the Gallipoli Career Matching Program to connect with top cybersecurity
-                    companies looking for talent like you.
+                    {tr ? "Siber güvenlikte ne yapmak istediğini anlat. Ekibimiz başvurunu okur, uygun bir rol bulursak sana e-postayla ulaşırız." : "Tell us what you’d like to do in cybersecurity. We read your application and email you if we find a role that fits."}
                   </p>
                 </div>
 
@@ -224,21 +225,19 @@ export function Contact() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <h3 className="text-accent font-mono font-bold text-base mb-2">
-                      For Candidates
+                      {tr ? "İş arıyorsan" : "If you’re looking for work"}
                     </h3>
                     <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                      Submit your profile and get matched with vetted cybersecurity companies
-                      seeking your specific skill set.
+                      {tr ? "Daha önce neler yaptığını ve bundan sonra ne yapmak istediğini anlat. İstersen CV’ni ya da portföyünü ekle." : "Tell us what you’ve worked on and what you’d like to do next. You can include a portfolio or CV."}
                     </p>
                   </div>
 
                   <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <h3 className="text-accent font-mono font-bold text-base mb-2">
-                      For Companies
+                      {tr ? "Ekip kuruyorsan" : "If you’re hiring"}
                     </h3>
                     <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                      Access a curated pool of passionate cybersecurity professionals and students
-                      ready for their next role.
+                      {tr ? "Ekibinin neye ihtiyacı olduğunu ve aradığın kişinin ne yapacağını bize anlat." : "Tell us what your team needs and what the person would work on."}
                     </p>
                   </div>
                 </div>
@@ -246,7 +245,7 @@ export function Contact() {
                 {/* How It Works Container */}
                 <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
                   <span className="block text-xs font-mono tracking-widest text-accent/60 uppercase mb-4">
-                    HOW IT WORKS
+                    {tr ? "Bundan sonra ne oluyor?" : "What happens next?"}
                   </span>
 
                   <div className="space-y-3 font-mono text-sm text-zinc-300">
@@ -254,53 +253,53 @@ export function Contact() {
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         1
                       </span>
-                      <span>Fill out the official Career application form</span>
+                      <span>{tr ? "Formdan bize neler yaptığını ve ne aradığını anlat." : "Tell us what you’ve done and what you’re looking for."}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         2
                       </span>
-                      <span>Our team reviews your profile, technical focus, and interests</span>
+                      <span>{tr ? "Ekibimiz başvurunu okur." : "Our team reads your application."}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         3
                       </span>
-                      <span>Profiles are aligned with partner company opportunities</span>
+                      <span>{tr ? "Şirketlerin hangi roller için ekip kurduğuna bakarız." : "We look at the roles companies are trying to fill."}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         4
                       </span>
-                      <span>You get directly contacted when a suitable match is identified</span>
+                      <span>{tr ? "Uygun bir rol bulursak sana e-posta yazarız." : "If we find a role that might fit, we’ll email you."}</span>
                     </div>
                   </div>
                 </div>
 
-                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="career" />}
+                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="career" language={language} />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   {!applicationEndpoint && <a
-                    href={careerApplicationLink}
+                    href={tr ? `mailto:${emailAddress}?subject=${encodeURIComponent("Gelibolu kariyer başvurusu")}` : careerApplicationLink}
                     className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                   >
                     <Mail size={18} />
-                    <span>Start application by email</span>
+                    <span>{tr ? "Başvuruna e-postayla başla" : "Start application by email"}</span>
                   </a>}
 
                   <Link
-                    to="/programs/#career"
+                    to={`${sitePaths.programs[language]}#career`}
                     className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-1.5 transition-all duration-300"
                   >
-                    <span>Learn More</span>
+                    <span>{tr ? "Kariyer programına göz at" : "See how the career program works"}</span>
                     <ChevronRight size={18} />
                   </Link>
                 </div>
                 <p className="text-sm text-zinc-400">
-                  Need help applying? <a href={careerInquiryLink} className="text-accent underline">Email the team</a>.
+                  {tr ? "Başvuruyla ilgili sorun mu var?" : "Need help applying?"} <a href={careerInquiryLink} className="text-accent underline">{tr ? "Bize yaz" : "Email the team"}</a>.
                 </p>
               </motion.div>
             )}
@@ -317,11 +316,10 @@ export function Contact() {
               >
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-bold font-mono text-accent mb-2">
-                    Be a Guest Speaker_
+                    {tr ? "Bizimle ne konuşmak isterdin?" : "Have an idea for a talk?"}
                   </h2>
                   <p className="text-zinc-300 font-mono text-sm sm:text-base leading-relaxed">
-                    Want to share your knowledge with our cybersecurity community? Apply to be a guest on
-                    our broadcasts, workshops, or live CTF walkthroughs.
+                    {tr ? "Yeni öğrendiğin bir şeyi ya da uzun zamandır kafana takılan bir konuyu anlat. Bir fikirle gelmen yeter, gerisini beraber konuşuruz." : "Tell us what you’d like to share and who it would help. An idea is enough to get started."}
                   </p>
                 </div>
 
@@ -330,22 +328,20 @@ export function Contact() {
                   <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-bold text-base">
                       <Radio size={18} className="text-accent" />
-                      <span>Share Your Expertise</span>
+                      <span>{tr ? "Konun ne olsun?" : "Bring a topic"}</span>
                     </div>
                     <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                      Present on penetration testing, cloud security, OSINT, reverse engineering,
-                      or your personal research.
+                      {tr ? "İster üzerinde çalıştığın bir araştırmayı anlat, ister seni meraklandıran bir sorudan başla." : "Bring something you’ve been researching or a question you keep coming back to."}
                     </p>
                   </div>
 
                   <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-bold text-base">
                       <Mic size={18} className="text-accent" />
-                      <span>Reach the Community</span>
+                      <span>{tr ? "Kimlere hitap edelim?" : "Who is it for?"}</span>
                     </div>
                     <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                      Engage directly with hundreds of active cybersecurity researchers, students, and
-                      industry professionals.
+                      {tr ? "Yeni başlayanlara mı seslenmek istersin, bu alanda çalışanlara mı? İkisi de olabilir." : "Is it for beginners, people already working on the topic, or both?"}
                     </p>
                   </div>
                 </div>
@@ -353,7 +349,7 @@ export function Contact() {
                 {/* How It Works Container */}
                 <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
                   <span className="block text-xs font-mono tracking-widest text-accent/60 uppercase mb-4">
-                    HOW IT WORKS
+                    {tr ? "Bundan sonra ne oluyor?" : "What happens next?"}
                   </span>
 
                   <div className="space-y-3 font-mono text-sm text-zinc-300">
@@ -361,33 +357,33 @@ export function Contact() {
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         1
                       </span>
-                      <span>Fill out the Speaker application form with your topic and background</span>
+                      <span>{tr ? "Konunu kısaca yaz, kendinden de biraz bahset." : "Give us a short outline and tell us a little about yourself."}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         2
                       </span>
-                      <span>Our content team reviews your proposal and checks topic relevance</span>
+                      <span>{tr ? "Ekibimiz önerini okur." : "Our team reads your proposal."}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         3
                       </span>
-                      <span>We coordinate date, broadcast platform, and a brief tech check</span>
+                      <span>{tr ? "Uygun olursa günü ve yayın yerini beraber belirler, kısa bir yayın provası yaparız." : "If it’s a fit, we’ll pick a date and do a quick tech check together."}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         4
                       </span>
-                      <span>Go live and deliver your session to the Gallipoli audience</span>
+                      <span>{tr ? "Sonra yayında seninle buluşuruz." : "Then we’ll see you on the stream."}</span>
                     </div>
                   </div>
                 </div>
 
-                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="guest" />}
+                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="guest" language={language} />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <a
@@ -395,7 +391,7 @@ export function Contact() {
                     className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300"
                   >
                     <Mail size={18} />
-                    <span>Pitch via Email</span>
+                    <span>{tr ? "Fikrini e-postayla gönder" : "Send your talk idea by email"}</span>
                   </a>
                 </div>
               </motion.div>
@@ -404,8 +400,8 @@ export function Contact() {
         </div>
         <p role="status" className="mt-4 text-sm text-muted">{copyStatus}</p>
         <section id="application-data" className="mt-10 scroll-mt-24 text-sm text-muted">
-          <h2 className="mb-2 text-lg font-semibold text-ink">Application information</h2>
-          <p>Gallipoli uses the details you submit to review and respond to your application. For questions about your submission or personal data, <a className="text-brand underline" href={`mailto:${emailAddress}`}>email the team</a>.</p>
+          <h2 className="mb-2 text-lg font-semibold text-ink">{tr ? "Başvuru bilgilerini nasıl kullanıyoruz?" : "How we use application information"}</h2>
+          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Bir sorun varsa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={`mailto:${emailAddress}`}>{tr ? "bize yaz" : "email the team"}</a>.</p>
         </section>
       </div>
     </div>

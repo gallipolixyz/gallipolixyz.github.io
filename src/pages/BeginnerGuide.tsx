@@ -53,7 +53,7 @@ export function BeginnerGuideContent({ Link = 'a' }: { Link?: GuideLink }) {
         <p><a className="text-brand underline" href={telegramUrl} data-track="join_click" data-placement="guide_intro">Ask a study question on Telegram</a></p>
       </header>
 
-      <p><a className={linkStyle} lang="tr" href={turkishGuide.path}>{turkishGuide.title}</a></p>
+      <p><a className={linkStyle} lang="tr" href={turkishGuide.path} data-site-language="tr">{turkishGuide.title}</a></p>
       <nav aria-labelledby="guide-contents" className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
         <h2 id="guide-contents" className="mb-4 text-xl font-semibold text-ink">Learning roadmap</h2>
         <ol className="grid list-decimal gap-x-8 gap-y-3 pl-5 text-muted sm:grid-cols-2">

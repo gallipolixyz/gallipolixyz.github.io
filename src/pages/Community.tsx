@@ -1,3 +1,4 @@
+import { sitePaths } from '../data/siteLanguage';
 import { communityPurpose } from '../data/community';
 import React from 'react';
 
@@ -6,27 +7,26 @@ import { contactEmail } from '../data/career';
 import { turkishGuide } from '../data/turkishGuide';
 import { beginnerGuide } from '../data/beginnerGuide';
 
-const guest = '/contact/#guest';
 const github = 'https://github.com/gallipolixyz';
 const email = `mailto:${contactEmail}`;
 const proposal = (subject: string) => `${email}?subject=${encodeURIComponent(subject)}`;
 
 const copy = {
   tr: {
-    title: 'Gelibolu’ya gel',
-    intro: 'Siber güvenliğe yeni sardıysan da yıllardır bu işin içindeysen de gel. Telegram’da bir soru sor, takip ettiğin bir gelişmeyi paylaş ya da önce sohbete bir göz at.',
+    title: 'Gelibolu’da sana da yer var.',
+    intro: 'Siber güvenliğe yeni sardıysan da yıllardır bu işin içindeysen de hoş geldin. Aklına takılan bir şeyi sorabilir, öğrendiğin bir şeyi paylaşabilir ya da önce sohbete bir göz atabilirsin. Merak etme, hepimiz bir ara soruyu yazıp “Gönder”e basmadan önce ekrana bakakaldık :)',
     join: 'Telegram’da bize katıl',
     steps: 'İlk hafta',
     first: 'Aşağıdaki topluluk kurallarını oku. İstersen kendini ve ilgilendiğin bir konuyu tanıt.',
     second: 'Başlangıç rehberinden bir konu seç veya bir etkinlik kaydı izle.',
     third: 'Takıldığın bir noktayı ya da öğrendiğin bir şeyi Telegram’da paylaş.',
     videos: 'YouTube kayıtları',
-    contribute: 'Katkı yolları',
+    contribute: 'Bize nasıl destek olabilirsin?',
     opportunities: [
-      ['Makale öner', 'Bir konu ve kime fayda sağlayacağını yaz.', proposal('Gelibolu makale önerisi'), 'article'],
-      ['Konuşma öner', 'Konunu, hedef kitleni ve yayın biçimini paylaş.', guest, 'guest'],
-      ['Projeye katkı ver', 'Açık kaynak depolarını incele ve bir iyileştirme öner.', github, 'github'],
-      ['Gönüllü ol', 'Editörlük, etkinlik veya topluluk desteğinde ilgilendiğin alanı paylaş.', proposal('Gelibolu gönüllülük'), 'volunteer'],
+      ['Makale öner', 'Araştırırken öğrendiğin bir şey varsa bize anlat. Aklında sadece bir konu varsa oradan da başlayabiliriz.', proposal('Gelibolu makale önerisi'), 'article'],
+      ['Bizimle ne konuşmak isterdin?', 'Yeni öğrendiğin bir şey ya da uzun zamandır kafana takılan bir konu varsa bize anlat. Aklında bir fikir olması yeter.', `${sitePaths.contact.tr}#guest`, 'guest'],
+      ['Projeye katkı ver', 'GitHub’da üzerinde çalıştığımız işlere bak. Eksik gördüğün ya da beraber geliştirmek istediğin bir şey olursa bize yaz.', github, 'github'],
+      ['Bize destek olmak ister misin?', 'Bir yazıyı beraber gözden geçirebilir, yayın hazırlığına yardım edebilir ya da sohbete yeni gelenlere merhaba diyebilirsin. Hangisi sana yakınsa oradan başlayalım.', proposal('Gelibolu gönüllülük'), 'volunteer'],
     ],
     guidelines: 'Topluluk kuralları',
     respect: 'Farklı deneyim seviyelerine saygı göster. Taciz, ayrımcılık ve kişisel bilgilerin izinsiz paylaşımından kaçın.',
@@ -36,20 +36,20 @@ const copy = {
     alternate: 'Read this in English',
   },
   en: {
-    title: 'Join the Gallipoli community',
-    intro: 'We are a volunteer learning community for cybersecurity newcomers and experienced practitioners. Join us on Telegram to ask questions, get event announcements and share what you learn.',
+    title: 'There’s a place for you at Gallipoli.',
+    intro: 'Whether you’re just getting into cybersecurity or you’ve been at it for years, welcome. Ask what’s on your mind, share something you’ve learned, or just drop in and see what people are talking about. We’ve all typed out a question and stared at the Send button for a minute :)',
     join: 'Join the Telegram group',
     steps: 'Your first week',
     first: 'Read the community guidelines below. If you like, introduce yourself and mention a topic you care about.',
     second: 'Pick a topic from the beginner guide or watch an event recording.',
     third: 'Share a question or something you learned in the Telegram group.',
     videos: 'YouTube recordings',
-    contribute: 'Ways to contribute',
+    contribute: 'How can you help?',
     opportunities: [
-      ['Pitch an article', 'Tell us your topic and who it would help.', proposal('Gallipoli article pitch'), 'article'],
-      ['Propose a talk', 'Share your topic, audience and preferred format.', guest, 'guest'],
-      ['Contribute to a project', 'Explore the open-source repositories and suggest an improvement.', github, 'github'],
-      ['Volunteer', 'Tell us how you would like to help with editing, events or the community.', proposal('Gallipoli volunteering'), 'volunteer'],
+      ['Pitch an article', 'Found something worth sharing while working through a problem? Bring us the idea, even if you haven’t written it yet.', proposal('Gallipoli article pitch'), 'article'],
+      ['What would you like to talk about?', 'Tell us about something you’ve just learned or a question you keep coming back to. An idea is enough to get started.', `${sitePaths.contact.en}#guest`, 'guest'],
+      ['Contribute to a project', 'See what we’re building on GitHub. If you spot something we could improve together, tell us.', github, 'github'],
+      ['Want to lend a hand?', 'You could read a draft with us, help set up a live session or say hello to someone new in the chat. Start wherever you feel at home.', proposal('Gallipoli volunteering'), 'volunteer'],
     ],
     guidelines: 'Community guidelines',
     respect: 'Respect people at every experience level. Avoid harassment, discrimination and sharing personal information without permission.',
@@ -71,7 +71,7 @@ export function CommunityContent({ language = 'en' }: { language?: 'en' | 'tr' }
         <p className="max-w-2xl text-muted">{c.intro}</p>
         <div className="flex flex-wrap items-center gap-4">
           <a href={telegramUrl} className="brand-action inline-flex rounded-lg px-4 py-3" data-track="join_click" data-placement="community">{c.join}</a>
-          <a href={language === 'tr' ? '/community/' : '/topluluk/'} hrefLang={language === 'tr' ? 'en' : 'tr'} lang={language === 'tr' ? 'en' : 'tr'} className="text-brand underline">{c.alternate}</a>
+          <a href={language === 'tr' ? '/community/' : '/topluluk/'} hrefLang={language === 'tr' ? 'en' : 'tr'} data-site-language={language === 'tr' ? 'en' : 'tr'} lang={language === 'tr' ? 'en' : 'tr'} className="text-brand underline">{c.alternate}</a>
         </div>
       </header>
       <section className="space-y-3">

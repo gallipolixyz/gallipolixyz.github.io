@@ -140,6 +140,13 @@ for (const path of ['/programs/', '/contact/']) {
   assert.doesNotMatch(await readPage(path), /edit_requested|Apply via Google Form/);
 }
 
+for (const path of ['programs', 'events', 'teams', 'contact']) {
+  const local = await readPage(`/tr/${path}/`);
+  assert.match(local, /<html lang="tr">/);
+  assert.ok(local.includes(`hreflang="en" href="${origin}/${path}/"`));
+  assert.ok((await readPage(`/${path}/`)).includes(`hreflang="tr" href="${origin}/tr/${path}/"`));
+}
+
 const endpoint = process.env.VITE_APPLICATION_ENDPOINT;
 if (endpoint) {
   const action = `action="${endpoint}" method="post"`;
@@ -147,12 +154,19 @@ if (endpoint) {
   const contact = await readPage('/contact/');
   assert.ok(programs.includes(action) && programs.includes('name="application_type" value="career"'));
   assert.ok(contact.includes(action) && contact.includes('name="application_type" value="guest"'));
+  const turkishContact = await readPage('/tr/contact/');
+  assert.ok(turkishContact.includes(action) && turkishContact.includes('aria-label="Konuşma önerisi"'));
 }
 
 const youtubeViews = JSON.parse(await readOutput('youtube-views.json'));
 assert.ok(Number.isSafeInteger(youtubeViews.views) && youtubeViews.views >= 0);
 assert.ok(Number.isFinite(Date.parse(youtubeViews.updatedAt)));
-assert.ok((await readPage('/about/')).includes(`${new Intl.NumberFormat('en-US').format(youtubeViews.views)} YouTube views`));
+const about = await readPage('/about/');
+assert.ok(about.includes(new Intl.NumberFormat('en-US').format(youtubeViews.views)));
+assert.ok(about.includes('Cumulative YouTube views'));
+const turkishAbout = await readPage('/tr/about/');
+assert.match(turkishAbout, /<html lang="tr">/);
+assert.match(turkishAbout, /id="mission".*id="vision".*id="timeline"/s);
 
 const robots = await readOutput('robots.txt');
 for (const sitemapName of ['sitemap.xml', 'video-sitemap.xml']) {

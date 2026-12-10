@@ -1,3 +1,5 @@
+import { pageCopy } from '../data/siteCopy';
+import type { SiteLanguage } from '../data/siteLanguage';
 import { beginnerGuide } from '../data/beginnerGuide';
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -12,40 +14,50 @@ const mentors = [
   {
     name: 'Ömer Çıtak',
     role: 'WebSec Team Mentor',
+    roleTr: 'Web güvenliği mentoru',
     accent: 'sky' as Accent,
     bio: 'Senior Application Security Engineer',
+    bioTr: 'Kıdemli uygulama güvenliği mühendisi',
     image: '/img/omer.jpeg',
     link: `${beginnerGuide.path}#application-security`,
   },
   {
     name: 'Evren Yalçın',
     role: 'AI Security Team Mentor',
+    roleTr: 'Yapay zekâ güvenliği mentoru',
     accent: 'fuchsia' as Accent,
     bio: 'AI Red Teaming | Application Security',
+    bioTr: 'Yapay zekâ güvenlik testleri ve uygulama güvenliği',
     image: '/img/evren.jpg',
     link: `${beginnerGuide.path}#cloud-and-ai`,
   },
   {
     name: 'Kaan Özdinçer',
     role: 'Open Source Team Mentor',
+    roleTr: 'Açık kaynak mentoru',
     accent: 'amber' as Accent,
     bio: 'DevOps & Platform Engineer',
+    bioTr: 'DevOps ve platform mühendisi',
     image: '/img/kaan-ozdincer.jpeg',
     link: `${beginnerGuide.path}#data-skills`,
   },
   {
     name: 'Necdet Yücel',
     role: 'Linux Team Mentor',
+    roleTr: 'Linux mentoru',
     accent: 'emerald' as Accent,
     bio: 'Instructor at Çanakkale Onsekiz Mart University',
+    bioTr: 'Çanakkale Onsekiz Mart Üniversitesi’nde ders veriyor',
     image: '/img/necdet.jpg',
     link: `${beginnerGuide.path}#ag-ve-web`,
   },
   {
     name: 'Sarp Dora Yönden',
     role: 'Bug Bounty Team Mentor',
+    roleTr: 'Bug bounty mentoru',
     accent: 'orange' as Accent,
     bio: 'Cyber Security Researcher',
+    bioTr: 'Siber güvenlik araştırmacısı',
     image: '/img/sarp.png',
     link: `${beginnerGuide.path}#application-security`,
   },
@@ -154,7 +166,14 @@ const team: TeamMember[] = [
 
 ];
 
-export const CoreTeam: React.FC = () => {
+const roleTranslations: Record<string, string> = {
+  Founder: 'Kurucu', 'Community Leader': 'Topluluk sorumlusu', 'Beta Team Lead': 'Beta ekibi sorumlusu',
+  'Alpha Team Lead': 'Alpha ekibi sorumlusu', 'Champions Team Member': 'Champions ekibi',
+};
+
+export const CoreTeam: React.FC<{ language?: SiteLanguage }> = ({ language = 'en' }) => {
+  const tr = language === 'tr';
+  const copy = pageCopy[language].team;
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -172,12 +191,12 @@ export const CoreTeam: React.FC = () => {
         <ScrollAnimation>
           <header className="page-masthead mb-8">
             <h1 className="mb-4 text-4xl font-extrabold tracking-tight font-mono md:text-5xl">
-              Our Team_
+              {copy.title}
             </h1>
             <p className="mx-auto max-w-2xl font-mono text-base leading-relaxed text-muted sm:text-lg">
-              The core team supports Gallipoli’s publications, broadcasts and community. Mentors bring experience from their security and technology fields. Volunteers can propose an article, a talk or a project.
+              {copy.intro}
             </p>
-            <a href="/community/#contribute" className="mt-4 inline-block text-brand underline" data-track="contribution_start" data-placement="team">Explore ways to contribute</a>
+            <a href={tr ? "/topluluk/#contribute" : "/community/#contribute"} className="mt-4 inline-block text-brand underline" data-track="contribution_start" data-placement="team">{tr ? "Bize nasıl destek olabilirsin?" : "How can you help?"}</a>
           </header>
         </ScrollAnimation>
 
@@ -204,7 +223,7 @@ export const CoreTeam: React.FC = () => {
                   />
                 </div>
                 <h2 className="text-lg font-bold mb-2 text-center font-mono text-ink drop-shadow">{member.name}</h2>
-                <p className="mb-3 rounded-full border border-line bg-panel px-3 py-0.5 text-center font-mono text-xs text-accent">{member.role}</p>
+                <p className="mb-3 rounded-full border border-line bg-panel px-3 py-0.5 text-center font-mono text-xs text-accent">{tr ? (roleTranslations[member.role] ?? member.role) : member.role}</p>
                 <p
                   className="text-zinc-400 text-center font-mono text-sm mb-4 flex-1"
                   style={{
@@ -219,7 +238,7 @@ export const CoreTeam: React.FC = () => {
                 </p>
                 <div className="flex gap-3 mt-auto">
                   {member.linkedin && (
-                    <a aria-label={`LinkedIn profile for ${member.name}`} href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-lg">
+                    <a aria-label={tr ? `${member.name} · LinkedIn profili` : `LinkedIn profile for ${member.name}`} href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-lg">
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.79-1.75-1.76s.784-1.76 1.75-1.76 1.75.79 1.75 1.76-.784 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v5.61z" /></svg>
                     </a>
                   )}
@@ -232,7 +251,7 @@ export const CoreTeam: React.FC = () => {
         <div
           className="mx-auto max-w-6xl w-full flex gap-6 sm:gap-8 px-10 sm:px-8 md:px-12 lg:px-20 overflow-x-auto scrollbar-hide scroll-smooth"
           style={{ scrollBehavior: 'smooth' }}>
-          <MentorSlider mentors={mentors} />
+          <MentorSlider mentors={mentors} language={language} />
         </div>
       </div>
       <motion.section
@@ -243,10 +262,9 @@ export const CoreTeam: React.FC = () => {
       >
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="bg-canvas border-2 border-line rounded-2xl hover:border-control p-8 flex flex-col items-center text-center transition-all duration-300">
-            <h2 className="text-2xl font-bold text-ink mb-4 font-mono drop-shadow">Join Our Mission_</h2>
+            <h2 className="text-2xl font-bold text-ink mb-4 font-mono drop-shadow">{tr ? "Bizimle paylaşmak istediğin bir şey var mı?" : "Have something to share?"}</h2>
             <p className="font-mono text-zinc-300 mb-6 max-w-2xl">
-              Be part of our growing community — get updates on events, collaborate with mentors,
-              and contribute to shaping the future of cybersecurity.
+              {tr ? "Aklındaki makaleyi, konuşmayı ya da beraber yürütmek istediğin projeyi bize anlat. Önce sohbete bir göz atmak istersen o da olur." : "Tell us about a topic you’ve been looking into, a talk you’d like to give or a project you’d like help with. You can also drop in and see what people are talking about."}
             </p>
             <a
               href="https://t.me/gallipolixyz"
@@ -254,7 +272,7 @@ export const CoreTeam: React.FC = () => {
               rel="noopener noreferrer"
               className="click-ripple interactive-hover inline-flex items-center px-6 py-3 bg-brand/10 border border-line rounded-lg font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
             >
-              Join Community
+              {tr ? "Telegram’da konuşalım" : "Come talk on Telegram"}
               <ArrowRight className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" />
             </a>
           </div>

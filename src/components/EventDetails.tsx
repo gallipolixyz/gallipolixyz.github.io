@@ -1,3 +1,5 @@
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { telegramUrl } from '../data/communityChannels';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, Users, ArrowLeft, BookOpen, Shield, Target, Coffee, Globe, ExternalLink, CheckCircle, AlertCircle, Play, Linkedin } from 'lucide-react';
@@ -53,8 +55,8 @@ const getTypeColor = (type: Event['type']) => {
   }
 };
 
-const formatDate = (date: Date) => {
-  return date.toLocaleDateString('en-US', {
+const formatDate = (date: Date, language: SiteLanguage) => {
+  return date.toLocaleDateString(language === 'tr' ? 'tr-TR' : 'en-US', {
     timeZone: 'Europe/Istanbul',
     weekday: 'long',
     year: 'numeric',
@@ -73,15 +75,18 @@ const getYouTubeEmbedUrl = (url?: string): string | null => {
 export function EventDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const language = useSiteLanguage();
+  const tr = language === 'tr';
+  const index = sitePaths.events[language];
 
   if (!id) {
     return (
       <PageTransition>
         <div className="min-h-screen bg-canvas text-ink flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <Link to="/events/" className="text-brand hover:text-ink">
-              ← Back to Events
+            <h1 className="text-2xl font-bold mb-4">{tr ? "Etkinliği bulamadık" : "Event Not Found"}</h1>
+            <Link to={index} className="text-brand hover:text-ink">
+              ← {tr ? "Etkinliklere dön" : "Back to Events"}
             </Link>
           </div>
         </div>
@@ -97,14 +102,14 @@ export function EventDetails() {
         <div className="min-h-screen bg-canvas text-ink flex items-center justify-center">
           <div className="text-center">
             <AlertCircle className="w-16 h-16 text-brand/50 mx-auto mb-4" />
-            <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <p className="font-mono text-muted mb-6">The event you're looking for doesn't exist or has been removed.</p>
+            <h1 className="text-2xl font-bold mb-4">{tr ? "Etkinliği bulamadık" : "Event Not Found"}</h1>
+            <p className="font-mono text-muted mb-6">{tr ? "Bu etkinliğin sayfasına ulaşamadık." : "We couldn’t find that event page."}</p>
             <Link
-              to="/events/"
+              to={index}
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Events
+              {tr ? "Etkinliklere dön" : "Back to Events"}
             </Link>
           </div>
         </div>
@@ -127,11 +132,11 @@ export function EventDetails() {
             className="mb-8"
           >
             <button
-              onClick={() => navigate('/events')}
+              onClick={() => navigate(index)}
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Events
+              {tr ? "Etkinliklere dön" : "Back to Events"}
             </button>
           </motion.div>
 
@@ -176,24 +181,24 @@ export function EventDetails() {
                         </span>
                         {isUpcoming ? (
                           <div className="px-3 py-1 bg-brand/20 border border-line rounded-full">
-                            <span className="text-sm font-mono text-brand">UPCOMING</span>
+                            <span className="text-sm font-mono text-brand">{tr ? "YAKLAŞAN" : "UPCOMING"}</span>
                           </div>
                         ) : (
                           <div className="px-3 py-1 bg-white/10 border border-white/30 rounded-full">
-                            <span className="text-sm font-mono text-white/70">PAST</span>
+                            <span className="text-sm font-mono text-white/70">{tr ? "GEÇMİŞ" : "PAST"}</span>
                           </div>
                         )}
                       </div>
-                      <h1 className="text-xl sm:text-2xl md:text-4xl font-bold text-ink mb-1 sm:mb-2 break-words min-w-0">{event.title}</h1>
+                      <h1 lang={event.language ?? "en"} className="text-xl sm:text-2xl md:text-4xl font-bold text-ink mb-1 sm:mb-2 break-words min-w-0">{event.title}</h1>
                       <div className="my-3 flex flex-wrap gap-3 text-sm">
-                        {!isUpcoming && event.youtubeUrl && <a className="text-brand underline" href={event.youtubeUrl} data-track="content_next" data-placement="event">Watch the recording</a>}
-                        {!isUpcoming && !event.youtubeUrl && <span className="text-muted">No recording is listed.</span>}
-                        <a className="text-brand underline" href={telegramUrl} data-track="join_click" data-placement="event">Get event announcements</a>
+                        {!isUpcoming && event.youtubeUrl && <a className="text-brand underline" href={event.youtubeUrl} data-track="content_next" data-placement="event">{tr ? "Kaydı izle" : "Watch the recording"}</a>}
+                        {!isUpcoming && !event.youtubeUrl && <span className="text-muted">{tr ? "Bu etkinlik için bir kayıt yok." : "No recording is listed."}</span>}
+                        <a className="text-brand underline" href={telegramUrl} data-track="join_click" data-placement="event">{tr ? "Etkinlik duyurularını takip et" : "Get event announcements"}</a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <p className="text-base sm:text-lg font-mono text-ink break-words min-w-0 ml-0 sm:ml-20">{event.description}</p>
+                <p lang={event.language ?? "en"} className="text-base sm:text-lg font-mono text-ink break-words min-w-0 ml-0 sm:ml-20">{event.description}</p>
               </motion.section>
 
               {instructorName && (
@@ -203,7 +208,7 @@ export function EventDetails() {
                   transition={{ delay: 0.05 }}
                   className="bg-black/40 border border-line rounded-lg p-6 sm:p-8 backdrop-blur-sm"
                 >
-                  <h2 className="text-2xl font-bold text-ink mb-6">Speaker Profile_</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">{tr ? "Konuşmacıyı tanı" : "Meet the speaker"}</h2>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                     {event.speaker?.image ? (
                       <img 
@@ -220,7 +225,7 @@ export function EventDetails() {
                       <div className="flex items-center justify-between gap-4 mb-2">
                         <div>
                           <h3 className="text-xl font-bold text-ink">{instructorName}</h3>
-                          <p className="text-sm font-mono text-muted">{event.speaker?.role || 'Guest Instructor'}</p>
+                          <p className="text-sm font-mono text-muted">{event.speaker?.role || (tr ? "Konuk konuşmacı" : "Guest speaker")}</p>
                         </div>
                         {event.speaker?.linkedin && (
                           <a 
@@ -235,7 +240,7 @@ export function EventDetails() {
                         )}
                       </div>
                       <p className="text-sm font-mono text-muted break-words leading-relaxed">
-                        {event.speaker?.bio || 'Experienced professional contributing cyber security knowledge to the Gallipoli ecosystem.'}
+                        {event.speaker?.bio}
                       </p>
                     </div>
                   </div>
@@ -248,26 +253,26 @@ export function EventDetails() {
                 transition={{ delay: 0.1 }}
                 className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
               >
-                <h2 className="text-2xl font-bold text-ink mb-6">Event Details_</h2>
+                <h2 className="text-2xl font-bold text-ink mb-6">{tr ? "Ne zaman, nerede?" : "When and where"}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex items-center gap-3">
                     <Calendar className="w-5 h-5 text-brand" />
                     <div>
-                      <div className="text-sm font-mono text-muted">Date</div>
-                      <div className="font-mono text-ink">{formatDate(event.date)}</div>
+                      <div className="text-sm font-mono text-muted">{tr ? "Tarih" : "Date"}</div>
+                      <div className="font-mono text-ink">{formatDate(event.date, language)}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Clock className="w-5 h-5 text-brand" />
                     <div>
-                      <div className="text-sm font-mono text-muted">Time & Duration</div>
+                      <div className="text-sm font-mono text-muted">{tr ? "Saat ve süre" : "Time & Duration"}</div>
                       <div className="font-mono text-ink">{event.time} TRT • {event.duration}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <MapPin className="w-5 h-5 text-brand" />
                     <div>
-                      <div className="text-sm font-mono text-muted">Location</div>
+                      <div className="text-sm font-mono text-muted">{tr ? "Yer" : "Location"}</div>
                       <div className="font-mono text-ink capitalize">{event.location}</div>
                     </div>
                   </div>
@@ -275,7 +280,7 @@ export function EventDetails() {
                     <div className="flex items-center gap-3">
                       <Users className="w-5 h-5 text-brand" />
                       <div>
-                        <div className="text-sm font-mono text-muted">Participants</div>
+                        <div className="text-sm font-mono text-muted">{tr ? "Katılımcılar" : "Participants"}</div>
                         <div className="font-mono text-ink">
                           {event.currentParticipants || 0}/{event.maxParticipants}
                         </div>
@@ -292,7 +297,7 @@ export function EventDetails() {
                   transition={{ delay: 0.2 }}
                   className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
                 >
-                  <h2 className="text-2xl font-bold text-ink mb-6">Prerequisites_</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">{tr ? "Önceden bilmen gerekenler" : "What to know beforehand"}</h2>
                   <div className="space-y-3">
                     {event.prerequisites.map((prerequisite, index) => (
                       <div key={index} className="flex items-start gap-3">
@@ -311,7 +316,7 @@ export function EventDetails() {
                   transition={{ delay: 0.3 }}
                   className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
                 >
-                  <h2 className="text-2xl font-bold text-ink mb-6">Agenda_</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">{tr ? "Neleri konuşacağız?" : "What we’ll cover"}</h2>
                   <div className="space-y-3">
                     {event.agenda.map((item, index) => (
                       <div key={index} className="flex items-start gap-3">
@@ -331,7 +336,7 @@ export function EventDetails() {
                 transition={{ delay: 0.4 }}
                 className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
               >
-                <h2 className="text-2xl font-bold text-ink mb-6">Tags_</h2>
+                <h2 className="text-2xl font-bold text-ink mb-6">{tr ? "Konular" : "Topics"}</h2>
                 <div className="flex flex-wrap gap-3">
                   {event.tags.map((tag, index) => (
                     <span
@@ -352,7 +357,7 @@ export function EventDetails() {
                 transition={{ delay: 0.2 }}
                 className="bg-black/40 border border-line rounded-lg p-6 backdrop-blur-sm sticky top-24"
               >
-                <h3 className="text-xl font-bold text-ink mb-4">Action_</h3>
+                <h3 className="text-xl font-bold text-ink mb-4">{tr ? "Katıl ya da izle" : "Join or watch"}</h3>
 
                 {isUpcoming ? (
                   <div className="space-y-4">
@@ -363,7 +368,7 @@ export function EventDetails() {
                         rel="noopener noreferrer"
                         className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
                       >
-                        Open Event
+                        {tr ? "Etkinliğe katıl" : "Open Event"}
                         <ExternalLink className="w-4 h-4 ml-2" />
                       </a>
                     )}
@@ -374,7 +379,7 @@ export function EventDetails() {
                       rel="noopener noreferrer"
                       className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-white/10 border border-white/30 rounded font-mono text-ink hover:bg-white/20 hover:border-white transition-all"
                     >
-                      Join Telegram Group
+                      {tr ? "Telegram’da bize katıl" : "Join Telegram Group"}
                       <ExternalLink className="w-4 h-4 ml-2" />
                     </a>
                   </div>
@@ -383,7 +388,7 @@ export function EventDetails() {
                     <div className="p-4 bg-white/5 border border-white/20 rounded-lg text-center">
                       <div className="flex items-center justify-center gap-2 mb-1">
                         <Calendar className="w-5 h-5 text-white/50" />
-                        <span className="font-mono text-white/70 text-sm">Event Completed</span>
+                        <span className="font-mono text-white/70 text-sm">{tr ? "Etkinlik sona erdi" : "Event Completed"}</span>
                       </div>
                     </div>
                     {event.youtubeUrl && (
@@ -393,7 +398,7 @@ export function EventDetails() {
                         rel="noopener noreferrer"
                         className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-red-500/10 border border-red-500/40 rounded font-mono text-red-300 hover:bg-red-500/20 hover:border-red-500 hover:text-ink transition-all"
                       >
-                        Watch on YouTube
+                        {tr ? "YouTube’da izle" : "Watch on YouTube"}
                         <Play className="w-4 h-4 ml-2 fill-current" />
                       </a>
                     )}
@@ -407,22 +412,22 @@ export function EventDetails() {
                 transition={{ delay: 0.3 }}
                 className="bg-black/40 border border-line rounded-lg p-6 backdrop-blur-sm"
               >
-                <h3 className="text-xl font-bold text-ink mb-4">Quick Info_</h3>
+                <h3 className="text-xl font-bold text-ink mb-4">{tr ? "Kısaca" : "At a glance"}</h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="font-mono text-muted">Type:</span>
+                    <span className="font-mono text-muted">{tr ? "Tür" : "Type:"}</span>
                     <span className="font-mono text-ink capitalize">{event.type}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-mono text-muted">Level:</span>
+                    <span className="font-mono text-muted">{tr ? "Seviye" : "Level:"}</span>
                     <span className="font-mono text-ink capitalize">{event.difficulty}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-mono text-muted">Duration:</span>
+                    <span className="font-mono text-muted">{tr ? "Süre" : "Duration:"}</span>
                     <span className="font-mono text-ink">{event.duration}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-mono text-muted">Format:</span>
+                    <span className="font-mono text-muted">{tr ? "Biçim" : "Format:"}</span>
                     <span className="font-mono text-ink capitalize">{event.location}</span>
                   </div>
                 </div>

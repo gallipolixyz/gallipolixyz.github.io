@@ -26,10 +26,10 @@ export function Hero({ language = 'en' }: { language?: 'tr' | 'en' }): React.Rea
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/[0.94] via-black/[0.77] to-black/[0.45]" />
       <div className="mx-auto w-full max-w-6xl">
         <p lang="en" className="mb-3 font-mono text-sm text-brand">{communityTagline}</p>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
-          {tr ? 'Siber güvenliği beraber öğreniyoruz.' : 'Let’s learn cybersecurity together.'}
+        <h1 className="max-w-3xl text-[2rem] font-bold min-[375px]:text-4xl leading-tight tracking-tight sm:text-5xl lg:text-7xl">
+          {tr ? 'Bilgi paylaştıkça çoğalır.' : 'Knowledge grows when we share it.'}
         </h1>
-        <p className="mb-5 mt-4 max-w-xl leading-relaxed text-ink sm:text-lg">{tr ? 'Siber güvenlikte kafana takılan bir şey varsa, gel beraber bakalım. Biz de böyle öğreniyoruz. Biri bir soru soruyor, biri denediğini anlatıyor, derken hepimiz bir şey öğreniyoruz.' : 'Got a cybersecurity question? Let’s look at it together. That’s how we learn here. Someone asks a question, someone shares what they tried, and we all learn something.'}</p>
+        <p className="mb-5 mt-4 max-w-xl leading-relaxed text-ink sm:text-lg">{tr ? 'Biz buna gerçekten inanıyoruz. Gelibolu’da siber güvenliği beraber öğreniyor, birimizin keşfettiğini öbürümüzle paylaşıyoruz.' : 'We really believe that. At Gallipoli, we learn cybersecurity together and pass on what we find along the way.'}</p>
         <div className="flex flex-wrap gap-2">
           <a className="brand-action inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-semibold" href={telegramUrl} data-track="join_click" data-placement="hero">
             {tr ? 'Telegram’da bize katıl' : 'Come join us on Telegram'}

@@ -1,3 +1,5 @@
+import type { SiteLanguage } from '../data/siteLanguage';
+import { pageCopy } from '../data/siteCopy';
 import { RecentCommunityVideos } from './LatestContent';
 import { Link } from 'react-router-dom';
 import { telegramUrl } from '../data/communityChannels';
@@ -14,7 +16,11 @@ const eventTypeLabels = { training: 'Training', webinar: 'Webinar', ctf: 'CTF', 
 const eventDifficultyLabels = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 type TabType = 'all' | 'upcoming' | 'past';
 
-export function Events() {
+export function Events({ language = 'en' }: { language?: SiteLanguage }) {
+  const tr = language === 'tr';
+  const copy = pageCopy[language].events;
+  const types = tr ? { training: 'Eğitim', webinar: 'Webinar', ctf: 'CTF', meetup: 'Buluşma', conference: 'Konferans' } : eventTypeLabels;
+  const levels = tr ? { beginner: 'Başlangıç', intermediate: 'Orta', advanced: 'İleri' } : eventDifficultyLabels;
   const [activeTab, setActiveTab] = useState<TabType>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState<Event['type'] | 'all'>('all');
@@ -54,18 +60,18 @@ export function Events() {
       <div className="container mx-auto px-4 max-w-6xl">
 
         <header className="page-masthead mb-6 sm:mb-8">
-          <h1 className="text-4xl font-bold md:text-5xl">Events</h1>
+          <h1 className="text-4xl font-bold md:text-5xl">{copy.title}</h1>
           <p className="mx-auto mt-4 max-w-xl font-mono text-base leading-relaxed text-muted sm:text-lg">
-            Explore upcoming cybersecurity webinars and watch recordings of past events.
+            {copy.intro}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-4">
-            <a href={telegramUrl} className="brand-action rounded-lg px-4 py-2" data-track="join_click" data-placement="events">Get event announcements on Telegram</a>
-            {recentRecording && <Link className="text-brand underline px-2 py-2" to={eventPath(recentRecording.id)} data-track="content_next" data-placement="events">Watch the latest event recording</Link>}
+            <a href={telegramUrl} className="brand-action rounded-lg px-4 py-2" data-track="join_click" data-placement="events">{tr ? "Duyuruları Telegram’da takip et" : "Get event announcements on Telegram"}</a>
+            {recentRecording && <Link className="text-brand underline px-2 py-2" to={eventPath(recentRecording.id)} data-track="content_next" data-placement="events">{tr ? "Son etkinlik kaydını izle" : "Watch the latest event recording"}</Link>}
           </div>
-          {upcomingEvents.length === 0 && <p className="mt-4 text-sm text-muted">No upcoming events are scheduled.</p>}
+          {upcomingEvents.length === 0 && <p className="mt-4 text-sm text-muted">{tr ? "Yeni etkinliğin tarihi henüz belli değil." : "We haven’t announced the next event yet."}</p>}
         </header>
 
-        <RecentCommunityVideos />
+        <RecentCommunityVideos language={language} />
 
         {/* İstatistik Paneli */}
         <motion.div 
@@ -76,17 +82,17 @@ export function Events() {
           <div className="bg-emerald-400/5 border border-emerald-400/30 rounded-lg px-1.5 py-3 text-center backdrop-blur-sm sm:p-6">
             <TrendingUp className="mx-auto mb-1 h-5 w-5 sm:mb-2 sm:h-8 sm:w-8 text-emerald-400" />
             <div className="text-xl font-bold text-ink sm:text-3xl">{upcomingEvents.length}</div>
-            <div className="text-xs font-mono sm:text-sm text-emerald-400/80 mt-1">Upcoming Events</div>
+            <div className="text-xs font-mono sm:text-sm text-emerald-400/80 mt-1">{tr ? "Yaklaşan" : "Upcoming events"}</div>
           </div>
           <div className="bg-violet-400/5 border border-violet-400/30 rounded-lg px-1.5 py-3 text-center backdrop-blur-sm sm:p-6">
             <Clock className="mx-auto mb-1 h-5 w-5 sm:mb-2 sm:h-8 sm:w-8 text-violet-400" />
             <div className="text-xl font-bold text-ink sm:text-3xl">{pastEvents.length}</div>
-            <div className="text-xs font-mono sm:text-sm text-violet-400/80 mt-1">Past Events</div>
+            <div className="text-xs font-mono sm:text-sm text-violet-400/80 mt-1">{tr ? "Geçmiş" : "Past events"}</div>
           </div>
           <div className="bg-black/40 border border-line rounded-lg px-1.5 py-3 text-center backdrop-blur-sm sm:p-6">
             <Calendar className="mx-auto mb-1 h-5 w-5 sm:mb-2 sm:h-8 sm:w-8 text-brand" />
             <div className="text-xl font-bold text-ink sm:text-3xl">{allEvents.length}</div>
-            <div className="text-xs font-mono sm:text-sm text-muted mt-1">Total Events</div>
+            <div className="text-xs font-mono sm:text-sm text-muted mt-1">{tr ? "Toplam" : "Total events"}</div>
           </div>
         </motion.div>
 
@@ -102,7 +108,7 @@ export function Events() {
                   : 'text-muted hover:text-ink'
               }`}
             >
-              All ({allEvents.length})
+              {tr ? "Tümü" : "All"} ({allEvents.length})
             </button>
             <button
               onClick={() => setActiveTab('upcoming')}
@@ -113,7 +119,7 @@ export function Events() {
                   : 'text-muted hover:text-ink'
               }`}
             >
-              Upcoming ({upcomingEvents.length})
+              {tr ? "Yaklaşan" : "Upcoming"} ({upcomingEvents.length})
             </button>
             <button
               onClick={() => setActiveTab('past')}
@@ -124,7 +130,7 @@ export function Events() {
                   : 'text-muted hover:text-ink'
               }`}
             >
-              Past ({pastEvents.length})
+              {tr ? "Geçmiş" : "Past"} ({pastEvents.length})
             </button>
           </div>
         </div>
@@ -135,8 +141,8 @@ export function Events() {
           <div className="relative">
             <Search className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
             <input
-              type="search" aria-label="Search events"
-              placeholder="Search events..."
+              type="search" aria-label={tr ? "Etkinliklerde ara" : "Search events"}
+              placeholder={tr ? "Bir konu ya da etkinlik ara" : "Try a topic or event name"}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink placeholder-muted focus:border-brand transition-colors"
@@ -146,14 +152,14 @@ export function Events() {
           {/* Tag Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select aria-label="Filter by event topic"
+            <select aria-label={tr ? "Etikete göre süz" : "Filter by event topic"}
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
               {tags.map((tag, index) => (
                 <option key={index} value={tag} className="bg-canvas text-ink">
-                  {tag === 'All Tags' ? tag : `#${tag}`}
+                  {tag === 'All Tags' ? (tr ? 'Tüm etiketler' : 'All tags') : `#${tag}`}
                 </option>
               ))}
             </select>
@@ -162,13 +168,13 @@ export function Events() {
           {/* Tür Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select aria-label="Filter by event type"
+            <select aria-label={tr ? "Türe göre süz" : "Filter by event type"}
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value as Event['type'] | 'all')}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
-              <option value="all">All Types</option>
-              {Object.entries(eventTypeLabels).filter(([value]) => availableTypes.has(value)).map(([value, label]) => (
+              <option value="all">{tr ? "Tüm türler" : "All types"}</option>
+              {Object.entries(types).filter(([value]) => availableTypes.has(value)).map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
@@ -177,13 +183,13 @@ export function Events() {
           {/* Zorluk / Seviye Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select aria-label="Filter by event level"
+            <select aria-label={tr ? "Seviyeye göre süz" : "Filter by event level"}
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value as Event['difficulty'] | 'all')}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
-              <option value="all">All Levels</option>
-              {Object.entries(eventDifficultyLabels).filter(([value]) => availableDifficulties.has(value)).map(([value, label]) => (
+              <option value="all">{tr ? "Tüm seviyeler" : "All levels"}</option>
+              {Object.entries(levels).filter(([value]) => availableDifficulties.has(value)).map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
@@ -194,15 +200,15 @@ export function Events() {
         <motion.section layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredEvents.length > 0 ? (
             filteredEvents.map((event) => (
-              <EventCard key={event.id} event={event} />
+              <EventCard key={event.id} event={event} language={language} />
             ))
           ) : (
             <div className="col-span-1 md:col-span-2 text-center py-20 bg-black/20 border border-line rounded-lg">
               <Calendar className="w-16 h-16 mx-auto mb-4 text-brand/30" />
-              <h2 className="text-xl font-bold text-ink mb-2">{activeTab === 'upcoming' && !upcomingEvents.length ? 'No upcoming events are scheduled' : 'No events match these filters'}</h2>
+              <h2 className="text-xl font-bold text-ink mb-2">{activeTab === 'upcoming' && !upcomingEvents.length ? (tr ? 'Yeni etkinliğin tarihi henüz belli değil' : 'We haven’t announced the next event yet') : (tr ? 'Bu aramayla bir etkinlik bulamadık' : 'We didn’t find any events with these filters')}</h2>
               {activeTab === 'upcoming' && !upcomingEvents.length
-                ? <button className="text-brand underline" onClick={() => setActiveTab('past')}>Browse past events</button>
-                : <button className="text-brand underline" onClick={() => { setSearchTerm(''); setSelectedType('all'); setSelectedDifficulty('all'); setSelectedTag('All Tags'); }}>Clear filters</button>}
+                ? <button className="text-brand underline" onClick={() => setActiveTab('past')}>{tr ? "Geçmiş etkinliklere bak" : "Browse past events"}</button>
+                : <button className="text-brand underline" onClick={() => { setSearchTerm(''); setSelectedType('all'); setSelectedDifficulty('all'); setSelectedTag('All Tags'); }}>{tr ? "Filtreleri temizle" : "Clear filters"}</button>}
             </div>
           )}
         </motion.section>

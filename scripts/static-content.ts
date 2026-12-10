@@ -1,3 +1,5 @@
+import { sitePaths } from '../src/data/siteLanguage';
+import { About } from '../src/components/About';
 import { blogCopy, blogPaths } from '../src/data/blogCopy';
 import { ArticleNext } from '../src/components/ArticleNext';
 import { Hero } from '../src/components/Hero';
@@ -9,7 +11,6 @@ import { LatestContent, RecentCommunityVideos } from '../src/components/LatestCo
 import { ApplicationForm } from '../src/components/ApplicationForm';
 import { BeginnerGuideContent } from '../src/pages/BeginnerGuide';
 import { beginnerGuide, beginnerSectionForArticle } from '../src/data/beginnerGuide';
-import { youtubeViewsLabel } from '../src/data/youtubeViews';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
@@ -22,7 +23,6 @@ import { careerApplicationLink, careerInquiryLink, contactEmail } from '../src/d
 import { getAllEvents, getEventById, getPastEvents, getUpcomingEvents } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
 import { articlePath, eventPath, pageKey } from '../src/data/routes';
-import { communityDescription, communityPurpose } from '../src/data/community';
 import { communityChannels, telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
 import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
@@ -59,13 +59,12 @@ function section(id: string, title: string, body: string) {
 }
 
 function shell(body: string, language: 'tr' | 'en' = 'en', landing = false) {
-  const links = landing ? (language === 'tr'
-    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', '/events/'], ['Topluluk', '/topluluk/'], ['English', '/']]
-    : [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']])
-    : navItems;
-  const label = landing && language === 'tr' ? 'Ana menü' : 'Main navigation';
+  const links = language === 'tr'
+    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['English', '/']]
+    : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : navItems;
+  const label = language === 'tr' ? 'Ana menü' : 'Main navigation';
   const mainClass = landing ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';
-  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${landing ? language : 'en'}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
+  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
 }
 
 export async function readStaticArticle(path: string, outputDir: string) {
@@ -78,6 +77,7 @@ export async function readStaticArticle(path: string, outputDir: string) {
 
 export function renderStaticContent(path: string, article?: Awaited<ReturnType<typeof readStaticArticle>>, endpoint?: string) {
   const page = getPageMeta(path);
+  const tr = page.language === "tr";
   const title = `<h1 class="mb-4 text-4xl font-bold">${e(page.headline)}</h1>`;
   const description = e(page.description);
   const intro = `${title}<p class="mb-5">${description}</p>`;
@@ -121,11 +121,15 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     return shell(`${title}<p>${link('Get event announcements on Telegram', telegramUrl)}</p>${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
   }
 
-  const careerForm = endpoint && (path === '/programs' || path === '/contact') ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'career' })) : '';
-  const guestForm = endpoint && path === '/contact' ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'guest' })) : '';
-  const help = 'Need help applying?';
-  const careerEntry = careerForm || `<p>${link('Start application by email', careerApplicationLink)}</p>`;
-  const guideLink = `<p class="mb-5">${link(beginnerGuide.title, beginnerGuide.path)} · ${link(turkishGuide.title, turkishGuide.path)}</p>`;
+  const careerForm = endpoint && (path.endsWith('/programs') || path.endsWith('/contact'))
+    ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'career', language: page.language })) : '';
+  const guestForm = endpoint && path.endsWith('/contact')
+    ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'guest', language: page.language })) : '';
+  const help = tr ? 'Başvuruyla ilgili bize yaz' : 'Email the team about applying';
+  const email = `mailto:${contactEmail}`;
+  const careerEntry = careerForm || `<p>${link(tr ? 'Başvuruna e-postayla başla' : 'Start application by email', tr ? `${email}?subject=Gelibolu%20kariyer%20başvurusu` : careerApplicationLink)}</p>`;
+  const careerTitle = tr ? 'Kariyer eşleştirme programı' : 'Career Matching Program';
+  const guideLink = `<p class="mb-5">${link(tr ? turkishGuide.title : beginnerGuide.title, tr ? turkishGuide.path : beginnerGuide.path)}</p>`;
   switch (path) {
     case pageKey(beginnerGuide.path):
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
@@ -149,19 +153,30 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
       const intro = `<header class="page-masthead mb-8"><h1 class="text-4xl font-bold">${e(copy.title)}</h1><p>${e(copy.intro)}</p><p>${link(copy.guide, guide.path)} · <a class="underline" href="${blogPaths[altLanguage]}" lang="${altLanguage}" hreflang="${altLanguage}">${altLabel}</a></p></header>`;
       return shell(`${intro}${articleList(blogs)}<p class="mt-8">${link(copy.contribute, copy.contributePath)}</p>`, page.language);
     }
-    case '/events': {
+    case '/events':
+    case '/tr/events': {
       const recording = getPastEvents().find(({ youtubeUrl }) => youtubeUrl);
-      const watch = recording ? `<p>${link('Watch the latest event recording', eventPath(recording.id))}</p>` : '';
-      return shell(`${masthead}<p>${link('Get event announcements on Telegram', telegramUrl)}</p>${getUpcomingEvents().length ? '' : '<p>No upcoming events are scheduled.</p>'}${watch}${renderToStaticMarkup(createElement(RecentCommunityVideos))}${eventList(getAllEvents())}`);
+      const watch = recording ? `<p>${link(tr ? 'Son etkinlik kaydını izle' : 'Watch the latest event recording', eventPath(recording.id))}</p>` : '';
+      const empty = tr ? 'Yeni etkinliğin tarihi henüz belli değil.' : 'We haven’t announced the next event yet.';
+      return shell(`${masthead}<p>${link(tr ? 'Duyuruları Telegram’da takip et' : 'Get event announcements on Telegram', telegramUrl)}</p>${getUpcomingEvents().length ? '' : `<p>${empty}</p>`}${watch}${renderToStaticMarkup(createElement(RecentCommunityVideos, { language: page.language }))}${eventList(getAllEvents())}`, page.language);
     }
     case '/about':
-      return shell(`${masthead}<p>${e(communityDescription.en)}</p>${section('mission', communityPurpose.en.heading, `<p>${e(communityPurpose.en.mission)}</p><p>${e(communityPurpose.en.people)}</p><h3>${e(communityPurpose.en.visionHeading)}</h3><p>${e(communityPurpose.en.vision)}</p>`)}${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} YouTube views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
+    case '/tr/about':
+      return shell(renderToStaticMarkup(createElement(About, { language: page.language })), page.language);
     case '/programs':
-      return shell(`${masthead}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p><p>${e(track.outcome)}</p><p>${link('Explore the learning resources', `${beginnerGuide.path}#${track.section}`)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p>${careerEntry}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}`);
+    case '/tr/programs': {
+      const tracks = learningTracks.map((track) => {
+        const content = tr ? track.tr : track;
+        return `<li><h3>${e(content.title)}</h3><p>${e(content.description)}</p><p>${e(content.outcome)}</p><p>${link(tr ? 'İlgili kaynaklara bak' : 'Start with these resources', `${beginnerGuide.path}#${track.section}`)}</p></li>`;
+      }).join('');
+      return shell(`${masthead}${guideLink}${section('learning-tracks', tr ? 'Bir konu seç' : 'Pick a topic', `<ul class="space-y-4">${tracks}</ul>`)}${section('career', careerTitle, `${careerEntry}<p>${link(help, careerInquiryLink)}</p>`)}`, page.language);
+    }
     case '/teams':
-      return shell(`${masthead}${section('team', 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · ${e(member.role)}</li>`).join('')}</ul>`)}${section('mentors', 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · ${e(mentor.role)}</li>`).join('')}</ul>`)}`);
+    case '/tr/teams':
+      return shell(`${masthead}${section('team', tr ? 'Ekibimiz' : 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · <span lang="en">${e(member.role)}</span></li>`).join('')}</ul>`)}${section('mentors', tr ? 'Mentorlarımız' : 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · <span lang="en">${e(mentor.role)}</span></li>`).join('')}</ul>`)}`, page.language);
     case '/contact':
-      return shell(`${masthead}<p>${link(contactEmail, `mailto:${contactEmail}`)}</p>${section('career', 'Career Matching Program', `<p>${link('Learn about the program', '/programs/#career')}</p>${careerEntry}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}${section('guest', 'Guest speaker proposal', guestForm || `<p>${link('Email a proposal', `mailto:${contactEmail}`)}</p>`)}${section('application-data', 'Application information', `<p>Gallipoli uses the details you submit to review and respond to your application. For questions, ${link('email the team', `mailto:${contactEmail}`)}.</p>`)}${section('social', 'Connect with Gallipoli', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`);
+    case '/tr/contact':
+      return shell(`${masthead}<p>${link(contactEmail, email)}</p>${section('career', careerTitle, `${careerEntry}<p>${link(help, careerInquiryLink)}</p>`)}${section('guest', tr ? 'Bizimle ne konuşmak isterdin?' : 'Have an idea for a talk?', guestForm || `<p>${link(tr ? 'Fikrini e-postayla gönder' : 'Send us your talk idea by email', email)}</p>`)}${section('application-data', tr ? 'Başvuru bilgilerini nasıl kullanıyoruz?' : 'How we use application information', `<p>${tr ? 'Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz.' : 'We use your details to review your application and get back to you.'}</p>`)}${section('social', tr ? 'Bizi başka nerede bulabilirsin?' : 'Find us elsewhere', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`, page.language);
     default:
       return shell(intro);
   }

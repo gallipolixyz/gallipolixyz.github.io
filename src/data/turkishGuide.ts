@@ -4,14 +4,14 @@ import { articlePath } from './routes';
 export const turkishGuide = {
   path: '/siber-guvenlige-baslangic/',
   title: 'Siber Güvenliğe Başlangıç Rehberi',
-  description: 'Siber güvenliğe Türkçe kaynaklarla başlayın. Ağ ve web temellerini öğrenin, bir oltalama vakasını inceleyin ve savunma laboratuvarını adım adım keşfedin.',
+  description: 'Siber güvenliğe nereden başlayacağını düşünüyorsan, beraber bir site açıldığında arkada neler olduğuna bakalım. Sonra bir oltalama örneğini inceleyip güvenlik ekiplerinin uyarıları nasıl takip ettiğini görelim.',
 };
 
 const readingPlan = [
   {
     id: 'ag-ve-web',
-    title: 'Ağ ve web temelleri',
-    introduction: 'Bir web sayfası açıldığında tarayıcı, DNS ve sunucu arasında neler olduğunu öğrenin. Bu akış, güvenlik uyarısının hangi sistemden geldiğini anlamanıza yardımcı olur.',
+    title: 'Bir site açtığında arkada ne oluyor?',
+    introduction: 'Adres çubuğuna bir site yazınca tarayıcı o siteyi nasıl buluyor? Önce DNS’in ne yaptığına, sonra tarayıcıyla sunucunun nasıl konuştuğuna bakalım. Bu akışı bilirsen bir güvenlik uyarısının nereden geldiğini anlamak da kolaylaşır.',
     exercise: 'Bir URL’nin tarayıcıdan sunucuya gidişini kâğıt üzerinde çizin. DNS’in ve HTTPS’nin görevini ayrı ayrı birer cümleyle yazın. Ardından ağ güvenlik duvarını şemada uygun gördüğünüz yere yerleştirin.',
     slugs: ['modern-web-nasil-calisir', 'network-devices'],
   },

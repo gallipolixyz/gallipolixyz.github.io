@@ -16,7 +16,7 @@ export function TurkishGuideContent({ Link = 'a' }: {
         <p className="max-w-2xl text-lg text-muted">{turkishGuide.description}</p>
         <p><a className={linkStyle} href={telegramUrl} data-track="join_click" data-placement="guide_intro">Takıldığın yeri Telegram’da sor</a></p>
       </header>
-      <p><a className={linkStyle} lang="en" href={beginnerGuide.path}>Full English beginner guide</a></p>
+      <p><a className={linkStyle} lang="en" href={beginnerGuide.path} data-site-language="en">Full English beginner guide</a></p>
       <nav aria-label="Rehber bölümleri">
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
           {turkishGuideSections.map(({ id, title }) => (
@@ -48,7 +48,7 @@ export function TurkishGuideContent({ Link = 'a' }: {
       <details open className="rounded-lg border border-line p-4" lang="en">
         <summary>English module links from the previous address</summary>
         {[...beginnerGuideSections.filter(({id}) => !turkishGuideSections.some(section => section.id === id)), {id:'study-plan',title:'Four-week plan'}, {id:'capstone',title:'Capstone investigation'}, {id:'global-courses',title:'Global beginner courses'}].map(({id,title}) => (
-          <p key={id} id={id} className="mt-2 scroll-mt-24"><a className={linkStyle} href={`${beginnerGuide.path}#${id}`}>{title}</a></p>
+          <p key={id} id={id} className="mt-2 scroll-mt-24"><a className={linkStyle} href={`${beginnerGuide.path}#${id}`} data-site-language="en">{title}</a></p>
         ))}
       </details>
     </article>

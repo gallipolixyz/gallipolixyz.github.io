@@ -1,3 +1,4 @@
+import { pairedPage, sitePaths } from './data/siteLanguage';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
@@ -20,7 +21,8 @@ import { TurkishGuideContent } from './pages/TurkishGuide';
 import { turkishGuide } from './data/turkishGuide';
 import { CommunityContent } from './pages/Community';
 import { CommunityFooter } from './components/CommunityPaths';
-import { getPageMeta } from './data/pages';
+import { pageKey } from './data/routes';
+import { SiteLanguageContext, useLanguagePreference } from './hooks/useSiteLanguage';
 import { routeAliases } from './data/routes';
 
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
@@ -32,35 +34,52 @@ function GuideLink({ href, ...props }: React.PropsWithChildren<{ href: string; c
 function App({ initialArticle }: { initialArticle?: ComponentType }) {
   const Article = initialArticle ?? BlogDetails;
   useGoogleAnalytics();
-  const { pathname } = useLocation();
-  const language = getPageMeta(pathname).language;
+  const { pathname, search, hash, state } = useLocation();
+  const { language, selectLanguage } = useLanguagePreference();
+  const key = pageKey(pathname);
+  const guidePair = key === pageKey(beginnerGuide.path) || key === pageKey(turkishGuide.path)
+    ? { en: beginnerGuide.path, tr: turkishGuide.path }
+    : undefined;
+  const pair = pairedPage(pathname) ?? guidePair;
+  const expectedPath = pair?.[language];
+
+  if (expectedPath && pageKey(expectedPath) !== key) {
+    return <Navigate to={{ pathname: expectedPath, search, hash }} state={state} replace />;
+  }
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <SiteLanguageContext.Provider value={language}>
+    <div className="min-h-screen bg-canvas text-ink" onClickCapture={(event) => {
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLElement>('a[data-site-language]') : null;
+      const next = anchor?.dataset.siteLanguage;
+      if (next === 'en' || next === 'tr') selectLanguage(next);
+    }}>
       <nav aria-label={language === "tr" ? "Atlama bağlantıları" : "Skip links"}>
         <a href="#main-content" className="sr-only z-[60] rounded bg-canvas p-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           {language === "tr" ? "İçeriğe geç" : "Skip to content"}
         </a>
       </nav>
       <PageMetadata />
-      <Navigation />
+      <Navigation language={language} onLanguageChange={selectLanguage} />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/blog" element={<BlogList />} />
         <Route path="/tr/blog/" element={<BlogList locale="tr" />} />
         <Route path="/blog/:slug" element={
-          <Suspense fallback={<main id="main-content" tabIndex={-1} className="px-6 pt-28"><p role="status">Loading article…</p></main>}>
+          <Suspense fallback={<main id="main-content" tabIndex={-1} className="px-6 pt-28"><p role="status">{language === "tr" ? "Makale yükleniyor…" : "Loading article…"}</p></main>}>
             <Article />
           </Suspense>
         } />
-        <Route path="/programs" element={<Programs />} />
+        <Route path={sitePaths.programs.en} element={<Programs />} />
+        <Route path={sitePaths.programs.tr} element={<Programs language="tr" />} />
         <Route path={beginnerGuide.path} element={
           <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-5 pb-20 pt-28">
             <BeginnerGuideContent Link={GuideLink} />
           </main>
         } />
         <Route path="/about" element={<About />} />
+        <Route path="/tr/about/" element={<About language="tr" />} />
         <Route path="/tr/" element={<Home language="tr" />} />
         <Route path={turkishGuide.path} element={<main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-5 pb-20 pt-28"><TurkishGuideContent Link={GuideLink} /></main>} />
         <Route path="/topluluk/" element={<main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-5 pb-20 pt-28"><CommunityContent language="tr" /></main>} />
@@ -68,15 +87,19 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
         <Route path="/career" element={<Navigate to={routeAliases['/career']} replace />} />
         <Route path="/timeline" element={<Navigate to={routeAliases['/timeline']} replace />} />
         <Route path="/social" element={<Navigate to={routeAliases['/social']} replace />} />
-        <Route path="/events" element={<Events />} />
+        <Route path={sitePaths.events.en} element={<Events />} />
+        <Route path={sitePaths.events.tr} element={<Events language="tr" />} />
         <Route path="/events/:id" element={<main id="main-content" tabIndex={-1}><EventDetails /></main>} />
-        <Route path="/teams" element={<CoreTeam />} />
+        <Route path={sitePaths.team.en} element={<CoreTeam />} />
+        <Route path={sitePaths.team.tr} element={<CoreTeam language="tr" />} />
         <Route path="/coming-soon" element={<ComingSoon />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path={sitePaths.contact.en} element={<Contact />} />
+        <Route path={sitePaths.contact.tr} element={<Contact language="tr" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <CommunityFooter language={language} />
     </div>
+    </SiteLanguageContext.Provider>
   );
 }
 

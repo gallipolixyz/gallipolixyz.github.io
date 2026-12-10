@@ -3,28 +3,30 @@ import { articlePath } from './routes';
 import { contactEmail } from './career';
 import { telegramUrl } from './communityChannels';
 
+export const aboutPaths = { en: '/about/', tr: '/tr/about/' } as const;
+
 export const communityName = 'Gallipoli';
 export const communityTagline = 'A hacker saved my life';
 
 export const communityDescription = {
   en: 'Gallipoli is a volunteer cybersecurity community. We share research and articles in Turkish and English, meet online and figure out what deserves our attention.',
-  tr: 'Gelibolu’da siber güvenliği beraber öğreniyoruz. Türkçe ve İngilizce araştırmalar ve makaleler yayımlıyor, online buluşmalarda neye odaklanacağımızı konuşuyoruz.',
+  tr: 'Gelibolu’da siber güvenliği beraber öğreniyoruz. Türkçe ve İngilizce araştırmalar ve makaleler yayımlıyor, online etkinliklerimizde neye odaklanacağımızı konuşuyoruz.',
 };
 
 export const communityPurpose = {
   tr: {
-    heading: 'Gelibolu’yu neden kurduk?',
-    mission: 'Her gün siber güvenlikte yeni bir şey oluyor. Yapay zekâyla birlikte bu tempo iyice arttı. Hepsine yetişmek zorunda değilsin. Gelibolu’da herkes kendi alanında takip ettiklerini getiriyor, neye vakit ayırmaya değer beraber konuşuyoruz.',
-    people: 'Aramızda yazılım geliştirenler, üniversitede ders verenler, bug bounty ile uğraşanlar ve sosyal medyada içerik üretenler var. Herkes kendi alanında takip ettiği şeyleri masaya getiriyor. Online buluşmalarda bunları konuşuyor, araştırmalarımızı ve makalelerimizi Türkçe ve İngilizce yayımlıyoruz.',
-    visionHeading: 'Nereye varmak istiyoruz?',
-    vision: 'Hepimiz aynı gündemi tek başımıza takip etmek zorunda kalmadan ilerleyebilelim istiyoruz. Önceliğimiz siber güvenlik. Buradan başlayıp yapay zekâ ve yazılımdaki değişimlerin işimizi, kariyerimizi ve bundan sonra ne öğreneceğimizi nasıl etkilediğini birlikte anlamaya çalışıyoruz.',
+    heading: 'Bir araya gelince ne konuşuyoruz?',
+    mission: 'Her gün siber güvenlik dünyasında yeni gelişmeler oluyor. Yapay zekâyla birlikte bu tempo iyice arttı. Hepsine yetişmek zorunda değilsin. Gelibolu’da herkes kendi alanında takip ettiklerini getiriyor. Neye vakit ayırmaya değer, neyi şimdilik pas geçsek olur, beraber konuşuyoruz. Bazen en iyi karar, o sekmeyi kapatmak :)',
+    people: 'Aramızda profesyonel yazılımcılar da var, yazılım geliştirmeye meraklı öğrenciler de. Üniversitede ders veren hocalar, bug bounty ile uğraşan araştırmacılar, işi ya da merakı sosyal medya olanlar da bizimle. Bazılarımız bu konulara sıfırdan başlıyor. Online etkinliklerimizde bazen bir araştırmayı, bazen de birimizin kafasına takılan soruyu birlikte konuşuyoruz. Öğrendiklerimizi Türkçe ve İngilizce araştırmalar ve makalelerle paylaşıyoruz.',
+    visionHeading: 'Nasıl bir topluluk olmak istiyoruz?',
+    vision: 'Aklına bir soru takıldığında sorabileceğin, bir şey öğrendiğinde dönüp anlatabileceğin bir yer olmak istiyoruz. Önceliğimiz siber güvenlik. Yapay zekâ ve yazılımdaki değişiklikleri de işimizi ve sırada ne öğreneceğimizi nasıl etkilediklerine bakarak konuşuyoruz.',
   },
   en: {
-    heading: 'Why we started Gallipoli',
-    mission: 'Something new happens in cybersecurity every day, and AI has only made things move faster. You don’t have to keep up with it all. At Gallipoli, we bring what we’ve been following in our own fields and talk through what’s worth our time.',
-    people: 'Some of us build software, teach at universities, work on bug bounties or make content for social media. We each bring what we’ve been following in our own field. We talk it through at online meetups and publish our research and articles in Turkish and English.',
-    visionHeading: 'Where we want to go',
-    vision: 'We want to make it easier for people to keep learning without having to follow every development on their own. Cybersecurity comes first. From there, we look at how changes in AI and software affect our work, our careers and what we choose to learn next.',
+    heading: 'What do we talk about when we get together?',
+    mission: 'There’s something new in cybersecurity every day, and AI has only made things move faster. You don’t have to keep up with it all. At Gallipoli, we bring what we’ve been following and talk about what’s worth our time and what can wait. Sometimes the best thing you can do is close the tab :)',
+    people: 'Some of us write software for a living, and some are students just getting into it. We have university teachers, bug bounty researchers and people who work in or are curious about social media. Some of us are starting from scratch. At our online meetups, everyone brings what they know or what they’re curious about. We share what we learn in Turkish and English research and articles.',
+    visionHeading: 'The kind of community we want to be',
+    vision: 'We want Gallipoli to be somewhere you can bring a question, then come back and share what you learned. Cybersecurity comes first. We also talk about what changes in AI and software mean for our work and what we choose to learn next.',
   },
 };
 

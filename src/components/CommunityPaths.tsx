@@ -1,3 +1,5 @@
+import { sitePaths } from '../data/siteLanguage';
+import { aboutPaths } from '../data/community';
 import { blogPaths } from '../data/blogCopy';
 import React from 'react';
 
@@ -10,8 +12,8 @@ import { telegramUrl, youtubeUrl } from '../data/communityChannels';
 
 export function CommunityPaths({ language }: { language: 'tr' | 'en' }): React.ReactElement {
   const paths = language === 'tr'
-    ? [['Öğrenmeye başla', 'Ağ ve web temellerinden güvenlik operasyonlarına ilerle.', turkishGuide.path], ['Kayıtları izle', 'Uzman yayınlarını ve geçmiş eğitimleri keşfet.', '/events/'], ['Katkı ver', 'Bir makale, online buluşma ya da proje fikrin varsa anlat.', '/topluluk/#contribute']]
-    : [['Start learning', 'Follow a practical roadmap and try your first exercise.', beginnerGuide.path], ['Watch recordings', 'Explore expert talks and past training sessions.', '/events/'], ['Contribute', 'Bring an article, talk, or project idea.', '/community/#contribute']];
+    ? [['Nereden başlayayım?', 'Bir site açtığında arkada neler oluyor? Şüpheli bir e-postayı görünce neye bakarsın? Rehberde bu sorulardan başlıyoruz.', turkishGuide.path], ['Canlı yayınlarımızın kayıtlarını izle', 'Bir yayını kaçırdıysan dert etme. Daha önce yaptığımız yayınların kayıtlarına buradan ulaşabilirsin.', sitePaths.events.tr], ['Bize nasıl destek olabilirsin?', 'Bir makale yazmak ya da online etkinliğe katılmak mı istiyorsun? Bize anlat. Bir proje fikrin varsa onu da getir, biz sana nasıl destek olabiliriz beraber bakalım.', '/topluluk/#contribute']]
+    : [['Where should I start?', 'What happens when a website loads? What do you look for in a suspicious email? Our guide starts with questions like these.', beginnerGuide.path], ['Watch our past live sessions', 'Missed a live session? You can catch up on the recordings here.', '/events/'], ['How can you help?', 'Want to write an article or take part in an online event? Tell us. If you have a project idea, bring it and let’s see how we can help.', '/community/#contribute']];
   return (
     <ul className="mx-auto grid max-w-6xl gap-3 px-5 py-6 sm:grid-cols-3 sm:px-8">
       {paths.map(([title, description, href]) => (
@@ -31,10 +33,10 @@ export function CommunityFooter({ language }: { language: 'tr' | 'en' }): React.
       <nav className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3 text-sm text-muted" aria-label={tr ? 'Alt menü' : 'Footer'}>
         <a href={tr ? turkishGuide.path : beginnerGuide.path}>{tr ? 'Nereden başlayayım?' : 'Start learning'}</a>
         <a href={tr ? "/topluluk/" : "/community/"}>{tr ? 'Topluluk ve kurallar' : 'Community and guidelines'}</a>
-        <a href={tr ? "/topluluk/#contribute" : "/community/#contribute"}>{tr ? 'Katkı ver' : 'Contribute'}</a>
-        <a href="/about/">{tr ? 'Hakkımızda' : 'About'}</a>
-        <a href="/teams/">{tr ? 'Ekip' : 'Team'}</a>
-        <a href="/contact/">{tr ? 'İletişim' : 'Contact'}</a>
+        <a href={tr ? "/topluluk/#contribute" : "/community/#contribute"}>{tr ? 'Bize nasıl destek olabilirsin?' : 'How can you help?'}</a>
+        <a href={aboutPaths[language]}>{tr ? 'Hakkımızda' : 'About'}</a>
+        <a href={sitePaths.team[language]}>{tr ? 'Ekip' : 'Team'}</a>
+        <a href={sitePaths.contact[language]}>{tr ? 'İletişim' : 'Contact'}</a>
         <a href="/feed.xml">RSS</a>
         <a href={telegramUrl} data-track="join_click" data-placement="footer">Telegram</a>
       </nav>
@@ -42,17 +44,17 @@ export function CommunityFooter({ language }: { language: 'tr' | 'en' }): React.
   );
 }
 
-export function CommunityImpact({ language }: { language: 'tr' | 'en' }): React.ReactElement {
+export function CommunityImpact({ language, showJoin = true }: { language: 'tr' | 'en'; showJoin?: boolean }): React.ReactElement {
   const tr = language === 'tr';
   const stats = [
     { value: blogs.length, label: tr ? 'Yayımlanmış makale' : 'Published articles', href: blogPaths[language] },
-    { value: getPastEvents().filter(({ youtubeUrl }) => youtubeUrl).length, label: tr ? 'Kayıtlı etkinlik' : 'Recorded events', href: '/events/' },
+    { value: getPastEvents().filter(({ youtubeUrl }) => youtubeUrl).length, label: tr ? 'Kayıtlı etkinlik' : 'Recorded events', href: sitePaths.events[language] },
     { value: youtubeViews.views, label: tr ? 'Toplam YouTube görüntülemesi' : 'Cumulative YouTube views', href: youtubeUrl },
   ];
   return (
     <section className="border-t border-line px-5 py-10 sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-2xl font-semibold">{tr ? 'Beraber ürettiklerimiz' : 'What the community has shared'}</h2>
+        <h2 className="text-2xl font-semibold">{tr ? 'Birlikte yaptığımız işlerden bazıları' : 'A few things we’ve done together'}</h2>
         <dl className="mt-5 grid gap-3 sm:grid-cols-3">
           {stats.map(({ value, label, href }) => (
             <div key={href} className="rounded-lg border border-line bg-panel p-4">
@@ -64,9 +66,9 @@ export function CommunityImpact({ language }: { language: 'tr' | 'en' }): React.
         <p className="mt-3 text-xs text-muted">
           {tr ? 'YouTube ölçüm tarihi' : 'YouTube snapshot date'} <time dateTime={youtubeViews.updatedAt}>{youtubeViews.updatedAt.slice(0, 10)}</time>
         </p>
-        <a className="brand-action mt-5 inline-flex rounded-lg px-4 py-2" href={telegramUrl} data-track="join_click" data-placement="home_impact">
+        {showJoin && <a className="brand-action mt-5 inline-flex rounded-lg px-4 py-2" href={telegramUrl} data-track="join_click" data-placement="home_impact">
           {tr ? 'Telegram’da bize katıl' : 'Join the Telegram group'}
-        </a>
+        </a>}
       </div>
     </section>
   );

@@ -1,15 +1,9 @@
-import { About as AboutComponent, JoinUs } from '../components/About';
-import { TimelineSection } from '../components/TimelineSection';
-import { PageTransition } from '../components/PageTransition';
+import { About as AboutContent } from '../components/About';
 
-export function About() {
+export function About({ language = 'en' }: { language?: 'en' | 'tr' }) {
   return (
-    <PageTransition>
-      <main id="main-content" tabIndex={-1} className="pt-16">
-        <AboutComponent />
-        <TimelineSection />
-        <JoinUs />
-      </main>
-    </PageTransition>
+    <main id="main-content" tabIndex={-1} className="pt-24 sm:pt-28">
+      <AboutContent language={language} />
+    </main>
   );
 }

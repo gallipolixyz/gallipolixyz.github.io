@@ -1,140 +1,31 @@
+import { Link } from 'react-router-dom';
 import { ApplicationForm } from './ApplicationForm';
 import { applicationEndpoint } from '../data/applicationConfig';
-import { careerApplicationLink, careerInquiryLink } from '../data/career';
-import { accentStyle, type Accent } from '../utils/accent';
+import { careerApplicationLink, careerInquiryLink, contactEmail } from '../data/career';
+import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 
-export function Career() {
+export function Career({ language = 'en' }: { language?: SiteLanguage }) {
+  const tr = language === 'tr';
   return (
-    <div className="min-h-screen bg-canvas text-ink py-20">
-      <div className="container mx-auto px-4">
-
-        {/* Introduction */}
-        <section className="mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-center">
-            Gallipoli Career Matching Program_
-          </h2>
-          <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
-            <p className="mb-6">
-              As the Gallipoli Cybersecurity Community, we aim to bring together professionals
-              seeking careers in cybersecurity with companies looking for the right talent.
-            </p>
-            <p className="mb-6">
-              This page has been prepared as part of the Gallipoli Career Matching Program.
-              The application here is <strong>not</strong> a community membership application;
-              it is designed to better understand candidate profiles and match them with suitable
-              job and collaboration opportunities.
-            </p>
-          </div>
-        </section>
-
-        {/* Purpose of the Program */}
-        <section className="mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-            Purpose of the Program_
-          </h2>
-          <div className="max-w-3xl mx-auto text-lg font-mono space-y-4 text-zinc-300">
-            <p>
-              • Supporting candidates who want to build a career in cybersecurity or change their career direction
-            </p>
-            <p>
-              • Matching candidate profiles more accurately with the skills companies need
-            </p>
-            <p>
-              • Making the job search and talent discovery process simpler, safer, and more transparent
-            </p>
-            <p className="pt-4">
-              Gallipoli does not act as a recruitment company in this process; instead, it takes on
-              a connecting and facilitating role.
-            </p>
-          </div>
-        </section>
-
-        {/* What We Expect */}
-        <section className="mb-20">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            What Do We Expect from Candidates?_
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                title: "Optional CV",
-                accent: 'sky' as Accent,
-                description: "An up-to-date CV can be shared optionally to better understand your background."
-              },
-              {
-                title: "Short Application",
-                accent: 'violet' as Accent,
-                description: "Answers to a few guiding questions in the short application form."
-              },
-              {
-                title: "Career Goals",
-                accent: 'amber' as Accent,
-                description: "Information about your interests, experience level, and career direction."
-              },
-              {
-                title: "Right Fit",
-                accent: 'emerald' as Accent,
-                description: "Technical level alone is not decisive; the goal is the right level and expectations."
-              }
-            ].map((item, index) => (
-              <div
-                key={index}
-                style={accentStyle(item.accent)}
-                className="border border-line bg-panel p-6 rounded-lg backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300 click-ripple interactive-hover"
-              >
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-panel" />
-                <h3 className="text-xl font-bold mb-3 text-accent">{item.title}</h3>
-                <p className="font-mono text-zinc-300">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How It Works */}
-        <section className="mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-            How Does the Process Work?_
-          </h2>
-          <div className="max-w-3xl mx-auto text-lg font-mono space-y-4 text-zinc-300">
-            <p>• The application form on the Career page is filled out</p>
-            <p>• Applications are reviewed by the Gallipoli team</p>
-            <p>• Candidate profiles are evaluated based on current company needs</p>
-            <p>• When a suitable match is found, the candidate is contacted</p>
-            <p>• The hiring process continues directly with the relevant company</p>
-            <p className="pt-4 text-zinc-400">
-              Matching depends on company needs and suitability; placement is not guaranteed
-              for every application.
-            </p>
-          </div>
-        </section>
-
-        {/* Application */}
-<section className="text-center">
-  <h2 className="text-3xl md:text-4xl font-bold mb-8">
-    Application_
-  </h2>
-
-  <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
-    <p className="mb-6">
-      Share your interests, experience and career goals with the Gallipoli team.
-    </p>
-
-    {applicationEndpoint ? <ApplicationForm endpoint={applicationEndpoint} type="career" /> : <div className="flex justify-center">
-      <a
-        href={careerApplicationLink}
-        className="click-ripple interactive-hover px-8 py-4 bg-brand/10 border border-line rounded-lg font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
-      >
-        Start application by email
-      </a>
-    </div>}
-
-    <p className="mt-4 text-sm text-zinc-400">
-      Need help applying? <a href={careerInquiryLink} className="text-brand underline">Email the team</a>.
-    </p>
-  </div>
-</section>
-      </div>
+    <div className="mx-auto max-w-5xl space-y-5 border-t border-line px-5 py-12 sm:px-8">
+      <h2 className="text-3xl font-semibold">{tr ? 'Kariyer eşleştirme programı' : 'Career Matching Program'}</h2>
+      <p className="max-w-prose text-muted">
+        {tr ? 'Siber güvenlikte iş arıyorsan bize neler yaptığını ve sırada ne yapmak istediğini anlat. O alanda ekip kuran bir şirketle tanışmana yardımcı olabiliriz.' : 'Looking for cybersecurity work? Tell us what you’ve done and what you’d like to do next. We may be able to introduce you to a company building a team in that area.'}
+      </p>
+      <h3 className="text-lg font-semibold">{tr ? 'Başvurunca ne oluyor?' : 'What happens after you apply?'}</h3>
+      <ol className="list-decimal space-y-2 pl-6 text-muted">
+        <li>{tr ? 'Ekibimiz başvurunu okur.' : 'The Gallipoli team reads your application.'}</li>
+        <li>{tr ? 'Uygun bir rol bulursak sana e-postayla ulaşırız.' : 'If we find a role that might fit, we’ll email you.'}</li>
+        <li>{tr ? 'İşe alım görüşmeleri doğrudan şirketle devam eder.' : 'From there, you speak directly with the company.'}</li>
+      </ol>
+      <p className="text-sm text-muted">{tr ? 'Eşleşme, açık pozisyonlara bağlı.' : 'Matching depends on which roles are open.'}</p>
+      {applicationEndpoint ? <ApplicationForm endpoint={applicationEndpoint} type="career" language={language} />
+        : <a className="brand-action inline-flex rounded-lg px-4 py-2" href={tr ? `mailto:${contactEmail}?subject=Gelibolu%20kariyer%20başvurusu` : careerApplicationLink}>{tr ? 'Başvuruna e-postayla başla' : 'Start application by email'}</a>}
+      <p className="flex flex-wrap gap-4 text-sm">
+        <a className="text-brand underline" href={careerInquiryLink}>{tr ? 'Başvuruyla ilgili bize yaz' : 'Email the team about applying'}</a>
+        <Link className="text-brand underline" to={tr ? '/topluluk/' : '/community/'}>{tr ? 'Topluluğu tanı' : 'Meet the community'}</Link>
+        <Link className="text-brand underline" to={`${sitePaths.contact[language]}#career`}>{tr ? 'Kariyer iletişimi' : 'Career contact'}</Link>
+      </p>
     </div>
   );
 }

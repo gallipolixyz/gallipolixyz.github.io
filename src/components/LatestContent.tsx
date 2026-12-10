@@ -1,3 +1,4 @@
+import { sitePaths } from '../data/siteLanguage';
 import { blogPaths } from '../data/blogCopy';
 import { articleThumbnail } from '../data/shareImages';
 import React from 'react';
@@ -106,7 +107,7 @@ export function LatestContent({ language = 'en', optimized = false }: { language
   return (
     <section id="latest" tabIndex={-1} aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-6xl">
-        <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{tr ? 'Gelibolu’da neler yayımladık?' : 'Latest from Gallipoli'}</h2>
+        <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{tr ? 'Gelibolu’da son günlerde ne yaptık?' : 'What we’ve been up to at Gallipoli'}</h2>
         <div className="grid gap-10 md:grid-cols-2 md:gap-7">
           {groups.map(({ id, title, items, href, link, video }) => (
             <section key={id} aria-labelledby={id} className="grid min-w-0 content-start gap-3 md:grid-rows-subgrid md:row-span-4">
@@ -128,10 +129,10 @@ export function LatestContent({ language = 'en', optimized = false }: { language
   );
 }
 
-export function RecentCommunityVideos(): React.ReactElement {
+export function RecentCommunityVideos({ language = 'en' }: { language?: keyof typeof sitePaths.events }): React.ReactElement {
   return (
     <section className="my-7 rounded-xl border border-line bg-panel p-4 sm:p-5">
-      <h2 className="text-xl font-semibold">Recent Gallipoli videos</h2>
+      <h2 className="text-xl font-semibold">{language === 'tr' ? 'Gelibolu’dan son videolar' : 'Recent Gallipoli videos'}</h2>
       <ul className="mt-3 space-y-3">
         {videos.map(({ title, href, publishedAt }) => (
           <li key={href} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">

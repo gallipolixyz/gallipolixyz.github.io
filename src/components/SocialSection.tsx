@@ -1,8 +1,10 @@
+import type { SiteLanguage } from '../data/siteLanguage';
 import { communityChannels } from '../data/communityChannels';
 import { Twitter, Github, Linkedin, Youtube, Instagram, Send, Video } from 'lucide-react';
 import { accentStyle, type Accent } from '../utils/accent';
 
-export function SocialSection() {
+export function SocialSection({ language = 'en' }: { language?: SiteLanguage }) {
+  const tr = language === 'tr';
 
   const socialLinks: { icon: typeof Twitter; name: (typeof communityChannels)[number]['name']; label: string; accent: Accent }[] = [
     { icon: Send, name: 'Telegram', label: 'Join the Telegram group', accent: 'cyan' },
@@ -17,9 +19,9 @@ export function SocialSection() {
   return (
     <section id="social" className="scroll-mt-24 bg-canvas flex flex-col items-center justify-center text-center py-24 md:py-32">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bold mb-8 text-ink">Connect_</h2>
+        <h2 className="text-4xl md:text-5xl font-bold mb-8 text-ink">{tr ? "Bizi başka nerede bulabilirsin?" : "Find us elsewhere"}</h2>
         <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-zinc-300 font-mono">
-          Join our community across platforms
+          {tr ? "Telegram’da sohbet edebilir, YouTube’da bir kayıt izleyebilir ya da GitHub’da ne yaptığımıza bakabilirsin." : "Come talk on Telegram, watch a recording on YouTube or see what we’re building on GitHub."}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
           {socialLinks.map((social, index) => (
@@ -31,7 +33,7 @@ export function SocialSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center p-6 border border-line rounded-lg backdrop-blur-sm bg-panel hover:bg-accent/10 hover:border-control transition-all duration-300 group"
-              aria-label={social.label}
+              aria-label={tr ? `Gelibolu · ${social.name}` : social.label}
               style={accentStyle(social.accent)}
             >
               <social.icon className="w-8 h-8 mb-3 text-accent transition-transform group-hover:scale-110" />

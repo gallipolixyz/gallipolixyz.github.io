@@ -1,11 +1,11 @@
+import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { blogPaths } from '../data/blogCopy';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { getPageMeta } from '../data/pages';
 import { telegramUrl } from '../data/communityChannels';
 import { beginnerGuide } from '../data/beginnerGuide';
 import { turkishGuide } from '../data/turkishGuide';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Globe2, Menu, Send, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const englishItems = [
@@ -28,24 +28,16 @@ const linkState = (isActive: boolean) =>
     ? 'bg-panel text-ink'
     : 'text-muted hover:bg-brand/[0.07] hover:text-ink';
 
-export function Navigation() {
+export function Navigation({ language, onLanguageChange }: { language: SiteLanguage; onLanguageChange: (language: SiteLanguage) => void }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const menuButton = useRef<HTMLButtonElement>(null);
-  const tr = getPageMeta(location.pathname).language === 'tr';
-  const onBlog = location.pathname === blogPaths.en || location.pathname === blogPaths.tr;
-  const languagePath = location.pathname === blogPaths.en ? blogPaths.tr
-    : location.pathname === blogPaths.tr ? blogPaths.en
-    : location.pathname === beginnerGuide.path ? turkishGuide.path
-    : location.pathname === turkishGuide.path ? beginnerGuide.path
-    : location.pathname === '/community/' ? '/topluluk/'
-    : location.pathname === '/topluluk/' ? '/community/' : tr ? '/' : '/tr/';
-  const languageTarget = { pathname: languagePath, search: onBlog ? location.search : undefined };
+  const tr = language === 'tr';
   const navItems = tr ? [
     { path: '/tr/', label: 'Ana sayfa' }, { path: turkishGuide.path, label: 'Başlangıç' },
-    { path: blogPaths.tr, label: 'Makaleler' }, { path: '/events/', label: 'Etkinlikler' },
-    { path: '/programs/', label: 'Programlar' }, { path: '/topluluk/', label: 'Topluluk' },
+    { path: blogPaths.tr, label: 'Makaleler' }, { path: sitePaths.events.tr, label: 'Etkinlikler' },
+    { path: sitePaths.programs.tr, label: 'Programlar' }, { path: '/topluluk/', label: 'Topluluk' },
   ] : englishItems;
 
   useEffect(() => {
@@ -87,7 +79,7 @@ export function Navigation() {
         navTone,
       ].join(' ')}
     >
-      <div className="flex h-[54px] md:h-[60px] items-center justify-between gap-2 pl-4 pr-2 md:pl-[22px] md:pr-[10px]">
+      <div className="flex h-[54px] md:h-[60px] items-center justify-between gap-2 pl-3 pr-2 sm:pl-4 md:pl-[22px] md:pr-[10px]">
         <Link to={tr ? "/tr/" : "/"} className="group flex shrink-0 items-center gap-1.5">
           <img src="/assets/gallipoli-mark-dark.png" alt="" width={28} height={28} className="h-[26px] md:h-7 w-auto" />
           <span className="text-[13px] md:text-sm font-bold tracking-[0.09em] text-ink transition-colors group-hover:text-brand">
@@ -100,7 +92,7 @@ export function Navigation() {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
+              end={item.path === '/' || item.path === '/tr/'}
               className={({ isActive }) => `${linkBase} ${linkState(isActive)}`}
             >
               {item.label}
@@ -111,14 +103,27 @@ export function Navigation() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={telegramUrl}
+            aria-label={tr ? 'Telegram’da bize katıl' : 'Join us on Telegram'}
             data-track="join_click" data-placement="navigation"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 md:h-[38px] items-center rounded-full border border-control px-2.5 md:px-[16px] text-xs md:text-[13px] font-semibold tracking-[0.08em] text-ink transition-colors hover:border-ink hover:bg-panel"
+            target="_blank" rel="noopener noreferrer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-control text-ink hover:border-ink hover:bg-panel sm:w-auto sm:gap-2 sm:px-3"
           >
-            {tr ? 'Telegram’a gel' : 'Join Telegram'}
+            <Send size={16} aria-hidden="true" />
+            <span className="hidden text-xs font-semibold sm:inline">{tr ? 'Telegram’a gel' : 'Join Telegram'}</span>
           </a>
-          <Link className="hidden px-1 text-xs text-muted sm:inline" to={languageTarget} lang={tr ? 'en' : 'tr'} hrefLang={tr ? 'en' : 'tr'} aria-label={tr ? 'English' : 'Türkçe'}>{tr ? 'EN' : 'TR'}</Link>
+          <label className="relative inline-flex h-10 shrink-0 items-center rounded-full border border-control bg-panel text-ink focus-within:border-brand">
+            <Globe2 size={16} aria-hidden="true" className="pointer-events-none absolute left-2.5 text-brand" />
+            <select
+              aria-label={tr ? 'Site dili' : 'Site language'}
+              value={language}
+              onChange={(event) => onLanguageChange(event.target.value === 'tr' ? 'tr' : 'en')}
+              className="h-full cursor-pointer appearance-none rounded-full bg-transparent pl-8 pr-6 text-xs font-semibold sm:text-sm"
+            >
+              <option className="bg-panel text-ink" value="tr" lang="tr">Türkçe</option>
+              <option className="bg-panel text-ink" value="en" lang="en">English</option>
+            </select>
+            <ChevronDown size={13} aria-hidden="true" className="pointer-events-none absolute right-2" />
+          </label>
           <button
             ref={menuButton}
             aria-controls="mobile-menu"
@@ -146,7 +151,6 @@ export function Navigation() {
             className="lg:hidden overflow-hidden"
           >
             <div className="mx-4 mb-3.5 max-h-[calc(100vh-110px)] overflow-y-auto border-t border-line pt-1">
-              <Link className="block rounded-lg px-4 py-3 text-sm text-brand sm:hidden" to={languageTarget} lang={tr ? 'en' : 'tr'}>{tr ? 'English' : 'Türkçe'}</Link>
               {navItems.map((item, i) => (
                 <motion.div
                   key={item.path}
@@ -157,7 +161,7 @@ export function Navigation() {
                 >
                   <NavLink
                     to={item.path}
-                    end={item.path === '/'}
+                    end={item.path === '/' || item.path === '/tr/'}
                     className={({ isActive }) =>
                       `block rounded-[14px] px-3.5 py-[11px] text-sm tracking-[0.06em] transition-colors ${
                         isActive ? 'bg-panel text-ink' : 'text-muted hover:text-ink'
