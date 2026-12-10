@@ -2,6 +2,9 @@ name = "gallipoli-applications"
 main = "index.mjs"
 compatibility_date = "2026-12-10"
 
+[vars]
+APPLICATION_SENDER = "basvuru@forms.gallipoli.xyz"
+
 [[send_email]]
 name = "APPLICATION_EMAIL"
 destination_address = "contact@gallipoli.xyz"
