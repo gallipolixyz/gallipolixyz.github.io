@@ -103,6 +103,15 @@ for (const path of ['/programs/', '/contact/']) {
   assert.match(await readPage(path), /mailto:contact@gallipoli\.xyz\?subject=Career%20Matching%20Program%20application%20access/);
 }
 
+const endpoint = process.env.VITE_APPLICATION_ENDPOINT;
+if (endpoint) {
+  const action = `action="${endpoint}" method="post"`;
+  const programs = await readPage('/programs/');
+  const contact = await readPage('/contact/');
+  assert.ok(programs.includes(action) && programs.includes('name="application_type" value="career"'));
+  assert.ok(contact.includes(action) && contact.includes('name="application_type" value="guest"'));
+}
+
 const youtubeViews = JSON.parse(await readOutput('youtube-views.json'));
 assert.ok(Number.isSafeInteger(youtubeViews.views) && youtubeViews.views >= 0);
 assert.ok(Number.isFinite(Date.parse(youtubeViews.updatedAt)));
