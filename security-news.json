@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-10T21:30:04.500091+00:00",
+  "updatedAt": "2026-12-10T21:40:38.145594+00:00",
   "articles": [
+    {
+      "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
+      "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
+      "publishedAt": "2026-12-10T21:38:10+00:00"
+    },
     {
       "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
@@ -10,11 +15,6 @@
       "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
       "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
       "publishedAt": "2026-12-10T19:51:39+00:00"
-    },
-    {
-      "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
-      "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
-      "publishedAt": "2026-12-10T19:39:59+00:00"
     },
     {
       "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
@@ -162,6 +162,11 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
+        "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
+        "publishedAt": "2026-12-10T21:38:10+00:00"
+      },
+      {
         "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
         "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
         "publishedAt": "2026-12-10T20:18:19+00:00"
@@ -210,11 +215,6 @@
         "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
         "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
         "publishedAt": "2026-12-09T20:11:08+00:00"
-      },
-      {
-        "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
-        "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-        "publishedAt": "2026-12-09T15:52:58+00:00"
       }
     ],
     "trailofbits": [
@@ -424,19 +424,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-10T21:30:04.500091+00:00",
+      "lastSuccessAt": "2026-12-10T21:40:38.145594+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-10T21:30:04.500091+00:00",
+      "lastSuccessAt": "2026-12-10T21:40:38.145594+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-10T21:30:04.500091+00:00",
+      "lastSuccessAt": "2026-12-10T21:40:38.145594+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-10T21:30:04.500091+00:00",
+      "lastSuccessAt": "2026-12-10T21:40:38.145594+00:00",
       "ok": true
     }
   }
