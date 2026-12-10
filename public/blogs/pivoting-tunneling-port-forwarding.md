@@ -2,7 +2,7 @@
 
 Kendi laboratuvarınızda bir veritabanı sunucusu kurdunuz. Sunucu çalışıyor, IP adresini de biliyorsunuz. Ama bilgisayarınızdan bir türlü ulaşamıyorsunuz. Aradaki başka bir sunucu ise onunla rahatça konuşuyor.
 
-![Kullanıcı A sunucusuna, A da iç ağdaki B veritabanına erişebiliyor](images/01-kapak.svg)
+![Kullanıcı A sunucusuna, A da iç ağdaki B veritabanına erişebiliyor](/blogs/img/01-kapak.svg)
 
 Bu bulmacanın cevabı üç kavramda saklı. Sırayla parçaları toplayalım.
 
@@ -20,7 +20,7 @@ Bir hizmete erişmek için üç şey gerekir: hedefe giden bir **rota** (yol), a
 
 Şirket santralinde dahili numarayı tuşlarsınız, santral sizi doğru masaya bağlar. **Port forwarding**, bir porta gelen trafiğin başka bir adrese veya porta aktarılmasıdır.
 
-![Modem 8080 portunu web sunucusuna, 2222 portunu SSH sunucusuna yönlendiriyor](images/02-port-forwarding.svg)
+![Modem 8080 portunu web sunucusuna, 2222 portunu SSH sunucusuna yönlendiriyor](/blogs/img/02-port-forwarding.svg)
 
 Ev modeminde bu iş çoğunlukla **NAT** (ağ adresi çevirme) ile yapılır: modem, paketin başlığındaki hedef adresi ve portu iç cihazınkiyle değiştirir. Dönen cevapta çeviriyi tersine uygular.
 
@@ -38,7 +38,7 @@ Unutmayın: yönlendirme tek başına şifreleme sağlamaz.
 
 Bir mektubu kargo kutusuna koyarsanız taşıyıcı kutunun etiketine bakar. **Tunneling**, bir trafiği başka bir protokolün (iletişim kuralının) içine koyarak taşımaktır. Buna **kapsülleme** denir.
 
-![Dış IP başlığının içinde tünel başlığı, onun içinde şifreli veri](images/03-tunneling.svg)
+![Dış IP başlığının içinde tünel başlığı, onun içinde şifreli veri](/blogs/img/03-tunneling.svg)
 
 Görsel sadeleştirilmiştir; gerçek katmanlar protokole göre değişir. **VPN** (sanal özel ağ) ve SSH şifreli tünel kurabilir. **GRE** ise tek başına şifreleme yapmayan bir tünel protokolüdür. Yani “tünel” ile “şifreli” aynı şey değildir.
 
@@ -48,7 +48,7 @@ Görsel sadeleştirilmiştir; gerçek katmanlar protokole göre değişir. **VPN
 
 Dereyi tek adımda geçemiyorsanız ortadaki taşa basarsınız. **Pivoting**, erişiminiz olan bir sistemi sıçrama noktası yaparak doğrudan ulaşamadığınız ağlara erişmektir.
 
-![Tünel trafiği A sunucusuna taşıyor, A da B veritabanına iletiyor](images/04-pivoting.svg)
+![Tünel trafiği A sunucusuna taşıyor, A da B veritabanına iletiyor](/blogs/img/04-pivoting.svg)
 
 Bulmaca çözüldü: izinli bir **sızma testinde** (güvenlik denemesinde) trafik A’ya tünelle gider, A onu B’nin 5432 portuna iletir.
 
