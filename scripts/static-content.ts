@@ -9,7 +9,7 @@ import ReactMarkdown from 'react-markdown';
 import { blogs } from '../src/data/blogs';
 import { learningTracks } from '../src/data/programs';
 import { mentors, team } from '../src/data/team';
-import { contactEmail } from '../src/data/career';
+import { careerFormHelpText, careerFormUrl, careerInquiryLink, contactEmail } from '../src/data/career';
 import { getAllEvents, getEventById } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
 import { articlePath, eventPath, pageKey } from '../src/data/routes';
@@ -112,11 +112,11 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     case '/about':
       return shell(`${intro}<p>${e(communityDescription.en)}</p>${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} Total Views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
     case '/programs':
-      return shell(`${intro}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p><p>${link('Apply via Google Form_', 'https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true')}</p>`)}`);
+      return shell(`${intro}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p><p>${link('Apply via Google Form_', careerFormUrl)}</p><p>${e(careerFormHelpText)} ${link('Email the team', careerInquiryLink)}.</p>`)}`);
     case '/teams':
       return shell(`${intro}${section('team', 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · ${e(member.role)}</li>`).join('')}</ul>`)}${section('mentors', 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · ${e(mentor.role)}</li>`).join('')}</ul>`)}`);
     case '/contact':
-      return shell(`${intro}<p>${link(contactEmail, `mailto:${contactEmail}`)}</p>${section('social', 'Connect with Gallipoli', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`);
+      return shell(`${intro}<p>${link(contactEmail, `mailto:${contactEmail}`)}</p>${section('career', 'Career Matching Program', `<p>${link('Learn about the program', '/programs/#career')}</p><p>${e(careerFormHelpText)} ${link('Email the team', careerInquiryLink)}.</p>`)}${section('social', 'Connect with Gallipoli', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`);
     default:
       return shell(intro);
   }

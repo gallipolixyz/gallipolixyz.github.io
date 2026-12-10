@@ -1,3 +1,4 @@
+import { careerFormHelpText, careerFormUrl, careerInquiryLink, contactEmail } from '../data/career';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -21,9 +22,7 @@ export function Contact() {
   const [activeTab, setActiveTab] = useState<TabType>('contact');
   const [copied, setCopied] = useState(false);
 
-  const emailAddress = 'contact@gallipoli.xyz';
-  const careerGoogleFormUrl =
-    'https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true';
+  const emailAddress = contactEmail;
   const guestGoogleFormUrl =
     'https://docs.google.com/forms/d/e/1FAIpQLScobBPi-s6uG5f2KZGH_9dLlxrKCESxYqzy4G4gr1xXlvq58w/viewform';
 
@@ -311,7 +310,7 @@ export function Contact() {
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <a
-                    href={careerGoogleFormUrl}
+                    href={careerFormUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-7 py-3.5 rounded-lg border border-custom-cyan bg-custom-cyan/20 text-white hover:border-white hover:bg-custom-cyan/35 hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300 shadow-[0_0_15px_rgba(0,255,255,0.25)]"
@@ -321,13 +320,16 @@ export function Contact() {
                   </a>
 
                   <Link
-                    to="/programs#career"
+                    to="/programs/#career"
                     className="px-7 py-3.5 rounded-lg border border-custom-cyan/30 bg-black/40 text-custom-cyan/90 hover:border-custom-cyan hover:bg-custom-cyan/10 hover:text-custom-cyan font-mono text-sm sm:text-base font-medium flex items-center gap-1.5 transition-all duration-300 hover:shadow-[0_0_12px_rgba(0,255,255,0.25)]"
                   >
                     <span>Learn More</span>
                     <ChevronRight size={18} />
                   </Link>
                 </div>
+                <p className="text-sm text-custom-cyan/90">
+                  {careerFormHelpText} <a href={careerInquiryLink} className="underline">Email the team</a>.
+                </p>
               </motion.div>
             )}
 
