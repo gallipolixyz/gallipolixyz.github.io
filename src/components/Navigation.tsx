@@ -1,4 +1,4 @@
-import { cyberWatchPath } from '../data/cyberWatch';
+import { cyberWatchPaths } from '../data/cyberWatch';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { blogPaths } from '../data/blogCopy';
 import { useEffect, useRef, useState } from 'react';
@@ -15,7 +15,7 @@ const englishItems = [
   { path: '/programs/', label: 'Programs' },
   { path: '/events/', label: 'Events' },
   { path: blogPaths.en, label: 'Blog' },
-  { path: cyberWatchPath, label: 'Cyber Watch' },
+  { path: cyberWatchPaths.en, label: 'Cyber Watch' },
   { path: '/community/', label: 'Community' },
   { path: '/contact/', label: 'Contact' },
 ];
@@ -40,7 +40,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
     { path: '/tr/', label: 'Ana sayfa' }, { path: turkishGuide.path, label: 'Başlangıç' },
     { path: blogPaths.tr, label: 'Makaleler' }, { path: sitePaths.events.tr, label: 'Etkinlikler' },
     { path: sitePaths.programs.tr, label: 'Programlar' }, { path: '/topluluk/', label: 'Topluluk' },
-    { path: cyberWatchPath, label: 'Cyber Watch' },
+    { path: cyberWatchPaths.tr, label: 'Cyber Watch' },
   ] : englishItems;
 
   useEffect(() => {

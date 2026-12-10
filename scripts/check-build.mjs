@@ -66,6 +66,14 @@ assert.ok(home.includes('href="/cyber-watch/"'), 'Home must link to Cyber Watch'
 assert.match(watchHtml, /<h1[^>]*>Cyber Watch<\/h1>/);
 assert.match(watchHtml, /id="watch-updates"/);
 assert.match(watchHtml, /id="cyber-watch-sources"/);
+const turkishWatchHtml = await readPage('/tr/cyber-watch/');
+assert.ok(canonicalPaths.has('/tr/cyber-watch/'), 'Turkish Cyber Watch must appear in the sitemap');
+assert.match(turkishWatchHtml, /<html lang="tr">/);
+assert.match(turkishWatchHtml, /<h2[^>]*>Neler değişti\?<\/h2>/);
+assert.ok(turkishWatchHtml.includes('href="/cyber-watch/"'), 'Turkish dashboard must link to its English counterpart');
+assert.ok(watchHtml.includes('href="/tr/cyber-watch/"'), 'English dashboard must link to its Turkish counterpart');
+assert.ok((await readPage('/tr/')).includes('href="/tr/cyber-watch/"'), 'Turkish homepage must link to the localized dashboard');
+
 assert.equal(watchData.version, 1);
 assert.ok(watchData.events.length > 0);
 assert.ok(watchData.events.length <= watchArchive.events.length);

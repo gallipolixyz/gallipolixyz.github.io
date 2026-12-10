@@ -1,5 +1,5 @@
 import { CyberWatchContent } from '../src/pages/CyberWatch';
-import { cyberWatchPath, type CyberWatchData } from '../src/data/cyberWatch';
+import { cyberWatchPaths, type CyberWatchData } from '../src/data/cyberWatch';
 import { SecurityNews } from '../src/components/SecurityNews';
 import { Career } from '../src/components/Career';
 import { MemoryRouter } from 'react-router-dom';
@@ -34,7 +34,7 @@ import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
 import { escapeHtml as e } from './html';
 
 const navItems = [
-  ['Home', '/'], ['Cyber Watch', cyberWatchPath], ['About', '/about/'], ['Programs', '/programs/'], ['Events', '/events/'],
+  ['Home', '/'], ['Cyber Watch', cyberWatchPaths.en], ['About', '/about/'], ['Programs', '/programs/'], ['Events', '/events/'],
   ['Blog', '/blog/'], ['Community', '/community/'], ['Türkçe', '/tr/'], ['Team', '/teams/'], ['Contact', '/contact/'],
 ];
 
@@ -63,10 +63,10 @@ function section(id: string, title: string, body: string) {
   return `<section class="mt-8" id="${e(id)}"><h2 class="text-2xl font-bold">${e(title)}</h2>${body}</section>`;
 }
 
-function shell(body: string, language: 'tr' | 'en' = 'en', landing = false, fixedHeader = false) {
+function shell(body: string, language: 'tr' | 'en' = 'en', landing = false, fixedHeader = false, alternate?: string) {
   const links = language === 'tr'
-    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['English', '/']]
-    : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : navItems;
+    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['Cyber Watch', cyberWatchPaths.tr], ['English', alternate ?? '/']]
+    : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : alternate ? [...navItems.filter(([label]) => label !== 'Türkçe'), ['Türkçe', alternate]] : navItems;
   const label = language === 'tr' ? 'Ana menü' : 'Main navigation';
   const mainClass = landing || fixedHeader ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';
   return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4${fixedHeader ? ' fixed inset-x-3 top-3 z-50 rounded-xl border border-line bg-canvas/95' : ''}">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
@@ -128,9 +128,11 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
 
   const guideLink = `<p class="mb-5">${link(tr ? turkishGuide.title : beginnerGuide.title, tr ? turkishGuide.path : beginnerGuide.path)}</p>`;
   switch (path) {
-    case pageKey(cyberWatchPath):
+    case pageKey(cyberWatchPaths.en):
+    case pageKey(cyberWatchPaths.tr):
       if (!cyberWatch) throw new Error('Missing Cyber Watch snapshot');
-      return shell(renderToStaticMarkup(createElement(CyberWatchContent, { data: cyberWatch })), 'en');
+      return shell(renderToStaticMarkup(createElement(CyberWatchContent, { data: cyberWatch, language: page.language })), page.language, false, false,
+        page.language === 'tr' ? cyberWatchPaths.en : cyberWatchPaths.tr);
     case pageKey(beginnerGuide.path):
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
     case pageKey(turkishGuide.path):
