@@ -127,9 +127,16 @@ export function CommunityFooter({ language }: { language: SiteLanguage }) {
           </nav>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line py-3.5 text-xs text-muted">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-line py-3.5 text-xs text-muted sm:grid-cols-[1fr_auto_1fr]">
           <p>© {new Date().getUTCFullYear()} {copy.brand}</p>
-          <a href="#top" className="inline-flex min-h-10 items-center gap-2 rounded-md px-2 text-sm transition-colors hover:text-brand">
+          <p className="col-start-1 row-start-2 leading-relaxed sm:col-start-2 sm:row-start-1">
+            {!tr && 'Supported by '}
+            <a href="https://www.zeroknowledges.com/" className="rounded-sm font-medium text-brand hover:underline">
+              Zero Knowledge Security
+            </a>
+            {tr && ' desteğiyle'}
+          </p>
+          <a href="#top" className="col-start-2 row-span-2 row-start-1 inline-flex min-h-10 items-center gap-2 justify-self-end rounded-md px-2 text-sm transition-colors hover:text-brand sm:col-start-3 sm:row-span-1">
             {copy.top} <ArrowUp aria-hidden="true" size={15} className="text-brand" />
           </a>
         </div>
