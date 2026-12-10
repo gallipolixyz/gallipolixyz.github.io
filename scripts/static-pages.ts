@@ -1,3 +1,4 @@
+import youtubeReleases from '../src/data/youtube-releases.json';
 import { youtubeViews } from '../src/data/youtubeViews';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -93,6 +94,7 @@ export function staticPages(applicationEndpoint?: string): Plugin {
 
       await Promise.all([
         writeFile(resolve(out, 'sitemap.xml'), renderSitemap(paths)),
+        writeFile(resolve(out, 'youtube-releases.json'), `${JSON.stringify(youtubeReleases, null, 2)}\n`),
         writeFile(resolve(out, 'youtube-views.json'), `${JSON.stringify(youtubeViews, null, 2)}\n`),
         writeFile(resolve(out, 'video-sitemap.xml'), renderVideoSitemap()),
         writeFile(resolve(out, 'llms.txt'), renderLlmIndex()),

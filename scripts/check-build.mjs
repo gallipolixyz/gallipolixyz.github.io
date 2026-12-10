@@ -21,6 +21,16 @@ for (const url of videoSitemap) {
   assert.ok(canonicalPaths.has(url.pathname), `Video URL missing from sitemap: ${url.pathname}`);
 }
 
+const home = await readPage('/');
+const latestArticleLinks = [...home.matchAll(/href="(\/blog\/[^"/]+\/)"/g)].map(([, href]) => href);
+const releases = JSON.parse(await readOutput('youtube-releases.json'));
+assert.equal(latestArticleLinks.length, 3, 'Expected three article links on the home page');
+assert.ok(latestArticleLinks.every((href) => canonicalPaths.has(href)), 'Latest articles must link to canonical pages');
+const latestVideoIds = [...home.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/g)]
+  .map(([, id]) => id);
+assert.equal(latestVideoIds.length, 3, 'Expected three YouTube links on the home page');
+assert.deepEqual(latestVideoIds, releases.slice(0, 3).map(({ id }) => id), 'Home videos must match the published list');
+
 const articleCount = sitemap.filter((url) => url.pathname.startsWith('/blog/') && url.pathname !== '/blog/').length;
 const eventCount = sitemap.filter((url) => url.pathname.startsWith('/events/') && url.pathname !== '/events/').length;
 

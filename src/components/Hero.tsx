@@ -95,7 +95,7 @@ export function Hero() {
   };
 
   return (
-    <section id="hero" className="relative h-screen w-full overflow-hidden">
+    <section id="hero" className="relative h-[70svh] min-h-[420px] w-full overflow-hidden sm:h-[74svh]">
       <div className="absolute inset-0 w-full h-full">
         <AnimatePresence mode="wait">
           <Suspense fallback={
