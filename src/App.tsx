@@ -1,3 +1,4 @@
+import { cyberWatchPath } from './data/cyberWatch';
 import { pairedPage, sitePaths } from './data/siteLanguage';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
@@ -25,6 +26,7 @@ import { pageKey } from './data/routes';
 import { SiteLanguageContext, useLanguagePreference } from './hooks/useSiteLanguage';
 import { routeAliases } from './data/routes';
 
+const CyberWatch = lazy(() => import('./pages/CyberWatch'));
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
 
 function GuideLink({ href, ...props }: React.PropsWithChildren<{ href: string; className: string; hrefLang?: string }>) {
@@ -64,6 +66,11 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path={cyberWatchPath} element={
+          <Suspense fallback={<main id="main-content" lang="en" className="mx-auto max-w-6xl px-4 pt-28"><h1 className="text-4xl font-bold">Cyber Watch</h1><p role="status">Loading updates…</p></main>}>
+            <CyberWatch />
+          </Suspense>
+        } />
         <Route path="/blog" element={<BlogList />} />
         <Route path="/tr/blog/" element={<BlogList locale="tr" />} />
         <Route path="/blog/:slug" element={

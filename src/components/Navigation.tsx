@@ -1,3 +1,4 @@
+import { cyberWatchPath } from '../data/cyberWatch';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { blogPaths } from '../data/blogCopy';
 import { useEffect, useRef, useState } from 'react';
@@ -14,6 +15,7 @@ const englishItems = [
   { path: '/programs/', label: 'Programs' },
   { path: '/events/', label: 'Events' },
   { path: blogPaths.en, label: 'Blog' },
+  { path: cyberWatchPath, label: 'Cyber Watch' },
   { path: '/community/', label: 'Community' },
   { path: '/contact/', label: 'Contact' },
 ];
@@ -38,6 +40,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
     { path: '/tr/', label: 'Ana sayfa' }, { path: turkishGuide.path, label: 'Başlangıç' },
     { path: blogPaths.tr, label: 'Makaleler' }, { path: sitePaths.events.tr, label: 'Etkinlikler' },
     { path: sitePaths.programs.tr, label: 'Programlar' }, { path: '/topluluk/', label: 'Topluluk' },
+    { path: cyberWatchPath, label: 'Cyber Watch' },
   ] : englishItems;
 
   useEffect(() => {
@@ -87,7 +90,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
           </span>
         </Link>
 
-        <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5">
+        <div className="hidden min-[1120px]:flex flex-1 items-center justify-center gap-0.5">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
@@ -130,7 +133,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? (tr ? 'Menüyü kapat' : 'Close menu') : (tr ? 'Menüyü aç' : 'Open menu')}
             aria-expanded={isMenuOpen}
-            className="lg:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-control hover:text-ink"
+            className="min-[1120px]:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-control hover:text-ink"
           >
             <motion.div animate={{ rotate: isMenuOpen ? 90 : 0 }} transition={{ duration: 0.2 }}>
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -148,7 +151,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="lg:hidden overflow-hidden"
+            className="min-[1120px]:hidden overflow-hidden"
           >
             <div className="mx-4 mb-3.5 max-h-[calc(100vh-110px)] overflow-y-auto border-t border-line pt-1">
               {navItems.map((item, i) => (

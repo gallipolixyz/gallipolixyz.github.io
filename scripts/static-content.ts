@@ -1,3 +1,5 @@
+import { CyberWatchContent } from '../src/pages/CyberWatch';
+import { cyberWatchPath, type CyberWatchData } from '../src/data/cyberWatch';
 import { SecurityNews } from '../src/components/SecurityNews';
 import { Career } from '../src/components/Career';
 import { MemoryRouter } from 'react-router-dom';
@@ -32,7 +34,7 @@ import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
 import { escapeHtml as e } from './html';
 
 const navItems = [
-  ['Home', '/'], ['About', '/about/'], ['Programs', '/programs/'], ['Events', '/events/'],
+  ['Home', '/'], ['Cyber Watch', cyberWatchPath], ['About', '/about/'], ['Programs', '/programs/'], ['Events', '/events/'],
   ['Blog', '/blog/'], ['Community', '/community/'], ['Türkçe', '/tr/'], ['Team', '/teams/'], ['Contact', '/contact/'],
 ];
 
@@ -78,7 +80,7 @@ export async function readStaticArticle(path: string, outputDir: string) {
   return { slug, ...article };
 }
 
-export function renderStaticContent(path: string, article?: Awaited<ReturnType<typeof readStaticArticle>>, endpoint?: string) {
+export function renderStaticContent(path: string, article?: Awaited<ReturnType<typeof readStaticArticle>>, endpoint?: string, cyberWatch?: CyberWatchData) {
   const page = getPageMeta(path);
   const tr = page.language === "tr";
   const title = `<h1 class="mb-4 text-4xl font-bold">${e(page.headline)}</h1>`;
@@ -126,6 +128,9 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
 
   const guideLink = `<p class="mb-5">${link(tr ? turkishGuide.title : beginnerGuide.title, tr ? turkishGuide.path : beginnerGuide.path)}</p>`;
   switch (path) {
+    case pageKey(cyberWatchPath):
+      if (!cyberWatch) throw new Error('Missing Cyber Watch snapshot');
+      return shell(renderToStaticMarkup(createElement(CyberWatchContent, { data: cyberWatch })), 'en');
     case pageKey(beginnerGuide.path):
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
     case pageKey(turkishGuide.path):

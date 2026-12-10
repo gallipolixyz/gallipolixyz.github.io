@@ -1,4 +1,5 @@
 import React from 'react';
+import { cyberWatchPath } from '../data/cyberWatch';
 import { ArrowUpRight } from 'lucide-react';
 import { alert, articles, updatedAt } from '../data/security-news.json';
 
@@ -9,7 +10,8 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 });
 
-export function SecurityNews() {
+export function SecurityNews({ language = 'en' }: { language?: 'en' | 'tr' }) {
+  const tr = language === 'tr';
   if (!articles.length) return null;
 
   return React.createElement(
@@ -22,11 +24,16 @@ export function SecurityNews() {
     <div className="mx-auto max-w-6xl">
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h2 id="security-news-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Cybersecurity news
+          {tr ? 'Siber güvenlik gündemi' : 'Cybersecurity news'}
         </h2>
-        <p className="text-xs text-muted">
-          Updated <time dateTime={updatedAt}>{dateFormat.format(new Date(updatedAt))}</time>
-        </p>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <p className="text-xs text-muted">
+            {tr ? 'Güncellendi' : 'Updated'} <time dateTime={updatedAt}>{dateFormat.format(new Date(updatedAt))}</time>
+          </p>
+          <a href={cyberWatchPath} hrefLang="en" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
+            {tr ? 'Cyber Watch (İngilizce)' : 'Open Cyber Watch'} <ArrowUpRight aria-hidden="true" size={14} />
+          </a>
+        </div>
       </div>
       {alert && (
         <a
@@ -36,13 +43,13 @@ export function SecurityNews() {
         >
           <div className="min-w-0">
             <p className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted">
-              <span className="font-semibold text-brand">Security alert</span>
+              <span className="font-semibold text-brand">{tr ? 'Güvenlik uyarısı' : 'Security alert'}</span>
               <span>CISA KEV</span>
               <time dateTime={alert.dateAdded}>
-                Added {dateFormat.format(new Date(alert.dateAdded))}
+                {tr ? 'Eklenme' : 'Added'} {dateFormat.format(new Date(alert.dateAdded))}
               </time>
             </p>
-            <h3 className="mt-1 break-words text-sm font-medium text-ink group-hover:text-brand">{alert.title}</h3>
+            <h3 lang="en" className="mt-1 break-words text-sm font-medium text-ink group-hover:text-brand">{alert.title}</h3>
           </div>
           <ArrowUpRight aria-hidden="true" size={16} className="shrink-0 text-muted group-hover:text-brand" />
         </a>
@@ -62,7 +69,7 @@ export function SecurityNews() {
                     {dateFormat.format(new Date(publishedAt))}
                   </time>
                 </p>
-                <h3 className="mt-2 break-words text-sm font-medium leading-snug text-ink group-hover:text-brand">
+                <h3 lang="en" className="mt-2 break-words text-sm font-medium leading-snug text-ink group-hover:text-brand">
                   {title}
                 </h3>
               </div>

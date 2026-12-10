@@ -162,7 +162,17 @@ def refresh(previous, now):
         if alert and date.fromisoformat(alert["dateAdded"]) < now.date() - timedelta(days=14):
             alert = None
 
-    return {"updatedAt": updated_at, "articles": select_articles(feeds), "alert": alert, "feeds": feeds}
+    source_status = {
+        source: {
+            "lastSuccessAt": now.isoformat() if results[source] else previous.get("sourceStatus", {}).get(source, {}).get("lastSuccessAt"),
+            "ok": results[source] is not None,
+        }
+        for source in FEEDS
+    }
+    return {
+        "updatedAt": updated_at, "articles": select_articles(feeds), "alert": alert,
+        "feeds": feeds, "sourceStatus": source_status,
+    }
 
 
 def main():
