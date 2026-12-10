@@ -1,6 +1,6 @@
 import React, { useState, useCallback, Suspense, useEffect } from 'react';
 import { Terminal, Code2, Cpu } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 function LoadingText() {
   const [dots, setDots] = useState('');
@@ -20,6 +20,8 @@ function LoadingText() {
 }
 
 function SplineScene({ onLoad }: { onLoad: () => void; }) {
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
     const timer = setTimeout(() => {
       onLoad();
@@ -27,9 +29,15 @@ function SplineScene({ onLoad }: { onLoad: () => void; }) {
     return () => clearTimeout(timer);
   }, [onLoad]);
 
+  if (reduceMotion) {
+    return <img src="/assets/scene-poster.webp" alt="" className="absolute inset-0 w-full h-full object-cover" onLoad={onLoad} />;
+  }
+
   return (
     <video
+      aria-hidden="true"
       src="/assets/scene.mp4"
+      poster="/assets/scene-poster.webp"
       autoPlay
       loop
       muted
