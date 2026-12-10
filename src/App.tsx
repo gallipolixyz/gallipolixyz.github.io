@@ -5,7 +5,6 @@ import { Navigation } from './components/Navigation';
 import { Home } from './pages/Home';
 import { Programs } from './pages/Programs';
 import { About } from './pages/About';
-import { TurkishAbout } from './pages/TurkishAbout';
 import { Events } from './pages/Events';
 import BlogList from './components/Blogs';
 import { EventDetails } from './components/EventDetails';
@@ -43,7 +42,7 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
         } />
         <Route path="/programs" element={<Programs />} />
         <Route path="/about" element={<About />} />
-        <Route path="/tr/" element={<TurkishAbout />} />
+        <Route path="/tr/" element={<Navigate to={routeAliases['/tr']} replace />} />
         <Route path="/career" element={<Navigate to={routeAliases['/career']} replace />} />
         <Route path="/timeline" element={<Navigate to={routeAliases['/timeline']} replace />} />
         <Route path="/social" element={<Navigate to={routeAliases['/social']} replace />} />

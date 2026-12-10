@@ -20,9 +20,9 @@ interface PageMeta {
 }
 
 export const pages: Record<string, PageMeta> = {
-  '/': { title: 'Gallipoli Cybersecurity Community', description: communityDescription.en },
+  '/': { title: 'Gallipoli | A hacker saved my life', description: communityDescription.en },
   '/about': { title: 'About Gallipoli', description: 'Meet our volunteer cybersecurity community and discover its mission and history.' },
-  '/tr': { title: 'Gallipoli Siber Güvenlik Topluluğu', description: communityDescription.tr, language: 'tr' },
+  '/tr': { title: 'Gallipoli Siber Güvenlik Topluluğu', description: communityDescription.tr, language: 'tr', redirectTo: routeAliases['/tr'] },
   '/programs': { title: 'Cybersecurity Learning and Career Programs', description: 'Explore Gallipoli learning tracks and the Career Matching Program.' },
   '/events': { title: 'Cybersecurity Events and Webinars', description: 'Find upcoming Gallipoli webinars and recordings of past events.' },
   '/blog': { title: 'Cybersecurity Blog', description: 'Explore cybersecurity articles, learning guides and community stories from Gallipoli.' },
@@ -114,14 +114,5 @@ export function detailBreadcrumbs(pathname: string) {
     { title: 'Home', path: '/' },
     kind === 'article' ? { title: 'Blog', path: '/blog/' } : { title: 'Events', path: '/events/' },
     { title: headline, path: new URL(canonical).pathname },
-  ];
-}
-
-export function getLanguageAlternates(pathname: string) {
-  const path = pageKey(pathname);
-  if (path !== '/about' && path !== '/tr') return [];
-  return [
-    { language: 'en', url: new URL('/about/', siteOrigin).href },
-    { language: 'tr', url: new URL('/tr/', siteOrigin).href },
   ];
 }

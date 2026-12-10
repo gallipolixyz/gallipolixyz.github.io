@@ -1,11 +1,9 @@
-import { articlePath, blogFeedPath } from '../data/routes';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, Filter } from 'lucide-react';
 
 import { blogs } from '../data/blogs';
-import { normalizeSearch } from '../utils/search';
 
 export const BlogList: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -15,25 +13,31 @@ export const BlogList: React.FC = () => {
   const authors = ['All Authors', ...Array.from(new Set(blogs.map((b) => b.author)))];
   const tags = ['All Tags', ...Array.from(new Set(blogs.flatMap((b) => b.tags || [])))];
 
-  const query = normalizeSearch(searchTerm);
   const filteredBlogs = blogs.filter((blog) => {
-    const matchesSearch = normalizeSearch([blog.title, blog.excerpt, blog.author, ...blog.tags].join('\n')).includes(query);
-    const matchesAuthor = selectedAuthor === 'All Authors' || blog.author === selectedAuthor;
-    const matchesTag = selectedTag === 'All Tags' || blog.tags.includes(selectedTag);
+    const query = searchTerm.toLowerCase();
+    const matchesSearch =
+      blog.title.toLowerCase().includes(query) ||
+      blog.excerpt.toLowerCase().includes(query) ||
+      blog.author.toLowerCase().includes(query) ||
+      (blog.tags && blog.tags.some(t => t.toLowerCase().includes(query)));
+
+    const matchesAuthor =
+      selectedAuthor === 'All Authors' || blog.author === selectedAuthor;
+
+    const matchesTag =
+      selectedTag === 'All Tags' || (blog.tags && blog.tags.includes(selectedTag));
+
     return matchesSearch && matchesAuthor && matchesTag;
   });
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
+    <div className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Blog</h1>
-          <p className="text-center max-w-3xl mx-auto mb-4 text-lg font-mono text-custom-cyan/90 leading-relaxed">
+          <p className="text-center max-w-3xl mx-auto mb-12 text-lg font-mono text-custom-cyan/90 leading-relaxed">
             Welcome to Gallipoli's blog section — your gateway to practical insights, tips, and
             stories from the world of cybersecurity.
-          </p>
-          <p className="mb-12 text-center">
-            <a href={blogFeedPath} className="underline">Subscribe via RSS</a>
           </p>
         </motion.div>
 
@@ -45,8 +49,7 @@ export const BlogList: React.FC = () => {
                 <Search size={18} />
               </span>
               <input
-                type="search"
-                aria-label="Search articles"
+                type="text"
                 placeholder="Search blogs..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -59,7 +62,6 @@ export const BlogList: React.FC = () => {
                 <Filter size={15} />
               </span>
               <select
-                aria-label="Filter by topic"
                 value={selectedTag}
                 onChange={(e) => setSelectedTag(e.target.value)}
                 className="w-full bg-black border border-custom-cyan/30 text-custom-cyan rounded-lg pl-9 pr-6 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
@@ -77,7 +79,6 @@ export const BlogList: React.FC = () => {
                 <Filter size={15} />
               </span>
               <select
-                aria-label="Filter by author"
                 value={selectedAuthor}
                 onChange={(e) => setSelectedAuthor(e.target.value)}
                 className="w-full bg-black border border-custom-cyan/30 text-custom-cyan rounded-lg pl-9 pr-6 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
@@ -99,11 +100,16 @@ export const BlogList: React.FC = () => {
           animate="show"
         >
           {filteredBlogs.length > 0 ? (
-            filteredBlogs.map((blog) => (
-              <div key={blog.slug} className="h-full flex">
+            filteredBlogs.map((blog, index) => (
+              <motion.div
+                key={blog.slug}
+                className="h-full flex"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+              >
                 <Link
-                  to={articlePath(blog.slug)}
-                  lang={blog.language ?? 'tr'}
+                  to={`/blog/${blog.slug}`}
                   className="w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
                   style={{ textDecoration: 'none' }}
                 >
@@ -111,9 +117,7 @@ export const BlogList: React.FC = () => {
                   <div className="relative w-full h-52 overflow-hidden border-b border-custom-cyan/20 bg-black/40">
                     <img
                       src={blog.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
+                      alt={blog.title}
                       className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                     />
                   </div>
@@ -139,9 +143,9 @@ export const BlogList: React.FC = () => {
                       )}
 
                       <div className="flex items-center justify-between pt-3 border-t border-custom-cyan/10">
-                        <p className="text-xs text-custom-cyan/70 font-mono">{blog.language === 'en' ? 'Author' : 'Yazar'} · {blog.author}</p>
+                        <p className="text-xs text-custom-cyan/70 font-mono">Author: {blog.author}</p>
                         <span className="inline-flex items-center text-custom-cyan font-mono text-xs hover:text-white transition">
-                          {blog.language === 'en' ? 'Read more' : 'Devamını oku'}
+                          Read More
                           <motion.span whileHover={{ x: 5 }} className="ml-1">
                             →
                           </motion.span>
@@ -150,7 +154,7 @@ export const BlogList: React.FC = () => {
                     </div>
                   </div>
                 </Link>
-              </div>
+              </motion.div>
             ))
           ) : (
             <div className="col-span-full text-center py-16 text-custom-cyan/60 font-mono text-lg">
@@ -177,7 +181,7 @@ export const BlogList: React.FC = () => {
         </motion.section>
 
       </div>
-    </main>
+    </div>
   );
 };
 

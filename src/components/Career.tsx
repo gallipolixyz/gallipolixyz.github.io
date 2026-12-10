@@ -1,4 +1,3 @@
-import { careerApplicationLink } from '../data/career';
 
 export function Career() {
   return (
@@ -7,9 +6,9 @@ export function Career() {
 
         {/* Introduction */}
         <section className="mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">
             Gallipoli Career Matching Program_
-          </h2>
+          </h1>
           <div className="max-w-3xl mx-auto text-lg font-mono">
             <p className="mb-6">
               As the Gallipoli Cybersecurity Community, we aim to bring together professionals
@@ -26,9 +25,9 @@ export function Career() {
 
         {/* Purpose of the Program */}
         <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
-          <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
             Purpose of the Program_
-          </h3>
+          </h2>
           <div className="max-w-3xl mx-auto text-lg font-mono space-y-4">
             <p>
               • Supporting candidates who want to build a career in cybersecurity or change their career direction
@@ -48,9 +47,9 @@ export function Career() {
 
         {/* What We Expect */}
         <section className="mb-20">
-          <h3 className="text-3xl md:text-4xl font-bold mb-12 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
             What Do We Expect from Candidates?_
-          </h3>
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
@@ -60,7 +59,7 @@ export function Career() {
               },
               {
                 title: "Short Application",
-                description: "Answers to a few guiding questions in the short application email."
+                description: "Answers to a few guiding questions in the short application form."
               },
               {
                 title: "Career Goals",
@@ -75,7 +74,7 @@ export function Career() {
                 key={index}
                 className="bg-custom-cyan/5 p-6 rounded-lg backdrop-blur-sm hover:bg-custom-cyan/10 transition-all duration-300 click-ripple interactive-hover"
               >
-                <h4 className="text-xl font-bold mb-3">{item.title}</h4>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
                 <p className="font-mono text-custom-cyan/80">{item.description}</p>
               </div>
             ))}
@@ -84,11 +83,11 @@ export function Career() {
 
         {/* How It Works */}
         <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
-          <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
             How Does the Process Work?_
-          </h3>
+          </h2>
           <div className="max-w-3xl mx-auto text-lg font-mono space-y-4">
-            <p>• Send your application by email</p>
+            <p>• The application form on the Career page is filled out</p>
             <p>• Applications are reviewed by the Gallipoli team</p>
             <p>• Candidate profiles are evaluated based on current company needs</p>
             <p>• When a suitable match is found, the candidate is contacted</p>
@@ -102,27 +101,29 @@ export function Career() {
 
         {/* Application */}
 <section className="text-center">
-  <h3 className="text-3xl md:text-4xl font-bold mb-8">
+  <h2 className="text-3xl md:text-4xl font-bold mb-8">
     Application_
-  </h3>
+  </h2>
 
   <div className="max-w-3xl mx-auto text-lg font-mono">
     <p className="mb-6">
-      You can apply to the Gallipoli Career Matching Program by sending an
-      application email.
+      You can apply to the Gallipoli Career Matching Program by filling out the
+      application form.
     </p>
 
     <div className="flex justify-center">
       <a
-        href={careerApplicationLink}
+        href="https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true"
+        target="_blank"
+        rel="noopener noreferrer"
         className="click-ripple interactive-hover px-8 py-4 bg-custom-cyan/10 border border-custom-cyan/50 rounded-lg font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
       >
-        Apply by email
+        Apply via Google Form_
       </a>
     </div>
 
     <p className="mt-4 text-sm text-custom-cyan/70">
-      This opens an email draft. Include your name and career goals. A CV is optional.
+      The form will open in a new tab. Your CV will be securely uploaded to our system.
     </p>
   </div>
 </section>

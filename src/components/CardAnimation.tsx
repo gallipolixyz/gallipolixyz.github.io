@@ -10,8 +10,8 @@ interface CardAnimationProps {
 export function CardAnimation({ children, index, className = '' }: CardAnimationProps) {
   return (
     <motion.div
-      initial={{ scale: 0.9, y: 50 }}
-      animate={{ scale: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 0.9, y: 50 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{
         duration: 0.5,
         delay: index * 0.1,

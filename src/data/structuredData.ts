@@ -1,4 +1,4 @@
-import { detailBreadcrumbs, getPageMeta } from './pages';
+import { getPageMeta } from './pages';
 import { getEventById } from './events';
 import { pageKey, siteOrigin } from './routes';
 import { getRecording } from './videoMetadata';
@@ -49,7 +49,6 @@ export function getStructuredData(pathname: string) {
 
   const canonical = page.canonical;
   const pageId = `${canonical}#webpage`;
-  const breadcrumbs = detailBreadcrumbs(path);
   const event = page.kind === 'event' ? getEventById(path.slice('/events/'.length)) : undefined;
   const recording = getRecording(event);
   const video = recording ? {
@@ -110,7 +109,6 @@ export function getStructuredData(pathname: string) {
     inLanguage: page.language,
     isPartOf: { '@id': websiteId },
     ...(mainEntity ? { mainEntity: { '@id': mainEntity['@id'] } } : {}),
-    ...(breadcrumbs.length ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
   };
 
   return {
@@ -119,16 +117,6 @@ export function getStructuredData(pathname: string) {
       organization,
       website,
       webPage,
-      ...(breadcrumbs.length ? [{
-        '@type': 'BreadcrumbList',
-        '@id': `${canonical}#breadcrumb`,
-        itemListElement: breadcrumbs.map((crumb, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: crumb.title,
-          item: new URL(crumb.path, siteOrigin).href,
-        })),
-      }] : []),
       ...(article ? [article] : []),
       ...(eventEntity ? [eventEntity] : []),
       ...(video ? [video] : []),

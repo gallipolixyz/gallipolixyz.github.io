@@ -1,9 +1,7 @@
-import { youtubeVideoId, youtubeEmbedUrl } from '../utils/youtube';
-import { Breadcrumbs } from './Breadcrumbs';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, Users, ArrowLeft, BookOpen, Shield, Target, Coffee, Globe, ExternalLink, CheckCircle, AlertCircle, Play, Linkedin } from 'lucide-react';
 import { Event } from '../types/event';
-import { eventTimeZone, getEventById } from '../data/events';
+import { getEventById } from '../data/events';
 import { motion } from 'framer-motion';
 import { PageTransition } from './PageTransition';
 
@@ -56,7 +54,6 @@ const getTypeColor = (type: Event['type']) => {
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString('en-US', {
-    timeZone: eventTimeZone,
     weekday: 'long',
     year: 'numeric',
     month: 'long',
@@ -64,6 +61,12 @@ const formatDate = (date: Date) => {
   });
 };
 
+const getYouTubeEmbedUrl = (url?: string): string | null => {
+  if (!url) return null;
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+  const match = url.match(regExp);
+  return (match && match[2].length === 11) ? `https://www.youtube.com/embed/${match[2]}` : null;
+};
 
 export function EventDetails() {
   const { id } = useParams<{ id: string }>();
@@ -72,14 +75,14 @@ export function EventDetails() {
   if (!id) {
     return (
       <PageTransition>
-        <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
+        <div className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <Link to="/events/" className="text-custom-cyan hover:text-white">
+            <Link to="/events" className="text-custom-cyan hover:text-white">
               ← Back to Events
             </Link>
           </div>
-        </main>
+        </div>
       </PageTransition>
     );
   }
@@ -89,42 +92,40 @@ export function EventDetails() {
   if (!event) {
     return (
       <PageTransition>
-        <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
+        <div className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
           <div className="text-center">
             <AlertCircle className="w-16 h-16 text-custom-cyan/50 mx-auto mb-4" />
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
             <p className="font-mono text-custom-cyan/70 mb-6">The event you're looking for doesn't exist or has been removed.</p>
             <Link
-              to="/events/"
+              to="/events"
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Events
             </Link>
           </div>
-        </main>
+        </div>
       </PageTransition>
     );
   }
 
   const TypeIcon = getEventTypeIcon(event.type);
   const isUpcoming = !event.isPast;
-  const videoId = youtubeVideoId(event.youtubeUrl);
-  const embedVideoUrl = videoId ? youtubeEmbedUrl(videoId) : null;
+  const embedVideoUrl = getYouTubeEmbedUrl(event.youtubeUrl);
   const instructorName = event.speaker?.name || event.instructor;
 
   return (
     <PageTransition>
-      <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
+      <div className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
         <div className="container mx-auto px-2 sm:px-4">
-          <Breadcrumbs />
           <motion.div
-            initial={{ x: -20 }}
-            animate={{ x: 0 }}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
             className="mb-8"
           >
             <button
-              onClick={() => navigate('/events/')}
+              onClick={() => navigate('/events')}
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -137,15 +138,14 @@ export function EventDetails() {
               
               {!isUpcoming && embedVideoUrl && (
                 <motion.section
-                  initial={{ y: 20 }}
-                  animate={{ y: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   className="bg-black/40 border border-custom-cyan/30 rounded-lg p-2 sm:p-4 backdrop-blur-sm"
                 >
                   <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-custom-cyan/20 bg-black">
                     <iframe
                       src={embedVideoUrl}
                       title={event.title}
-                      loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       className="absolute top-0 left-0 w-full h-full border-0"
@@ -155,8 +155,8 @@ export function EventDetails() {
               )}
 
               <motion.section
-                initial={{ y: 20 }}
-                animate={{ y: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 className="bg-black/40 border border-custom-cyan/30 rounded-lg p-4 sm:p-8 backdrop-blur-sm min-w-0 overflow-x-auto"
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 min-w-0">
@@ -191,8 +191,8 @@ export function EventDetails() {
 
               {instructorName && (
                 <motion.section
-                  initial={{ y: 20 }}
-                  animate={{ y: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 }}
                   className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 sm:p-8 backdrop-blur-sm"
                 >
@@ -236,8 +236,8 @@ export function EventDetails() {
               )}
 
               <motion.section
-                initial={{ y: 20 }}
-                animate={{ y: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
                 className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
               >
@@ -254,7 +254,7 @@ export function EventDetails() {
                     <Clock className="w-5 h-5 text-custom-cyan" />
                     <div>
                       <div className="text-sm font-mono text-custom-cyan/70">Time & Duration</div>
-                      <div className="font-mono text-white">{event.time} TRT (UTC+3){event.duration && ` • ${event.duration}`}</div>
+                      <div className="font-mono text-white">{event.time} • {event.duration}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -280,8 +280,8 @@ export function EventDetails() {
 
               {event.prerequisites && event.prerequisites.length > 0 && (
                 <motion.section
-                  initial={{ y: 20 }}
-                  animate={{ y: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
                   className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
                 >
@@ -299,8 +299,8 @@ export function EventDetails() {
 
               {event.agenda && event.agenda.length > 0 && (
                 <motion.section
-                  initial={{ y: 20 }}
-                  animate={{ y: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
                   className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
                 >
@@ -319,8 +319,8 @@ export function EventDetails() {
               )}
 
               <motion.section
-                initial={{ y: 20 }}
-                animate={{ y: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
                 className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
               >
@@ -340,17 +340,12 @@ export function EventDetails() {
 
             <div className="space-y-6">
               <motion.div
-                initial={{ x: 20 }}
-                animate={{ x: 0 }}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
                 className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 backdrop-blur-sm sticky top-24"
               >
-                <h3 className="text-xl font-bold text-white mb-4">Event links</h3>
-                {event.announcementLink && (
-                  <a className="mb-4 inline-block underline" href={event.announcementLink} target="_blank" rel="noopener noreferrer">
-                    Announcements on LinkedIn
-                  </a>
-                )}
+                <h3 className="text-xl font-bold text-white mb-4">Action_</h3>
 
                 {isUpcoming ? (
                   <div className="space-y-4">
@@ -384,11 +379,6 @@ export function EventDetails() {
                         <span className="font-mono text-white/70 text-sm">Event Completed</span>
                       </div>
                     </div>
-                    {!event.youtubeUrl && event.meetingLink && (
-                      <a className="inline-block text-white underline" href={event.meetingLink} target="_blank" rel="noopener noreferrer">
-                        Check YouTube for the recording
-                      </a>
-                    )}
                     {event.youtubeUrl && (
                       <a
                         href={event.youtubeUrl}
@@ -405,8 +395,8 @@ export function EventDetails() {
               </motion.div>
 
               <motion.div
-                initial={{ x: 20 }}
-                animate={{ x: 0 }}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
                 className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 backdrop-blur-sm"
               >
@@ -422,7 +412,7 @@ export function EventDetails() {
                   </div>
                   <div className="flex justify-between">
                     <span className="font-mono text-custom-cyan/70">Duration:</span>
-                    <span className="font-mono text-white">{event.duration ?? 'To be announced'}</span>
+                    <span className="font-mono text-white">{event.duration}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-mono text-custom-cyan/70">Format:</span>
@@ -433,7 +423,7 @@ export function EventDetails() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </PageTransition>
   );
 }
