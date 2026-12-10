@@ -15,7 +15,8 @@ export function CommunityPaths({ language }: { language: 'tr' | 'en' }): React.R
     ? [['Nereden başlayayım?', 'Bir site açtığında arkada neler oluyor? Şüpheli bir e-postayı görünce neye bakarsın? Rehberde bu sorulardan başlıyoruz.', turkishGuide.path], ['Canlı yayınlarımızın kayıtlarını izle', 'Bir yayını kaçırdıysan dert etme. Daha önce yaptığımız yayınların kayıtlarına buradan ulaşabilirsin.', sitePaths.events.tr], ['Bize nasıl destek olabilirsin?', 'Bir makale yazmak ya da online etkinliğe katılmak mı istiyorsun? Bize anlat. Bir proje fikrin varsa onu da getir, biz sana nasıl destek olabiliriz beraber bakalım.', '/topluluk/#contribute']]
     : [['Where should I start?', 'What happens when a website loads? What do you look for in a suspicious email? Our guide starts with questions like these.', beginnerGuide.path], ['Watch our past live sessions', 'Missed a live session? You can catch up on the recordings here.', '/events/'], ['How can you help?', 'Want to write an article or take part in an online event? Tell us. If you have a project idea, bring it and let’s see how we can help.', '/community/#contribute']];
   return (
-    <ul className="mx-auto grid max-w-6xl gap-3 px-5 py-6 sm:grid-cols-3 sm:px-8">
+    <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+    <ul className="grid gap-3 sm:grid-cols-3">
       {paths.map(([title, description, href]) => (
         <li key={href}><a className="block h-full rounded-xl border border-line bg-panel p-4 hover:border-brand" href={href}>
           <span className="font-semibold text-brand">{title}</span>
@@ -23,6 +24,10 @@ export function CommunityPaths({ language }: { language: 'tr' | 'en' }): React.R
         </a></li>
       ))}
     </ul>
+    <a className="mt-4 inline-block text-sm text-brand underline underline-offset-2" href="#latest">
+      {language === 'tr' ? 'Son yayınlara ve makalelere geç' : 'Skip to the latest articles and videos'}
+    </a>
+    </div>
   );
 }
 

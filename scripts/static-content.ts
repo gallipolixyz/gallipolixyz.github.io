@@ -1,3 +1,4 @@
+import { Career } from '../src/components/Career';
 import { MemoryRouter } from 'react-router-dom';
 import { Contact } from '../src/components/Contact';
 import { SocialSection } from '../src/components/SocialSection';
@@ -11,7 +12,6 @@ import { CommunityContent } from '../src/pages/Community';
 import { TurkishGuideContent } from '../src/pages/TurkishGuide';
 import { turkishGuide } from '../src/data/turkishGuide';
 import { LatestContent, RecentCommunityVideos } from '../src/components/LatestContent';
-import { ApplicationForm } from '../src/components/ApplicationForm';
 import { BeginnerGuideContent } from '../src/pages/BeginnerGuide';
 import { beginnerGuide, beginnerSectionForArticle } from '../src/data/beginnerGuide';
 import { readFile } from 'node:fs/promises';
@@ -22,7 +22,6 @@ import ReactMarkdown from 'react-markdown';
 import { blogs, formatArticleDate } from '../src/data/blogs';
 import { learningTracks } from '../src/data/programs';
 import { mentors, team } from '../src/data/team';
-import { careerApplicationLink, careerInquiryLink, contactEmail } from '../src/data/career';
 import { getAllEvents, getEventById, getPastEvents, getUpcomingEvents } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
 import { articlePath, eventPath, pageKey } from '../src/data/routes';
@@ -124,12 +123,6 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     return shell(`${title}<p>${link('Get event announcements on Telegram', telegramUrl)}</p>${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
   }
 
-  const careerForm = endpoint && path.endsWith('/programs')
-    ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'career', language: page.language })) : '';
-  const help = tr ? 'Başvuruyla ilgili bize yaz' : 'Email the team about applying';
-  const email = `mailto:${contactEmail}`;
-  const careerEntry = careerForm || `<p>${link(tr ? 'Başvuruna e-postayla başla' : 'Start application by email', tr ? `${email}?subject=Gelibolu%20kariyer%20başvurusu` : careerApplicationLink)}</p>`;
-  const careerTitle = tr ? 'Kariyer eşleştirme programı' : 'Career Matching Program';
   const guideLink = `<p class="mb-5">${link(tr ? turkishGuide.title : beginnerGuide.title, tr ? turkishGuide.path : beginnerGuide.path)}</p>`;
   switch (path) {
     case pageKey(beginnerGuide.path):
@@ -170,7 +163,8 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
         const content = tr ? track.tr : track;
         return `<li><h3>${e(content.title)}</h3><p>${e(content.description)}</p><p>${e(content.outcome)}</p><p>${link(tr ? 'İlgili kaynaklara bak' : 'Start with these resources', `${beginnerGuide.path}#${track.section}`)}</p></li>`;
       }).join('');
-      return shell(`${masthead}${guideLink}${section('learning-tracks', tr ? 'Bir konu seç' : 'Pick a topic', `<ul class="space-y-4">${tracks}</ul>`)}${section('career', careerTitle, `${careerEntry}<p>${link(help, careerInquiryLink)}</p>`)}`, page.language);
+      const career = `<section id="career" class="scroll-mt-24">${renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [sitePaths.programs[page.language]] }, createElement(Career, { language: page.language, endpoint })))}</section>`;
+      return shell(`${masthead}${guideLink}${section('learning-tracks', tr ? 'Bir konu seç' : 'Pick a topic', `<ul class="space-y-4">${tracks}</ul>`)}${career}`, page.language);
     }
     case '/teams':
     case '/tr/teams':

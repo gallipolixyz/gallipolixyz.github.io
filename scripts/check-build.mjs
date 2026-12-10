@@ -174,6 +174,9 @@ assert.ok(Number.isFinite(Date.parse(youtubeViews.updatedAt)));
 const about = await readPage('/about/');
 assert.ok(about.includes(new Intl.NumberFormat('en-US').format(youtubeViews.views)));
 assert.ok(about.includes('Cumulative YouTube views'));
+assert.match(about, /id="values".*id="impact".*id="timeline"/s);
+assert.match(await readPage('/programs/'), /What to share in your application/);
+assert.match(await readPage('/'), /href="#latest"/);
 const turkishAbout = await readPage('/tr/about/');
 assert.match(turkishAbout, /<html lang="tr">/);
 assert.match(turkishAbout, /id="mission".*id="vision".*id="timeline"/s);
@@ -204,6 +207,10 @@ for (const url of llmLinks.filter((url) => url.origin === origin)) {
 const beginnerGuidePath = '/getting-started-in-cybersecurity/';
 assert.ok(canonicalPaths.has(beginnerGuidePath), 'Beginner guide is missing from the sitemap');
 assert.ok(llmLinks.some((url) => url.pathname === beginnerGuidePath), 'Beginner guide is missing from llms.txt');
+const legacyGuide = await readPage('/siber-guvenlige-baslangic/');
+for (const id of ['guide-contents', 'study-plan-title', 'ag-ve-web-title', 'soc-laboratuvari-title', 'capstone-title', 'global-courses-title']) {
+  assert.ok(legacyGuide.includes(`id="${id}"`), `Missing legacy guide anchor: ${id}`);
+}
 const beginnerGuideHtml = await readPage(beginnerGuidePath);
 assert.match(beginnerGuideHtml, /<html lang="en">/);
 assert.match(beginnerGuideHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=/);

@@ -30,12 +30,15 @@ const milestones = [
 
 export function StoryTimeline({ language = 'en' }: { language?: 'en' | 'tr' }): React.ReactElement {
   return (
-    <ol className="space-y-4 border-l border-line pl-4">
-      {milestones.map(({ date, [language]: [label, title, description] }) => (
-        <li key={date}>
-          <time dateTime={date} className="text-sm text-brand">{label}</time>
-          <h3 className="font-semibold">{title}</h3>
-          <p className="max-w-prose text-muted">{description}</p>
+    <ol className="relative space-y-5 before:absolute before:bottom-4 before:left-2 before:top-4 before:w-px before:bg-line md:space-y-8 md:before:left-1/2">
+      {milestones.map(({ date, [language]: [label, title, description] }, index) => (
+        <li key={date} className={`relative pl-7 md:flex md:pl-0 ${index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`}>
+          <span aria-hidden="true" className="absolute left-2 top-7 size-3 -translate-x-1/2 rounded-full border-2 border-brand bg-canvas md:left-1/2" />
+          <div className="rounded-xl border border-line border-t-brand bg-panel p-5 md:w-[45%]">
+            <time dateTime={date} className="text-sm text-brand">{label}</time>
+            <h3 className="mt-1 font-semibold">{title}</h3>
+            <p className="mt-2 max-w-prose text-muted">{description}</p>
+          </div>
         </li>
       ))}
     </ol>
