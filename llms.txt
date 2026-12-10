@@ -4,6 +4,7 @@
 
 ## Community and resources
 
+- [Siber Güvenliğe Başlangıç Rehberi](https://gallipoli.xyz/siber-guvenlige-baslangic/): Siber güvenliğe Türkçe kaynaklarla başlayın. Ağ ve web temellerini öğrenin, bir oltalama vakasını inceleyin ve savunma laboratuvarını adım adım keşfedin.
 - [About Gallipoli](https://gallipoli.xyz/about/): English community profile and mission.
 - [Browse the blog](https://gallipoli.xyz/blog/): The blog has Turkish and English articles on web security, security operations, digital forensics and other cybersecurity topics.
 - [Browse events and recordings](https://gallipoli.xyz/events/): The event archive lists dates, presenters, topics and YouTube recordings when available.
