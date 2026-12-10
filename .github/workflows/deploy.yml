@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: gallipoli-pages
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -25,6 +32,16 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Refresh YouTube channel views
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          snapshot=$(mktemp)
+          if git fetch --no-tags --depth=1 origin gh-pages; then
+            git show FETCH_HEAD:youtube-views.json > "$snapshot" 2>/dev/null || true
+          fi
+          node scripts/update-youtube-views.mjs "$snapshot"
 
       - name: Build
         run: npm run build

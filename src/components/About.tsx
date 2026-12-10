@@ -1,9 +1,10 @@
+import { youtubeViewsLabel } from '../data/youtubeViews';
 import { Shield, Target, Brain, Heart } from 'lucide-react';
 
 export function About() {
   const featuredStats = [
     { label: 'Community Size', value: '7.5K+' },
-    { label: 'Total Views', value: '48K+' },
+    { label: 'Total Views', value: youtubeViewsLabel },
   ];
 
   const reachStats = [

@@ -1,3 +1,4 @@
+import { youtubeViewsLabel } from '../src/data/youtubeViews';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
@@ -100,7 +101,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     case '/events':
       return shell(`${intro}${eventList(getAllEvents())}`);
     case '/about':
-      return shell(`${intro}<p>${e(communityDescription.en)}</p>${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
+      return shell(`${intro}<p>${e(communityDescription.en)}</p>${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} Total Views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
     case '/programs':
       return shell(`${intro}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p><p>${link('Apply via Google Form_', 'https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true')}</p>`)}`);
     case '/teams':

@@ -39,6 +39,10 @@ For recordings, add the verified YouTube upload timestamp, thumbnail URL and dur
 
 After deployment, verify the production sitemap, RSS feed and a sample article without JavaScript. Submit the production sitemaps through the verified Google Search Console and Bing Webmaster Tools properties.
 
+### YouTube views
+
+The Pages workflow refreshes the About page's Total Views figure daily and on deployments. It uses the official YouTube Data API when the optional `YOUTUBE_API_KEY` repository secret is available. The public YouTube channel About page supplies the count otherwise. If neither source is available, the build keeps the last published valid snapshot.
+
 ### Manual Deployment
 
 To deploy manually:
