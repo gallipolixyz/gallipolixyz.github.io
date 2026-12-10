@@ -63,3 +63,24 @@ test('does not report success when the mail service rejects delivery', async () 
   assert.equal(response.status, 502);
   assert.equal((await response.json()).ok, false);
 });
+
+test('attaches PDFs from native forms and rejects oversized and mislabeled files', async () => {
+  const { env, sent } = bindings();
+  async function submit(content) {
+    const body = new FormData();
+    for (const [key, value] of Object.entries(sample)) body.set(key, value);
+    body.set('cv', new Blob([content], { type: 'application/pdf' }), 'resume.pdf');
+    return await worker.fetch(new Request(endpoint, {
+      method: 'POST',
+      headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.1', Accept: 'application/json' },
+      body,
+    }), env);
+  }
+
+  assert.equal((await submit('%PDF-1.7\nSynthetic test content')).status, 200);
+  assert.equal(sent[0].attachments[0].filename, 'cv.pdf');
+  assert.match(new TextDecoder().decode(sent[0].attachments[0].content), /^%PDF-/);
+  assert.equal((await submit('Mislabeled file')).status, 400);
+  assert.equal((await submit('%PDF-' + 'a'.repeat(2 * 1024 * 1024))).status, 400);
+  assert.equal(sent.length, 1);
+});
