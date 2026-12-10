@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, ArrowRight } from 'lucide-react';
 
 import { articlePath } from '../data/routes';
 import { beginnerGuide } from '../data/beginnerGuide';
@@ -34,12 +34,15 @@ export const BlogList: React.FC = () => {
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Blog</h1>
-          <p className="text-center max-w-3xl mx-auto mb-12 text-lg font-mono text-custom-cyan/90 leading-relaxed">
+          <p className="text-center max-w-3xl mx-auto mb-12 text-lg font-mono text-zinc-300 leading-relaxed">
             Welcome to Gallipoli's blog section — your gateway to practical insights, tips, and
             stories from the world of cybersecurity.
           </p>
           <p className="mb-8 text-center">
-            <Link to={beginnerGuide.path} lang="tr" hrefLang="tr" className="underline">{beginnerGuide.title}</Link>
+            <Link to={beginnerGuide.path} lang="tr" hrefLang="tr" className="group inline-flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 font-mono text-emerald-400 transition-colors hover:border-emerald-300 hover:bg-emerald-400/20 hover:text-emerald-300">
+              {beginnerGuide.title}
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </p>
         </motion.div>
 
@@ -115,7 +118,7 @@ export const BlogList: React.FC = () => {
               >
                 <Link
                   to={articlePath(blog.slug)}
-                  className="w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
+                  className="group w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
                   style={{ textDecoration: 'none' }}
                 >
                   {/* Blog Görseli (Kapsayıcı sabit yükseklikte ve object-cover ile taşma engellendi) */}
@@ -129,8 +132,8 @@ export const BlogList: React.FC = () => {
 
                   <div className="flex flex-col flex-grow justify-between p-6">
                     <div>
-                      <h2 className="text-2xl font-bold mb-3 text-custom-cyan leading-snug">{blog.title}</h2>
-                      <p className="text-custom-cyan/80 font-mono text-sm mb-6 leading-relaxed">{blog.excerpt}</p>
+                      <h2 className="text-2xl font-bold mb-3 text-white group-hover:text-custom-cyan transition-colors leading-snug">{blog.title}</h2>
+                      <p className="text-zinc-400 font-mono text-sm mb-6 leading-relaxed">{blog.excerpt}</p>
                     </div>
 
                     <div className="flex flex-col gap-4 mt-auto">
@@ -139,16 +142,16 @@ export const BlogList: React.FC = () => {
                           {blog.tags.map((tag, tIndex) => (
                             <span
                               key={tIndex}
-                              className="text-xs font-mono px-2.5 py-1 rounded border border-custom-cyan/30 text-custom-cyan bg-custom-cyan/10"
+                              className="text-xs font-mono px-2.5 py-1 rounded border border-zinc-700 text-zinc-300 bg-zinc-900"
                             >
-                              #{tag}
+                              <span className="text-custom-cyan">#</span>{tag}
                             </span>
                           ))}
                         </div>
                       )}
 
                       <div className="flex items-center justify-between pt-3 border-t border-custom-cyan/10">
-                        <p className="text-xs text-custom-cyan/70 font-mono">Author: {blog.author}</p>
+                        <p className="text-xs text-zinc-500 font-mono">Author: <span className="text-zinc-300">{blog.author}</span></p>
                         <span className="inline-flex items-center text-custom-cyan font-mono text-xs hover:text-white transition">
                           Read More
                           <motion.span whileHover={{ x: 5 }} className="ml-1">
@@ -170,7 +173,7 @@ export const BlogList: React.FC = () => {
 
         <motion.section className="text-center mt-24" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Want to Share Your Knowledge?</h2>
-          <p className="font-mono text-custom-cyan/90 mb-8 max-w-2xl mx-auto">
+          <p className="font-mono text-zinc-300 mb-8 max-w-2xl mx-auto">
             If you have insights, experiences, or stories about cybersecurity, we’d love to hear from you.
             Contribute to our blog and inspire others in the community!
           </p>
