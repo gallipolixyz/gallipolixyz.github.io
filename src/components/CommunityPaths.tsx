@@ -1,5 +1,4 @@
 import { sitePaths } from '../data/siteLanguage';
-import { aboutPaths } from '../data/community';
 import { blogPaths } from '../data/blogCopy';
 import React from 'react';
 
@@ -28,24 +27,6 @@ export function CommunityPaths({ language }: { language: 'tr' | 'en' }): React.R
       {language === 'tr' ? 'Son yayınlara ve makalelere geç' : 'Skip to the latest articles and videos'}
     </a>
     </div>
-  );
-}
-
-export function CommunityFooter({ language }: { language: 'tr' | 'en' }): React.ReactElement {
-  const tr = language === 'tr';
-  return (
-    <footer className="border-t border-line px-5 py-8">
-      <nav className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3 text-sm text-muted" aria-label={tr ? 'Alt menü' : 'Footer'}>
-        <a href={tr ? turkishGuide.path : beginnerGuide.path}>{tr ? 'Nereden başlayayım?' : 'Start learning'}</a>
-        <a href={tr ? "/topluluk/" : "/community/"}>{tr ? 'Topluluk ve kurallar' : 'Community and guidelines'}</a>
-        <a href={tr ? "/topluluk/#contribute" : "/community/#contribute"}>{tr ? 'Bize nasıl destek olabilirsin?' : 'How can you help?'}</a>
-        <a href={aboutPaths[language]}>{tr ? 'Hakkımızda' : 'About'}</a>
-        <a href={sitePaths.team[language]}>{tr ? 'Ekip' : 'Team'}</a>
-        <a href={sitePaths.contact[language]}>{tr ? 'İletişim' : 'Contact'}</a>
-        <a href="/feed.xml">RSS</a>
-        <a href={telegramUrl} data-track="join_click" data-placement="footer">Telegram</a>
-      </nav>
-    </footer>
   );
 }
 
