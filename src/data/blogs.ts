@@ -1,3 +1,5 @@
+import { normalizeSearch } from '../utils/search';
+
 interface Blog {
   slug: string;
   title: string;
@@ -929,3 +931,20 @@ export const blogs: Blog[] = [
     image: '/blogs/img/blueteam/blueteam.jpg',
   },
 ];
+
+export function getRelatedArticles(article: Blog) {
+  const language = article.language ?? 'tr';
+  const tags = new Set(article.tags.map(normalizeSearch));
+
+  return blogs
+    .filter((entry) => entry.slug !== article.slug && (entry.language ?? 'tr') === language)
+    .map((entry) => {
+      const topics = new Set(entry.tags.map(normalizeSearch));
+      const overlap = [...topics].filter((topic) => tags.has(topic)).length;
+      return { entry, overlap };
+    })
+    .filter(({ overlap }) => overlap > 0)
+    .sort((a, b) => b.overlap - a.overlap)
+    .slice(0, 3)
+    .map(({ entry }) => entry);
+}

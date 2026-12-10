@@ -2,7 +2,7 @@
 import typography from '@tailwindcss/typography';
 
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', './scripts/static-content.ts'],
   theme: {
     extend: {
       colors: {

@@ -7,8 +7,8 @@ export function NotFound() {
       <p className="mb-8 text-white">Check the address or choose where to go next.</p>
       <nav aria-label="Find a page" className="flex flex-wrap justify-center gap-6">
         <Link className="underline" to="/">Home</Link>
-        <Link className="underline" to="/blog">Blog</Link>
-        <Link className="underline" to="/events">Events</Link>
+        <Link className="underline" to="/blog/">Blog</Link>
+        <Link className="underline" to="/events/">Events</Link>
       </nav>
     </main>
   );

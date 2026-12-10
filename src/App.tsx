@@ -5,6 +5,7 @@ import { Navigation } from './components/Navigation';
 import { Home } from './pages/Home';
 import { Programs } from './pages/Programs';
 import { About } from './pages/About';
+import { TurkishAbout } from './pages/TurkishAbout';
 import { Events } from './pages/Events';
 import BlogList from './components/Blogs';
 import { EventDetails } from './components/EventDetails';
@@ -14,6 +15,7 @@ import ComingSoon from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 import { PageMetadata } from './components/PageMetadata';
 import { Contact } from './pages/Contact';
+import { routeAliases } from './data/routes';
 
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
 
@@ -22,7 +24,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-black text-custom-cyan">
-      <nav aria-label="Skip links">
+      <nav aria-label="Skip links" lang="en">
         <a href="#main-content" className="sr-only z-[60] rounded bg-black p-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
@@ -40,9 +42,10 @@ function App() {
         } />
         <Route path="/programs" element={<Programs />} />
         <Route path="/about" element={<About />} />
-        <Route path="/career" element={<Navigate to="/programs#career" replace />} />
-        <Route path="/timeline" element={<Navigate to="/about#timeline" replace />} />
-        <Route path="/social" element={<Navigate to="/contact#social" replace />} />
+        <Route path="/tr/" element={<TurkishAbout />} />
+        <Route path="/career" element={<Navigate to={routeAliases['/career']} replace />} />
+        <Route path="/timeline" element={<Navigate to={routeAliases['/timeline']} replace />} />
+        <Route path="/social" element={<Navigate to={routeAliases['/social']} replace />} />
         <Route path="/events" element={<Events />} />
         <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/teams" element={<CoreTeam />} />

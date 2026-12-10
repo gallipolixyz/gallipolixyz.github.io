@@ -1,3 +1,4 @@
+import { eventPath } from '../data/routes';
 import { eventTimeZone } from '../data/events';
 import { Calendar, Clock, MapPin, Users, ArrowRight, BookOpen, Shield, Target, Coffee, Globe, Video } from 'lucide-react';
 import { Event } from '../types/event';
@@ -73,7 +74,7 @@ export function EventCard({ event }: EventCardProps) {
 
   return (
     <Link
-      to={`/events/${event.id}`}
+      to={eventPath(event.id)}
       className={`relative block bg-black/40 border rounded-lg p-6 pt-12 backdrop-blur-sm hover:bg-black/60 transition-all duration-300 group ${isUpcoming
         ? 'border-custom-cyan/30 hover:border-custom-cyan/60'
         : 'border-white/20 hover:border-white/40'

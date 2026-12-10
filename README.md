@@ -29,6 +29,14 @@ Add blog metadata to `src/data/blogs.ts` and write the article in `public/blogs/
 
 Add confirmed event details in `src/data/events.ts` when publishing announcements. Use local Türkiye time for the advertised date and time. Set the official recording URL after the broadcast. The site links to LinkedIn for additional announcements.
 
+### Search and feed discovery
+
+The build generates complete HTML for public routes, JSON-LD, both XML sitemaps, `robots.txt`, a short `llms.txt` directory and the blog RSS feed at `/feed.xml`. Keep the English and Turkish community profiles aligned in `src/data/community.ts`. Use the source article and event records for names, links, languages and dates.
+
+The wildcard in `robots.txt` keeps the public site crawlable. OpenAI and Anthropic document separate crawlers for search and model training. Check their current rules before changing crawler access. [OpenAI crawlers](https://developers.openai.com/api/docs/bots) · [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+
+After deployment, verify the production sitemap, RSS feed and a sample article without JavaScript. Submit the production sitemaps through the verified Google Search Console and Bing Webmaster Tools properties.
+
 ### Manual Deployment
 
 To deploy manually:

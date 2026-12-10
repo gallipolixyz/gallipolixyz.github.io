@@ -1,3 +1,4 @@
+import { articlePath, blogFeedPath } from '../data/routes';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -27,9 +28,12 @@ export const BlogList: React.FC = () => {
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Blog</h1>
-          <p className="text-center max-w-3xl mx-auto mb-12 text-lg font-mono text-custom-cyan/90 leading-relaxed">
+          <p className="text-center max-w-3xl mx-auto mb-4 text-lg font-mono text-custom-cyan/90 leading-relaxed">
             Welcome to Gallipoli's blog section — your gateway to practical insights, tips, and
             stories from the world of cybersecurity.
+          </p>
+          <p className="mb-12 text-center">
+            <a href={blogFeedPath} className="underline">Subscribe via RSS</a>
           </p>
         </motion.div>
 
@@ -98,7 +102,8 @@ export const BlogList: React.FC = () => {
             filteredBlogs.map((blog) => (
               <div key={blog.slug} className="h-full flex">
                 <Link
-                  to={`/blog/${blog.slug}`}
+                  to={articlePath(blog.slug)}
+                  lang={blog.language ?? 'tr'}
                   className="w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
                   style={{ textDecoration: 'none' }}
                 >
@@ -134,9 +139,9 @@ export const BlogList: React.FC = () => {
                       )}
 
                       <div className="flex items-center justify-between pt-3 border-t border-custom-cyan/10">
-                        <p className="text-xs text-custom-cyan/70 font-mono">Author: {blog.author}</p>
+                        <p className="text-xs text-custom-cyan/70 font-mono">{blog.language === 'en' ? 'Author' : 'Yazar'} · {blog.author}</p>
                         <span className="inline-flex items-center text-custom-cyan font-mono text-xs hover:text-white transition">
-                          Read More
+                          {blog.language === 'en' ? 'Read more' : 'Devamını oku'}
                           <motion.span whileHover={{ x: 5 }} className="ml-1">
                             →
                           </motion.span>

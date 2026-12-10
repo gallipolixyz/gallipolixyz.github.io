@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import { CommunityGuide } from './CommunityGuide';
+import { communityDescription } from '../data/community';
 import { Shield, Target, Brain, Heart } from 'lucide-react';
 
 import { blogs } from '../data/blogs';
@@ -16,11 +19,10 @@ export function About() {
       <div className="container mx-auto px-4">
         {/* Introduction */}
         <section className="mb-20">
-          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">What is Gallipoli_</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">About Gallipoli</h1>
           <div className="max-w-3xl mx-auto text-lg font-mono">
-                     <p className="mb-6">
-              Gallipoli is a volunteer cybersecurity community. We see digital security not as content to be shared, but as something people learn together.
-            </p>
+            <Link to="/tr/" hrefLang="tr" lang="tr" className="underline">Türkçe</Link>
+            <p className="my-6">{communityDescription.en}</p>
             <p className="mb-6">
               We are not a malicious hacker group. Rather than causing harm, our purpose is to empower individuals with the knowledge, vision, and tools they need to protect themselves in the complexity of the digital world. Everything we do is built on volunteer effort.
             </p>
@@ -33,6 +35,10 @@ export function About() {
           </div>
         </section>
 
+
+        <div className="mx-auto mb-20 max-w-3xl">
+          <CommunityGuide language="en" />
+        </div>
 
         {/* Video Gallery */}
         <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">

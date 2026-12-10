@@ -1,3 +1,21 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[[redirects]]
+  from = "/career"
+  to = "/programs/#career"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/timeline"
+  to = "/about/#timeline"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/social"
+  to = "/contact/#social"
+  status = 301
+  force = true
