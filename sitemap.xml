@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gallipoli.xyz/</loc></url>
   <url><loc>https://gallipoli.xyz/about/</loc></url>
-  <url><loc>https://gallipoli.xyz/tr/</loc></url>
   <url><loc>https://gallipoli.xyz/programs/</loc></url>
   <url><loc>https://gallipoli.xyz/events/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/</loc></url>
@@ -121,8 +120,6 @@
   <url><loc>https://gallipoli.xyz/blog/five-bounties-one-bug/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/cti-on-telegram/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/blue-team-beginners-guide/</loc></url>
-  <url><loc>https://gallipoli.xyz/events/riemann-hipotezi/</loc></url>
-  <url><loc>https://gallipoli.xyz/events/siber-guvenligin-psikolojisi/</loc></url>
   <url><loc>https://gallipoli.xyz/events/23/</loc></url>
   <url><loc>https://gallipoli.xyz/events/18/</loc></url>
   <url><loc>https://gallipoli.xyz/events/17/</loc></url>

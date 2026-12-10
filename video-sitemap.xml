@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://gallipoli.xyz/events/siber-guvenligin-psikolojisi/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/8WsSgUKh5c8/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Siber Güvenliğin Psikolojisi: İnsan Davranışları Hakkında Araştırmalar</video:title>
-      <video:description>Siber Havadis iş birliğiyle insan davranışları, bilişsel önyargılar ve dijital karar verme üzerine bir söyleşi.</video:description>
-      <video:player_loc>https://www.youtube-nocookie.com/embed/8WsSgUKh5c8</video:player_loc>
-      <video:publication_date>2026-12-05T22:27:21-08:00</video:publication_date>
-      <video:duration>5203</video:duration>
-    </video:video>
-  </url>
-  <url>
     <loc>https://gallipoli.xyz/events/23/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/rHP9SNMC48g/maxresdefault.jpg</video:thumbnail_loc>

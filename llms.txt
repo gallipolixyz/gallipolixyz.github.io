@@ -5,7 +5,6 @@
 ## Community and resources
 
 - [About Gallipoli](https://gallipoli.xyz/about/): English community profile and mission.
-- [Gallipoli Siber Güvenlik Topluluğu](https://gallipoli.xyz/tr/): Türkçe topluluk profili ve katılım bilgileri.
 - [Browse the blog](https://gallipoli.xyz/blog/): The blog has Turkish and English articles on web security, security operations, digital forensics and other cybersecurity topics.
 - [Browse events and recordings](https://gallipoli.xyz/events/): The event archive lists dates, presenters, topics and YouTube recordings when available.
 - [Explore learning tracks and career support](https://gallipoli.xyz/programs/): Gallipoli lists learning tracks for beginners and experienced practitioners. You can apply to the Career Matching Program by email.
