@@ -1,3 +1,4 @@
+import { SecurityNews } from '../src/components/SecurityNews';
 import { Career } from '../src/components/Career';
 import { MemoryRouter } from 'react-router-dom';
 import { Contact } from '../src/components/Contact';
@@ -137,6 +138,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
       return shell(renderToStaticMarkup(createElement(Hero, { language: page.language }))
         + renderToStaticMarkup(createElement(CommunityPaths, { language: page.language }))
         + renderToStaticMarkup(createElement(LatestContent, { language: page.language, optimized: true }))
+        + renderToStaticMarkup(createElement(SecurityNews, { language: page.language }))
         + renderToStaticMarkup(createElement(CommunityImpact, { language: page.language })), page.language, true);
     case '/blog':
     case '/tr/blog': {

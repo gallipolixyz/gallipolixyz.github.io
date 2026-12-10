@@ -34,6 +34,30 @@ const latestVideoIds = [...home.matchAll(/href="https:\/\/www\.youtube\.com\/wat
 assert.equal(latestVideoIds.length, 3, 'Expected three YouTube links on the home page');
 assert.deepEqual(latestVideoIds, releases.slice(0, 3).map(({ id }) => id), 'Home videos must match the published list');
 
+const securityNews = JSON.parse(await readOutput('security-news.json'));
+const newsSection = home.match(/<section id="security-news"[^>]*>.*?<\/section>/s)?.[0];
+assert.ok(newsSection, 'Security news must render in the static homepage');
+assert.ok(Number.isFinite(Date.parse(securityNews.updatedAt)), 'Invalid news refresh date');
+assert.ok(securityNews.articles.length > 0 && securityNews.articles.length <= 6);
+const newsList = newsSection.match(/<ul id="security-news-articles"[^>]*>.*?<\/ul>/s)?.[0];
+assert.ok(newsList, 'Missing the article card list');
+const newsLinks = [...newsList.matchAll(/href="([^"]+)"/g)].map(([, href]) =>
+  href.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+assert.deepEqual(newsLinks, securityNews.articles.map(({ url }) => url), 'News cards must link directly to the original articles');
+assert.equal(new Set(newsLinks).size, newsLinks.length, 'Duplicate news links');
+const newsPublishers = new Map();
+for (const href of newsLinks) {
+  const { hostname, protocol } = new URL(href);
+  assert.match(protocol, /^https?:$/);
+  assert.doesNotMatch(hostname, /(^|\.)lobste\.rs\.?$/);
+  const publisher = hostname.replace(/^www\./, '').replace(/\.$/, '');
+  newsPublishers.set(publisher, (newsPublishers.get(publisher) ?? 0) + 1);
+  assert.ok(newsPublishers.get(publisher) <= 2, `Too many articles from ${publisher}`);
+}
+const alertHref = newsSection.match(/<a id="security-alert" href="([^"]+)"/)?.[1];
+assert.equal(alertHref, securityNews.alert?.url, 'Security alert must link to the official advisory catalog');
+if (alertHref) assert.equal(new URL(alertHref).hostname, 'www.cisa.gov');
+
 const articleCount = sitemap.filter((url) => url.pathname.startsWith('/blog/') && url.pathname !== '/blog/').length;
 const eventCount = sitemap.filter((url) => url.pathname.startsWith('/events/') && url.pathname !== '/events/').length;
 
