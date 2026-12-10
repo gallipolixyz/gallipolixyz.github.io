@@ -13,6 +13,14 @@ interface Blog {
 }
 
   const blogs: Blog[] = [
+    {
+    slug: 'fristileaks-writeup',
+    title: 'FristiLeaks 1.3 Writeup',
+    excerpt: 'VulnHub üzerindeki FristiLeaks 1.3 makinesinde web keşfi, zayıf dosya yükleme, cron job yetki yükseltme ve doCom üzerinden root erişimi adımları.',
+    author: 'Burak Kıraç',
+    tags: ['VulnHub', 'Writeup', 'Privilege Escalation'],
+    image: '/blogs/img/fristileaks-writeup/03-anasayfa.png',
+  },
 
  {
   slug: 'agentic-security-owasp-top-10-2026',
