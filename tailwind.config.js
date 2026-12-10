@@ -7,6 +7,7 @@ export default {
     extend: {
       colors: {
         'custom-cyan': '#00FFFF',
+        accent: 'rgb(var(--accent, 0 255 255) / <alpha-value>)',
       },
       typography: {
         DEFAULT: {

@@ -51,15 +51,15 @@ export function Events() {
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
         >
-          <div className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 text-center backdrop-blur-sm">
-            <TrendingUp className="w-8 h-8 mx-auto mb-2 text-custom-cyan" />
+          <div className="bg-emerald-400/5 border border-emerald-400/30 rounded-lg p-6 text-center backdrop-blur-sm">
+            <TrendingUp className="w-8 h-8 mx-auto mb-2 text-emerald-400" />
             <div className="text-3xl font-bold text-white">{upcomingEvents.length}</div>
-            <div className="text-sm font-mono text-custom-cyan/70 mt-1">Upcoming Events</div>
+            <div className="text-sm font-mono text-emerald-400/80 mt-1">Upcoming Events</div>
           </div>
-          <div className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 text-center backdrop-blur-sm">
-            <Clock className="w-8 h-8 mx-auto mb-2 text-custom-cyan" />
+          <div className="bg-violet-400/5 border border-violet-400/30 rounded-lg p-6 text-center backdrop-blur-sm">
+            <Clock className="w-8 h-8 mx-auto mb-2 text-violet-400" />
             <div className="text-3xl font-bold text-white">{pastEvents.length}</div>
-            <div className="text-sm font-mono text-custom-cyan/70 mt-1">Past Events</div>
+            <div className="text-sm font-mono text-violet-400/80 mt-1">Past Events</div>
           </div>
           <div className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 text-center backdrop-blur-sm">
             <Calendar className="w-8 h-8 mx-auto mb-2 text-custom-cyan" />
@@ -85,7 +85,7 @@ export function Events() {
               onClick={() => setActiveTab('upcoming')}
               className={`px-6 py-2 rounded font-mono text-sm transition-all ${
                 activeTab === 'upcoming'
-                  ? 'bg-custom-cyan/20 border border-custom-cyan/50 text-white'
+                  ? 'bg-emerald-400/15 border border-emerald-400/50 text-white'
                   : 'text-custom-cyan/60 hover:text-white'
               }`}
             >
@@ -95,7 +95,7 @@ export function Events() {
               onClick={() => setActiveTab('past')}
               className={`px-6 py-2 rounded font-mono text-sm transition-all ${
                 activeTab === 'past'
-                  ? 'bg-custom-cyan/20 border border-custom-cyan/50 text-white'
+                  ? 'bg-violet-400/15 border border-violet-400/50 text-white'
                   : 'text-custom-cyan/60 hover:text-white'
               }`}
             >

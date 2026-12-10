@@ -1,10 +1,11 @@
 import { youtubeViewsLabel } from '../data/youtubeViews';
 import { Shield, Target, Brain, Heart } from 'lucide-react';
+import { accentStyle, type Accent } from '../utils/accent';
 
 export function About() {
-  const featuredStats = [
-    { label: 'Community Size', value: '7.5K+' },
-    { label: 'Total Views', value: youtubeViewsLabel },
+  const featuredStats: { label: string; value: string; accent: Accent }[] = [
+    { label: 'Community Size', value: '7.5K+', accent: 'cyan' },
+    { label: 'Total Views', value: youtubeViewsLabel, accent: 'fuchsia' },
   ];
 
   const reachStats = [
@@ -25,7 +26,7 @@ export function About() {
         {/* Introduction */}
         <section className="mb-20">
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">What is Gallipoli_</h1>
-          <div className="max-w-3xl mx-auto text-lg font-mono">
+          <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
                      <p className="mb-6">
               Gallipoli is a volunteer cybersecurity community. We see digital security not as content to be shared, but as something people learn together.
             </p>
@@ -73,9 +74,10 @@ export function About() {
         </section>
 
         {/* Our Story */}
-        <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+        <section className="relative overflow-hidden mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent" />
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our Story_</h2>
-          <div className="max-w-3xl mx-auto text-lg font-mono">
+          <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
                         <p className="mb-6">
               The foundations of Gallipoli were laid with the belief that cybersecurity grows stronger when people learn and practice together. As a group of ethical hackers, we came together to create an environment where we could share knowledge, gain experience, and improve as a community.
             </p>
@@ -94,7 +96,7 @@ export function About() {
           <div className="relative max-w-6xl mx-auto">
             <div className="mb-10 text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Impact_</h2>
-              <p className="font-mono text-sm md:text-base text-custom-cyan/60">
+              <p className="font-mono text-sm md:text-base text-zinc-400">
                 A quick overview of our community's growth, reach, and knowledge-sharing activity.
               </p>
             </div>
@@ -105,7 +107,7 @@ export function About() {
                 <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-custom-cyan mb-2">
                   Featured Impact Metrics
                 </h3>
-                <p className="font-mono text-sm text-custom-cyan/55">
+                <p className="font-mono text-sm text-zinc-400">
                   Our strongest signals of community growth and reach.
                 </p>
               </div>
@@ -114,12 +116,13 @@ export function About() {
                 {featuredStats.map((stat, index) => (
                   <div
                     key={index}
-                    className="relative overflow-hidden rounded-2xl border border-custom-cyan/30 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.15),rgba(0,255,255,0.045)_48%,rgba(0,0,0,0)_84%)] p-8 md:p-10 text-center backdrop-blur-sm flex flex-col items-center justify-center shadow-[0_0_22px_rgba(0,255,255,0.08)] transition-all duration-300 hover:scale-[1.02] hover:border-custom-cyan/50 hover:bg-custom-cyan/10 hover:shadow-[0_0_24px_rgba(0,255,255,0.18)]"
+                    style={accentStyle(stat.accent)}
+                    className="relative overflow-hidden rounded-2xl border border-accent/30 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.15),rgb(var(--accent)/0.045)_48%,rgba(0,0,0,0)_84%)] p-8 md:p-10 text-center backdrop-blur-sm flex flex-col items-center justify-center shadow-[0_0_22px_rgb(var(--accent)/0.08)] transition-all duration-300 hover:scale-[1.02] hover:border-accent/50 hover:bg-accent/10 hover:shadow-[0_0_24px_rgb(var(--accent)/0.18)]"
                   >
-                    <span className="text-5xl md:text-6xl font-bold text-custom-cyan mb-3">
+                    <span className="text-5xl md:text-6xl font-bold text-accent mb-3">
                       {stat.value}
                     </span>
-                    <span className="text-custom-cyan/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
+                    <span className="text-accent/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
                       {stat.label}
                     </span>
                   </div>
@@ -128,13 +131,13 @@ export function About() {
             </div>
 
             <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-              <div className="relative overflow-hidden rounded-2xl border border-custom-cyan/20 bg-custom-cyan/[0.03] p-5 md:p-7 backdrop-blur-sm">
-                <div className="absolute inset-x-0 top-0 h-px bg-custom-cyan/35" />
-                <div className="relative z-10 mb-6 rounded-xl border border-custom-cyan/15 bg-black/20 px-4 py-3">
-                  <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-custom-cyan mb-2">
+              <div style={accentStyle('violet')} className="relative overflow-hidden rounded-2xl border border-accent/20 bg-accent/[0.03] p-5 md:p-7 backdrop-blur-sm">
+                <div className="absolute inset-x-0 top-0 h-px bg-accent/50" />
+                <div className="relative z-10 mb-6 rounded-xl border border-accent/15 bg-black/20 px-4 py-3">
+                  <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-accent mb-2">
                     Reach & Activity
                   </h3>
-                  <p className="font-mono text-sm text-custom-cyan/55">
+                  <p className="font-mono text-sm text-zinc-400">
                     Live sessions, content hours, and people sharing knowledge with the community.
                   </p>
                 </div>
@@ -143,12 +146,12 @@ export function About() {
                   {reachStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="relative overflow-hidden rounded-xl border border-custom-cyan/25 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.12),rgba(0,255,255,0.045)_48%,rgba(0,0,0,0)_82%)] p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-custom-cyan/45 hover:bg-custom-cyan/10 hover:shadow-[0_0_22px_rgba(0,255,255,0.16)]"
+                      className="relative overflow-hidden rounded-xl border border-accent/25 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.12),rgb(var(--accent)/0.045)_48%,rgba(0,0,0,0)_82%)] p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-accent/45 hover:bg-accent/10 hover:shadow-[0_0_22px_rgb(var(--accent)/0.16)]"
                     >
-                      <span className="text-3xl md:text-4xl font-bold text-custom-cyan mb-2">
+                      <span className="text-3xl md:text-4xl font-bold text-accent mb-2">
                         {stat.value}
                       </span>
-                      <span className="text-custom-cyan/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
+                      <span className="text-accent/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
                         {stat.label}
                       </span>
                     </div>
@@ -156,13 +159,13 @@ export function About() {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-2xl border border-custom-cyan/20 bg-custom-cyan/[0.03] p-5 md:p-7 backdrop-blur-sm">
-                <div className="absolute inset-x-0 top-0 h-px bg-custom-cyan/35" />
-                <div className="relative z-10 mb-6 rounded-xl border border-custom-cyan/15 bg-black/20 px-4 py-3">
-                  <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-custom-cyan mb-2">
+              <div style={accentStyle('amber')} className="relative overflow-hidden rounded-2xl border border-accent/20 bg-accent/[0.03] p-5 md:p-7 backdrop-blur-sm">
+                <div className="absolute inset-x-0 top-0 h-px bg-accent/50" />
+                <div className="relative z-10 mb-6 rounded-xl border border-accent/15 bg-black/20 px-4 py-3">
+                  <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-accent mb-2">
                     Content & Knowledge
                   </h3>
-                  <p className="font-mono text-sm text-custom-cyan/55">
+                  <p className="font-mono text-sm text-zinc-400">
                     Educational materials and written/video content created for the ecosystem.
                   </p>
                 </div>
@@ -171,12 +174,12 @@ export function About() {
                   {productionStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="relative overflow-hidden rounded-xl border border-custom-cyan/20 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.1),rgba(0,255,255,0.04)_48%,rgba(0,0,0,0)_82%)] p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-custom-cyan/45 hover:bg-custom-cyan/10 hover:shadow-[0_0_22px_rgba(0,255,255,0.14)]"
+                      className="relative overflow-hidden rounded-xl border border-accent/25 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.12),rgb(var(--accent)/0.045)_48%,rgba(0,0,0,0)_82%)] p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-accent/45 hover:bg-accent/10 hover:shadow-[0_0_22px_rgb(var(--accent)/0.16)]"
                     >
-                      <span className="text-3xl md:text-4xl font-bold text-custom-cyan/90 mb-2">
+                      <span className="text-3xl md:text-4xl font-bold text-accent mb-2">
                         {stat.value}
                       </span>
-                      <span className="text-custom-cyan/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
+                      <span className="text-accent/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
                         {stat.label}
                       </span>
                     </div>
@@ -194,38 +197,50 @@ export function About() {
             {[
               {
                 icon: Shield,
+                accent: 'emerald' as Accent,
                 title: "Ethical Hacking",
                 description: "We use our skills for good. We aim to protect not only systems, but the people behind them."
               },
               {
                 icon: Brain,
+                accent: 'amber' as Accent,
                 title: "Open Knowledge",
                 description: "Knowledge is everyone's right. We do not keep our experiences to ourselves; we share them, learn together, and grow together."
               },
               {
                 icon: Target,
+                accent: 'rose' as Accent,
                 title: "Real Impact",
                 description: "We do not just stay in theory; we take action. By joining forces, we make a tangible difference in the field of cybersecurity."
               },
               {
                 icon: Heart,
+                accent: 'fuchsia' as Accent,
                 title: "Community First",
                 description: '"A hacker saved my life" is not just an empty phrase for us. It is the clearest proof of how technology and solidarity touch people\'s lives.'
               }
             ].map((principle, index) => (
-              <div key={index} className="bg-custom-cyan/5 p-6 rounded-lg backdrop-blur-sm hover:bg-custom-cyan/10 transition-all duration-300 click-ripple interactive-hover">
-                <principle.icon className="w-12 h-12 mb-4 text-custom-cyan" />
-                <h3 className="text-xl font-bold mb-3">{principle.title}</h3>
-                <p className="font-mono text-custom-cyan/80">{principle.description}</p>
+              <div
+                key={index}
+                style={accentStyle(principle.accent)}
+                className="border border-accent/20 bg-accent/5 p-6 rounded-lg backdrop-blur-sm hover:bg-accent/10 hover:border-accent/50 transition-all duration-300 click-ripple interactive-hover"
+              >
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-accent/70" />
+                <div className="mb-4 inline-flex rounded-xl border border-accent/30 bg-accent/10 p-3">
+                  <principle.icon className="w-8 h-8 text-accent" />
+                </div>
+                <h3 className="text-xl font-bold mb-3 text-white">{principle.title}</h3>
+                <p className="font-mono text-zinc-300">{principle.description}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Our Mission */}
-        <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+        <section className="relative overflow-hidden mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-400/70 to-transparent" />
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our Mission_</h2>
-          <div className="max-w-3xl mx-auto text-lg font-mono">
+          <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
             <p className="mb-6">
               Our goal is to provide the knowledge, resources, and community support that individuals need to become strong and effective defenders. We understand that cybersecurity is not merely about technical skills. For us, the core objective is to turn continuous learning, ethical values, and contributing to society into a lasting mindset.
             </p>
@@ -246,7 +261,7 @@ export function JoinUs() {
       <div className="container mx-auto px-4">
         <section className="text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-8">Join Us_</h2>
-          <div className="max-w-3xl mx-auto text-lg font-mono text-center">
+          <div className="max-w-3xl mx-auto text-lg font-mono text-center text-zinc-300">
             <p className="mb-6">
               Gallipoli is run by volunteers who think this field is taught better in a community than alone. If that is how you see it too, come in.
             </p>
