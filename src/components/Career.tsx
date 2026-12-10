@@ -1,3 +1,5 @@
+import { ApplicationForm } from './ApplicationForm';
+import { applicationEndpoint } from '../data/applicationConfig';
 import { careerFormHelpText, careerFormUrl, careerInquiryLink } from '../data/career';
 
 export function Career() {
@@ -112,7 +114,7 @@ export function Career() {
       application form.
     </p>
 
-    <div className="flex justify-center">
+    {applicationEndpoint ? <ApplicationForm endpoint={applicationEndpoint} type="career" /> : <div className="flex justify-center">
       <a
         href={careerFormUrl}
         target="_blank"
@@ -121,10 +123,10 @@ export function Career() {
       >
         Apply via Google Form_
       </a>
-    </div>
+    </div>}
 
     <p className="mt-4 text-sm text-custom-cyan/70">
-      {careerFormHelpText} <a href={careerInquiryLink} className="text-custom-cyan underline">Email the team</a>.
+      {applicationEndpoint ? 'Need help applying?' : careerFormHelpText} <a href={careerInquiryLink} className="text-custom-cyan underline">Email the team</a>.
     </p>
   </div>
 </section>

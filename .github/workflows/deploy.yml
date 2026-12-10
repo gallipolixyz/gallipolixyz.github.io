@@ -18,6 +18,8 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      VITE_APPLICATION_ENDPOINT: ${{ vars.VITE_APPLICATION_ENDPOINT }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -32,6 +34,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Test application Worker
+        run: node --test workers/applications/index.test.mjs
 
       - name: Refresh YouTube channel views
         env:

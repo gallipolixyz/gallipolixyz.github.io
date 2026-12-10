@@ -1,3 +1,5 @@
+import { ApplicationForm } from './ApplicationForm';
+import { applicationEndpoint } from '../data/applicationConfig';
 import { careerFormHelpText, careerFormUrl, careerInquiryLink, contactEmail } from '../data/career';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -307,9 +309,10 @@ export function Contact() {
                   </div>
                 </div>
 
+                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="career" />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <a
+                  {!applicationEndpoint && <a
                     href={careerFormUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -317,7 +320,7 @@ export function Contact() {
                   >
                     <ExternalLink size={18} />
                     <span>Apply via Google Form</span>
-                  </a>
+                  </a>}
 
                   <Link
                     to="/programs/#career"
@@ -328,7 +331,7 @@ export function Contact() {
                   </Link>
                 </div>
                 <p className="text-sm text-custom-cyan/90">
-                  {careerFormHelpText} <a href={careerInquiryLink} className="underline">Email the team</a>.
+                  {applicationEndpoint ? 'Need help applying?' : careerFormHelpText} <a href={careerInquiryLink} className="underline">Email the team</a>.
                 </p>
               </motion.div>
             )}
@@ -415,9 +418,10 @@ export function Contact() {
                   </div>
                 </div>
 
+                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="guest" />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <a
+                  {!applicationEndpoint && <a
                     href={guestGoogleFormUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -425,7 +429,7 @@ export function Contact() {
                   >
                     <ExternalLink size={18} />
                     <span>Apply via Google Form</span>
-                  </a>
+                  </a>}
 
                   <a
                     href={`mailto:${emailAddress}?subject=${encodeURIComponent('[Speaker Proposal] Guest Session Submission')}`}
