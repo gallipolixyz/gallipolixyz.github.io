@@ -79,7 +79,7 @@ SOFTWARE.
 
 ### Site application forms
 
-The site can submit career applications and guest speaker proposals to the Cloudflare Worker in `workers/applications/`. The Worker accepts submissions from `https://gallipoli.xyz` and sends them to `contact@gallipoli.xyz`. It validates the fields, limits the body size and rate, and only accepts a portfolio or profile link as an optional attachment substitute.
+The site can submit career applications and guest speaker proposals to the Cloudflare Worker in `workers/applications/`. The Worker accepts submissions from `https://gallipoli.xyz` and sends them to `contact@gallipoli.xyz`. It validates the fields, limits the body size and rate, and sends optional PDFs up to 2 MB as email attachments.
 
 1. In Cloudflare Email Service, onboard a sending domain and verify `contact@gallipoli.xyz` as a destination. Use a sending domain approved for Gallipoli. Leave the existing inbound mail DNS records in place.
 2. Deploy the Worker with `wrangler deploy --config workers/applications/wrangler.toml`. The configuration sets `APPLICATION_SENDER` to `basvuru@forms.gallipoli.xyz` and restricts delivery to `contact@gallipoli.xyz`.
