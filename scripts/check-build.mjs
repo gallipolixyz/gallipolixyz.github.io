@@ -233,6 +233,21 @@ for (const path of ['programs', 'events', 'teams', 'contact']) {
   assert.ok((await readPage(`/${path}/`)).includes(`hreflang="tr" href="${origin}/tr/${path}/"`));
 }
 
+for (const path of ['/contact/', '/tr/contact/', '/programs/', '/tr/programs/', '/community/', '/topluluk/']) {
+  const page = await readPage(path);
+  const links = [...page.matchAll(/<a\b[^>]*\shref="(mailto:contact@gallipoli\.xyz[^"]*)"[^>]*>[\s\S]*?<\/a>/g)];
+  assert.ok(links.length, `Missing email link in ${path}`);
+  for (const [anchor, href] of links) {
+    assert.ok(page.includes(`<!--email_off-->${anchor}<!--/email_off-->`), `Cloudflare can rewrite an email link in ${path}`);
+    const url = new URL(href.replaceAll('&amp;', '&'));
+    assert.equal(url.pathname, 'contact@gallipoli.xyz');
+    if (href.includes('&amp;body=')) {
+      const body = url.searchParams.get('body');
+      assert.ok(body && body.includes('\r\n') && !body.replaceAll('\r\n', '').includes('\n'), `Malformed mail body in ${path}`);
+    }
+  }
+}
+
 for (const path of ['/contact/', '/tr/contact/']) {
   const html = await readPage(path);
   assert.match(html, /data-static-contact=""/, `Missing first-load contact layout: ${path}`);

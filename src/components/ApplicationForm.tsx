@@ -1,5 +1,5 @@
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
-import { contactEmail } from '../data/career';
+import { teamEmailLink } from '../data/career';
 import { recordEngagement } from '../hooks/useGoogleAnalytics';
 import * as React from 'react';
 import type { ApplicationType } from '../data/applicationEndpoint';
@@ -115,7 +115,7 @@ export function ApplicationForm({ endpoint, type, language = 'en' }: { endpoint:
       </button>
       <p className="text-sm text-muted"><a className="underline" href={`${sitePaths.contact[language]}#application-data`}>{tr ? 'Başvuru bilgilerini nasıl kullanıyoruz?' : 'How Gallipoli uses application information'}</a></p>
       {tracking && <p><a className="underline" href="/api/applications/account">{tr ? 'Başvurularımı gör' : 'View my applications'}</a></p>}
-      {status && <p role={error ? 'alert' : 'status'}>{status}{error && <> <a className="underline" href={`mailto:${contactEmail}`}>{tr ? 'Bize e-posta yaz' : 'Email the team'}</a>.</>}</p>}
+      {status && <p role={error ? 'alert' : 'status'}>{status}{error && <> <a className="underline" href={teamEmailLink()}>{tr ? 'Bize e-posta yaz' : 'Email the team'}</a>.</>}</p>}
     </form>
   );
 }

@@ -1,7 +1,7 @@
 import { pageCopy } from '../data/siteCopy';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { ApplicationForm } from './ApplicationForm';
-import { careerApplicationLink, careerInquiryLink, contactEmail } from '../data/career';
+import { careerApplicationLink, careerInquiryLink, contactEmail, teamEmailLink } from '../data/career';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -35,7 +35,10 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
   const copied = copyStatus === copiedLabel;
 
   const emailAddress = contactEmail;
-  const guestEmail = `mailto:${emailAddress}?subject=${encodeURIComponent(tr ? 'Gelibolu konuşma önerisi' : 'Gallipoli guest speaker proposal')}&body=${encodeURIComponent(tr ? 'Konu:\nKimler için:\nNasıl bir yayın düşündün:\nKendinden kısaca bahset:\n' : 'Topic:\nAudience:\nFormat:\nAbout the speaker:\n')}`;
+  const guestEmail = teamEmailLink(
+    tr ? 'Gelibolu konuşma önerisi' : 'Gallipoli guest speaker proposal',
+    tr ? 'Konu:\nKimler için:\nNasıl bir yayın düşündün:\nKendinden kısaca bahset:\n' : 'Topic:\nAudience:\nFormat:\nAbout the speaker:\n',
+  );
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(emailAddress);
@@ -141,13 +144,13 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
                     {tr ? "E-posta adresimiz" : "Email address"}
                   </span>
 
-                  <div className="text-xl sm:text-2xl md:text-3xl font-mono font-semibold text-accent tracking-wider mb-6 selection:bg-accent selection:text-black">
+                  <div className="break-all text-xl sm:text-2xl md:text-3xl font-mono font-semibold text-accent tracking-wider mb-6 selection:bg-accent selection:text-black">
                     {emailAddress}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center gap-4">
                     <a
-                      href={`mailto:${emailAddress}`}
+                      href={teamEmailLink()}
                         className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                     >
                       <Send size={18} />
@@ -286,7 +289,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   {!endpoint && <a
-                    href={tr ? `mailto:${emailAddress}?subject=${encodeURIComponent("Gelibolu kariyer başvurusu")}` : careerApplicationLink}
+                    href={tr ? teamEmailLink("Gelibolu kariyer başvurusu") : careerApplicationLink}
                     className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                   >
                     <Mail size={18} />
@@ -404,7 +407,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
         <p role="status" className="mt-4 text-sm text-muted">{copyStatus}</p>
         <section id="application-data" className="mt-10 scroll-mt-24 text-sm text-muted">
           <h2 className="mb-2 text-lg font-semibold text-ink">{tr ? "Başvuru bilgilerini nasıl kullanıyoruz?" : "How we use application information"}</h2>
-          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Bir sorun varsa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={`mailto:${emailAddress}`}>{tr ? "bize yaz" : "email the team"}</a>.</p>
+          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Bir sorun varsa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={teamEmailLink()}>{tr ? "bize yaz" : "email the team"}</a>.</p>
         </section>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { contactEmail } from '../src/data/career';
 import { cyberWatchArchivePath, cyberWatchDataPath, type CyberWatchData } from '../src/data/cyberWatch';
 import securityNews from '../src/data/security-news.json';
 import youtubeReleases from '../src/data/youtube-releases.json';
@@ -10,7 +11,7 @@ import { blogFeedPath, pageKey, pagePath, siteOrigin } from '../src/data/routes'
 import { getStructuredData, serializeStructuredData } from '../src/data/structuredData';
 import { renderBlogFeed, renderLlmIndex } from './discovery';
 import { writeArticleShareImages } from './share-images';
-import { escapeHtml } from './html';
+import { escapeHtml, preservePublicEmail } from './html';
 import { readStaticArticle, renderStaticContent } from './static-content';
 import { renderSitemap, renderVideoSitemap } from './sitemap';
 
@@ -116,7 +117,7 @@ export function staticPages(applicationEndpoint?: string): Plugin {
         const structuredData = getStructuredData(path);
         if (structuredData) metadata.push(`<script id="page-structured-data" type="application/ld+json">${serializeStructuredData(structuredData)}</script>`);
         const article = page.kind === 'article' ? await readStaticArticle(path, out) : undefined;
-        const fallback = renderStaticContent(path, article, applicationEndpoint, cyberWatch);
+        const fallback = preservePublicEmail(renderStaticContent(path, article, applicationEndpoint, cyberWatch), contactEmail);
         const initialArticle = article
           ? `<script id="initial-article" type="application/json">${JSON.stringify(article).replace(/</g, '\\u003c')}</script>`
           : '';
