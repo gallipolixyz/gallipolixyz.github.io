@@ -1,10 +1,10 @@
 # Gallipoli
 
-> Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.
+> Gallipoli is a volunteer cybersecurity community. We share research and articles in Turkish and English, meet online and figure out what deserves our attention.
 
 ## Community and resources
 
-- [Getting Started in Cybersecurity](https://gallipoli.xyz/siber-guvenlige-baslangic/): A practical beginner roadmap from Gallipoli. Learn networking and Linux, practice investigating alerts, and explore application security, cloud security, and cybersecurity careers.
+- [Getting Started in Cybersecurity](https://gallipoli.xyz/getting-started-in-cybersecurity/): A practical beginner roadmap from Gallipoli. Learn networking and Linux, practice investigating alerts, and explore application security, cloud security, and cybersecurity careers.
 - [About Gallipoli](https://gallipoli.xyz/about/): English community profile and mission.
 - [Browse the blog](https://gallipoli.xyz/blog/): The blog has Turkish and English articles on web security, security operations, digital forensics and other cybersecurity topics.
 - [Browse events and recordings](https://gallipoli.xyz/events/): The event archive lists dates, presenters, topics and YouTube recordings when available.

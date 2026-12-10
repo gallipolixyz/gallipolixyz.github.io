@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gallipoli.xyz/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/about/</loc></url>
   <url><loc>https://gallipoli.xyz/about/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/</loc></url>
+  <url><loc>https://gallipoli.xyz/getting-started-in-cybersecurity/</loc></url>
   <url><loc>https://gallipoli.xyz/siber-guvenlige-baslangic/</loc></url>
+  <url><loc>https://gallipoli.xyz/community/</loc></url>
+  <url><loc>https://gallipoli.xyz/topluluk/</loc></url>
   <url><loc>https://gallipoli.xyz/programs/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/programs/</loc></url>
   <url><loc>https://gallipoli.xyz/events/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/events/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/blog/</loc></url>
   <url><loc>https://gallipoli.xyz/teams/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/teams/</loc></url>
   <url><loc>https://gallipoli.xyz/contact/</loc></url>
+  <url><loc>https://gallipoli.xyz/tr/contact/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/agentic-security-owasp-top-10-2026/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/</loc></url>
   <url><loc>https://gallipoli.xyz/blog/oopsie/</loc></url>
