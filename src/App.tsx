@@ -20,7 +20,7 @@ import { routeAliases } from './data/routes';
 
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
 
-function GuideLink({ href, ...props }: React.PropsWithChildren<{ href: string; className: string }>) {
+function GuideLink({ href, ...props }: React.PropsWithChildren<{ href: string; className: string; hrefLang?: string }>) {
   return <Link to={href} {...props} />;
 }
 
@@ -48,7 +48,7 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
         } />
         <Route path="/programs" element={<Programs />} />
         <Route path={beginnerGuide.path} element={
-          <main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-6 pb-20 pt-28 text-white">
+          <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-5 pb-20 pt-28">
             <BeginnerGuideContent Link={GuideLink} />
           </main>
         } />

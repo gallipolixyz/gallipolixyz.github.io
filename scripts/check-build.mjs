@@ -173,10 +173,15 @@ const beginnerGuidePath = '/siber-guvenlige-baslangic/';
 assert.ok(canonicalPaths.has(beginnerGuidePath), 'Beginner guide is missing from the sitemap');
 assert.ok(llmLinks.some((url) => url.pathname === beginnerGuidePath), 'Beginner guide is missing from llms.txt');
 const beginnerGuideHtml = await readPage(beginnerGuidePath);
-assert.match(beginnerGuideHtml, /<html lang="tr">/);
+assert.match(beginnerGuideHtml, /<html lang="en">/);
+assert.match(beginnerGuideHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=/);
+assert.match(beginnerGuideHtml, /href="https:\/\/www\.nist\.gov\/publications\/nist-cybersecurity-framework-csf-20"/);
+for (const [, anchor] of beginnerGuideHtml.matchAll(/href="#([^"]+)"/g)) {
+  assert.ok(beginnerGuideHtml.includes(`id="${anchor}"`), `Missing beginner guide anchor: ${anchor}`);
+}
 const guideSchema = beginnerGuideHtml.match(/<script id="page-structured-data" type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
 const guideResources = JSON.parse(guideSchema)['@graph'].find((node) => node['@type'] === 'ItemList').itemListElement;
-assert.equal(guideResources.length, 10, 'Expected 10 authored articles in the beginner guide');
+assert.ok(guideResources.length > 10, 'Expected an expanded selection of Gallipoli articles');
 for (const resource of guideResources) {
   const url = new URL(resource.url);
   assert.equal(url.origin, origin);

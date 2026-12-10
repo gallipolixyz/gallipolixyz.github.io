@@ -100,7 +100,7 @@ export function getStructuredData(pathname: string) {
   const isBeginnerGuide = path === pageKey(beginnerGuide.path);
   const guideList = isBeginnerGuide ? {
     '@type': 'ItemList',
-    '@id': `${canonical}#okuma-listesi`,
+    '@id': `${canonical}#learning-resources`,
     name: beginnerGuide.title,
     itemListElement: beginnerGuideSections.flatMap(({ resources }) => resources).map(({ path, title }, index) => ({
       '@type': 'ListItem',

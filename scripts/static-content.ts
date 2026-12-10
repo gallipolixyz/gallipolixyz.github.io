@@ -85,7 +85,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     }));
     const guideSection = beginnerSectionForArticle(article.slug);
     const guide = guideSection
-      ? `<p class="mt-6" lang="tr">${link(`Bu yazının öğrenme rotası · ${beginnerGuide.title}`, `${beginnerGuide.path}#${guideSection}`)}</p>`
+      ? `<p class="mt-6" lang="en">${link(`Learning roadmap · ${beginnerGuide.title}`, `${beginnerGuide.path}#${guideSection}`)}</p>`
       : '';
     const headingId = article.headingId ? ` id="${e(article.headingId)}"` : '';
     return shell(`<article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1></header>${markup}</article>${guide}<p class="mt-6">${link('← Back to Blog List', '/blog/')}</p>`);
@@ -106,7 +106,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
   const careerForm = endpoint && (path === '/programs' || path === '/contact') ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'career' })) : '';
   const guestForm = endpoint && path === '/contact' ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'guest' })) : '';
   const help = endpoint ? 'Need help applying?' : careerFormHelpText;
-  const guideLink = `<p class="mb-5" lang="tr">${link(beginnerGuide.title, beginnerGuide.path)}</p>`;
+  const guideLink = `<p class="mb-5">${link(beginnerGuide.title, beginnerGuide.path)}</p>`;
   switch (path) {
     case pageKey(beginnerGuide.path):
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
