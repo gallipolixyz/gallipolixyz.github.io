@@ -21,7 +21,7 @@ import { BeginnerGuideContent } from './pages/BeginnerGuide';
 import { TurkishGuideContent } from './pages/TurkishGuide';
 import { turkishGuide } from './data/turkishGuide';
 import { CommunityContent } from './pages/Community';
-import { CommunityFooter } from './components/CommunityPaths';
+import { CommunityFooter } from './components/CommunityFooter';
 import { pageKey } from './data/routes';
 import { SiteLanguageContext, useLanguagePreference } from './hooks/useSiteLanguage';
 import { routeAliases } from './data/routes';
@@ -51,7 +51,7 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
 
   return (
     <SiteLanguageContext.Provider value={language}>
-    <div className="min-h-screen bg-canvas text-ink" onClickCapture={(event) => {
+    <div id="top" className="min-h-screen bg-canvas text-ink" onClickCapture={(event) => {
       const anchor = event.target instanceof Element ? event.target.closest<HTMLElement>('a[data-site-language]') : null;
       const next = anchor?.dataset.siteLanguage;
       if (next === 'en' || next === 'tr') selectLanguage(next);

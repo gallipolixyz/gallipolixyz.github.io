@@ -24,6 +24,20 @@ for (const url of videoSitemap) {
 }
 
 const home = await readPage('/');
+for (const [pathname, locale, guide, watch, contact] of [
+  ['/', 'en', '/getting-started-in-cybersecurity/', '/cyber-watch/', '/contact/'],
+  ['/tr/', 'tr', '/siber-guvenlige-baslangic/', '/tr/cyber-watch/', '/tr/contact/'],
+]) {
+  const page = await readPage(pathname);
+  const footer = page.match(/<footer id="site-footer"[^>]*>.*?<\/footer>/s)?.[0];
+  assert.ok(footer?.includes(`lang="${locale}"`), `Missing localized footer on ${pathname}`);
+  for (const href of [guide, watch, contact, '/feed.xml', '#top']) {
+    assert.ok(footer.includes(`href="${href}"`), `Missing footer link ${href} on ${pathname}`);
+    if (href.startsWith('/') && href.endsWith('/')) assert.ok(canonicalPaths.has(href), `Non-canonical footer link ${href}`);
+  }
+  assert.ok(page.includes('id="top"'), 'Missing visible top anchor');
+}
+
 assert.match(home, /id="hero".*?data-track="join_click".*?id="latest"/s, 'The opening must offer participation before the latest content');
 assert.ok(home.includes('/getting-started-in-cybersecurity/'));
 const latestArticleLinks = [...home.matchAll(/href="(\/blog\/[^"/]+\/)"/g)].map(([, href]) => href);

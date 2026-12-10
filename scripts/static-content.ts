@@ -10,7 +10,8 @@ import { About } from '../src/components/About';
 import { blogCopy, blogPaths } from '../src/data/blogCopy';
 import { ArticleNext } from '../src/components/ArticleNext';
 import { Hero } from '../src/components/Hero';
-import { CommunityPaths, CommunityFooter, CommunityImpact } from '../src/components/CommunityPaths';
+import { CommunityPaths, CommunityImpact } from '../src/components/CommunityPaths';
+import { CommunityFooter } from '../src/components/CommunityFooter';
 import { CommunityContent } from '../src/pages/Community';
 import { TurkishGuideContent } from '../src/pages/TurkishGuide';
 import { turkishGuide } from '../src/data/turkishGuide';
@@ -69,7 +70,7 @@ function shell(body: string, language: 'tr' | 'en' = 'en', landing = false, fixe
     : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : alternate ? [...navItems.filter(([label]) => label !== 'Türkçe'), ['Türkçe', alternate]] : navItems;
   const label = language === 'tr' ? 'Ana menü' : 'Main navigation';
   const mainClass = landing || fixedHeader ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';
-  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4${fixedHeader ? ' fixed inset-x-3 top-3 z-50 rounded-xl border border-line bg-canvas/95' : ''}">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
+  return `<div id="top" class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4${fixedHeader ? ' fixed inset-x-3 top-3 z-50 rounded-xl border border-line bg-canvas/95' : ''}">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
 }
 
 export async function readStaticArticle(path: string, outputDir: string) {
