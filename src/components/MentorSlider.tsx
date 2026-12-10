@@ -8,7 +8,6 @@ interface Mentor {
     role: string;
     bio: string;
     image: string;
-    link: string;
 }
 
 interface Props {
@@ -77,16 +76,7 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                             <h3 className="text-base md:text-lg font-bold text-white text-center mb-1">{mentor.name}</h3>
                             <p className="text-sm md:text-md font-mono text-custom-cyan text-center mb-2">{mentor.role}</p>
                             <p className="text-xs md:text-sm font-mono text-custom-cyan/80 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{mentor.bio}</p>
-                            <a
-                                href={mentor.link}
-                                aria-label={`View LinkedIn profile for ${mentor.name}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-custom-cyan hover:text-white transition font-mono text-sm md:text-md"
-                            >
-                                View LinkedIn profile
-                                <span className="text-sm md:text-base">↗</span>
-                            </a>
+
                         </motion.div>
                     ))}
                 </div>

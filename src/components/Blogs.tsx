@@ -1,3 +1,4 @@
+import { articlePath } from '../data/routes';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -98,7 +99,7 @@ export const BlogList: React.FC = () => {
             filteredBlogs.map((blog) => (
               <div key={blog.slug} className="h-full flex">
                 <Link
-                  to={`/blog/${blog.slug}`}
+                  to={articlePath(blog.slug)}
                   className="w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
                   style={{ textDecoration: 'none' }}
                 >

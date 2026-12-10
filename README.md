@@ -29,6 +29,18 @@ Add blog metadata to `src/data/blogs.ts` and write the article in `public/blogs/
 
 Add confirmed event details in `src/data/events.ts` when publishing announcements. Use local Türkiye time for the advertised date and time. Set the official recording URL after the broadcast. The site links to LinkedIn for additional announcements.
 
+### Search and sharing
+
+Published routes use HTTPS and a trailing slash. The build emits readable HTML for the blog, events and their detail pages before JavaScript runs. It also writes page metadata, structured data, both XML sitemaps, and the blog RSS feed. The English and Turkish community profiles link to each other as language alternatives.
+
+- Primary sitemap at [sitemap.xml](https://gallipoli.xyz/sitemap.xml)
+- Recording sitemap at [video-sitemap.xml](https://gallipoli.xyz/video-sitemap.xml)
+- Blog RSS feed at [feed.xml](https://gallipoli.xyz/feed.xml)
+
+When adding a recording, add its verified YouTube upload timestamp, thumbnail URL and duration in `src/data/videoMetadata.ts`. Use the video's publication date instead of the event date. Recordings without verified metadata are still playable on the event page.
+
+After deploying, confirm canonical URLs return HTTP 200 on the custom domain and submit both sitemaps in the site's verified Search Console property.
+
 ### Manual Deployment
 
 To deploy manually:

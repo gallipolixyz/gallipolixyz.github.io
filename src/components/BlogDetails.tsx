@@ -1,27 +1,14 @@
 import { isValidElement, useEffect, useState, type ComponentProps, type FC } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import ReactMarkdown, { type Components } from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
-import rehypeSlug from 'rehype-slug';
-import { slug as headingSlug } from 'github-slugger';
 import { ScrollAnimation } from './ScrollAnimation';
 import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism-async-light';
 import { Copy, Check } from 'lucide-react';
 import { blogs } from '../data/blogs';
-import { articleHeadings } from '../utils/articleHeadings';
+import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../utils/articleMarkdown';
+import { Breadcrumbs } from './Breadcrumbs';
 
 const isValidSlug = (slug: string) => /^[a-z0-9-]{1,100}$/.test(slug);
-
-function isHttpUrl(value?: string) {
-  if (!value) return false;
-  try {
-    const { protocol } = new URL(value, window.location.href);
-    return protocol === 'http:' || protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
 
 const syntaxStyle = {
   'pre[class*="language-"]': { background: '#111827', color: '#e2e8f0' },
@@ -91,16 +78,6 @@ const MarkdownHeaderCell: NonNullable<Components['th']> = ({ children, style }) 
   <th style={style}>{children || <span className="sr-only">Column heading</span>}</th>
 );
 
-const sanitizedSchema: Parameters<typeof rehypeSanitize>[0] = {
-  ...defaultSchema,
-  attributes: {
-    ...defaultSchema.attributes,
-    a: [ ...(defaultSchema.attributes?.a || []), ['target'], ['rel'] ],
-    code: [ ...(defaultSchema.attributes?.code || []), ['className'] ],
-    img: [ ...(defaultSchema.attributes?.img || []), ['src'], ['alt'], ['title'], ['loading'], ['decoding'] ],
-  },
-};
-
 // Hash'e (#başlık-id) güvenli şekilde kaydırır
 const scrollToHash = (hash: string, behavior: ScrollBehavior = 'smooth') => {
   if (!hash || hash === '#') return false;
@@ -116,12 +93,25 @@ const scrollToHash = (hash: string, behavior: ScrollBehavior = 'smooth') => {
   return true;
 };
 
+type ArticleResult = { slug: string; content?: string; headingId?: string; error?: string };
+
+function readInitialArticle(slug: string | null): ArticleResult | null {
+  const payload = document.getElementById('initial-article')?.textContent;
+  if (!slug || !payload) return null;
+  try {
+    const article = JSON.parse(payload) as ArticleResult;
+    return article.slug === slug && typeof article.content === 'string' ? article : null;
+  } catch {
+    return null;
+  }
+}
+
 export const BlogDetails: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { hash } = useLocation();
   const blog = blogs.find((entry) => entry.slug === slug);
   const safeSlug = slug && isValidSlug(slug) ? slug : null;
-  const [result, setResult] = useState<{ slug: string; content?: string; headingId?: string; error?: string } | null>(null);
+  const [result, setResult] = useState<ArticleResult | null>(() => readInitialArticle(safeSlug));
   const [zoom, setZoom] = useState<{ slug: string; src: string } | null>(null);
   const current = result?.slug === safeSlug ? result : null;
   const loading = !!safeSlug && !current;
@@ -131,6 +121,11 @@ export const BlogDetails: FC = () => {
 
   useEffect(() => {
     if (!safeSlug) return;
+    const initialArticle = readInitialArticle(safeSlug);
+    if (initialArticle) {
+      setResult(initialArticle);
+      return;
+    }
     const controller = new AbortController();
     async function fetchBlog(slug: string) {
       try {
@@ -140,16 +135,8 @@ export const BlogDetails: FC = () => {
           signal: controller.signal,
         });
         if (!response.ok) throw new Error(`Failed to load (${response.status})`);
-        const markdown = (await response.text()).replace(/\r\n/g, '\n').trimStart();
-        const body = markdown.replace(/^---\n[\s\S]+?\n---(?:\n|$)/, '').trimStart();
-        if (!controller.signal.aborted) {
-          const firstHeading = body.match(/^# ([^\n]+)(?:\n|$)/);
-          setResult({
-            slug,
-            content: firstHeading ? body.slice(firstHeading[0].length) : body,
-            headingId: firstHeading ? headingSlug(firstHeading[1].trim()) : undefined,
-          });
-        }
+        const article = parseArticleMarkdown(await response.text());
+        if (!controller.signal.aborted) setResult({ slug, ...article });
       } catch {
         if (!controller.signal.aborted) {
           setResult({ slug, error: 'The requested article could not be loaded.' });
@@ -169,12 +156,14 @@ export const BlogDetails: FC = () => {
       <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: '0 0 200px 100px rgba(14, 116, 144, 0.3), 0 0 400px 200px rgba(14, 116, 144, 0.15)', filter: 'blur(80px)', zIndex: 0 }} />
 
       <div className="container mx-auto max-w-7xl relative z-10">
+        <Breadcrumbs />
         <ScrollAnimation direction="up" delay={0.1}>
           <h1 id={current?.headingId} className="scroll-mt-24 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-4 leading-tight tracking-wide ">
             <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-sky-400 text-transparent bg-clip-text drop-shadow-lg">
               {heading}
             </span>
           </h1>
+          {blog && <p className="mb-6 text-center text-sky-200">{blog.author}</p>}
         </ScrollAnimation>
 
         {/* Makale çok uzun olduğu için ScrollAnimation ile sarmalanmıyor:
@@ -185,10 +174,8 @@ export const BlogDetails: FC = () => {
             {error && (<p role="alert" className="text-center font-mono text-red-300">{error}</p>)}
             {!loading && !error && (
               <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                // rehypeSlug, sanitize'dan SONRA çalışmalı; aksi halde id'lere "user-content-" öneki eklenir
-                rehypePlugins={[[rehypeSanitize, sanitizedSchema], rehypeSlug, articleHeadings]}
-                urlTransform={(url, key) => (key === 'href' || key === 'src') && !isHttpUrl(url) ? undefined : url}
+                {...articleMarkdownOptions(current?.headingId)}
+                urlTransform={articleUrlTransform(safeSlug ?? '')}
                 components={{
                   th: MarkdownHeaderCell,
                   input: ({ type, checked, disabled }) => (
@@ -233,7 +220,7 @@ export const BlogDetails: FC = () => {
 
         <ScrollAnimation direction="up" delay={0.3}>
           <div className="mt-8 sm:mt-12 md:mt-16 text-center">
-            <Link to="/blog" className="inline-block mt-6 px-8 py-3 border-2 border-sky-400/50 rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-white transition duration-300 cursor-pointer">← Back to Blog List</Link>
+            <Link to="/blog/" className="inline-block mt-6 px-8 py-3 border-2 border-sky-400/50 rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-white transition duration-300 cursor-pointer">← Back to Blog List</Link>
           </div>
         </ScrollAnimation>
       </div>

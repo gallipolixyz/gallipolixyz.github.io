@@ -1,7 +1,9 @@
+import { communityDescription } from './community';
 import { blogs } from './blogs';
 import { getAllEvents } from './events';
+import { getRecording } from './videoMetadata';
+import { articlePath, eventPath, pageKey, pagePath, routeAliases, siteOrigin } from './routes';
 
-export const siteOrigin = 'https://gallipoli.xyz';
 const defaultImage = '/assets/GallipoliLogo.png';
 
 interface PageMeta {
@@ -9,50 +11,113 @@ interface PageMeta {
   description: string;
   image?: string;
   language?: 'en' | 'tr';
-  canonicalPath?: string;
+  author?: string;
+  tags?: string[];
+  redirectTo?: string;
+  noindex?: boolean;
+  kind?: 'article' | 'event';
 }
 
 export const pages: Record<string, PageMeta> = {
-  '/': { title: 'Gallipoli | A hacker saved my life', description: 'A volunteer cybersecurity community with articles, live events, learning programs and career support.' },
+  '/': { title: 'Gallipoli Cybersecurity Community', description: communityDescription.en },
   '/about': { title: 'About Gallipoli', description: 'Meet our volunteer cybersecurity community and discover its mission and history.' },
-  '/programs': { title: 'Learning and Career Programs', description: 'Explore Gallipoli learning tracks and the Career Matching Program.' },
-  '/events': { title: 'Cybersecurity Events', description: 'Find upcoming Gallipoli webinars and recordings of past events.' },
+  '/tr': { title: 'Gallipoli Siber Güvenlik Topluluğu', description: communityDescription.tr, language: 'tr' },
+  '/programs': { title: 'Cybersecurity Learning and Career Programs', description: 'Explore Gallipoli learning tracks and the Career Matching Program.' },
+  '/events': { title: 'Cybersecurity Events and Webinars', description: 'Find upcoming Gallipoli webinars and recordings of past events.' },
   '/blog': { title: 'Cybersecurity Blog', description: 'Explore cybersecurity articles, learning guides and community stories from Gallipoli.' },
   '/teams': { title: 'Team and Mentors', description: 'Meet the volunteers and mentors behind Gallipoli.' },
   '/contact': { title: 'Contact Gallipoli', description: 'Reach the Gallipoli team, apply to the career program or propose a guest session.' },
-  '/coming-soon': { title: 'Coming Soon', description: 'Find out what Gallipoli is working on.' },
-  '/career': { title: 'Career Matching Program', description: 'Find out how to apply to the Gallipoli Career Matching Program.', canonicalPath: '/programs' },
-  '/timeline': { title: 'Gallipoli Timeline', description: 'Discover the history of the Gallipoli community.', canonicalPath: '/about' },
-  '/social': { title: 'Gallipoli on Social Media', description: 'Follow Gallipoli across social platforms.', canonicalPath: '/contact' },
+  '/coming-soon': { title: 'Coming Soon', description: 'Find out what Gallipoli is working on.', noindex: true },
+  '/career': { title: 'Career Matching Program', description: 'Find out how to apply to the Gallipoli Career Matching Program.', redirectTo: routeAliases['/career'] },
+  '/timeline': { title: 'Gallipoli Timeline', description: 'Discover the history of the Gallipoli community.', redirectTo: routeAliases['/timeline'] },
+  '/social': { title: 'Gallipoli on Social Media', description: 'Follow Gallipoli across social platforms.', redirectTo: routeAliases['/social'] },
 };
 
 for (const blog of blogs) {
-  pages[`/blog/${blog.slug}`] = {
+  pages[pageKey(articlePath(blog.slug))] = {
     title: blog.title,
     description: blog.excerpt,
     image: blog.image,
     language: blog.language ?? 'tr',
+    author: blog.author,
+    tags: blog.tags,
+    kind: 'article',
   };
 }
 
 for (const event of getAllEvents()) {
-  pages[`/events/${event.id}`] = {
+  pages[pageKey(eventPath(event.id))] = {
     title: event.title,
     description: event.description.split('\n')[0],
-    image: event.image ?? event.speaker?.image,
+    image: getRecording(event)?.thumbnailUrl ?? event.image ?? event.speaker?.image,
     language: event.language,
+    tags: event.tags,
+    kind: 'event',
   };
 }
 
 export function getPageMeta(pathname: string) {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  const path = pageKey(pathname);
   const page = Object.prototype.hasOwnProperty.call(pages, path) ? pages[path] : undefined;
+  const headline = page?.title ?? 'Page not found';
+  const language = page?.language ?? 'en';
+  const description = page?.description ?? 'This page could not be found. Explore the Gallipoli blog and events.';
+  const canonical = page ? new URL(page.redirectTo?.split('#')[0] ?? pagePath(path), siteOrigin).href : undefined;
   return {
-    title: page ? (path === '/' ? page.title : `${page.title} | Gallipoli`) : 'Page Not Found | Gallipoli',
-    description: page?.description ?? 'This page could not be found. Explore the Gallipoli blog and events.',
-    language: page?.language ?? 'en',
+    headline,
+    title: path === '/' ? headline : `${headline} | Gallipoli`,
+    description,
+    language,
+    locale: language === 'tr' ? 'tr_TR' : 'en_US',
     image: new URL(page?.image || defaultImage, siteOrigin).href,
-    canonical: page ? new URL(page.canonicalPath || path, siteOrigin).href : undefined,
-    isArticle: path.startsWith('/blog/') && !!page,
+    imageAlt: page?.image ? headline : 'Gallipoli logo',
+    canonical,
+    kind: page?.kind,
+    author: page?.author,
+    tags: page?.tags,
+    redirectTo: page?.redirectTo,
+    robots: !page || page.noindex ? 'noindex' : page.redirectTo ? undefined : 'max-image-preview:large',
+    indexable: !!page && !page.noindex && !page.redirectTo,
   };
+}
+
+export function getMetadataTags(page: ReturnType<typeof getPageMeta>) {
+  return [
+    { attribute: 'name', key: 'description', value: page.description },
+    { attribute: 'name', key: 'robots', value: page.robots },
+    { attribute: 'name', key: 'author', value: page.author },
+    { attribute: 'property', key: 'og:site_name', value: 'Gallipoli' },
+    { attribute: 'property', key: 'og:locale', value: page.locale },
+    { attribute: 'property', key: 'og:title', value: page.title },
+    { attribute: 'property', key: 'og:description', value: page.description },
+    { attribute: 'property', key: 'og:image', value: page.image },
+    { attribute: 'property', key: 'og:image:alt', value: page.imageAlt },
+    { attribute: 'property', key: 'og:type', value: page.kind === 'article' ? 'article' : 'website' },
+    { attribute: 'property', key: 'og:url', value: page.canonical },
+    { attribute: 'name', key: 'twitter:card', value: 'summary_large_image' },
+    { attribute: 'name', key: 'twitter:site', value: '@Gallipolixyz' },
+    { attribute: 'name', key: 'twitter:title', value: page.title },
+    { attribute: 'name', key: 'twitter:description', value: page.description },
+    { attribute: 'name', key: 'twitter:image', value: page.image },
+    { attribute: 'name', key: 'twitter:image:alt', value: page.imageAlt },
+  ] as const;
+}
+
+export function detailBreadcrumbs(pathname: string) {
+  const { kind, headline, canonical } = getPageMeta(pathname);
+  if (!kind || !canonical) return [];
+  return [
+    { title: 'Home', path: '/' },
+    kind === 'article' ? { title: 'Blog', path: '/blog/' } : { title: 'Events', path: '/events/' },
+    { title: headline, path: new URL(canonical).pathname },
+  ];
+}
+
+export function getLanguageAlternates(pathname: string) {
+  const path = pageKey(pathname);
+  if (path !== '/about' && path !== '/tr') return [];
+  return [
+    { language: 'en', url: new URL('/about/', siteOrigin).href },
+    { language: 'tr', url: new URL('/tr/', siteOrigin).href },
+  ];
 }

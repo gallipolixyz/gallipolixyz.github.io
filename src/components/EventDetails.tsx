@@ -1,3 +1,5 @@
+import { youtubeVideoId, youtubeEmbedUrl } from '../utils/youtube';
+import { Breadcrumbs } from './Breadcrumbs';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, Users, ArrowLeft, BookOpen, Shield, Target, Coffee, Globe, ExternalLink, CheckCircle, AlertCircle, Play, Linkedin } from 'lucide-react';
 import { Event } from '../types/event';
@@ -62,22 +64,6 @@ const formatDate = (date: Date) => {
   });
 };
 
-const getYouTubeEmbedUrl = (url?: string): string | null => {
-  if (!url) return null;
-  try {
-    const video = new URL(url);
-    const [format, pathId] = video.pathname.split('/').filter(Boolean);
-    let id: string | null = null;
-    if (video.hostname === 'youtu.be') {
-      id = format;
-    } else if (['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com'].includes(video.hostname)) {
-      id = format === 'watch' ? video.searchParams.get('v') : ['embed', 'live', 'shorts', 'v'].includes(format) ? pathId : null;
-    }
-    return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-  } catch {
-    return null;
-  }
-};
 
 export function EventDetails() {
   const { id } = useParams<{ id: string }>();
@@ -89,7 +75,7 @@ export function EventDetails() {
         <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <Link to="/events" className="text-custom-cyan hover:text-white">
+            <Link to="/events/" className="text-custom-cyan hover:text-white">
               ← Back to Events
             </Link>
           </div>
@@ -109,7 +95,7 @@ export function EventDetails() {
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
             <p className="font-mono text-custom-cyan/70 mb-6">The event you're looking for doesn't exist or has been removed.</p>
             <Link
-              to="/events"
+              to="/events/"
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -123,20 +109,22 @@ export function EventDetails() {
 
   const TypeIcon = getEventTypeIcon(event.type);
   const isUpcoming = !event.isPast;
-  const embedVideoUrl = getYouTubeEmbedUrl(event.youtubeUrl);
+  const videoId = youtubeVideoId(event.youtubeUrl);
+  const embedVideoUrl = videoId ? youtubeEmbedUrl(videoId) : null;
   const instructorName = event.speaker?.name || event.instructor;
 
   return (
     <PageTransition>
       <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
         <div className="container mx-auto px-2 sm:px-4">
+          <Breadcrumbs />
           <motion.div
             initial={{ x: -20 }}
             animate={{ x: 0 }}
             className="mb-8"
           >
             <button
-              onClick={() => navigate('/events')}
+              onClick={() => navigate('/events/')}
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />

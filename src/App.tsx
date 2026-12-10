@@ -1,10 +1,11 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import { Navigation } from './components/Navigation';
 import { Home } from './pages/Home';
 import { Programs } from './pages/Programs';
 import { About } from './pages/About';
+import { TurkishAbout } from './pages/TurkishAbout';
 import { Events } from './pages/Events';
 import BlogList from './components/Blogs';
 import { EventDetails } from './components/EventDetails';
@@ -14,10 +15,12 @@ import ComingSoon from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 import { PageMetadata } from './components/PageMetadata';
 import { Contact } from './pages/Contact';
+import { routeAliases } from './data/routes';
 
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
 
-function App() {
+function App({ initialArticle }: { initialArticle?: ComponentType }) {
+  const Article = initialArticle ?? BlogDetails;
   useGoogleAnalytics();
 
   return (
@@ -35,14 +38,15 @@ function App() {
         <Route path="/blog" element={<BlogList />} />
         <Route path="/blog/:slug" element={
           <Suspense fallback={<main id="main-content" tabIndex={-1} className="px-6 pt-28"><p role="status">Loading article…</p></main>}>
-            <BlogDetails />
+            <Article />
           </Suspense>
         } />
         <Route path="/programs" element={<Programs />} />
         <Route path="/about" element={<About />} />
-        <Route path="/career" element={<Navigate to="/programs#career" replace />} />
-        <Route path="/timeline" element={<Navigate to="/about#timeline" replace />} />
-        <Route path="/social" element={<Navigate to="/contact#social" replace />} />
+        <Route path="/tr/" element={<TurkishAbout />} />
+        <Route path="/career" element={<Navigate to={routeAliases['/career']} replace />} />
+        <Route path="/timeline" element={<Navigate to={routeAliases['/timeline']} replace />} />
+        <Route path="/social" element={<Navigate to={routeAliases['/social']} replace />} />
         <Route path="/events" element={<Events />} />
         <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/teams" element={<CoreTeam />} />
