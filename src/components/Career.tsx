@@ -10,9 +10,9 @@ export function Career() {
 
         {/* Introduction */}
         <section className="mb-20">
-          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-center">
             Gallipoli Career Matching Program_
-          </h1>
+          </h2>
           <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
             <p className="mb-6">
               As the Gallipoli Cybersecurity Community, we aim to bring together professionals

@@ -115,13 +115,13 @@ const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: n
 
 export function Programs() {
   return (
-    <div className="min-h-screen bg-canvas text-ink py-20">
+    <div className="min-h-screen bg-canvas text-ink pt-12 pb-20">
       <div className="container mx-auto px-4">
         <ScrollAnimation>
-          <section className="mb-20">
-            <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">Programs_</h1>
-            <div className="max-w-3xl mx-auto text-lg font-mono">
-              <p className="mb-6 text-zinc-300">
+          <header className="page-masthead mb-12 sm:mb-16">
+            <h1 className="mb-4 text-4xl font-bold md:text-5xl">Programs_</h1>
+            <div className="mx-auto max-w-2xl font-mono text-base sm:text-lg">
+              <p className="mb-5 leading-relaxed text-muted">
                 Welcome to Gallipoli's learning ecosystem. Our programs are designed by hackers, for hackers, focusing on practical skills and real-world application. Whether you're taking your first steps in cybersecurity or advancing your expertise, you'll find your path here.
               </p>
               <p>
@@ -131,7 +131,7 @@ export function Programs() {
                 </Link>
               </p>
             </div>
-          </section>
+          </header>
         </ScrollAnimation>
 
         <section className="mb-20">
