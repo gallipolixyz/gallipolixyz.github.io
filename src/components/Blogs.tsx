@@ -13,6 +13,14 @@ interface Blog {
 }
 
   const blogs: Blog[] = [
+      {
+    slug: 'pivoting-tunneling-port-forwarding',
+    title: 'Port Forwarding, Tunneling ve Pivoting',
+    excerpt: 'Bu yazıda port yönlendirme, tünelleme ve pivoting kavramlarını benzetmeler ve görsellerle açıklıyoruz.',
+    author: 'Burak Kıraç',
+    tags: ['Pivoting', 'Tunneling', 'Port Forwarding', 'Network'],
+    image: '/blogs/img/pivoting-tunneling-port-forwarding/kapak.png',
+  },
 
  {
   slug: 'agentic-security-owasp-top-10-2026',
