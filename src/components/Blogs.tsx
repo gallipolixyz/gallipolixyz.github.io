@@ -13,7 +13,15 @@ interface Blog {
 }
 
   const blogs: Blog[] = [
-  
+
+ {
+  slug: 'agentic-security-owasp-top-10-2026',
+  title: 'Agentic Security’ye Giriş ve OWASP Top 10 Agentic AI 2026',
+  excerpt: 'Bu yazıda Agentic Security’ye giriş yapıyor ve OWASP’ın 2026 listesindeki ilk beş riski ele alıyoruz.',
+  author: 'Berat Öcal',
+  tags: ['Agentic Security', 'OWASP', 'Agentic AI'],
+  image: '/blogs/img/agentic-security-owasp-top-10-2026/kapak.png',
+ },
  {
     slug: 'google-dorking-arama-motorlariyla-osint',
     title: "Google Dorking: Googlebot'tan İndekslemeye, Arama Operatörlerinden OSINT'e",
