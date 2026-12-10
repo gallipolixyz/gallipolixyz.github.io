@@ -202,8 +202,8 @@ export const BlogDetails: FC = () => {
 
         {guideSection && (
           <p className="mt-8 text-center">
-            <Link to={`${beginnerGuide.path}#${guideSection}`} lang="tr" className="underline">
-              Bu yazının öğrenme rotası · {beginnerGuide.title}
+            <Link to={`${beginnerGuide.path}#${guideSection}`} lang="en" hrefLang="en" className="underline">
+              Learning roadmap · {beginnerGuide.title}
             </Link>
           </p>
         )}

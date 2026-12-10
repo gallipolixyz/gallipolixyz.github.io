@@ -39,7 +39,7 @@ export const pages: Record<string, PageMeta> = {
   '/': { title: 'Gallipoli | A hacker saved my life', description: communityDescription.en },
   '/about': { title: 'About Gallipoli', description: 'Meet our volunteer cybersecurity community and discover its mission and history.' },
   '/tr': { title: 'Gallipoli Siber Güvenlik Topluluğu', description: communityDescription.tr, language: 'tr', redirectTo: routeAliases['/tr'] },
-  [pageKey(beginnerGuide.path)]: { title: beginnerGuide.title, description: beginnerGuide.description, language: 'tr' },
+  [pageKey(beginnerGuide.path)]: { title: beginnerGuide.title, description: beginnerGuide.description },
   '/programs': { title: 'Cybersecurity Learning and Career Programs', description: 'Explore Gallipoli learning tracks and the Career Matching Program.' },
   '/events': { title: 'Cybersecurity Events and Webinars', description: 'Find upcoming Gallipoli webinars and recordings of past events.' },
   '/blog': { title: 'Cybersecurity Blog', description: 'Explore cybersecurity articles, learning guides and community stories from Gallipoli.' },
