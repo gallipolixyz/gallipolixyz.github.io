@@ -1,19 +1,24 @@
-import { useEffect, useState } from 'react';
+import { blogPaths } from '../data/blogCopy';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { getPageMeta } from '../data/pages';
+import { telegramUrl } from '../data/communityChannels';
+import { beginnerGuide } from '../data/beginnerGuide';
+import { turkishGuide } from '../data/turkishGuide';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const navItems = [
+const englishItems = [
   { path: '/', label: 'Home' },
-  { path: '/about/', label: 'About' },
+  { path: beginnerGuide.path, label: 'Start here' },
   { path: '/programs/', label: 'Programs' },
   { path: '/events/', label: 'Events' },
-  { path: '/blog/', label: 'Blogs' },
-  { path: '/teams/', label: 'Teams' },
+  { path: blogPaths.en, label: 'Blog' },
+  { path: '/community/', label: 'Community' },
   { path: '/contact/', label: 'Contact' },
 ];
 
-const JOIN_URL = 'https://t.me/gallipolixyz';
+
 
 const linkBase =
   'relative flex items-center whitespace-nowrap rounded-full px-[13px] py-2 font-mono text-[13px] tracking-[0.04em] transition-colors duration-200';
@@ -27,6 +32,21 @@ export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const tr = getPageMeta(location.pathname).language === 'tr';
+  const onBlog = location.pathname === blogPaths.en || location.pathname === blogPaths.tr;
+  const languagePath = location.pathname === blogPaths.en ? blogPaths.tr
+    : location.pathname === blogPaths.tr ? blogPaths.en
+    : location.pathname === beginnerGuide.path ? turkishGuide.path
+    : location.pathname === turkishGuide.path ? beginnerGuide.path
+    : location.pathname === '/community/' ? '/topluluk/'
+    : location.pathname === '/topluluk/' ? '/community/' : tr ? '/' : '/tr/';
+  const languageTarget = { pathname: languagePath, search: onBlog ? location.search : undefined };
+  const navItems = tr ? [
+    { path: '/tr/', label: 'Ana sayfa' }, { path: turkishGuide.path, label: 'Başlangıç' },
+    { path: blogPaths.tr, label: 'Makaleler' }, { path: '/events/', label: 'Etkinlikler' },
+    { path: '/programs/', label: 'Programlar' }, { path: '/topluluk/', label: 'Topluluk' },
+  ] : englishItems;
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -47,9 +67,15 @@ export function Navigation() {
 
   return (
     <motion.nav
-      aria-label="Main navigation"
-      lang="en"
-      initial={{ opacity: 0, x: '-50%', y: -12 }}
+      aria-label={tr ? 'Ana menü' : 'Main navigation'}
+      lang={tr ? 'tr' : 'en'}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isMenuOpen) {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      initial={false}
       animate={{ opacity: 1, x: '-50%', y: 0 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
       className={[
@@ -61,11 +87,11 @@ export function Navigation() {
         navTone,
       ].join(' ')}
     >
-      <div className="flex h-[54px] md:h-[60px] items-center justify-between gap-4 pl-4 pr-2 md:pl-[22px] md:pr-[10px]">
-        <Link to="/" className="group flex shrink-0 items-center gap-2.5">
+      <div className="flex h-[54px] md:h-[60px] items-center justify-between gap-2 pl-4 pr-2 md:pl-[22px] md:pr-[10px]">
+        <Link to={tr ? "/tr/" : "/"} className="group flex shrink-0 items-center gap-1.5">
           <img src="/assets/gallipoli-mark-dark.png" alt="" width={28} height={28} className="h-[26px] md:h-7 w-auto" />
-          <span className="text-[13px] md:text-sm font-bold tracking-[0.22em] text-ink transition-colors group-hover:text-brand">
-            GALLIPOLI
+          <span className="text-[13px] md:text-sm font-bold tracking-[0.09em] text-ink transition-colors group-hover:text-brand">
+            {tr ? 'GELİBOLU' : 'GALLIPOLI'}
           </span>
         </Link>
 
@@ -84,16 +110,20 @@ export function Navigation() {
 
         <div className="flex shrink-0 items-center gap-2">
           <a
-            href={JOIN_URL}
+            href={telegramUrl}
+            data-track="join_click" data-placement="navigation"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 md:h-[38px] items-center rounded-full border border-control px-4 md:px-[22px] text-xs md:text-[13px] font-semibold tracking-[0.08em] text-ink transition-colors hover:border-ink hover:bg-panel"
+            className="inline-flex h-9 md:h-[38px] items-center rounded-full border border-control px-2.5 md:px-[16px] text-xs md:text-[13px] font-semibold tracking-[0.08em] text-ink transition-colors hover:border-ink hover:bg-panel"
           >
-            Join_
+            {tr ? 'Telegram’a gel' : 'Join Telegram'}
           </a>
+          <Link className="hidden px-1 text-xs text-muted sm:inline" to={languageTarget} lang={tr ? 'en' : 'tr'} hrefLang={tr ? 'en' : 'tr'} aria-label={tr ? 'English' : 'Türkçe'}>{tr ? 'EN' : 'TR'}</Link>
           <button
+            ref={menuButton}
+            aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((v) => !v)}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMenuOpen ? (tr ? 'Menüyü kapat' : 'Close menu') : (tr ? 'Menüyü aç' : 'Open menu')}
             aria-expanded={isMenuOpen}
             className="lg:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-control hover:text-ink"
           >
@@ -108,6 +138,7 @@ export function Navigation() {
         {isMenuOpen && (
           <motion.div
             key="mobile-menu"
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -115,6 +146,7 @@ export function Navigation() {
             className="lg:hidden overflow-hidden"
           >
             <div className="mx-4 mb-3.5 max-h-[calc(100vh-110px)] overflow-y-auto border-t border-line pt-1">
+              <Link className="block rounded-lg px-4 py-3 text-sm text-brand sm:hidden" to={languageTarget} lang={tr ? 'en' : 'tr'}>{tr ? 'English' : 'Türkçe'}</Link>
               {navItems.map((item, i) => (
                 <motion.div
                   key={item.path}

@@ -1,9 +1,9 @@
 import { ApplicationForm } from './ApplicationForm';
 import { applicationEndpoint } from '../data/applicationConfig';
-import { careerFormHelpText, careerFormUrl, careerInquiryLink, contactEmail } from '../data/career';
-import React, { useState } from 'react';
+import { careerApplicationLink, careerInquiryLink, contactEmail } from '../data/career';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Mail,
   Briefcase,
@@ -13,7 +13,6 @@ import {
   Check,
   Sparkles,
   MessageSquare,
-  ExternalLink,
   ChevronRight,
   Radio
 } from 'lucide-react';
@@ -22,52 +21,21 @@ import { accentStyle, type Accent } from '../utils/accent';
 type TabType = 'contact' | 'career' | 'guest';
 
 export function Contact() {
-  const [activeTab, setActiveTab] = useState<TabType>('contact');
-  const [copied, setCopied] = useState(false);
+  const { hash } = useLocation();
+  const activeTab = hash === '#career' ? 'career' : hash === '#guest' ? 'guest' : 'contact';
+  const [copyStatus, setCopyStatus] = useState('');
+  const copied = copyStatus === 'Email copied.';
 
   const emailAddress = contactEmail;
-  const guestGoogleFormUrl =
-    'https://docs.google.com/forms/d/e/1FAIpQLScobBPi-s6uG5f2KZGH_9dLlxrKCESxYqzy4G4gr1xXlvq58w/viewform';
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-  };
-
-  const openEmailSmart = (subjectText = '', bodyText = '') => {
-    const isMobile =
-      typeof navigator !== 'undefined' &&
-      /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      const params: string[] = [];
-      if (subjectText) params.push(`subject=${encodeURIComponent(subjectText)}`);
-      if (bodyText) params.push(`body=${encodeURIComponent(bodyText)}`);
-      const queryString = params.length > 0 ? `?${params.join('&')}` : '';
-      window.location.href = `mailto:${emailAddress}${queryString}`;
-    } else {
-      let url = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
-      if (subjectText) url += `&su=${encodeURIComponent(subjectText)}`;
-      if (bodyText) url += `&body=${encodeURIComponent(bodyText)}`;
-      window.open(url, '_blank');
+  const guestEmail = `mailto:${emailAddress}?subject=${encodeURIComponent('Gallipoli guest speaker proposal')}&body=${encodeURIComponent('Topic:\nAudience:\nFormat:\nAbout the speaker:\n')}`;
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopyStatus('Email copied.');
+    } catch {
+      setCopyStatus(`Copy this address: ${emailAddress}`);
     }
-  };
-
-  const handleSpeakerPitchEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openEmailSmart(
-      '[Speaker Proposal] Guest Session Submission',
-      `Hi Gallipoli Team,\n\nI would like to propose a guest session / workshop for the Gallipoli community:\n\n- Topic / Title: \n- Target Audience (Beginner / Intermediate / Advanced): \n- Format (Workshop / Live CTF / Presentation): \n- Speaker Bio / Prior Work: \n\nLooking forward to hearing from you!`
-    );
-  };
-
-  const handleGeneralEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openEmailSmart();
-  };
+  }
 
   const tabs: { id: TabType; label: string; icon: typeof Mail; accent: Accent }[] = [
     { id: 'contact', label: 'Contact', icon: Mail, accent: 'cyan' },
@@ -106,9 +74,10 @@ export function Contact() {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
-              <button
+              <Link
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                to={tab.id === 'contact' ? '/contact/' : `/contact/#${tab.id}`}
+                aria-current={isActive ? 'location' : undefined}
                 style={accentStyle(tab.accent)}
                 className={`flex flex-col items-center justify-center py-4 px-3 sm:px-6 rounded-xl font-mono text-sm sm:text-base transition-all duration-300 relative group border ${
                   isActive
@@ -123,7 +92,7 @@ export function Contact() {
                   }`}
                 />
                 <span className="font-medium tracking-wide">{tab.label}</span>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -172,8 +141,7 @@ export function Contact() {
                   <div className="flex flex-wrap items-center justify-center gap-4">
                     <a
                       href={`mailto:${emailAddress}`}
-                      onClick={handleGeneralEmail}
-                      className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
+                        className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                     >
                       <Send size={18} />
                       <span>Send Email</span>
@@ -235,7 +203,7 @@ export function Contact() {
             {/* TAB 2: CAREER */}
             {activeTab === 'career' && (
               <motion.div
-                key="career-tab"
+                key="career-tab" id="career" style={{ scrollMarginTop: "7rem" }}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
@@ -316,13 +284,11 @@ export function Contact() {
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   {!applicationEndpoint && <a
-                    href={careerFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={careerApplicationLink}
                     className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                   >
-                    <ExternalLink size={18} />
-                    <span>Apply via Google Form</span>
+                    <Mail size={18} />
+                    <span>Start application by email</span>
                   </a>}
 
                   <Link
@@ -334,7 +300,7 @@ export function Contact() {
                   </Link>
                 </div>
                 <p className="text-sm text-zinc-400">
-                  {applicationEndpoint ? 'Need help applying?' : careerFormHelpText} <a href={careerInquiryLink} className="text-accent underline">Email the team</a>.
+                  Need help applying? <a href={careerInquiryLink} className="text-accent underline">Email the team</a>.
                 </p>
               </motion.div>
             )}
@@ -342,7 +308,7 @@ export function Contact() {
             {/* TAB 3: BE A GUEST */}
             {activeTab === 'guest' && (
               <motion.div
-                key="guest-tab"
+                key="guest-tab" id="guest" style={{ scrollMarginTop: "7rem" }}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
@@ -424,19 +390,8 @@ export function Contact() {
                 {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="guest" />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  {!applicationEndpoint && <a
-                    href={guestGoogleFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
-                  >
-                    <ExternalLink size={18} />
-                    <span>Apply via Google Form</span>
-                  </a>}
-
                   <a
-                    href={`mailto:${emailAddress}?subject=${encodeURIComponent('[Speaker Proposal] Guest Session Submission')}`}
-                    onClick={handleSpeakerPitchEmail}
+                    href={guestEmail}
                     className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300"
                   >
                     <Mail size={18} />
@@ -447,6 +402,11 @@ export function Contact() {
             )}
           </AnimatePresence>
         </div>
+        <p role="status" className="mt-4 text-sm text-muted">{copyStatus}</p>
+        <section id="application-data" className="mt-10 scroll-mt-24 text-sm text-muted">
+          <h2 className="mb-2 text-lg font-semibold text-ink">Application information</h2>
+          <p>Gallipoli uses the details you submit to review and respond to your application. For questions about your submission or personal data, <a className="text-brand underline" href={`mailto:${emailAddress}`}>email the team</a>.</p>
+        </section>
       </div>
     </div>
   );

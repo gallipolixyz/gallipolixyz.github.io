@@ -1,6 +1,6 @@
 import { ApplicationForm } from './ApplicationForm';
 import { applicationEndpoint } from '../data/applicationConfig';
-import { careerFormHelpText, careerFormUrl, careerInquiryLink } from '../data/career';
+import { careerApplicationLink, careerInquiryLink } from '../data/career';
 import { accentStyle, type Accent } from '../utils/accent';
 
 export function Career() {
@@ -117,23 +117,20 @@ export function Career() {
 
   <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
     <p className="mb-6">
-      You can apply to the Gallipoli Career Matching Program by filling out the
-      application form.
+      Share your interests, experience and career goals with the Gallipoli team.
     </p>
 
     {applicationEndpoint ? <ApplicationForm endpoint={applicationEndpoint} type="career" /> : <div className="flex justify-center">
       <a
-        href={careerFormUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={careerApplicationLink}
         className="click-ripple interactive-hover px-8 py-4 bg-brand/10 border border-line rounded-lg font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
       >
-        Apply via Google Form_
+        Start application by email
       </a>
     </div>}
 
     <p className="mt-4 text-sm text-zinc-400">
-      {applicationEndpoint ? 'Need help applying?' : careerFormHelpText} <a href={careerInquiryLink} className="text-brand underline">Email the team</a>.
+      Need help applying? <a href={careerInquiryLink} className="text-brand underline">Email the team</a>.
     </p>
   </div>
 </section>

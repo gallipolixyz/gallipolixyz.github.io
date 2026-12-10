@@ -1,3 +1,8 @@
+import { RecentCommunityVideos } from './LatestContent';
+import { Link } from 'react-router-dom';
+import { telegramUrl } from '../data/communityChannels';
+import { eventPath } from '../data/routes';
+import { normalizeSearch } from '../utils/search';
 import { useState, useMemo } from 'react';
 import { Calendar, Filter, Search, Clock, TrendingUp } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
@@ -5,6 +10,8 @@ import { Event } from '../types/event';
 import { getUpcomingEvents, getPastEvents, getAllEvents } from '../data/events';
 import { motion } from 'framer-motion';
 
+const eventTypeLabels = { training: 'Training', webinar: 'Webinar', ctf: 'CTF', meetup: 'Meetup', conference: 'Conference' };
+const eventDifficultyLabels = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 type TabType = 'all' | 'upcoming' | 'past';
 
 export function Events() {
@@ -17,6 +24,9 @@ export function Events() {
   const upcomingEvents = getUpcomingEvents();
   const pastEvents = getPastEvents();
   const allEvents = getAllEvents();
+  const availableDifficulties = new Set<string>(allEvents.map((event) => event.difficulty));
+  const availableTypes = new Set<string>(allEvents.map((event) => event.type));
+  const recentRecording = pastEvents.find(({ youtubeUrl }) => youtubeUrl);
 
   // Tüm etkinliklerden benzersiz etiketleri (tags) topluyoruz
   const tags = ['All Tags', ...Array.from(new Set(allEvents.flatMap((e) => e.tags || [])))];
@@ -29,9 +39,7 @@ export function Events() {
 
   const filteredEvents = useMemo(() => {
     return currentEvents.filter(event => {
-      const matchesSearch = event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        event.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        event.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+      const matchesSearch = normalizeSearch([event.title, event.description, ...event.tags].join(' ')).includes(normalizeSearch(searchTerm));
 
       const matchesType = selectedType === 'all' || event.type === selectedType;
       const matchesDifficulty = selectedDifficulty === 'all' || event.difficulty === selectedDifficulty;
@@ -50,7 +58,14 @@ export function Events() {
           <p className="mx-auto mt-4 max-w-xl font-mono text-base leading-relaxed text-muted sm:text-lg">
             Explore upcoming cybersecurity webinars and watch recordings of past events.
           </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-4">
+            <a href={telegramUrl} className="brand-action rounded-lg px-4 py-2" data-track="join_click" data-placement="events">Get event announcements on Telegram</a>
+            {recentRecording && <Link className="text-brand underline px-2 py-2" to={eventPath(recentRecording.id)} data-track="content_next" data-placement="events">Watch the latest event recording</Link>}
+          </div>
+          {upcomingEvents.length === 0 && <p className="mt-4 text-sm text-muted">No upcoming events are scheduled.</p>}
         </header>
+
+        <RecentCommunityVideos />
 
         {/* İstatistik Paneli */}
         <motion.div 
@@ -120,7 +135,7 @@ export function Events() {
           <div className="relative">
             <Search className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
             <input
-              type="text"
+              type="search" aria-label="Search events"
               placeholder="Search events..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -131,7 +146,7 @@ export function Events() {
           {/* Tag Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select
+            <select aria-label="Filter by event topic"
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
@@ -147,32 +162,30 @@ export function Events() {
           {/* Tür Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select
+            <select aria-label="Filter by event type"
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value as Event['type'] | 'all')}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
               <option value="all">All Types</option>
-              <option value="training">Training</option>
-              <option value="webinar">Webinar</option>
-              <option value="ctf">CTF</option>
-              <option value="meetup">Meetup</option>
-              <option value="conference">Conference</option>
+              {Object.entries(eventTypeLabels).filter(([value]) => availableTypes.has(value)).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </div>
 
           {/* Zorluk / Seviye Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select
+            <select aria-label="Filter by event level"
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value as Event['difficulty'] | 'all')}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
               <option value="all">All Levels</option>
-              <option value="beginner">Beginner</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
+              {Object.entries(eventDifficultyLabels).filter(([value]) => availableDifficulties.has(value)).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </div>
         </div>
@@ -180,16 +193,16 @@ export function Events() {
         {/* Liste */}
         <motion.section layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredEvents.length > 0 ? (
-            filteredEvents.map((event, index) => (
-              <EventCard key={event.id} event={event} index={index} />
+            filteredEvents.map((event) => (
+              <EventCard key={event.id} event={event} />
             ))
           ) : (
             <div className="col-span-1 md:col-span-2 text-center py-20 bg-black/20 border border-line rounded-lg">
               <Calendar className="w-16 h-16 mx-auto mb-4 text-brand/30" />
-              <h3 className="text-xl font-bold text-ink mb-2">No Events Found</h3>
-              <p className="font-mono text-muted">
-                No events match your current filter criteria.
-              </p>
+              <h2 className="text-xl font-bold text-ink mb-2">{activeTab === 'upcoming' && !upcomingEvents.length ? 'No upcoming events are scheduled' : 'No events match these filters'}</h2>
+              {activeTab === 'upcoming' && !upcomingEvents.length
+                ? <button className="text-brand underline" onClick={() => setActiveTab('past')}>Browse past events</button>
+                : <button className="text-brand underline" onClick={() => { setSearchTerm(''); setSelectedType('all'); setSelectedDifficulty('all'); setSelectedTag('All Tags'); }}>Clear filters</button>}
             </div>
           )}
         </motion.section>

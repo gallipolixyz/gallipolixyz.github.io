@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { beginnerGuide } from '../data/beginnerGuide';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { CardAnimation } from '../components/CardAnimation';
 import { ScrollAnimation } from '../components/ScrollAnimation';
 import { MentorSlider } from '../components/MentorSlider';
@@ -14,7 +15,7 @@ const mentors = [
     accent: 'sky' as Accent,
     bio: 'Senior Application Security Engineer',
     image: '/img/omer.jpeg',
-    link: '/coming-soon',
+    link: `${beginnerGuide.path}#application-security`,
   },
   {
     name: 'Evren Yalçın',
@@ -22,7 +23,7 @@ const mentors = [
     accent: 'fuchsia' as Accent,
     bio: 'AI Red Teaming | Application Security',
     image: '/img/evren.jpg',
-    link: '/coming-soon',
+    link: `${beginnerGuide.path}#cloud-and-ai`,
   },
   {
     name: 'Kaan Özdinçer',
@@ -30,7 +31,7 @@ const mentors = [
     accent: 'amber' as Accent,
     bio: 'DevOps & Platform Engineer',
     image: '/img/kaan-ozdincer.jpeg',
-    link: '/coming-soon',
+    link: `${beginnerGuide.path}#data-skills`,
   },
   {
     name: 'Necdet Yücel',
@@ -38,7 +39,7 @@ const mentors = [
     accent: 'emerald' as Accent,
     bio: 'Instructor at Çanakkale Onsekiz Mart University',
     image: '/img/necdet.jpg',
-    link: '/coming-soon',
+    link: `${beginnerGuide.path}#ag-ve-web`,
   },
   {
     name: 'Sarp Dora Yönden',
@@ -46,7 +47,7 @@ const mentors = [
     accent: 'orange' as Accent,
     bio: 'Cyber Security Researcher',
     image: '/img/sarp.png',
-    link: '/coming-soon',
+    link: `${beginnerGuide.path}#application-security`,
   },
 ];
 
@@ -154,8 +155,6 @@ const team: TeamMember[] = [
 ];
 
 export const CoreTeam: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -168,7 +167,7 @@ export const CoreTeam: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink pt-28 pb-20 flex flex-col items-center justify-center relative">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-canvas text-ink pt-28 pb-20 flex flex-col items-center justify-center relative">
       <div className="container mx-auto px-4 max-w-6xl">
         <ScrollAnimation>
           <header className="page-masthead mb-8">
@@ -176,8 +175,9 @@ export const CoreTeam: React.FC = () => {
               Our Team_
             </h1>
             <p className="mx-auto max-w-2xl font-mono text-base leading-relaxed text-muted sm:text-lg">
-              Meet the core team behind Gallipoli — a group of passionate, creative, and experienced professionals dedicated to cybersecurity excellence.
+              The core team supports Gallipoli’s publications, broadcasts and community. Mentors bring experience from their security and technology fields. Volunteers can propose an article, a talk or a project.
             </p>
+            <a href="/community/#contribute" className="mt-4 inline-block text-brand underline" data-track="contribution_start" data-placement="team">Explore ways to contribute</a>
           </header>
         </ScrollAnimation>
 
@@ -191,14 +191,12 @@ export const CoreTeam: React.FC = () => {
             <CardAnimation key={member.name} index={index}>
               <motion.div
                 style={accentStyle(roleAccent(member.role))}
-                className="bg-canvas border-2 border-line rounded-xl overflow-hidden transition-all duration-300 hover:border-control flex flex-col items-center p-6 h-[340px] cursor-pointer"
-                whileHover={{ scale: 1.02 }}
-                onClick={() => setOpenIndex(index)}
+                className="bg-canvas border-2 border-line rounded-xl overflow-hidden transition-all duration-300 hover:border-control flex flex-col items-center p-6 min-h-56"
               >
                 <div className="w-20 h-20 aspect-square rounded-full overflow-hidden border-4 border-line mb-5 shadow-md bg-canvas shrink-0">
                   <img
-                    src={member.image}
-                    alt={member.name}
+                    src={member.image} loading="lazy" decoding="async"
+                    alt=""
                     className="w-full h-full object-cover rounded-full"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + member.name + '&background=000&color=0ff';
@@ -221,7 +219,7 @@ export const CoreTeam: React.FC = () => {
                 </p>
                 <div className="flex gap-3 mt-auto">
                   {member.linkedin && (
-                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-lg">
+                    <a aria-label={`LinkedIn profile for ${member.name}`} href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-lg">
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.79-1.75-1.76s.784-1.76 1.75-1.76 1.75.79 1.75 1.76-.784 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v5.61z" /></svg>
                     </a>
                   )}
@@ -237,56 +235,6 @@ export const CoreTeam: React.FC = () => {
           <MentorSlider mentors={mentors} />
         </div>
       </div>
-      <AnimatePresence>
-        {openIndex !== null && (
-          <>
-            <motion.div
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpenIndex(null)}
-            />
-            <motion.div
-              className="fixed inset-0 z-50 flex items-center justify-center px-4"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-            >
-              <div style={accentStyle(roleAccent(team[openIndex].role))} className="relative bg-canvas border-2 border-accent rounded-2xl shadow-2xl p-10 max-w-md w-full flex flex-col items-center">
-                <button
-                  className="absolute top-3 right-3 text-accent text-2xl hover:text-ink transition"
-                  onClick={() => setOpenIndex(null)}
-                  aria-label="Kapat"
-                >
-                  &times;
-                </button>
-                <div className="w-28 h-28 aspect-square rounded-full overflow-hidden border-4 border-line mb-6 shadow-md bg-canvas shrink-0">
-                  <img
-                    src={team[openIndex].image}
-                    alt={team[openIndex].name}
-                    className="w-full h-full object-cover rounded-full"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + team[openIndex].name + '&background=000&color=0ff';
-                    }}
-                  />
-                </div>
-                <h2 className="text-2xl font-bold mb-1 text-center font-mono text-ink drop-shadow">{team[openIndex].name}</h2>
-                <p className="mb-3 rounded-full border border-line bg-panel px-3 py-0.5 text-center font-mono text-sm text-accent">{team[openIndex].role}</p>
-                <p className="text-zinc-300 text-center font-mono text-base mb-4">{team[openIndex].bio}</p>
-                <div className="flex gap-3 mt-auto">
-                  {team[openIndex].linkedin && (
-                    <a href={team[openIndex].linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-xl">
-                      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.79-1.75-1.76s.784-1.76 1.75-1.76 1.75.79 1.75 1.76-.784 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v5.61z" /></svg>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -313,7 +261,7 @@ export const CoreTeam: React.FC = () => {
         </div>
       </motion.section>
 
-    </div>
+    </main>
   );
 };
 

@@ -1,14 +1,17 @@
-import { Twitter, Github, Linkedin, Youtube, Instagram } from 'lucide-react';
+import { communityChannels } from '../data/communityChannels';
+import { Twitter, Github, Linkedin, Youtube, Instagram, Send, Video } from 'lucide-react';
 import { accentStyle, type Accent } from '../utils/accent';
 
 export function SocialSection() {
-  // Each platform in its own brand color, so the logos read at a glance.
-  const socialLinks: { icon: typeof Twitter; href: string; label: string; accent: Accent }[] = [
-    { icon: Twitter, href: 'https://twitter.com/gallipolixyz', label: 'Follow us on X', accent: 'white' },
-    { icon: Linkedin, href: 'https://linkedin.com/company/gallipolixyz', label: 'Connect on LinkedIn', accent: 'sky' },
-    { icon: Youtube, href: 'https://youtube.com/@gallipolixyz', label: 'Watch on YouTube', accent: 'red' },
-    { icon: Github, href: 'https://github.com/gallipolixyz', label: 'Fork on GitHub', accent: 'white' },
-    { icon: Instagram, href: 'https://instagram.com/gallipolixyz', label: 'Follow on Instagram', accent: 'fuchsia' },
+
+  const socialLinks: { icon: typeof Twitter; name: (typeof communityChannels)[number]['name']; label: string; accent: Accent }[] = [
+    { icon: Send, name: 'Telegram', label: 'Join the Telegram group', accent: 'cyan' },
+    { icon: Video, name: 'Kick', label: 'Watch live on Kick', accent: 'emerald' },
+    { icon: Twitter, name: 'X', label: 'Follow us on X', accent: 'white' },
+    { icon: Linkedin, name: 'LinkedIn', label: 'Connect on LinkedIn', accent: 'sky' },
+    { icon: Youtube, name: 'YouTube', label: 'Watch on YouTube', accent: 'red' },
+    { icon: Github, name: 'GitHub', label: 'Fork on GitHub', accent: 'white' },
+    { icon: Instagram, name: 'Instagram', label: 'Follow on Instagram', accent: 'fuchsia' },
   ];
 
   return (
@@ -18,11 +21,13 @@ export function SocialSection() {
         <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-zinc-300 font-mono">
           Join our community across platforms
         </p>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
           {socialLinks.map((social, index) => (
             <a
               key={index}
-              href={social.href}
+              href={communityChannels.find(({ name }) => name === social.name)?.url}
+              data-track={social.name === 'Telegram' ? 'join_click' : undefined}
+              data-placement={social.name === 'Telegram' ? 'social' : undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center p-6 border border-line rounded-lg backdrop-blur-sm bg-panel hover:bg-accent/10 hover:border-control transition-all duration-300 group"
@@ -31,7 +36,7 @@ export function SocialSection() {
             >
               <social.icon className="w-8 h-8 mb-3 text-accent transition-transform group-hover:scale-110" />
               <span className="font-mono text-sm text-zinc-300 group-hover:text-ink transition-colors">
-                {social.label.split(' ').pop()}
+                {social.name}
               </span>
             </a>
           ))}

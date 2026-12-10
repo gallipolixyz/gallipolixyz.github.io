@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getMetadataTags, getPageMeta } from '../data/pages';
+import { getMetadataTags, getPageMeta, languageAlternates } from '../data/pages';
 import { getStructuredData, serializeStructuredData } from '../data/structuredData';
 
 export function PageMetadata() {
@@ -23,6 +23,15 @@ export function PageMetadata() {
         document.head.append(tag);
       }
       tag.content = value;
+    }
+
+    document.head.querySelectorAll('link[hreflang]').forEach((tag) => tag.remove());
+    for (const alternate of languageAlternates(pathname)) {
+      const tag = document.createElement('link');
+      tag.rel = 'alternate';
+      tag.hreflang = alternate.language;
+      tag.href = alternate.href;
+      document.head.append(tag);
     }
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');

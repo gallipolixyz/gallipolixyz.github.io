@@ -3,7 +3,7 @@ import { youtubeViews } from '../src/data/youtubeViews';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import { getMetadataTags, getPageMeta, pages } from '../src/data/pages';
+import { getMetadataTags, getPageMeta, pages, languageAlternates } from '../src/data/pages';
 import { blogFeedPath, pageKey, pagePath, siteOrigin } from '../src/data/routes';
 import { getStructuredData, serializeStructuredData } from '../src/data/structuredData';
 import { renderBlogFeed, renderLlmIndex } from './discovery';
@@ -70,9 +70,12 @@ export function staticPages(applicationEndpoint?: string): Plugin {
         if (page.indexable) {
           metadata.push(`<link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="${blogFeedPath}">`);
         }
+        for (const alternate of languageAlternates(path)) {
+          metadata.push(`<link rel="alternate" hreflang="${alternate.language}" href="${escapeHtml(alternate.href)}">`);
+        }
         if (page.canonical) metadata.push(`<link rel="canonical" href="${escapeHtml(page.canonical)}">`);
         if (page.redirectTo) metadata.push(`<meta http-equiv="refresh" content="0;url=${escapeHtml(page.redirectTo)}">`);
-        if (path === '/') metadata.push('<link rel="preload" as="image" fetchpriority="high" href="/assets/scene-poster.webp">');
+        if (path === '/' || path === '/tr') metadata.push('<link rel="preload" as="image" fetchpriority="high" href="/assets/scene-poster.webp">');
         if (page.kind === 'article') {
           if (articleChunk) metadata.push(`<link rel="modulepreload" href="/${escapeHtml(articleChunk.fileName)}" crossorigin>`);
         }

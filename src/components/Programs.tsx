@@ -1,102 +1,27 @@
+import { learningTracks } from '../data/programs';
 import { Link } from 'react-router-dom';
 import { beginnerGuide } from '../data/beginnerGuide';
 import { Bug, Globe, Brain, Terminal, Target, Play, Users, BookOpen, ArrowRight, ShieldCheckIcon, Code, ShieldAlert } from 'lucide-react';
 import { ScrollAnimation } from './ScrollAnimation';
-import { accentStyle, type Accent } from '../utils/accent';
+import { accentStyle } from '../utils/accent';
 
-const learningTracks: {
-  icon: typeof Bug;
-  accent: Accent;
-  title: string;
-  description: string;
-  topics: string[];
-}[] = [
-  {
-    icon: Bug,
-    accent: 'orange',
-    title: "Bug Bounty Basics",
-    description: "Master the art of bug hunting, from reconnaissance to responsible disclosure. Learn to think like both attacker and defender while contributing to real-world security.",
-    topics: ["Recon techniques", "Vulnerability assessment", "Report writing", "Program interactions"]
-  },
-  {
-    icon: Globe,
-    accent: 'sky',
-    title: "Web Application Security",
-    description: "Deep dive into web security with hands-on OWASP Top 10 exploration. Build and break applications to understand both exploitation and defense mechanisms.",
-    topics: ["OWASP methodology", "Common vulnerabilities", "Defense strategies", "Secure coding"]
-  },
-  {
-    icon: ShieldAlert,
-    accent: 'violet',
-    title: "Threat Intelligence",
-    description: "Develop your threat hunting instincts. Learn to gather, analyze, and act on security intelligence while understanding adversary tactics and techniques.",
-    topics: ["Threat hunting", "IOC analysis", "APT tracking", "Intelligence sharing"]
-  },
-  {
-    icon: Terminal,
-    accent: 'emerald',
-    title: "Security Tools & Automation",
-    description: "Craft your own security tools and automate your workflow. From Python scripts to full-featured applications, build your personal hacker toolkit.",
-    topics: ["Script development", "Tool creation", "Workflow automation", "Custom exploits"]
-  },
-  {
-    icon: Target,
-    accent: 'red',
-    title: "CTF & Practical Labs",
-    description: "Learn by doing in our capture-the-flag challenges and real-world labs. Build confidence and skills in a safe, supportive environment.",
-    topics: ["Weekly challenges", "Team competitions", "Real-world scenarios", "Skill building"]
-  }, {
-    icon: Code,
-    accent: 'amber',
-    title: "Open Source Contribution",
-    description: "Turn ideas into impactful tools. Collaborate, code, and contribute to open-source projects that empower the security world.",
-    topics: ["Version control", "Open source tools", "Issue tracking", "Community collaboration"]
-  },
-  {
-    icon: Brain,
-    accent: 'fuchsia',
-    title: "AI Security",
-    description: "Explore the intersection of artificial intelligence and cybersecurity. Understand how AI can be used for both offense and defense, and how to secure AI systems.",
-    topics: ["Adversarial ML", "Model hardening", "Threat detection", "AI-driven security tools"]
-  },
-  {
-    icon: ShieldCheckIcon,
-    accent: 'blue',
-    title: "Security Operations Center (SOC)",
-    description: "Gain real-world insights into security operations. Learn how SOC teams detect, respond to, and mitigate threats using tools, frameworks, and processes.",
-    topics: ["SIEM usage", "Log analysis", "Incident response", "Alert triage"]
-  }
-];
-
-const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: number }) => (
+const trackIcons = { Bug, Globe, ShieldAlert, Terminal, Target, Code, Brain, ShieldCheckIcon };
+const TrackCard = ({ track, index }: { track: (typeof learningTracks)[number], index: number }) => {
+  const Icon = trackIcons[track.icon];
+  return (
   <ScrollAnimation
     direction={index % 2 === 0 ? 'left' : 'right'}
     delay={0.10 * (index + 1)}
   >
     <div
       style={accentStyle(track.accent)}
-      className="bg-panel border border-line rounded-lg p-6 pl-7 backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300 click-ripple interactive-hover"
-      onClick={(e) => {
-        const element = e.currentTarget;
-        const ripple = document.createElement('span');
-        const rect = element.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
+      className="bg-panel border border-line rounded-lg p-6 pl-7 backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300"
 
-        ripple.style.width = ripple.style.height = `${size}px`;
-        ripple.style.left = `${x}px`;
-        ripple.style.top = `${y}px`;
-        ripple.className = 'ripple';
-
-        element.appendChild(ripple);
-        ripple.addEventListener('animationend', () => ripple.remove());
-      }}
     >
       <span className="absolute inset-y-0 left-0 w-1 bg-panel" />
       <div className="flex items-center mb-4">
         <div className="mr-3 shrink-0 rounded-lg border border-line bg-panel p-2">
-          <track.icon className="w-6 h-6 text-accent" />
+          <Icon className="w-6 h-6 text-accent" />
         </div>
         <h3 className="text-xl font-bold text-ink">{track.title}</h3>
       </div>
@@ -109,9 +34,14 @@ const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: n
           </div>
         ))}
       </div>
+      <p className="mt-4 text-sm text-muted">{track.outcome}</p>
+      <Link to={`${beginnerGuide.path}#${track.section}`} className="mt-4 inline-block text-brand underline" data-track="guide_start" data-placement="program_track">
+        Explore the learning resources<span className="sr-only"> for {track.title}</span>
+      </Link>
     </div>
   </ScrollAnimation>
-);
+  );
+};
 
 export function Programs() {
   return (
@@ -130,6 +60,7 @@ export function Programs() {
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </p>
+              <Link to="/programs/#career" className="mt-4 inline-block text-brand underline">Explore the Career Matching Program</Link>
             </div>
           </header>
         </ScrollAnimation>

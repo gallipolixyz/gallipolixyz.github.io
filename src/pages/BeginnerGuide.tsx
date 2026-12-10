@@ -1,3 +1,4 @@
+import { turkishGuide } from '../data/turkishGuide';
 import * as React from 'react';
 import { beginnerGuide, beginnerGuideSections } from '../data/beginnerGuide';
 import { capstoneEvents, courseComparisons, studyPlan } from '../data/beginnerGuideStudyPlan';
@@ -49,8 +50,10 @@ export function BeginnerGuideContent({ Link = 'a' }: { Link?: GuideLink }) {
           Start with the fundamentals
         </a>
         <a href="#study-plan" className={`ml-4 inline-block py-2 ${linkStyle}`}>See the four-week plan</a>
+        <p><a className="text-brand underline" href={telegramUrl} data-track="join_click" data-placement="guide_intro">Ask a study question on Telegram</a></p>
       </header>
 
+      <p><a className={linkStyle} lang="tr" href={turkishGuide.path}>{turkishGuide.title}</a></p>
       <nav aria-labelledby="guide-contents" className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
         <h2 id="guide-contents" className="mb-4 text-xl font-semibold text-ink">Learning roadmap</h2>
         <ol className="grid list-decimal gap-x-8 gap-y-3 pl-5 text-muted sm:grid-cols-2">
@@ -187,7 +190,7 @@ export function BeginnerGuideContent({ Link = 'a' }: { Link?: GuideLink }) {
         <ul className="grid gap-3 sm:grid-cols-2">
           {courseComparisons.map(({ title, path, focus, approach }) => (
             <li key={path} className="rounded-xl border border-line bg-panel p-4">
-              <h3><a href={path} className={linkStyle}>{title}</a></h3>
+              <h3><a href={path} className={linkStyle} data-track="guide_start" data-placement="resource">{title}</a></h3>
               <p className="mt-2 text-sm font-medium text-ink">{focus}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">{approach}</p>
             </li>
@@ -205,7 +208,7 @@ export function BeginnerGuideContent({ Link = 'a' }: { Link?: GuideLink }) {
           <li><a href="https://www.youtube.com/@gallipolixyz" className={linkStyle}>YouTube channel</a></li>
           <li><Link href="/events/" className={linkStyle}>Events and recordings</Link></li>
           <li><Link href="/programs/" className={linkStyle}>Learning and career programs</Link></li>
-          <li><a href={telegramUrl} className={linkStyle}>Telegram community</a></li>
+          <li><a href={telegramUrl} className={linkStyle} data-track="join_click" data-placement="guide">Telegram community</a></li>
         </ul>
       </section>
     </article>

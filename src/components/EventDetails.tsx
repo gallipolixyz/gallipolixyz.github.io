@@ -1,3 +1,4 @@
+import { telegramUrl } from '../data/communityChannels';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, Users, ArrowLeft, BookOpen, Shield, Target, Coffee, Globe, ExternalLink, CheckCircle, AlertCircle, Play, Linkedin } from 'lucide-react';
 import { Event } from '../types/event';
@@ -29,7 +30,7 @@ const getDifficultyColor = (difficulty: Event['difficulty']) => {
     case 'intermediate':
       return 'text-yellow-400 border-yellow-400/50 bg-yellow-400/10';
     case 'advanced':
-      return 'text-red-400 border-red-400/50 bg-red-400/10';
+      return 'text-red-300 border-red-400/50 bg-red-400/10';
     default:
       return 'text-brand border-line bg-brand/10';
   }
@@ -40,9 +41,9 @@ const getTypeColor = (type: Event['type']) => {
     case 'training':
       return 'text-blue-400 border-blue-400/50 bg-blue-400/10';
     case 'webinar':
-      return 'text-purple-400 border-purple-400/50 bg-purple-400/10';
+      return 'text-purple-300 border-purple-400/50 bg-purple-400/10';
     case 'ctf':
-      return 'text-red-400 border-red-400/50 bg-red-400/10';
+      return 'text-red-300 border-red-400/50 bg-red-400/10';
     case 'meetup':
       return 'text-green-400 border-green-400/50 bg-green-400/10';
     case 'conference':
@@ -54,6 +55,7 @@ const getTypeColor = (type: Event['type']) => {
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString('en-US', {
+    timeZone: 'Europe/Istanbul',
     weekday: 'long',
     year: 'numeric',
     month: 'long',
@@ -183,6 +185,11 @@ export function EventDetails() {
                         )}
                       </div>
                       <h1 className="text-xl sm:text-2xl md:text-4xl font-bold text-ink mb-1 sm:mb-2 break-words min-w-0">{event.title}</h1>
+                      <div className="my-3 flex flex-wrap gap-3 text-sm">
+                        {!isUpcoming && event.youtubeUrl && <a className="text-brand underline" href={event.youtubeUrl} data-track="content_next" data-placement="event">Watch the recording</a>}
+                        {!isUpcoming && !event.youtubeUrl && <span className="text-muted">No recording is listed.</span>}
+                        <a className="text-brand underline" href={telegramUrl} data-track="join_click" data-placement="event">Get event announcements</a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -254,7 +261,7 @@ export function EventDetails() {
                     <Clock className="w-5 h-5 text-brand" />
                     <div>
                       <div className="text-sm font-mono text-muted">Time & Duration</div>
-                      <div className="font-mono text-ink">{event.time} • {event.duration}</div>
+                      <div className="font-mono text-ink">{event.time} TRT • {event.duration}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -362,7 +369,7 @@ export function EventDetails() {
                     )}
 
                     <a
-                      href="https://t.me/gallipolixyz"
+                      href={telegramUrl} data-track="join_click" data-placement="event_details"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-white/10 border border-white/30 rounded font-mono text-ink hover:bg-white/20 hover:border-white transition-all"
@@ -384,7 +391,7 @@ export function EventDetails() {
                         href={event.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-red-500/10 border border-red-500/40 rounded font-mono text-red-400 hover:bg-red-500/20 hover:border-red-500 hover:text-ink transition-all"
+                        className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-red-500/10 border border-red-500/40 rounded font-mono text-red-300 hover:bg-red-500/20 hover:border-red-500 hover:text-ink transition-all"
                       >
                         Watch on YouTube
                         <Play className="w-4 h-4 ml-2 fill-current" />

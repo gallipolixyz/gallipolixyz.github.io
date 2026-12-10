@@ -41,7 +41,7 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                 {/* Navigation Arrows */}
                 <div className="absolute left-2 md:-left-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
-                        onClick={() => scroll('left')}
+                        aria-label="Previous mentors" onClick={() => scroll('left')}
                         className="bg-black/80 hover:bg-ink/10 transition-all duration-300 p-2 md:p-3 rounded-full border border-control hover:border-control shadow-lg hover:shadow-cyan-500/25"
                     >
                         <ChevronLeft className="text-ink w-5 h-5 md:w-6 md:h-6" />
@@ -50,7 +50,7 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
 
                 <div className="absolute right-2 md:-right-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
-                        onClick={() => scroll('right')}
+                        aria-label="Next mentors" onClick={() => scroll('right')}
                         className="bg-black/80 hover:bg-ink/10 transition-all duration-300 p-2 md:p-3 rounded-full border border-control hover:border-control shadow-lg hover:shadow-cyan-500/25"
                     >
                         <ChevronRight className="text-ink w-5 h-5 md:w-6 md:h-6" />
@@ -78,12 +78,11 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                             <p className="text-xs md:text-sm font-mono text-zinc-400 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{mentor.bio}</p>
                             <a
                                 href={mentor.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                aria-label={`Explore related resources for ${mentor.role}`}
                                 className="flex items-center gap-1 text-accent hover:text-ink transition font-mono text-sm md:text-md"
                             >
-                                Go to Program
-                                <span className="text-sm md:text-base">↗</span>
+                                Explore related resources
+                                <span className="text-sm md:text-base">→</span>
                             </a>
                         </motion.div>
                     ))}

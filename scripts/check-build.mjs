@@ -23,7 +23,8 @@ for (const url of videoSitemap) {
 }
 
 const home = await readPage('/');
-assert.match(home, /<section id="hero".*?href="#latest".*?<\/section><section id="latest"/s, 'The opening must precede and link to the latest content');
+assert.match(home, /id="hero".*?data-track="join_click".*?id="latest"/s, 'The opening must offer participation before the latest content');
+assert.ok(home.includes('/getting-started-in-cybersecurity/'));
 const latestArticleLinks = [...home.matchAll(/href="(\/blog\/[^"/]+\/)"/g)].map(([, href]) => href);
 const releases = JSON.parse(await readOutput('youtube-releases.json'));
 assert.equal(latestArticleLinks.length, 3, 'Expected three article links on the home page');
@@ -59,7 +60,7 @@ await Promise.all(sitemap.map(async (url) => {
   const sharedTitle = shareTag('og:title');
   const sharedDescription = shareTag('og:description');
   if (pathname === '/') {
-    assert.equal(sharedTitle, 'Cybersecurity community');
+    assert.equal(sharedTitle, 'Gallipoli | Volunteer Cybersecurity Community');
     assert.ok(!sharedDescription.includes('gallipoli.xyz'), 'Repeated URL in homepage share description');
   }
   assert.ok(shareTag('og:image:alt'));
@@ -136,6 +137,7 @@ assert.doesNotMatch(missingPage, /rel="canonical"|sessionStorage\.redirect|\/src
 
 for (const path of ['/programs/', '/contact/']) {
   assert.match(await readPage(path), /mailto:contact@gallipoli\.xyz\?subject=Career%20Matching%20Program%20application%20access/);
+  assert.doesNotMatch(await readPage(path), /edit_requested|Apply via Google Form/);
 }
 
 const endpoint = process.env.VITE_APPLICATION_ENDPOINT;
@@ -150,15 +152,21 @@ if (endpoint) {
 const youtubeViews = JSON.parse(await readOutput('youtube-views.json'));
 assert.ok(Number.isSafeInteger(youtubeViews.views) && youtubeViews.views >= 0);
 assert.ok(Number.isFinite(Date.parse(youtubeViews.updatedAt)));
-assert.ok((await readPage('/about/')).includes(`${new Intl.NumberFormat('en-US').format(youtubeViews.views)} Total Views`));
+assert.ok((await readPage('/about/')).includes(`${new Intl.NumberFormat('en-US').format(youtubeViews.views)} YouTube views`));
 
 const robots = await readOutput('robots.txt');
 for (const sitemapName of ['sitemap.xml', 'video-sitemap.xml']) {
   assert.ok(robots.includes(`Sitemap: ${origin}/${sitemapName}`));
 }
 
-assert.ok(!canonicalPaths.has('/tr/'));
-assert.match(await readPage('/tr/'), /http-equiv="refresh" content="0;url=\/about\/"/);
+assert.ok(canonicalPaths.has('/tr/'));
+assert.match(await readPage('/tr/'), /<html lang="tr">/);
+assert.match(await readPage('/siber-guvenlige-baslangic/'), /<html lang="tr">/);
+assert.match(await readPage('/contact/'), /id="guest"/);
+assert.match(await readPage('/contact/'), /id="application-data"/);
+assert.match(await readPage('/topluluk/'), /hreflang="en" href="https:\/\/gallipoli\.xyz\/community\/"/);
+const firstThumbnail = await sharp(await readFile(new URL('assets/thumbnails/blue-team-beginners-guide-320.webp', dist))).metadata();
+assert.deepEqual([firstThumbnail.format, firstThumbnail.width, firstThumbnail.height], ['webp', 320, 180]);
 
 const llmIndex = await readOutput('llms.txt');
 assert.match(llmIndex, /^# Gallipoli\n\n> Gallipoli/);
@@ -169,7 +177,7 @@ for (const url of llmLinks.filter((url) => url.origin === origin)) {
   await access(new URL(url.pathname.slice(1), dist));
 }
 
-const beginnerGuidePath = '/siber-guvenlige-baslangic/';
+const beginnerGuidePath = '/getting-started-in-cybersecurity/';
 assert.ok(canonicalPaths.has(beginnerGuidePath), 'Beginner guide is missing from the sitemap');
 assert.ok(llmLinks.some((url) => url.pathname === beginnerGuidePath), 'Beginner guide is missing from llms.txt');
 const beginnerGuideHtml = await readPage(beginnerGuidePath);
@@ -193,6 +201,9 @@ for (const hub of ['/blog/', '/programs/']) {
   assert.ok((await readPage(hub)).includes(`href="${beginnerGuidePath}"`));
 }
 
+const turkishBlog = await readPage('/tr/blog/');
+assert.match(turkishBlog, /<html lang="tr">/);
+assert.ok(turkishBlog.includes('hreflang="en" href="https://gallipoli.xyz/blog/"'));
 const feed = await readOutput('feed.xml');
 assert.match(await readPage('/blog/'), /rel="alternate" type="application\/rss\+xml" [^>]+href="\/feed.xml"/);
 assert.match(feed, /<rss version="2.0"/);

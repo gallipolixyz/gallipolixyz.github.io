@@ -1,3 +1,5 @@
+import { contactEmail } from '../data/career';
+import { recordEngagement } from '../hooks/useGoogleAnalytics';
 import * as React from 'react';
 import type { ApplicationType } from '../data/applicationEndpoint';
 
@@ -46,6 +48,7 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
       const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: requestBody });
       const result = await response.json();
       if (response.status === 202 && result.reference) {
+        recordEngagement('application_success', type);
         form.reset();
         setStatus(`${result.error} Application number: ${result.reference}`);
         return;
@@ -57,6 +60,7 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
           : (result.error ?? 'We could not submit your application. Check the form or email the team.'));
         return;
       }
+      recordEngagement('application_success', type);
       form.reset();
       setStatus(result.reference
         ? `Application submitted. Save this application number: ${result.reference}`
@@ -103,8 +107,9 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
         className="brand-action rounded px-4 py-2 disabled:opacity-70">
         {pending ? 'Sending…' : 'Send application'}
       </button>
+      <p className="text-sm text-muted"><a className="underline" href="/contact/#application-data">How Gallipoli uses application information</a></p>
       {tracking && <p><a className="underline" href="/api/applications/account">View my applications</a></p>}
-      {status && <p role={error ? 'alert' : 'status'}>{status}</p>}
+      {status && <p role={error ? 'alert' : 'status'}>{status}{error && <> <a className="underline" href={`mailto:${contactEmail}`}>Email the team</a>.</>}</p>}
     </form>
   );
 }

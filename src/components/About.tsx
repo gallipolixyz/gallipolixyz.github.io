@@ -1,23 +1,25 @@
-import { youtubeViewsLabel } from '../data/youtubeViews';
+import { communityDescription, communityPurpose } from '../data/community';
+import { blogs } from '../data/blogs';
+import { getAllEvents } from '../data/events';
+import { telegramUrl } from '../data/communityChannels';
+import { youtubeViews, youtubeViewsLabel } from '../data/youtubeViews';
 import { Shield, Target, Brain, Heart } from 'lucide-react';
 import { accentStyle, type Accent } from '../utils/accent';
 
 export function About() {
   const featuredStats: { label: string; value: string; accent: Accent }[] = [
-    { label: 'Community Size', value: '7.5K+', accent: 'cyan' },
-    { label: 'Total Views', value: youtubeViewsLabel, accent: 'fuchsia' },
+    { label: 'Published articles', value: String(blogs.length), accent: 'cyan' },
+    { label: 'YouTube views', value: youtubeViewsLabel, accent: 'fuchsia' },
   ];
 
   const reachStats = [
-    { label: 'Content Hours', value: '1.5K+' },
-    { label: 'Live Sessions', value: '30+' },
-    { label: 'Guest Speakers', value: '30+' },
+    { label: 'Events in the archive', value: String(getAllEvents().length) },
+    { label: 'Events with recordings', value: String(getAllEvents().filter(({ youtubeUrl }) => youtubeUrl).length) },
   ];
 
   const productionStats = [
-    { label: 'Video Content', value: '120+' },
-    { label: 'Blog Posts', value: '90+' },
-    { label: 'Educational Content', value: '95+' },
+    { label: 'Turkish articles', value: String(blogs.filter(({ language }) => language !== 'en').length) },
+    { label: 'English articles', value: String(blogs.filter(({ language }) => language === 'en').length) },
   ];
 
   return (
@@ -26,20 +28,21 @@ export function About() {
         {/* Introduction */}
         <section className="mb-20">
           <header className="page-masthead mb-8">
-            <h1 className="text-4xl font-bold md:text-5xl">What is Gallipoli_</h1>
+            <h1 className="text-4xl font-bold md:text-5xl">About Gallipoli</h1>
             <p className="mx-auto mt-4 max-w-2xl font-mono text-base leading-relaxed text-muted sm:text-lg">
-              Gallipoli is a volunteer cybersecurity community. We see digital security not as content to be shared, but as something people learn together.
+              {communityDescription.en}
             </p>
+            <a href={telegramUrl} className="brand-action mt-4 inline-flex rounded-lg px-4 py-2" data-track="join_click" data-placement="about">Join on Telegram</a>
           </header>
           <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
             <p className="mb-6">
-              We are not a malicious hacker group. Rather than causing harm, our purpose is to empower individuals with the knowledge, vision, and tools they need to protect themselves in the complexity of the digital world. Everything we do is built on volunteer effort.
+              We share practical knowledge that helps people protect themselves and their systems. We practice on systems we own or have permission to test.
             </p>
             <p className="mb-6">
               Driven by the curiosity of hacker culture and an unconventional perspective, we focus on creating real solutions to real problems. Inspired by our name, our philosophy draws from the resilience and strategic spirit of the historical defense of Gallipoli.
             </p>
             <p className="mb-6">
-              On this path, we push our own boundaries while sharing our experiences with anyone interested in this field. Our goal is to take a leading role in cybersecurity and bring this awareness to a wider audience.
+              {communityPurpose.en.people}
             </p>
           </div>
         </section>
@@ -109,7 +112,7 @@ export function About() {
                   Featured Impact Metrics
                 </h3>
                 <p className="font-mono text-sm text-zinc-400">
-                  Our strongest signals of community growth and reach.
+                  Article count from the blog and cumulative YouTube views as of {youtubeViews.updatedAt.slice(0, 10)}.
                 </p>
               </div>
 
@@ -123,7 +126,7 @@ export function About() {
                     <span className="text-5xl md:text-6xl font-bold text-accent mb-3">
                       {stat.value}
                     </span>
-                    <span className="text-accent/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
+                    <span className="text-accent text-xs md:text-sm uppercase tracking-widest font-mono text-center">
                       {stat.label}
                     </span>
                   </div>
@@ -139,7 +142,7 @@ export function About() {
                     Reach & Activity
                   </h3>
                   <p className="font-mono text-sm text-zinc-400">
-                    Live sessions, content hours, and people sharing knowledge with the community.
+                    Events listed in the archive and sessions with a published recording.
                   </p>
                 </div>
 
@@ -152,7 +155,7 @@ export function About() {
                       <span className="text-3xl md:text-4xl font-bold text-accent mb-2">
                         {stat.value}
                       </span>
-                      <span className="text-accent/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
+                      <span className="text-accent text-xs md:text-sm uppercase tracking-widest font-mono text-center">
                         {stat.label}
                       </span>
                     </div>
@@ -167,7 +170,7 @@ export function About() {
                     Content & Knowledge
                   </h3>
                   <p className="font-mono text-sm text-zinc-400">
-                    Educational materials and written/video content created for the ecosystem.
+                    Articles in the Gallipoli blog by publication language.
                   </p>
                 </div>
 
@@ -180,7 +183,7 @@ export function About() {
                       <span className="text-3xl md:text-4xl font-bold text-accent mb-2">
                         {stat.value}
                       </span>
-                      <span className="text-accent/70 text-xs md:text-sm uppercase tracking-widest font-mono text-center">
+                      <span className="text-accent text-xs md:text-sm uppercase tracking-widest font-mono text-center">
                         {stat.label}
                       </span>
                     </div>
@@ -239,11 +242,13 @@ export function About() {
 
         {/* Our Mission */}
         <section className="relative overflow-hidden mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our Mission_</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{communityPurpose.en.heading}</h2>
           <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
             <p className="mb-6">
-              Our goal is to provide the knowledge, resources, and community support that individuals need to become strong and effective defenders. We understand that cybersecurity is not merely about technical skills. For us, the core objective is to turn continuous learning, ethical values, and contributing to society into a lasting mindset.
+              {communityPurpose.en.mission}
             </p>
+            <h3 className="mb-2 text-xl font-semibold">{communityPurpose.en.visionHeading}</h3>
+            <p className="mb-6">{communityPurpose.en.vision}</p>
             <p className="mb-6">
               Our motto, "A hacker saved my life," reflects our belief in the transformative power of ethical hacking. Ultimately, our technical skills achieve their true purpose only when they protect real people and real lives.
             </p>

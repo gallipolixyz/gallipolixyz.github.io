@@ -1,3 +1,5 @@
+import { blogCopy, blogPaths } from './blogCopy';
+import { turkishGuide } from './turkishGuide';
 import { beginnerGuide } from './beginnerGuide';
 import { communityDescription, communityName } from './community';
 import { blogs } from './blogs';
@@ -8,7 +10,7 @@ import { articlePath, eventPath, pageKey, pagePath, routeAliases, siteOrigin } f
 import { articleShareImage, defaultShareImage, shareImageHeight, shareImageWidth } from './shareImages';
 
 const homeShare = {
-  title: 'Cybersecurity community',
+  title: 'Gallipoli | Volunteer Cybersecurity Community',
   description: 'Read original articles in Turkish and English, watch expert talks, and learn with cybersecurity volunteers.',
 };
 
@@ -36,13 +38,17 @@ interface PageMeta {
 }
 
 export const pages: Record<string, PageMeta> = {
-  '/': { title: 'Gallipoli | A hacker saved my life', description: communityDescription.en },
+  '/': { title: 'Gallipoli | Volunteer Cybersecurity Community', description: communityDescription.en },
   '/about': { title: 'About Gallipoli', description: 'Meet our volunteer cybersecurity community and discover its mission and history.' },
-  '/tr': { title: 'Gallipoli Siber Güvenlik Topluluğu', description: communityDescription.tr, language: 'tr', redirectTo: routeAliases['/tr'] },
+  '/tr': { title: 'Gelibolu Siber Güvenlik Topluluğu', description: communityDescription.tr, language: 'tr' },
   [pageKey(beginnerGuide.path)]: { title: beginnerGuide.title, description: beginnerGuide.description },
+  [pageKey(turkishGuide.path)]: { title: turkishGuide.title, description: turkishGuide.description, language: 'tr' },
+  '/community': { title: 'Join the Gallipoli community', description: 'Join the Telegram group, read the community guidelines and explore ways to contribute.' },
+  '/topluluk': { title: 'Gelibolu’ya gel', description: 'Gelibolu’yu neden kurduğumuzu, gündemi nasıl birlikte takip ettiğimizi ve sohbete nasıl katılabileceğini öğren.', language: 'tr' },
   '/programs': { title: 'Cybersecurity Learning and Career Programs', description: 'Explore Gallipoli learning tracks and the Career Matching Program.' },
   '/events': { title: 'Cybersecurity Events and Webinars', description: 'Find upcoming Gallipoli webinars and recordings of past events.' },
-  '/blog': { title: 'Cybersecurity Blog', description: 'Explore cybersecurity articles, learning guides and community stories from Gallipoli.' },
+  [pageKey(blogPaths.en)]: { title: 'Cybersecurity Blog', description: blogCopy.en.intro },
+  [pageKey(blogPaths.tr)]: { title: 'Siber Güvenlik Makaleleri', description: blogCopy.tr.intro, language: 'tr' },
   '/teams': { title: 'Team and Mentors', description: 'Meet the volunteers and mentors behind Gallipoli.' },
   '/contact': { title: 'Contact Gallipoli', description: 'Reach the Gallipoli team, apply to the career program or propose a guest session.' },
   '/coming-soon': { title: 'Coming Soon', description: 'Find out what Gallipoli is working on.', noindex: true },
@@ -78,6 +84,16 @@ for (const event of getAllEvents()) {
   };
 }
 
+export function languageAlternates(pathname: string) {
+  const path = pageKey(pathname);
+  const pairs = [['/', '/tr/'], ['/community/', '/topluluk/'], [blogPaths.en, blogPaths.tr]] as const;
+  const pair = pairs.find((paths) => paths.some((entry) => pageKey(entry) === path));
+  return pair ? [
+    { language: 'en', href: new URL(pair[0], siteOrigin).href },
+    { language: 'tr', href: new URL(pair[1], siteOrigin).href },
+  ] : [];
+}
+
 export function getPageMeta(pathname: string) {
   const path = pageKey(pathname);
   const page = Object.prototype.hasOwnProperty.call(pages, path) ? pages[path] : undefined;
@@ -89,7 +105,7 @@ export function getPageMeta(pathname: string) {
   const standardizedImage = shareImage === defaultShareImage || shareImage.startsWith('/assets/social/v2/articles/');
   return {
     headline,
-    title: path === '/' || path === '/tr' ? headline : `${headline} | ${communityName}`,
+    title: path === '/' || path === '/tr' ? headline : `${headline} | ${path === '/topluluk' || path === pageKey(blogPaths.tr) || path === pageKey(turkishGuide.path) ? 'Gelibolu' : communityName}`,
     description,
     language,
     locale: language === 'tr' ? 'tr_TR' : 'en_US',

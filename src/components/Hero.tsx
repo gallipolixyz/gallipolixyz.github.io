@@ -1,223 +1,47 @@
-import React, { useState, useCallback, Suspense, useEffect } from 'react';
-import { Terminal, Code2, Cpu, ArrowDown } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import React from 'react';
 
-function LoadingText() {
-  const [dots, setDots] = useState('');
+import { useEffect, useState } from 'react';
+import { communityTagline } from '../data/community';
+import { telegramUrl } from '../data/communityChannels';
+import { beginnerGuide } from '../data/beginnerGuide';
+import { turkishGuide } from '../data/turkishGuide';
 
+export function Hero({ language = 'en' }: { language?: 'tr' | 'en' }): React.ReactElement {
+  const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    const interval = setInterval(() => {
-      setDots(prev => prev.length >= 3 ? '' : prev + '.');
-    }, 300);
-    return () => clearInterval(interval);
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPlaying(!preference.matches);
+    update();
+    setReady(true);
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
   }, []);
 
+  const tr = language === 'tr';
   return (
-    <div className="font-mono text-ink">
-      <span className="text-brand">&gt;</span> Initializing secure connection{dots}
-    </div>
-  );
-}
-
-function SplineScene({ onLoad }: { onLoad: () => void; }) {
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onLoad();
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [onLoad]);
-
-  if (reduceMotion) {
-    return <img src="/assets/scene-poster.webp" alt="" className="absolute inset-0 w-full h-full object-cover" onLoad={onLoad} />;
-  }
-
-  return (
-    <video
-      aria-hidden="true"
-      src="/assets/scene.mp4"
-      poster="/assets/scene-poster.webp"
-      autoPlay
-      loop
-      muted
-      playsInline
-      className="absolute inset-0 w-full h-full object-cover"
-      onLoadedData={onLoad}
-    />
-  );
-}
-
-export function Hero() {
-  const [splineError, setSplineError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [showTerminalText, setShowTerminalText] = useState(false);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      if (isLoading) {
-        setShowTerminalText(true);
-      }
-    }, 3000);
-    return () => clearTimeout(timeout);
-  }, [isLoading]);
-
-  const handleSplineLoad = useCallback(() => {
-    setIsLoading(false);
-    setSplineError(false);
-    setTimeout(() => setShowTerminalText(true), 500);
-  }, []);
-
-  const handleRetry = useCallback(() => {
-    setIsLoading(true);
-    setSplineError(false);
-    setShowTerminalText(false);
-  }, []);
-
-  const createRipple = (event: React.MouseEvent<HTMLElement>) => {
-    const button = event.currentTarget;
-    const ripple = document.createElement('span');
-    const rect = button.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    const x = event.clientX - rect.left - size / 2;
-    const y = event.clientY - rect.top - size / 2;
-
-    ripple.style.width = ripple.style.height = `${size}px`;
-    ripple.style.left = `${x}px`;
-    ripple.style.top = `${y}px`;
-    ripple.className = 'ripple';
-
-    button.appendChild(ripple);
-
-    ripple.addEventListener('animationend', () => {
-      ripple.remove();
-    });
-  };
-
-  return (
-    <section id="hero" className="relative h-[calc(100svh-4rem)] min-h-[420px] w-full overflow-hidden">
-      <div className="absolute inset-0 w-full h-full">
-        <AnimatePresence mode="wait">
-          <Suspense fallback={
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="w-full h-full bg-canvas flex flex-col items-center justify-center gap-8"
-            >
-              <motion.div
-                className="grid grid-cols-3 gap-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                {[Terminal, Code2, Cpu, ArrowDown].map((Icon, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 20,
-                      delay: index * 0.1
-                    }}
-                    className="w-16 h-16 bg-brand/10 rounded-lg flex items-center justify-center"
-                  >
-                    <Icon className="w-8 h-8 text-brand animate-pulse" />
-                  </motion.div>
-                ))}
-              </motion.div>
-              <LoadingText />
-            </motion.div>
-          }>
-            {!splineError ? (
-              <motion.div
-                key="spline-scene"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                <SplineScene
-                  onLoad={handleSplineLoad}
-                />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="error-fallback"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="w-full h-full bg-black/50 flex flex-col items-center justify-center gap-4"
-              >
-                <p className="text-red-400 font-mono">Failed to load 3D scene</p>
-                <button
-                  onClick={handleRetry}
-                  className="click-ripple interactive-hover px-4 py-2 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
-                >
-                  Retry Loading Scene_
-                </button>
-              </motion.div>
-            )}
-          </Suspense>
-        </AnimatePresence>
-      </div>
-
-      <motion.div
-        className="relative z-10 h-full flex items-center justify-center bg-black/[0.65] px-4 pb-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-      >
-        <div className="glitch-container text-center">
-          <motion.h1
-            className="text-5xl sm:text-6xl md:text-8xl font-bold text-ink"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            GALLIPOLI
-          </motion.h1>
-          <div className="mt-6 text-base sm:text-xl md:text-2xl text-ink font-mono max-w-2xl mx-auto">
-            {isLoading ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="h-8 flex items-center justify-center"
-              >
-                <LoadingText />
-              </motion.div>
-            ) : (
-              <motion.p
-                className={`terminal-text ${showTerminalText ? 'animate-terminal' : 'opacity-0'}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: showTerminalText ? 1 : 0 }}
-                transition={{ delay: 0.5 }}
-              >
-                {"<"} A hacker saved my life {"/>"}
-              </motion.p>
-            )}
-          </div>
-          <motion.a
-            href="https://t.me/gallipolixyz"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={createRipple}
-            className={`brand-action click-ripple mt-12 inline-block px-8 py-4 rounded-lg font-mono text-lg ${showTerminalText ? 'animate-fade-in' : 'opacity-0'
-              }`}
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: showTerminalText ? 1 : 0 }}
-            transition={{ delay: 0.7 }}
-          >
-            Join Gallipoli_
-          </motion.a>
+    <section id="hero" className="relative isolate flex min-h-[min(70svh,42rem)] items-center overflow-hidden px-5 py-10 sm:px-8 sm:py-16">
+      <img src="/assets/scene-poster.webp" alt="" className="absolute inset-0 -z-30 h-full w-full object-cover" />
+      {playing && <video aria-hidden="true" muted autoPlay loop playsInline poster="/assets/scene-poster.webp" src="/assets/scene.mp4" className="absolute inset-0 -z-20 h-full w-full object-cover" />}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/[0.94] via-black/[0.77] to-black/[0.45]" />
+      <div className="mx-auto w-full max-w-6xl">
+        <p lang="en" className="mb-3 font-mono text-sm text-brand">{communityTagline}</p>
+        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
+          {tr ? 'Siber güvenliği beraber öğreniyoruz.' : 'Let’s learn cybersecurity together.'}
+        </h1>
+        <p className="mb-5 mt-4 max-w-xl leading-relaxed text-ink sm:text-lg">{tr ? 'Siber güvenliğe meraklıysan bu kadar hızlı değişen gündemi tek başına takip etmek zorunda değilsin. Gelibolu’da neye zaman ayırmaya değer, beraber konuşuyoruz.' : 'Into cybersecurity? You don’t have to keep up with every change on your own. At Gallipoli, we talk through what’s worth our time.'}</p>
+        <div className="flex flex-wrap gap-2">
+          <a className="brand-action inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-semibold" href={telegramUrl} data-track="join_click" data-placement="hero">
+            {tr ? 'Telegram’da bize katıl' : 'Come join us on Telegram'}
+          </a>
+          <a className="inline-flex min-h-11 items-center rounded-lg border border-control bg-canvas/90 px-4 py-2 font-semibold" href={tr ? turkishGuide.path : beginnerGuide.path}>
+            {tr ? 'Nereden başlayayım?' : 'Open the beginner guide'}
+          </a>
         </div>
-        <a href="#latest" className="hero-latest-link">
-          Latest from Gallipoli
-          <ArrowDown aria-hidden="true" size={16} />
-        </a>
-      </motion.div>
+      </div>
+      {ready && <button type="button" className="absolute bottom-3 right-3 rounded-lg border border-control bg-canvas px-3 py-2 text-xs motion-reduce:hidden" onClick={() => setPlaying(!playing)}>
+        {playing ? (tr ? 'Videoyu duraklat' : 'Pause background video') : (tr ? 'Videoyu oynat' : 'Play background video')}
+      </button>}
     </section>
   );
 }

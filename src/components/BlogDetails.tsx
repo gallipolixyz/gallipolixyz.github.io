@@ -1,3 +1,6 @@
+import { blogPaths } from '../data/blogCopy';
+import { ArticleNext } from './ArticleNext';
+import { blogs, formatArticleDate } from '../data/blogs';
 import { beginnerGuide, beginnerSectionForArticle } from '../data/beginnerGuide';
 import { isValidElement, useEffect, useState, type ComponentProps, type FC } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -93,7 +96,12 @@ function readInitialArticle(slug: string | null): ArticleResult | null {
 export const BlogDetails: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const guideSection = beginnerSectionForArticle(slug);
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
+  const backSearch = typeof state?.blogSearch === 'string' ? state.blogSearch : '';
+  const metadata = blogs.find((article) => article.slug === slug);
+  const backPath = state?.blogPath === blogPaths.tr || state?.blogPath === blogPaths.en
+    ? state.blogPath
+    : blogPaths[metadata?.language ?? 'tr'];
   const safeSlug = slug && isValidSlug(slug) ? slug : null;
   const [result, setResult] = useState<ArticleResult | null>(() => readInitialArticle(safeSlug));
   const [zoom, setZoom] = useState<{ slug: string; src: string } | null>(null);
@@ -148,6 +156,10 @@ export const BlogDetails: FC = () => {
           </h1>
         </ScrollAnimation>
 
+        {metadata && <p className="mb-6 text-center text-sm text-muted">
+          {metadata.author}{metadata.publishedAt ? ` · ${formatArticleDate(metadata.publishedAt, metadata.language ?? 'tr')}` : ''}
+        </p>}
+
         {/* Makale çok uzun olduğu için ScrollAnimation ile sarmalanmıyor:
             görünürlük gözlemcisi tetiklenmeyip içeriği görünmez bırakabiliyor (özellikle yeni sekmede açılınca) */}
         <div>
@@ -200,6 +212,7 @@ export const BlogDetails: FC = () => {
           </article>
         </div>
 
+        {metadata && !error && !loading && <ArticleNext article={metadata} />}
         {guideSection && (
           <p className="mt-8 text-center">
             <Link to={`${beginnerGuide.path}#${guideSection}`} lang="en" hrefLang="en" className="underline">
@@ -209,7 +222,7 @@ export const BlogDetails: FC = () => {
         )}
         <ScrollAnimation direction="up" delay={0.3}>
           <div className="mt-8 sm:mt-12 md:mt-16 text-center">
-            <Link to="/blog/" className="inline-block mt-6 px-8 py-3 border-2 border-control rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-ink transition duration-300 cursor-pointer">← Back to Blog List</Link>
+            <Link to={{ pathname: backPath, search: backSearch }} state={state?.blogSearch !== undefined ? { restoreBlogScroll: true } : undefined} className="inline-block mt-6 px-8 py-3 border-2 border-control rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-ink transition duration-300 cursor-pointer">{backPath === blogPaths.tr ? '← Makalelere dön' : '← Back to articles'}</Link>
           </div>
         </ScrollAnimation>
       </div>

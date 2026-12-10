@@ -7,8 +7,25 @@ export const communityName = 'Gallipoli';
 export const communityTagline = 'A hacker saved my life';
 
 export const communityDescription = {
-  en: 'Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.',
-  tr: 'Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.',
+  en: 'Gallipoli is a volunteer cybersecurity community. We share research and articles in Turkish and English, meet online and figure out what deserves our attention.',
+  tr: 'Gelibolu’da siber güvenliği beraber öğreniyoruz. Türkçe ve İngilizce araştırmalar ve makaleler yayımlıyor, online buluşmalarda neye odaklanacağımızı konuşuyoruz.',
+};
+
+export const communityPurpose = {
+  tr: {
+    heading: 'Gelibolu’yu neden kurduk?',
+    mission: 'Yapay zekâyla birlikte gündem iyice hızlandı. Bir gelişmeyi daha anlamaya çalışırken yenisi çıkıyor. Gelibolu’yu, bu akışın içinde siber güvenlikte neyin değiştiğini ve neye zaman ayırmaya değer olduğunu beraber konuşmak için kurduk.',
+    people: 'Aramızda yazılım geliştirenler, üniversitede ders verenler, bug bounty ile uğraşanlar ve sosyal medyada içerik üretenler var. Herkes kendi alanında takip ettiği şeyleri masaya getiriyor. Online buluşmalarda bunları konuşuyor, araştırmalarımızı ve makalelerimizi Türkçe ve İngilizce yayımlıyoruz.',
+    visionHeading: 'Nereye varmak istiyoruz?',
+    vision: 'Hepimiz aynı gündemi tek başımıza takip etmek zorunda kalmadan ilerleyebilelim istiyoruz. Önceliğimiz siber güvenlik. Buradan başlayıp yapay zekâ ve yazılımdaki değişimlerin işimizi, kariyerimizi ve bundan sonra ne öğreneceğimizi nasıl etkilediğini birlikte anlamaya çalışıyoruz.',
+  },
+  en: {
+    heading: 'Why we started Gallipoli',
+    mission: 'Since AI picked up pace, it’s been harder to keep up. By the time you’ve made sense of one change, another has landed. We started Gallipoli to talk through what’s changing in cybersecurity and figure out together what’s worth our time.',
+    people: 'Some of us build software, teach at universities, work on bug bounties or make content for social media. We each bring what we’ve been following in our own field. We talk it through at online meetups and publish our research and articles in Turkish and English.',
+    visionHeading: 'Where we want to go',
+    vision: 'We want to make it easier for people to keep learning without having to follow every development on their own. Cybersecurity comes first. From there, we look at how changes in AI and software affect our work, our careers and what we choose to learn next.',
+  },
 };
 
 export const communityGuide = {
@@ -21,7 +38,7 @@ export const communityGuide = {
   tr: [
     { title: 'Hangi konularda yazılar okuyabilirim?', text: 'Blogda web güvenliği, güvenlik operasyonları, adli bilişim ve diğer siber güvenlik konularında Türkçe ve İngilizce yazılar bulunur.', label: 'Blogu inceleyin', path: '/blog/' },
     { title: 'Webinarları ve kayıtları nerede bulabilirim?', text: 'Etkinlik arşivinde tarihleri, konuşmacıları, konuları ve yayımlanmış YouTube kayıtlarını bulabilirsiniz.', label: 'Etkinlikleri ve kayıtları inceleyin', path: '/events/' },
-    { title: 'Hangi eğitim ve kariyer desteği var?', text: 'Gallipoli, siber güvenliğe yeni başlayanlar ve deneyimli katılımcılar için öğrenme alanları sunar. Kariyer Eşleştirme Programı’na e-postayla başvurabilirsiniz.', label: 'Eğitim alanlarını ve kariyer desteğini inceleyin', path: '/programs/' },
+    { title: 'Hangi eğitim ve kariyer desteği var?', text: 'Gelibolu, siber güvenliğe yeni başlayanlar ve deneyimli katılımcılar için öğrenme alanları sunar. Kariyer Eşleştirme Programı’na e-postayla başvurabilirsiniz.', label: 'Eğitim alanlarını ve kariyer desteğini inceleyin', path: '/programs/' },
     { title: 'Topluluğa nasıl katılabilirim?', text: `Telegram grubuna katılabilir veya katılım, etkinlik önerileri ve iş birliği için ${contactEmail} adresine yazabilirsiniz.`, label: 'Telegram grubuna katılın', path: telegramUrl },
   ],
 };

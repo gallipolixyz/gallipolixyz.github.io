@@ -1,14 +1,14 @@
+import { CommunityImpact, CommunityPaths } from '../components/CommunityPaths';
 import { LatestContent } from '../components/LatestContent';
 import { Hero } from '../components/Hero';
-import { PageTransition } from '../components/PageTransition';
 
-export function Home() {
+export function Home({ language = 'en' }: { language?: 'tr' | 'en' }) {
   return (
-    <PageTransition>
       <main id="main-content" tabIndex={-1} className="pt-16">
-        <Hero />
-        <LatestContent />
+        <Hero language={language} />
+        <CommunityPaths language={language} />
+        <LatestContent language={language} optimized={!import.meta.env.DEV} />
+        <CommunityImpact language={language} />
       </main>
-    </PageTransition>
   );
 }

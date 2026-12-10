@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ScrollToTop: React.FC = () => {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (!hash) {
@@ -37,7 +37,7 @@ const ScrollToTop: React.FC = () => {
 
     timer = window.setTimeout(scrollToTarget, 350);
     return () => window.clearTimeout(timer);
-  }, [pathname, hash, key]);
+  }, [pathname, hash]);
 
   return null;
 };

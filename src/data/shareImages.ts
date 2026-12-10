@@ -7,3 +7,7 @@ export function articleShareImage(slug: string, cover: string) {
     ? `/assets/social/v2/articles/${slug}.jpg`
     : undefined;
 }
+
+export function articleThumbnail(slug: string, cover: string, width: 320 | 640) {
+  return articleShareImage(slug, cover) ? `/assets/thumbnails/${slug}-${width}.webp` : undefined;
+}
