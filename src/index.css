@@ -61,6 +61,10 @@
     }
   }
 
+  .hero-latest-link {
+    @apply absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-control bg-canvas/90 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink;
+  }
+
   .brand-action {
     @apply bg-action text-canvas font-semibold transition-colors hover:bg-ink;
   }

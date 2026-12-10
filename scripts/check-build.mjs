@@ -23,6 +23,7 @@ for (const url of videoSitemap) {
 }
 
 const home = await readPage('/');
+assert.match(home, /<section id="hero".*?href="#latest".*?<\/section><section id="latest"/s, 'The opening must precede and link to the latest content');
 const latestArticleLinks = [...home.matchAll(/href="(\/blog\/[^"/]+\/)"/g)].map(([, href]) => href);
 const releases = JSON.parse(await readOutput('youtube-releases.json'));
 assert.equal(latestArticleLinks.length, 3, 'Expected three article links on the home page');
