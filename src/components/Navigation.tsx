@@ -5,12 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { path: '/', label: 'Home' },
-  { path: '/about', label: 'About' },
-  { path: '/programs', label: 'Programs' },
-  { path: '/events', label: 'Events' },
-  { path: '/blog', label: 'Blogs' },
-  { path: '/teams', label: 'Teams' },
-  { path: '/contact', label: 'Contact' },
+  { path: '/about/', label: 'About' },
+  { path: '/programs/', label: 'Programs' },
+  { path: '/events/', label: 'Events' },
+  { path: '/blog/', label: 'Blogs' },
+  { path: '/teams/', label: 'Teams' },
+  { path: '/contact/', label: 'Contact' },
 ];
 
 const JOIN_URL = 'https://t.me/gallipolixyz';
@@ -47,6 +47,8 @@ export function Navigation() {
 
   return (
     <motion.nav
+      aria-label="Main navigation"
+      lang="en"
       initial={{ opacity: 0, x: '-50%', y: -12 }}
       animate={{ opacity: 1, x: '-50%', y: 0 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}

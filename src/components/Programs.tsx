@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { beginnerGuide } from '../data/beginnerGuide';
 import { Bug, Globe, Brain, Terminal, Target, Play, Users, BookOpen, ArrowRight, ShieldCheckIcon, Code, ShieldAlert } from 'lucide-react';
 import { ScrollAnimation } from './ScrollAnimation';
 
@@ -102,6 +104,9 @@ export function Programs() {
             <div className="max-w-3xl mx-auto text-lg font-mono">
               <p className="mb-6 text-custom-cyan/90">
                 Welcome to Gallipoli's learning ecosystem. Our programs are designed by hackers, for hackers, focusing on practical skills and real-world application. Whether you're taking your first steps in cybersecurity or advancing your expertise, you'll find your path here.
+              </p>
+              <p>
+                <Link to={beginnerGuide.path} lang="tr" hrefLang="tr" className="underline">{beginnerGuide.title}</Link>
               </p>
             </div>
           </section>

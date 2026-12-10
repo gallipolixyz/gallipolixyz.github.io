@@ -1,9 +1,11 @@
+import { beginnerGuide } from '../src/data/beginnerGuide';
 import { blogs } from '../src/data/blogs';
 import { communityDescription, communityGuide, communityName, getStarterArticles } from '../src/data/community';
 import { articlePath, blogFeedPath, siteOrigin } from '../src/data/routes';
 import { escapeHtml } from './html';
 
 const communityLinks = [
+  [beginnerGuide.title, beginnerGuide.path, beginnerGuide.description],
   ['About Gallipoli', '/about/', 'English community profile and mission.'],
   ...communityGuide.en.map(({ label, path, text }) => [label, path, text]),
   ['Team and mentors', '/teams/', 'The people behind the community.'],

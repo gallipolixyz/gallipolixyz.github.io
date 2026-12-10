@@ -78,7 +78,7 @@ export function EventDetails() {
         <div className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <Link to="/events" className="text-custom-cyan hover:text-white">
+            <Link to="/events/" className="text-custom-cyan hover:text-white">
               ← Back to Events
             </Link>
           </div>
@@ -98,7 +98,7 @@ export function EventDetails() {
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
             <p className="font-mono text-custom-cyan/70 mb-6">The event you're looking for doesn't exist or has been removed.</p>
             <Link
-              to="/events"
+              to="/events/"
               className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />

@@ -1,3 +1,5 @@
+import { BeginnerGuideContent } from '../src/pages/BeginnerGuide';
+import { beginnerGuide, beginnerSectionForArticle } from '../src/data/beginnerGuide';
 import { youtubeViewsLabel } from '../src/data/youtubeViews';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -10,7 +12,7 @@ import { mentors, team } from '../src/data/team';
 import { contactEmail } from '../src/data/career';
 import { getAllEvents, getEventById } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
-import { articlePath, eventPath } from '../src/data/routes';
+import { articlePath, eventPath, pageKey } from '../src/data/routes';
 import { communityDescription, communityTagline } from '../src/data/community';
 import { communityChannels, telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
@@ -77,8 +79,12 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
         input: ({ type, checked, disabled }) => createElement('input', { type, checked, disabled, 'aria-label': checked ? 'Completed task' : 'Incomplete task', readOnly: true }),
       },
     }));
+    const guideSection = beginnerSectionForArticle(article.slug);
+    const guide = guideSection
+      ? `<p class="mt-6" lang="tr">${link(`Bu yazının öğrenme rotası · ${beginnerGuide.title}`, `${beginnerGuide.path}#${guideSection}`)}</p>`
+      : '';
     const headingId = article.headingId ? ` id="${e(article.headingId)}"` : '';
-    return shell(`<article class="prose prose-invert max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1></header>${markup}</article><p class="mt-6">${link('← Back to Blog List', '/blog/')}</p>`);
+    return shell(`<article class="prose prose-invert max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1></header>${markup}</article>${guide}<p class="mt-6">${link('← Back to Blog List', '/blog/')}</p>`);
   }
 
   if (page.kind === 'event') {
@@ -93,17 +99,20 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     return shell(`${title}${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
   }
 
+  const guideLink = `<p class="mb-5" lang="tr">${link(beginnerGuide.title, beginnerGuide.path)}</p>`;
   switch (path) {
+    case pageKey(beginnerGuide.path):
+      return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
     case '/':
       return shell(`<section class="relative isolate flex min-h-[calc(100svh-8rem)] items-center justify-center overflow-hidden px-4 text-center"><img src="/assets/scene-poster.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover"><div class="absolute inset-0 -z-10 bg-black/40"></div><div><h1 class="bg-gradient-to-r from-custom-cyan via-white to-custom-cyan bg-clip-text text-5xl font-bold text-transparent sm:text-6xl md:text-8xl">GALLIPOLI</h1><p class="mt-6 font-mono text-lg text-custom-cyan/90 md:text-2xl">&lt; ${e(communityTagline)} /&gt;</p><a class="mt-12 inline-block rounded-lg border-2 border-custom-cyan/50 bg-custom-cyan/10 px-8 py-4 font-mono text-lg text-custom-cyan" href="${e(telegramUrl)}">Join Gallipoli_</a></div></section>`);
     case '/blog':
-      return shell(`${intro}${articleList(blogs)}`);
+      return shell(`${intro}${guideLink}${articleList(blogs)}`);
     case '/events':
       return shell(`${intro}${eventList(getAllEvents())}`);
     case '/about':
       return shell(`${intro}<p>${e(communityDescription.en)}</p>${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} Total Views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
     case '/programs':
-      return shell(`${intro}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p><p>${link('Apply via Google Form_', 'https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true')}</p>`)}`);
+      return shell(`${intro}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p><p>${link('Apply via Google Form_', 'https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true')}</p>`)}`);
     case '/teams':
       return shell(`${intro}${section('team', 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · ${e(member.role)}</li>`).join('')}</ul>`)}${section('mentors', 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · ${e(mentor.role)}</li>`).join('')}</ul>`)}`);
     case '/contact':

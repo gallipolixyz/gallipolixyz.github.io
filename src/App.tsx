@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, Link } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import { Navigation } from './components/Navigation';
 import { Home } from './pages/Home';
@@ -14,9 +14,15 @@ import ComingSoon from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 import { PageMetadata } from './components/PageMetadata';
 import { Contact } from './pages/Contact';
+import { beginnerGuide } from './data/beginnerGuide';
+import { BeginnerGuideContent } from './pages/BeginnerGuide';
 import { routeAliases } from './data/routes';
 
 const BlogDetails = lazy(() => import('./components/BlogDetails'));
+
+function GuideLink({ href, ...props }: React.PropsWithChildren<{ href: string; className: string }>) {
+  return <Link to={href} {...props} />;
+}
 
 function App({ initialArticle }: { initialArticle?: ComponentType }) {
   const Article = initialArticle ?? BlogDetails;
@@ -41,6 +47,11 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
           </Suspense>
         } />
         <Route path="/programs" element={<Programs />} />
+        <Route path={beginnerGuide.path} element={
+          <main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-6 pb-20 pt-28 text-white">
+            <BeginnerGuideContent Link={GuideLink} />
+          </main>
+        } />
         <Route path="/about" element={<About />} />
         <Route path="/tr/" element={<Navigate to={routeAliases['/tr']} replace />} />
         <Route path="/career" element={<Navigate to={routeAliases['/career']} replace />} />

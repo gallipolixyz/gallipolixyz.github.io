@@ -2,6 +2,7 @@ import { Calendar, Clock, MapPin, Users, ArrowRight, BookOpen, Shield, Target, C
 import { Event } from '../types/event';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { eventPath } from '../data/routes';
 
 interface EventCardProps {
   event: Event;
@@ -78,7 +79,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
       <Link
-        to={`/events/${event.id}`}
+        to={eventPath(event.id)}
         className={`relative block bg-black/40 border rounded-lg p-6 pt-12 backdrop-blur-sm hover:bg-black/60 transition-all duration-300 group ${isUpcoming
           ? 'border-custom-cyan/30 hover:border-custom-cyan/60'
           : 'border-white/20 hover:border-white/40 opacity-75'
