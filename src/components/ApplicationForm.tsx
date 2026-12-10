@@ -13,6 +13,7 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
   const [pending, setPending] = React.useState(false);
   const [status, setStatus] = React.useState('');
   const [error, setError] = React.useState(false);
+  const tracking = endpoint === 'https://gallipoli.xyz/api/applications';
   const copy = applicationText[type];
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -44,6 +45,11 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
     try {
       const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: requestBody });
       const result = await response.json();
+      if (response.status === 202 && result.reference) {
+        form.reset();
+        setStatus(`${result.error} Application number: ${result.reference}`);
+        return;
+      }
       if (!response.ok || !result.ok) {
         setError(true);
         setStatus(response.status === 429
@@ -52,7 +58,9 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
         return;
       }
       form.reset();
-      setStatus('Your application was submitted.');
+      setStatus(result.reference
+        ? `Application submitted. Save this application number: ${result.reference}`
+        : 'Your application was submitted.');
     } catch {
       setError(true);
       setStatus('We could not confirm delivery. Try again or email the team.');
@@ -95,6 +103,7 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
         className="brand-action rounded px-4 py-2 disabled:opacity-70">
         {pending ? 'Sending…' : 'Send application'}
       </button>
+      {tracking && <p><a className="underline" href="/api/applications/account">View my applications</a></p>}
       {status && <p role={error ? 'alert' : 'status'}>{status}</p>}
     </form>
   );

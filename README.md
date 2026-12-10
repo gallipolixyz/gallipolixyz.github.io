@@ -86,3 +86,11 @@ The site can submit career applications and guest speaker proposals to the Cloud
 3. Confirm that a test submission reaches the destination inbox, then set the GitHub Actions repository variable `VITE_APPLICATION_ENDPOINT` to the Worker’s HTTPS URL ending in `/applications`. Run the site deployment workflow to enable the forms. Builds with an unset variable use the existing contact options.
 
 Run `node --test workers/applications/index.test.mjs` to check the Worker locally with a mock mail binding.
+
+### Application tracking
+
+The legacy `/applications` Worker endpoint continues to deliver applications by email. For tracking, provision a dedicated Cloudflare D1 database, apply `workers/applications/migrations/0001_application_tracking.sql`, bind it as `APPLICATIONS_DB`, and route `gallipoli.xyz/api/applications*` to the Worker. Set the Google OAuth web client's redirect URI to `https://gallipoli.xyz/api/applications/auth/callback`. Set `GOOGLE_CLIENT_ID` and store `GOOGLE_CLIENT_SECRET` as a Worker secret.
+
+An applicant links a request with its application number while signed in with the Gmail or Google Workspace address they used to apply. Set `APPLICATION_REVIEWER_SUBS` to the comma-separated Google subject identifiers of explicitly authorized reviewers. Reviewers sign in at `/api/applications/account` and open the review page from there.
+
+Test a PDF submission, claim it from its owner's Google account, and confirm a second account cannot claim or list it. After verification, set `VITE_APPLICATION_ENDPOINT` to `https://gallipoli.xyz/api/applications` and redeploy GitHub Pages. Email-only applications submitted before this change have no tracking record. The database holds application details and status. PDFs are delivered by email.
