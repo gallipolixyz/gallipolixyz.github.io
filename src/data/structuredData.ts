@@ -72,6 +72,7 @@ export function getStructuredData(pathname: string) {
     inLanguage: page.language,
     image: page.image,
     keywords: page.tags,
+    datePublished: page.publishedAt,
     author: { '@type': 'Person', name: page.author },
     publisher: { '@id': organizationId },
     mainEntityOfPage: { '@id': pageId },

@@ -8,12 +8,14 @@ interface Blog {
   tags: string[];
   image: string;
   language?: 'en' | 'tr';
+  publishedAt?: string;
 }
 
 export const blogs: Blog[] = [
 
  {
   slug: 'agentic-security-owasp-top-10-2026',
+  publishedAt: '2026-12-10T07:40:01Z',
   title: 'Agentic Security’ye Giriş ve OWASP Top 10 Agentic AI 2026',
   excerpt: 'Bu yazıda Agentic Security’ye giriş yapıyor ve OWASP’ın 2026 listesindeki ilk beş riski ele alıyoruz.',
   author: 'Berat Öcal',
@@ -22,6 +24,7 @@ export const blogs: Blog[] = [
  },
  {
     slug: 'google-dorking-arama-motorlariyla-osint',
+    publishedAt: '2026-12-03T13:32:52Z',
     title: "Google Dorking: Googlebot'tan İndekslemeye, Arama Operatörlerinden OSINT'e",
     excerpt: 'Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.',
     author: 'Yusuf Sercan İşci',
@@ -30,6 +33,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'oopsie',
+    publishedAt: '2026-12-03T13:40:37Z',
     title: 'HTB Oopsie Write-up',
     excerpt: 'Bu yazıda HackTheBox platformundaki Oopsie makinesini çözeceğiz.',
     author: 'Berat Öcal',
@@ -38,6 +42,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'version-control-git-github',
+    publishedAt: '2026-11-15T05:42:32Z',
     language: 'en',
     title: 'Git and GitHub',
     excerpt: 'A beginner-friendly walkthrough of version control with Git and GitHub.',
@@ -47,6 +52,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'library-writeup',
+    publishedAt: '2026-11-08T18:06:08Z',
     title: 'Library Write-up',
     excerpt: 'Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz',
     author: 'Abdulkadir Kayacan',
@@ -55,6 +61,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'dijital-delil-kurtarma',
+    publishedAt: '2026-11-08T18:06:08Z',
     title: 'Silinmiş Bir Dosyanın Peşinde: Dijital Delil Kurtarma Senaryosu',
     excerpt: 'Bu yazıda silinmiş dosyaların dijital delil kurtarma senaryosu ile nasıl bulunabileceğini öğreneceğiz.',
     author: 'Abdulkadir Kayacan',
@@ -63,6 +70,7 @@ export const blogs: Blog[] = [
   },
       {
     slug: 'oauth-201',
+    publishedAt: '2026-11-01T12:28:11Z',
     title: 'OAuth/OIDC İstemci Tarafı Zafiyetleri: Laboratuvarda Adım Adım',
     excerpt: 'Keycloak ve elle yazılmış bir Flask istemcisiyle kurulan laboratuvarda redirect_uri, state, aud, nonce ve imza doğrulamasındaki beş hatanın sömürüsü ve düzeltmesi.',
     author: 'Onur Kütük',
@@ -71,6 +79,7 @@ export const blogs: Blog[] = [
   },
       {
     slug: 'ntds-dit-active-directory',
+    publishedAt: '2026-10-28T08:27:01Z',
     title: 'NTDS.dit Nedir? Active Directory Veritabanının Güvenlik Önemi',
     excerpt: 'Active Directory ağındaki tüm kimlik bilgilerinin tutulduğu NTDS.dit dosyası nedir, içinde neler vardır, neden saldırganların ilk hedefidir ve nasıl korunup izlenir? Sade bir dille ve görsellerle anlatım.',
     author: 'Burak Kıraç',
@@ -79,6 +88,7 @@ export const blogs: Blog[] = [
   },
     {
     slug: 'chocolatefactory-writeup',
+    publishedAt: '2026-10-28T08:26:04Z',
     title: 'Chocolate Factory Write-up',
     excerpt: 'Bu yazıda Tryhackme platformunda bulunan chocolate factory isimli ctfi çözeceğiz',
     author: 'Abdulkadir Kayacan',
@@ -87,6 +97,7 @@ export const blogs: Blog[] = [
   },
     {
     slug: 'wifi-vulns',
+    publishedAt: '2026-10-28T08:26:04Z',
     title: 'Bir Hacker, Aynı Wi-Fi Ağındaki İnsanlar Hakkında Ne Kadar Bilgi Edinebilir?',
     excerpt: 'Bu yazıda hackerlerin bir wifi ağındaki insanlar hakkında ne kadar bilgi edinebileceğini öğreneceğiz.',
     author: 'Abdulkadir Kayacan',
@@ -95,6 +106,7 @@ export const blogs: Blog[] = [
   },
     {
     slug: 'vulnnet-active-directory-sizma-testi',
+    publishedAt: '2026-10-28T08:14:06Z',
     title: 'VulnNet - Active Directory Sızma Testi Write-Up',
     excerpt: 'Redis şifresiz erişimi, UNC path injection ile NTLMv2 hash yakalama, hashcat ile kırma ve PrintNightmare (CVE-2021-1675) ile Active Directory ortamında SYSTEM olma adımları.',
     author: 'Burak Kıraç',
@@ -103,6 +115,7 @@ export const blogs: Blog[] = [
   },
   {
   slug: 'php2shell',
+  publishedAt: '2026-10-24T11:35:23Z',
   title: 'PHP2Shell Krizi: CVE-2026-109618 & CVE-2026-109619',
   excerpt: 'PHP çekirdeğindeki iki kritik güvenlik açığının teknik analizi, yapay zeka destekli keşif süreci, yama stratejileri ve tehdit avı yöntemleri.',
   author: 'bcaglarr',
@@ -111,6 +124,7 @@ export const blogs: Blog[] = [
 },
   {
     slug: 'toolsuzsizma',
+    publishedAt: '2026-10-23T20:12:24Z',
     title: 'Her Zaman Tool Kullanmak Zorunda Değilsin',
     excerpt: 'Bir pentest aracı açmadan sadece mantık, OSINT, web zafiyetleri ve temel sistem komutlarıyla sızma testi yaklaşımı.',
     author: 'Yusuf Eren Koçak',
@@ -119,6 +133,7 @@ export const blogs: Blog[] = [
     },
     {
     slug: 'devops',
+    publishedAt: '2026-10-19T20:34:55Z',
     title: 'DevOps',
     excerpt: 'Geliştirme ve operasyon ekiplerini bir araya getiren DevOps kültürü: yaşam döngüsü, CI/CD, bulut altyapısı, otomasyon, DevSecOps ve popüler araçlar.',
     author: 'Meryem Şahin',
@@ -127,6 +142,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'teknik-mulakat-sorulari',
+    publishedAt: '2026-10-19T20:34:55Z',
     title: 'Mülakat Soruları ve Cevapları: Siber Güvenlik, Yazılım ve Ağ Alanında Hazırlık Rehberi',
     excerpt: 'Siber güvenlik, yazılım ve ağ alanında mülakatlara hazırlık için sorular ve cevaplar. Temel kavramlar, teknik sorular ve pratik ipuçları.',
     author: 'Meryem Şahin',
@@ -135,6 +151,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'csrf-ve-ssrf-farklari',
+    publishedAt: '2026-10-15T16:14:48Z',
     title: 'Web Güvenliğinde İsim Benzerliği Kurbanları: CSRF ve SSRF Arasındaki Farklar',
     excerpt: 'CSRF ve SSRF zafiyetlerinin anatomisi, Same-Origin Policy ilişkisi, DNS Rebinding, alternatif protokoller ve korunma yöntemleri.',
     author: 'Halil İbrahim Eroğlu',
@@ -143,6 +160,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'oauth-101',
+    publishedAt: '2026-10-07T12:27:20Z',
     title: 'OAuth 2.0 ve OpenID Connect 101',
     excerpt: 'OAuth 2.0 ve OpenID Connect protokollerinin temelleri ve güvenlik mekanizmaları.',
     author: 'Onur Kütük',
@@ -151,6 +169,7 @@ export const blogs: Blog[] = [
   },
     {
     slug: 'cohort-htb-writeup',
+    publishedAt: '2026-10-05T21:46:12Z',
     title: 'Cohort HTB Writeup: Nmap, SSRF ve Yetki Yükseltme',
     excerpt: 'Cohort HTB makinesinin çözüm süreci; Nmap taraması, SSRF zafiyeti ile iç ağa sızma ve paket yöneticisi üzerinden root olma adımları.',
     author: 'Burak Kıraç',
@@ -159,6 +178,7 @@ export const blogs: Blog[] = [
   },
       {
     slug: 'edr-atlatan-keylogger-bellek-analizi',
+    publishedAt: '2026-10-04T17:36:19Z',
     title: 'EDR Alarm Vermediğinde Keylogger\'ı Bellek Dökümünde Aramak',
     excerpt: 'EDR alarm üretmediğinde bir keylogger bellek dökümünde nasıl bulunur? İnternete kapalı bir Windows 11 VM\'de Volatility 3 ile pstree, netstat, malfind ve string analizi yaparak dört kanıtı aynı PID\'de birleştiren bir laboratuvar çalışması.',
     author: 'Bağdagül Çağlar',
@@ -167,6 +187,7 @@ export const blogs: Blog[] = [
   },
   {
   slug: "mcp-vulnerabilities",
+  publishedAt: '2026-10-08T15:55:39Z',
   title: "Mcp Vulnerabilities",
   excerpt: "A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).",
   author: "aymaan-balbale",
@@ -175,6 +196,7 @@ export const blogs: Blog[] = [
   },
   {
   slug: "prompt-injection",
+  publishedAt: '2026-10-08T15:55:39Z',
   title: "Prompt İnjection",
   excerpt: "A look at three real-world prompt injection cases: the Bing Chat \"Sydney\" prompt leak, academic peer review manipulation, and SMB RAG poisoning via PDF.",
   author: "aymaan-balbale",
@@ -183,6 +205,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'bir-sqli-saldirisini-access-logda-nasil-okursunuz',
+    publishedAt: '2026-09-18T15:13:23Z',
     title: 'Bir SQLi Saldırısını Access Log\'da Nasıl Okursunuz?',
     excerpt: 'Bir SQL injection saldırısı access log\'a nasıl yansır? DVWA üzerinde adım adım SQLi denemeleri, log analizi, URL decode tuzakları ve Wireshark ile kör noktaların nasıl doldurulduğunu anlatan bir yazı.',
     author: 'Onur Kütük',
@@ -191,6 +214,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'htb-reactor-writeup',
+    publishedAt: '2026-09-18T15:05:28Z',
     title: 'Reactor: Sıfır Tıklamalı Bir RCE\'den Root Shell\'e',
     excerpt: 'HTB Reactor makinesini CVE-2025-55182 ve Node.js debug portu ile root etme süreci.',
     author: 'Burak Kıraç',
@@ -199,6 +223,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ssrf-sunucuyu-silahlandirmak',
+    publishedAt: '2026-09-18T15:00:30Z',
     title: 'SSRF: Sunucuyu Kendi Silahına Çevirmek',
     excerpt: 'Server-Side Request Forgery (SSRF) nedir, nasıl çalışır ve nasıl önlenir — örneklerle.',
     author: 'Burak Kıraç',
@@ -207,6 +232,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ss7-acigi',
+    publishedAt: '2026-09-18T14:53:43Z',
     title: 'SS7 Açığı Nedir? Telefonlarımız Bizi Nasıl Ele Veriyor?',
     excerpt: 'Bu yazıda ss7 açığını ve hackerlerin bu açığı istismar ederek nasıl telefonlarımızı dinlediğini öğreneceğiz.',
     author: 'Abdulkadir Kayacan',
@@ -215,6 +241,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'cloud-ssrf-metadata-risks',
+    publishedAt: '2026-09-15T07:04:41Z',
     title: 'SSRF Bulutta Neden Bu Kadar Tehlikeli?',
     excerpt: 'Bulut ortamlarında SSRF zafiyetlerinin anatomisi, IMDS servisleri, credential sızdırma senaryoları ve savunma yöntemleri.',
     author: 'Meryem Şahin',
@@ -223,6 +250,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'qr-kodlar-ve-quishing',
+    publishedAt: '2026-09-15T06:56:57Z',
     title: 'QR Kodun Arkasında Ne Var? Quishing Saldırıları Nasıl Çalışır?',
     excerpt: 'QR kodların görünmeyen bağlantıları nasıl taşıdığını, quishing saldırılarının neden ikna edici olduğunu ve taramadan önce yapılabilecek basit kontrolleri anlatan başlangıç rehberi.',
     author: 'Toprak Yavuz',
@@ -231,6 +259,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'llm-nasil-calisir',
+    publishedAt: '2026-09-01T10:51:49Z',
     title: 'LLM Nasıl Çalışır?',
     excerpt: 'Büyük Dil Modellerinin (LLM) çalışma mantığı, mimarisi ve temel bileşenleri.',
     author: 'Sebahat Kuşcu',
@@ -239,6 +268,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'bulut-bilisim-yapilandirma-hatalari',
+    publishedAt: '2026-08-30T21:21:45Z',
     title: 'Bulut Bilişim Güvenliği: Yapılandırma Hataları ',
     excerpt: 'Bulut ortamlarındaki en kritik yapılandırma hatalarını ve bunlardan korunma yolları.',
     author: 'Hiranur Gemalmaz',
@@ -247,6 +277,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'letter-thm-osint-writeup',
+    publishedAt: '2026-08-30T14:27:52Z',
     title: 'Letter - TryHackMe Writeup',
     excerpt: 'Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.',
     author: 'Meryem şahin',
@@ -255,6 +286,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'off-path-saldirilarda-sequence-numberin-onemi',
+    publishedAt: '2026-08-30T14:21:50Z',
     title: 'Off-Path Saldırılarda Sequence Number Neden Kritik?',
     excerpt: 'TCP sequence number’larının off-path saldırılardaki rolünü, kör paket sahteciliğini ve savunma yöntemlerini giriş seviyesinde açıklayan bir rehber.',
     author: 'Toprak Yavuz',
@@ -263,6 +295,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'tryhackme-wgel',
+    publishedAt: '2026-08-30T17:21:42Z',
     title: 'TryHackMe — Wgel Writeup',
     excerpt: 'Dizin taraması, gizli bir SSH anahtarı ve NOPASSWD wget yetkisi kullanılarak root yetkisine ulaşılan Wgel makinesinin çözümü.',
     author: 'Burak Kıraç',
@@ -271,6 +304,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'owasp-top10-makalesi-2025',
+    publishedAt: '2026-08-30T17:21:42Z',
     title: 'OWASP Top 10:2025 — Web Uygulamalarındaki En Kritik 10 Güvenlik Riski',
     excerpt: 'OWASP Top 10:2025 sürümündeki 10 kritik güvenlik riskine teknik bir bakış: erişim kontrolü, tedarik zinciri, enjeksiyon ve daha fazlası.',
     author: 'Burak Kıraç',
@@ -279,6 +313,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'understanding-vulnerable-python-code',
+    publishedAt: '2026-08-29T15:56:33Z',
     language: 'en',
     title: 'Understanding Vulnerable Python Code',
     excerpt: 'A walkthrough of five common vulnerable code patterns — IDOR, SQL injection, SSRF, insecure deserialization, and path traversal — plus a deep dive into TOCTOU race conditions, how they are exploited, detected, and mitigated.',
@@ -288,6 +323,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'usb-bellek-windows-dijital-izler',
+    publishedAt: '2026-08-24T16:26:26Z',
     title: 'USB Bellek Çıkarıldıktan Sonra Windows’ta Kalan İzler',
     excerpt: 'USB bellek çıkarıldıktan sonra kimliği USBSTOR’da, ilk tanınma setupapi.dev.log içinde, son takılma ve çıkarılma damgaları Properties altında durur. Disk imajı gerekmez; Windows’un kendi araçları yeterlidir.',
     author: 'Bağdagül Çağlar',
@@ -296,6 +332,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'rag-sistemlerinde-veri-guvenligi',
+    publishedAt: '2026-08-23T16:05:13Z',
     title: 'RAG Sistemlerinde Veri Güvenliği: LLM’e Her Veriyi Vermek Neden Tehlikeli?',
     excerpt: 'RAG mimarisinde veri güvenliğinin önemi; Data Poisoning, Prompt Injection, Sensitive Data Leakage ve Access Control zafiyetleri ve çözüm yolları.',
     author: 'Meryem Şahin',
@@ -304,6 +341,7 @@ export const blogs: Blog[] = [
   },
    {
     slug: 'git-cheat-sheet',
+    publishedAt: '2026-08-13T10:32:52Z',
     title: 'Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları',
     excerpt: 'Bu yazıda Git komutlarını ezberlemek yerine, hangi durumda hangi Git komutunu kullanmanız gerektiğini anlamaya çalışacağız.',
     author: 'Güven Emre Keskin',
@@ -312,6 +350,7 @@ export const blogs: Blog[] = [
   },
    {
     slug: 'native',
+    publishedAt: '2026-08-12T11:15:56Z',
     title: 'Android Native Katmanı: ELF ve Dinamik Linker',
     excerpt: 'Android uygulamalarının temelini oluşturan native katmanı, ELF dosya formatı ve dinamik linkerın işleyişi üzerine detaylı bir inceleme.',
     author: 'Simge Yiğit',
@@ -320,6 +359,7 @@ export const blogs: Blog[] = [
   },
    {
     slug: 'modern-web-nasil-calisir',
+    publishedAt: '2026-08-10T11:38:22Z',
     title: 'Modern Web Nasıl Çalışır?',
     excerpt: 'İstemci-sunucu mimarisi,DNS ve HTTP istek süreçlerinin detaylı incelenmesi.',
     author: 'Sebahat Kuşcu',
@@ -328,6 +368,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'fortinet-ngfw-fortios',
+    publishedAt: '2026-08-10T11:31:35Z',
     title: 'Fortinet Odaklı Kurumsal Ağ Güvenliği: Next-Generation Firewall Mimarisi ve FortiOS Teknolojileri',
     excerpt: 'FortiGate NGFW cihazlarının ASIC mimarisini, FortiOS ekosistemini ve kurumsal ağlarda güvenlik duvarı yapılandırma adımlarını inceledik.',
     author: 'Meryem Şahin',
@@ -336,6 +377,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'wireshark-ile-derin-ag-trafigi-analizi',
+    publishedAt: '2026-08-10T11:28:21Z',
     title: 'Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi',
     excerpt: 'Eğitim amaçlı bir PCAP dosyası üzerinden saldırı trafiğini paket düzeyinde inceliyoruz: DNS ve HTTP filtreleriyle şüpheli aktivite tespiti, Follow TCP Stream ile veri sızıntısı analizi, ARP/DNS spoofing ve port taraması göstergeleri.',
     author: 'Bağdagül Çağlar',
@@ -344,6 +386,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'gtasa-save-reversing',
+    publishedAt: '2026-08-10T11:24:43Z',
     language: 'en',
     title: 'Binary/File Format Reverse Engineering: Editing a GTA San Andreas Save File',
     excerpt: 'A practical walkthrough of reversing a GTA: San Andreas save file — identifying BLOCK structures, locating tag data, and patching it with proper checksum validation.',
@@ -353,6 +396,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'owasp-kubernetes-top-10-2025',
+    publishedAt: '2026-08-10T11:11:19Z',
     title: 'Kubernetes Top 10 Zafiyetleri',
     excerpt: 'Hem kubernetes güvenliğini öğrenebileceğiniz hem de size el defteri olabilecek bir rehber.',
     author: 'Hiranur Gemalmaz',
@@ -361,6 +405,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'akilli-supurge-hack',
+    publishedAt: '2026-08-09T09:45:35Z',
     title: 'Akıllı Süpürgeniz Hacklenebilir mi?',
     excerpt: 'Evlerimizdeki akıllı robot süpürgelerin barındırdığı güvenlik açıklarını ve gerçek dünya senaryolarını inceledik.',
     author: 'Burak Kıraç',
@@ -369,6 +414,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'code-challenge1-writeup',
+    publishedAt: '2026-08-01T10:00:18Z',
     title: 'Code Challenge Write-Up: Broken Object Level Authorization (BOLA)',
     excerpt: 'BOLA zafiyeti açıklanmış ve Code Challenge çözüm write-upı hazırlanmıştır.',
     author: 'Simge Yiğit',
@@ -377,6 +423,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ag-trafik-analizi',
+    publishedAt: '2026-07-31T11:48:19Z',
     title: 'Ağ Trafik Analizi',
     excerpt: 'Ağ trafiği analizi, SOC süreçleri ve BPF filtreleme teknikleri üzerine detaylı inceleme.',
     author: 'Sebahat Kuşcu',
@@ -385,6 +432,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'xss-payload-dissection-formatted',
+    publishedAt: '2026-07-30T07:27:59Z',
     language: 'en',
     title: 'Understanding SVG XSS Payloads: A Tale of Two CVEs',
     excerpt: 'A deep dive into how SVG XSS payloads bypass security filters, analyzing CVE-2025-0133 on PAN-OS and CVE-2025-4406 on wpForo Forum.',
@@ -394,6 +442,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'types-of-ai-jailbreaking',
+    publishedAt: '2026-07-30T08:34:35Z',
     title: 'Yapay Zekâ Jailbreaking Türleri',
     excerpt: 'Yapay zekâ modellerindeki güvenlik sınırlarının nasıl zorlandığını; 16 farklı jailbreak yönteminin çalışma mantığı, araştırma örnekleri ve savunma yaklaşımları üzerinden inceliyoruz.',
     author: 'Osman Erdem Dutar',
@@ -402,6 +451,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'aws-iam-privilege-escalation-and-cross-account-vulnerability-chains',
+    publishedAt: '2026-07-29T20:22:44Z',
     title: 'AWS Ortamlarında IAM Yetki Yükseltme ve Çapraz Hesap Zafiyet Zincirleri',
     excerpt: 'AWS ortamlarında IAM yetki yükseltme ve çapraz hesap zafiyet zincirlerini keşfetmek için kapsamlı bir rehber. ',
     author: 'Meryem Şahin',
@@ -410,6 +460,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'aws-iam-cloud-security-misconfigurations',
+    publishedAt: '2026-07-28T14:40:00Z',
     title: 'Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları',
     excerpt: 'Bulut ortamlarında güvenlik çevre çizgisi (perimeter) kimliktir. AWS IAM mimarisi, en sık yapılan misconfiguration (hatalı yapılandırma) türleri, IAM Privilege Escalation vektörleri ve IMDSv1/v2 zafiyetleri üzerine detaylı bir teknik inceleme.',
     author: 'Efe Kırbaş',
@@ -418,6 +469,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'windows-loglari-ransomware-taramasi',
+    publishedAt: '2026-07-28T14:36:50Z',
     title: 'Windows Güvenlik Logları ile Ransomware Taraması',
     excerpt: 'Fidye yazılımı vakalarında şifrelenmiş dosyalar yalnızca son sahnedir; asıl hikâye Windows olay günlüklerinde saklıdır. 4625, 4624, 4720, 4732, 7045 ve 1102 ile saldırının izini adım adım sürüyoruz.',
     author: 'Bağdagül Çağlar',
@@ -426,6 +478,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'opnsense-trafik-analiz',
+    publishedAt: '2026-07-28T14:33:29Z',
     title: "Gelenekselden Modern'e C2 Altyapıları ve OPNsense ile Trafik Analizi",
     excerpt: 'Geleneksel ve modern C2 altyapılarının çalışma mekanizmaları ile OPNsense firewall kullanarak ağ üzerindeki zararlı trafiğin analizi',
     author: 'Burak Kıraç',
@@ -434,6 +487,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'poisoned-pipeline-execution-ppe',
+    publishedAt: '2026-07-21T12:29:18Z',
     title: 'CI/CD Pipeline Saldırıları: Poisoned Pipeline Execution (PPE)',
     excerpt: 'Siber güvenlik dünyasında, özellikle DevSecOps süreçlerinde giderek daha fazla karşılaşılan ve sistemleri derinden sarsabilen kritik bir konu bulunmaktadır: Poisoned Pipeline Execution (PPE), yani Zehirlenmiş Pipeline Çalıştırması.',
     author: 'Efe Kırbaş',
@@ -442,6 +496,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'modsecurity',
+    publishedAt: '2026-07-21T07:37:47Z',
     title: 'Modsecurity Nedir?',
     excerpt: 'Web uygulamalarınızı OWASP Top 10 ve Katman 7 saldırılarına karşı koruyan açık kaynaklı güvenlik duvarı ModSecurity\'nin ne olduğunu ve nasıl çalıştığını keşfedin.',
     author: 'Güven Emre Keskin',
@@ -450,6 +505,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'browser-extension-supply-chain-attacks',
+    publishedAt: '2026-07-08T06:24:39Z',
     language: 'en',
     title: 'Browser Extension Supply Chain Attacks',
     excerpt: 'Extensions run inside your browser with access to every tab you open — and they auto-update silently. How extension supply chain attacks work, why they’re effective, and what you can do about them.',
@@ -459,6 +515,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'frida-labs',
+    publishedAt: '2026-07-03T21:33:11Z',
     title: 'Frida ile Android Uygulama Hooking — Lab 0x1: Method Hooking',
     excerpt: 'Bu yazıda, Frida ile Android uygulama hooking üzerine bir laboratuvar çalışması gerçekleştiriyoruz. Lab 0x1: Method Hooking adımında, uygulamanın belirli metodlarını hook ederek davranışlarını analiz ediyoruz.',
     author: 'Simge Yiğit',
@@ -467,6 +524,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ctf-8-tools-beginner-summary',
+    publishedAt: '2026-07-02T19:30:24Z',
     title: 'CTF İçin 8 Temel Araç',
     excerpt: 'CTF’e yeni başlayanların bilmesi gereken Nmap, ffuf, Burp Suite, sqlmap, CyberChef, Wireshark, ExifTool ve John the Ripper gibi temel araçları kısa ve anlaşılır şekilde tanıtan bir rehberdir.',
     author: 'Osman Erdem Dutar',
@@ -475,6 +533,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'network-devices',
+    publishedAt: '2026-06-28T19:06:26Z',
     title: 'Ağ Güvenliği Cihazları',
     excerpt: 'Ağ güvenliği cihazları, ağ trafiğini izleyip analiz ederek yetkisiz erişimleri ve siber saldırıları farklı katmanlarda tespit eden, engelleyen ve müdahale eden güvenlik teknolojileridir.',
     author: 'Güven Emre Keskin',
@@ -483,6 +542,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'easypeasy-writeup',
+    publishedAt: '2026-06-21T12:22:22Z',
     title: 'TryHackMe - EasyPeasy CTF Write-up',
     excerpt: 'TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümü.',
     author: 'Burak Kıraç',
@@ -491,6 +551,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'androidde-llm',
+    publishedAt: '2026-05-21T13:06:35Z',
     title: 'LLM Modellerini Android Uygulama Güvenliğinde Nasıl Kullanırız?',
     excerpt: 'LLM modelleri otomasyondan analiz, zafiyet tespiti ve raporlama gibi birçok alanda Android uygulama güvenliğinde devrim yaratıyor. Bu yazıda, LLM modellerinin Android güvenlik testlerinde nasıl etkili bir şekilde kullanılabileceğini keşfediyoruz.',
     author: 'Simge Yiğit',
@@ -499,6 +560,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ctf-solution-wordpress-royal-elementor-to-root-gridloy',
+    publishedAt: '2026-05-17T13:57:05Z',
     title: 'CTF Çözümü: WordPress Royal Elementor Exploit ile Root’a Erişim',
     excerpt: 'Örnek bir senaryo üzerinde WordPress servis keşfi, Royal Elementor eklentisindeki zafiyetin istismarı, ilk erişim elde edilmesi ve root yetkisine kadar ilerleyen privilege escalation adımlarının incelendiği bu write-up.',
     author: 'Osman Erdem Dutar',
@@ -507,6 +569,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ctf-solution-information-disclosure-and-privilege-escalation-on-the-machine',
+    publishedAt: '2026-05-17T13:57:05Z',
     title: 'CTF Çözümü: Information Disclosure ve Privilege Escalation',
     excerpt: 'Senaryo üzerinde bilgi ifşası, açıkta bırakılan geliştirme dizinleri, parola tekrar kullanımı ve hatalı sudo yetkilendirmesi üzerinden ilerlenen bu write-up\'ta; keşif, ilk erişim, lateral movement ve privilege escalation adımları incelenmektedir.',
     author: 'Osman Erdem Dutar',
@@ -515,6 +578,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ceh',
+    publishedAt: '2026-05-06T14:28:44Z',
     title: 'Siber Güvenlik Sertifikaları #5: CEH (Certified Ethical Hacker) Sınavının Anatomisi',
     excerpt: 'Siber güvenlik dünyasının en çok tartışılan ve reklamı yapılan sertifikası CEH’i, yeni v13 AI müfredatı ve sektörel geçerliliğiyle mercek altına alıyoruz.',
     author: 'Ozan İsmail Çolhak',
@@ -523,6 +587,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'oscp',
+    publishedAt: '2026-05-02T15:11:01Z',
     title: 'Siber Güvenlik Sertifikaları #4: OSCP+ Sınavının Anatomisi',
     excerpt: 'Siber güvenlik dünyasının onur madalyası olarak kabul edilen OSCP+ sertifikasını, 24 saatlik maratonu ve yeni PEN-200 müfredatıyla masaya yatırıyoruz.',
     author: 'Ozan İsmail Çolhak',
@@ -531,6 +596,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'lazarus',
+    publishedAt: '2026-05-02T12:18:44Z',
     title: 'Lazarus Group (APT 38) Rapor Analizi',
     excerpt: 'Lazarus Group, APT 38 olarak da bilinen Kuzey Kore hükümeti ile bağlantılı olduğu kabul edilen, devlet destekli bir APT grubudur.',
     author: 'Güven Emre Keskin',
@@ -539,6 +605,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'soc-lab-6-wazuh',
+    publishedAt: '2026-05-02T12:18:44Z',
     title: 'SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu',
     excerpt: 'Bu bölümde, kurduğumuz bu devasa yapının içine girip, izlemek istediğimiz cihazları sisteme nasıl bağlayacağımızı göreceğiz.',
     author: 'Güven Emre Keskin',
@@ -547,6 +614,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'soc-lab-5-ubuntu-wazuh',
+    publishedAt: '2026-05-02T12:18:44Z',
     title: 'SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu',
     excerpt: 'Bu bölümde, laboratuvarımızdaki tüm olayları tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz.',
     author: 'Güven Emre Keskin',
@@ -555,6 +623,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'soc-lab-4-ad',
+    publishedAt: '2026-05-02T12:18:44Z',
     title: 'SOC Lab Rehberi Bölüm 4: Active Directory',
     excerpt: 'Bu bölümde, Windows Server 2022 makinesini bir Domain Controller yapısına dönüştürüyoruz.',
     author: 'Güven Emre Keskin',
@@ -563,6 +632,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'soc-lab-3-winserver',
+    publishedAt: '2026-05-02T12:18:44Z',
     title: 'SOC Lab Rehberi Bölüm 3: Windows Server',
     excerpt: 'Bu bölümde, laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022 kuruyoruz.',
     author: 'Güven Emre Keskin',
@@ -571,6 +641,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'supply-chain-attacks',
+    publishedAt: '2026-04-28T06:57:55Z',
     language: 'en',
     title: 'Supply Chain Attacks on Software Dependencies',
     excerpt: 'Attackers don’t hack your app—they poison what it trusts. A quick breakdown of how dependency-based supply chain attacks work, why they’re effective, and what the Axios npm compromise revealed.',
@@ -580,6 +651,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'emapt',
+    publishedAt: '2026-04-18T21:11:37Z',
     title: 'Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi',
     excerpt: 'Webin kalabalık dünyasından sıyrılıp mobilin daha özel dünyasına adım atıyoruz. eMAPT sertifikasını tüm detayları ve Frida pratikleriyle inceliyoruz.',
     author: 'Ozan İsmail Çolhak',
@@ -588,6 +660,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'soc-lab-2-windows11',
+    publishedAt: '2026-04-17T09:30:20Z',
     title: 'SOC Lab Rehberi Bölüm 2: Windows 11',
     excerpt: 'Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.',
     author: 'Güven Emre Keskin',
@@ -596,6 +669,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'soc-lab-1-pfsense',
+    publishedAt: '2026-04-12T21:54:17Z',
     title: 'SOC Lab Rehberi Bölüm 1: pfSense Firewall',
     excerpt: 'Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.',
     author: 'Güven Emre Keskin',
@@ -604,6 +678,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'analiz-sql',
+    publishedAt: '2026-04-05T17:20:14Z',
     title: 'Bug Bounty Rapor Analizi : ownCloud Android — FileContentProvider SQL Injection',
     excerpt: 'Bu yazıda, ownCloud uygulamasında keşfedilen bir zafiyetin detaylı analizini ve raporunu inceleyeceğiz. Raporun içeriği, zafiyetin nasıl keşfedildiği ve istismar yöntemlerini kapsamaktadır.',
     author: 'Simge Yiğit',
@@ -612,6 +687,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ewptx',
+    publishedAt: '2026-03-26T23:26:43Z',
     title: 'Siber Güvenlik Sertifikaları #2: eWPTx Sınavının Anatomisi',
     excerpt: 'Siber güvenlik dünyasındaki en popüler sertifikaları resmi verilerle masaya yatırıyor, tüm detaylarını açıklıyor ve 10 üzerinden acımasızca puanlıyoruz. Serimizin ikinci konuğu: eWPTx.',
     author: 'Ozan İsmail Çolhak',
@@ -620,6 +696,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'evernote',
+    publishedAt: '2026-03-24T12:30:12Z',
     title: 'Bug Bounty Rapor Analizi : 2 click Remote Code execution in Evernote Android',
     excerpt: 'Bu yazıda, Evernote Android uygulamasında keşfedilen bir zafiyetin detaylı analizini ve raporunu inceleyeceğiz. Raporun içeriği, zafiyetin nasıl keşfedildiği ve istismar yöntemlerini kapsamaktadır.',
     author: 'Simge Yiğit',
@@ -628,6 +705,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'bugrapor-linkedin',
+    publishedAt: '2026-03-24T12:30:12Z',
     title: 'Bug Bounty Rapor Analizi: LinkedIn Android Uygulamasında Cookie Sızıntısı',
     excerpt: 'Bu yazıda, LinkedIn Android uygulamasında keşfedilen bir cookie sızıntısı zafiyetinin detaylı analizini ve raporunu inceleyeceğiz. Raporun içeriği, zafiyetin nasıl keşfedildiği, istismar yöntemleri ve önerilen düzeltme adımlarını kapsamaktadır.',
     author: 'Simge Yiğit',
@@ -636,6 +714,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'idor',
+    publishedAt: '2026-03-19T17:06:04Z',
     language: 'en',
     title: 'Insecure Direct Object Reference (IDOR)',
     excerpt: 'Learn about IDOR vulnerabilities where applications expose internal identifiers without proper authorization checks. Understand how attackers exploit this to access unauthorized resources and how to prevent it.',
@@ -645,6 +724,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'remember-me-forget-mfa',
+    publishedAt: '2026-03-18T20:46:57Z',
     language: 'en',
     title: 'Remember Me. Forget MFA',
     excerpt: 'Sometimes the most interesting vulnerabilities are not where you expect them. This finding started exactly like that. The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working. But something got my attention. "What happens when Remember Me is checked?"',
@@ -654,6 +734,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'ewpt',
+    publishedAt: '2026-03-15T19:11:00Z',
     title: 'Siber Güvenlik Sertifikaları #1: eWPT (eLearnSecurity Web Application Penetration Tester)',
     excerpt: 'Siber güvenlik dünyasındaki en popüler sertifikaları resmi verilerle masaya yatırıyor, tüm detaylarını açıklayıp 10 üzerinden puanlıyoruz. Serimizin ilk konuğu: eWPT.',
     author: 'Ozan İsmail Çolhak',
@@ -662,6 +743,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'how-i-took-down-an-entire-application',
+    publishedAt: '2026-03-15T00:51:52Z',
     language: 'en',
     title: 'How I Took Down an Entire Application Using google.com and Earned a $2,000 Bounty',
     excerpt: 'Sometimes the most interesting vulnerabilities are not the ones that leak sensitive data. Sometimes the biggest impact comes from bugs that reveal no internal services, return no useful information and look almost impossible to exploit at first glance.',
@@ -671,6 +753,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'a-graphql-dos-story',
+    publishedAt: '2026-03-15T00:51:52Z',
     language: 'en',
     title: 'From One Mutation to a Full Service Outage: A GraphQL DoS Story',
     excerpt: 'Sometimes the most dangerous vulnerabilities do not leak any data. They do not expose sensitive information. They do not reveal internal services. But a single request can make the entire application completely unusable.',
@@ -680,6 +763,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'web-cache-deception',
+    publishedAt: '2026-03-14T23:43:13Z',
     language: 'en',
     title: 'Web Cache Deception Vulnerability',
     excerpt: 'We will address the Web Cache Deception vulnerability, which is caused by the misconfiguration of caching mechanisms and may lead to the disclosure of users private data.',
@@ -689,6 +773,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'set-up-jenkins-with-keycloak',
+    publishedAt: '2026-03-14T23:43:13Z',
     language: 'en',
     title: 'Setting up Jenkins with using Keycloak',
     excerpt: 'This blogpost contains detailed information about; Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.',
@@ -698,6 +783,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'cve-2019-15107-webmin-rce-on-void',
+    publishedAt: '2026-03-13T17:01:07Z',
     title: 'CVE-2019-15107: Webmin RCE Zafiyeti',
     excerpt: 'Webmin 1.890 sürümünde bulunan CVE-2019-15107 Remote Code Execution zafiyetinin analiz edildiği bu write-up\'ta, hedef sistem üzerinde servis keşfi, Metasploit kullanarak zafiyetin istismarı ve sızma sonrası yapılan analiz adımları incelenmektedir.',
     author: 'Osman Erdem Dutar',
@@ -706,6 +792,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'csrf',
+    publishedAt: '2026-03-07T17:32:34Z',
     language: 'en',
     title: 'Cross-Site Request Forgery (CSRF) Vulnerability',
     excerpt: 'CSRF attacks trick users into unknowingly performing malicious actions on behalf of the attacker. Learn how these attacks work, real-world examples, and effective protection strategies.',
@@ -715,6 +802,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'code-challenge-5',
+    publishedAt: '2026-02-19T12:51:43Z',
     title: 'Code Challenge 5',
     excerpt: 'Bu challenge’da Ruby on Rails ile yazılmış bir JWT token servisinde hassas bilgilerin token içerisine gömülmesi incelenmektedir.',
     author: 'Ferhat Karasu',
@@ -723,6 +811,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'code-challenge-4',
+    publishedAt: '2026-02-19T12:51:43Z',
     title: 'Code Challenge 4',
     excerpt: 'Bu challenge’da client-side çalışan basit bir arama uygulamasında bulunan bir DOM-Based XSS zafiyeti incelenmektedir.  Uygulamanın amacı, URL üzerinden alınan `search` parametresini ekrana güvenli şekilde yazdırmaktır.',
     author: 'Ferhat Karasu',
@@ -731,6 +820,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'alice',
+    publishedAt: '2026-02-07T13:10:59Z',
     title: 'TryHackMe-Wonderland Writeup',
     excerpt: 'TryHackMe-Wonderland odasıyla yetki yükseltme üzerine pratik yapalım.',
     author: 'Simge Yiğit',
@@ -739,6 +829,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'code-challenge-3',
+    publishedAt: '2026-01-11T12:21:31Z',
     title: 'Code Challenge 3',
     excerpt: 'Bu challenge’da Express.js uygulaması, `/secret` path’i altındaki endpoint’leri  bir middleware ile token kontrolüne tabi tutmaktadır.',
     author: 'Ferhat Karasu',
@@ -747,6 +838,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'code-challenge-2',
+    publishedAt: '2026-01-11T12:21:31Z',
     title: 'Code Challenge 2',
     excerpt: 'Bu challenge’da kullanıcıdan alınan path parametresi, internal bir API’ye HTTP isteği göndermek için kullanılmaktadır. Kodda bazı kontroller bulunsa da, bu kontroller güvenli değildir ve SSRF (Server-Side Request Forgery) zafiyetine yol açmaktadır.',
     author: 'Ferhat Karasu',
@@ -755,6 +847,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'code-challenge-1',
+    publishedAt: '2026-01-11T12:21:31Z',
     title: 'Code Challenge 1',
     excerpt: 'Bu challenge’da Java ile yazılmış basit bir Admin Panel uygulamasında bulunan bir yetkilendirme hatası incelenmektedir.Uygulamanın amacı, yalnızca admin rolüne sahip kullanıcıların başka kullanıcıları silebilmesini sağlamaktır.',
     author: 'Ferhat Karasu',
@@ -763,6 +856,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'allsafe',
+    publishedAt: '2026-01-12T17:09:40Z',
     title: 'AllSafe Write Up',
     excerpt: 'Allsafe Lab, içerisinde çeşitli zorluklar barındıran ve farklı güvenlik açığı kategorilerini kapsayan bir APK uygulamasıdır.',
     author: 'Simge Yiğit',
@@ -771,6 +865,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'android-101',
+    publishedAt: '2026-01-12T17:09:40Z',
     title: 'Android Security 101: Analiz Yöntemleri ve Araçları',
     excerpt: 'Mobil uygulama güvenliğinde başarı, doğru analiz yöntemlerini ve araçlarını etkin kullanmaktan geçer. Android Security 101 serisinin devamı niteliğindeki bu yazıda, analiz sürecini Statik ve Dinamik olmak üzere iki ana başlık altında inceliyoruz.',
     author: 'Simge Yiğit',
@@ -779,6 +874,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'android-runtime',
+    publishedAt: '2026-01-12T17:09:40Z',
     title: 'Android Runtime: Dalvik ve ART Mimarileri',
     excerpt: 'Bu yazı mobil uygulamaların gelişim sürecinde bir dönüm noktası olan Dalvik’ten ART mimarisine geçişin nedenlerini, sistem kaynaklarının yönetimini ve modern Android cihazlardaki çalışma prensiplerini ele alıyor.',
     author: 'Simge Yiğit',
@@ -787,6 +883,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'mobilsecurity-owasp10',
+    publishedAt: '2026-01-12T17:09:40Z',
     title: 'Mobil Uygulama Güvenliği Neden Önemlidir? Günlük Hayatımızdaki Riskler ve Örnekler',
     excerpt: 'Bu yazı, mobil uygulamaların günlük hayattaki kullanımının beraberinde getirdiği güvenlik risklerini ve bu risklerin neden ciddiye alınması gerektiğini özetlemektedir.OWASP Mobile Top 10 üzerinden örneklerlendirilmiştir.',
     author: 'Simge Yiğit',
@@ -795,6 +892,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'case-insensitive-routing-bypass',
+    publishedAt: '2025-12-30T16:12:05Z',
     title: 'Case-Insensitive Routing Bypass in Express.js Application',
     excerpt: 'Bu görevdeki zafiyet, case-insensitive routing ile case-sensitive erişim kontrolü arasındaki tutarsızlıktan kaynaklanan bir Authentication Bypass örneğidir.',
     author: 'Ferhat Karasu',
@@ -803,6 +901,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'challange2',
+    publishedAt: '2026-01-01T20:54:46Z',
     title: 'Challange002.apk Frida ile Çözümü (Android Runtime Hooking)',
     excerpt: 'Bu yazıda Challange002.apk üzerinde jadx ile flag mekanizmasını analiz ediyor ve Frida kullanarak get_flag() fonksiyonunu runtime’da doğrudan çağırarak flag’i elde ediyoruz.',
     author: 'Ozan İsmail Çolhak',
@@ -811,6 +910,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'challange1',
+    publishedAt: '2026-01-01T20:54:46Z',
     title: 'Challange001.apk Frida ile Çözümü (Android Hooking)',
     excerpt: 'Bu yazıda Challange001.apk üzerinde Frida kurulumu, frida-server seçimi, PID doğrulaması ve input kontrolünü hook ederek flag’e giden yolu adım adım inceliyoruz.',
     author: 'Ozan İsmail Çolhak',
@@ -819,6 +919,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'uncrackable2',
+    publishedAt: '2026-01-01T20:54:46Z',
     title: 'OWASP UnCrackable Level 2 Çözümü: Android Native Reverse Engineering',
     excerpt: 'Bu makalede UnCrackable-Level2 Android challenge’ını çözüyoruz. Native (.so) kütüphane analizi, JNI fonksiyonları ve Ghidra kullanarak secret string’in elde edilmesini adım adım inceliyoruz.',
     author: 'Ozan İsmail Çolhak',
@@ -827,6 +928,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'uncrackable',
+    publishedAt: '2026-01-01T20:54:46Z',
     title: 'OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering',
     excerpt: 'Bu makalede UnCrackable-Level1 Android challenge’ını adım adım çözüyoruz. Root kontrolü bypass, smali manipülasyonu, APK yeniden imzalama ve AES ile şifrelenmiş secret string’in çözümünü içerir.',
     author: 'Ozan İsmail Çolhak',
@@ -835,6 +937,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'volatility-dumpme-writeup',
+    publishedAt: '2025-12-20T12:36:05Z',
     title: 'DumpMe Memory Forensics Challenge Write-Up',
     excerpt: 'Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım çözüyoruz. RAM dökümünden sistem ve zararlı analizini içerir.',
     author: 'Ozan İsmail Çolhak',
@@ -843,6 +946,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'web-to-ad-red-teaming',
+    publishedAt: '2025-11-02T16:36:09Z',
     title: 'Full Red Teaming Senaryo: Web\'den Active Directory\'ye',
     excerpt: 'Bu yazıda, Microsoft Azure üzerinde kurduğum ve bir web sunucusundan başlayarak Active Directory içerisinde Domain Admin haklarına eriştiğim, kendi oluşturduğum laboratuvar ortamının çözüm yollarını ve öğrendiklerimi kendi üslubumla anlatıyor olacağım',
     author: 'Nadir Şensoy',
@@ -851,6 +955,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'cve-2025-29927-nextjs-middleware-bypass',
+    publishedAt: '2025-11-02T16:36:09Z',
     title: 'CVE-2025-29927: Next.js Middleware Bypass Zafiyeti',
     excerpt: 'Rachid Allam ve Yasser Allam tarafından keşfedilen ve Next.js\'in middleware katmanını tamamen atlatmayı sağlayan kritik bir zafiyetin incelenmesi.',
     author: 'Nadir Şensoy',
@@ -859,6 +964,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'siber-guvenlikte-yapay-zeka',
+    publishedAt: '2025-09-04T07:15:10Z',
     title: 'Siber Güvenlikte Yapay Zeka: Tehditler ve Fırsatlar',
     excerpt: 'Günümüzün belki de en çok konuşulan ve ilgi odağı olan yapay zekanın, siber güvenlik ile bağlantısını inceleyeceğiz.',
     author: 'Hüseyin Aydın',
@@ -867,6 +973,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'phishing-email-analysis',
+    publishedAt: '2025-08-29T19:43:54Z',
     title: 'Oltalama E-postası Analizi: Gerçek Bir Örnek Üzerinden',
     excerpt: 'Bu makalede gerçek bir oltalama e-postası örneği üzerinden, e-postanın içeriğini, kullanılan teknikleri ve nasıl tespit edilebileceğini inceleyeceğiz.',
     author: 'Rakun Toygun',
@@ -875,6 +982,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'custom-log-source-normalization',
+    publishedAt: '2025-08-16T08:52:56Z',
     title: 'Custom Log Source Normalization: SIEM Öncesi ve  Sonrası Tüm Aşamalar',
     excerpt: 'Bu makalede özelleştirilmiş log kaynaklarının normalizasyonu, SIEM öncesi ve sonrası tüm aşamalarıyla ele alınacaktır.',
     author: 'Ümmühan Atmaca',
@@ -883,6 +991,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'c2-framework-nedir',
+    publishedAt: '2025-08-14T21:00:33Z',
     title: 'C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları',
     excerpt: 'Bu makalede C2 frameworklerinin ne olduğunu, nasıl çalıştığını, amaçlarını ve en popüler C2 araçlarını keşfedeceğiz.',
     author: 'Hilal Kavas',
@@ -891,6 +1000,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'saldirganin-yol-haritasi',
+    publishedAt: '2025-08-14T21:00:33Z',
     title: 'Saldırganın Yol Haritası',
     excerpt: 'Bu makalede, saldırganların bir hedefe nasıl yaklaşabileceğini, hangi adımları takip edebileceğini ve bu süreçte karşılaşabilecekleri zorlukları keşfedeceğiz.',
     author: 'Nur Sena Avcı',
@@ -899,6 +1009,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'redos-zafiyeti',
+    publishedAt: '2025-07-22T13:34:16Z',
     title: 'ReDoS (Regular Expression Denial of Service) Zafiyeti',
     excerpt: 'This article explores how a single SSRF vulnerability was exploited five times using different techniques, each bypassing a new layer of defense and earning a separate bounty.',
     author: 'Hilal Kavas',
@@ -907,6 +1018,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'five-bounties-one-bug',
+    publishedAt: '2025-05-30T19:37:13Z',
     language: 'en',
     title: 'Five Bounties, One Bug: Exploiting the Same SSRF via Five Unique Techniques',
     excerpt: 'This article explores how a single SSRF vulnerability was exploited five times using different techniques, each bypassing a new layer of defense and earning a separate bounty.',
@@ -916,6 +1028,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'cti-on-telegram',
+    publishedAt: '2025-05-29T10:54:42Z',
     title: 'Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)',
     excerpt: 'Telegram’da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.',
     author: 'Ayşe Bayraktar',
@@ -924,6 +1037,7 @@ export const blogs: Blog[] = [
   },
   {
     slug: 'blue-team-beginners-guide',
+    publishedAt: '2025-05-29T10:54:42Z',
     title: 'Mavi Takım Başlangıç Rehberi',
     excerpt: 'Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.',
     author: 'Nur Sena Avcı',
@@ -931,6 +1045,13 @@ export const blogs: Blog[] = [
     image: '/blogs/img/blueteam/blueteam.jpg',
   },
 ];
+
+export function formatArticleDate(date: string, language: 'tr' | 'en') {
+  return new Intl.DateTimeFormat(language === 'tr' ? 'tr-TR' : 'en-US', {
+    dateStyle: 'long',
+    timeZone: 'Europe/Istanbul',
+  }).format(new Date(date));
+}
 
 export function getRelatedArticles(article: Blog) {
   const language = article.language ?? 'tr';

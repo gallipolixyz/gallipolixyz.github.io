@@ -5,7 +5,7 @@ import { ScrollAnimation } from './ScrollAnimation';
 import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism-async-light';
 import { Copy, Check } from 'lucide-react';
 import { articlePath } from '../data/routes';
-import { blogs, getRelatedArticles } from '../data/blogs';
+import { blogs, formatArticleDate, getRelatedArticles } from '../data/blogs';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../utils/articleMarkdown';
 import { Breadcrumbs } from './Breadcrumbs';
 
@@ -147,7 +147,14 @@ export const BlogDetails: FC = () => {
               {heading}
             </span>
           </h1>
-          {blog && <p className="mb-6 text-center text-sky-200">{blog.author}</p>}
+          {blog && (
+            <p className="mb-6 text-center text-sky-200">
+              {blog.author}
+              {blog.publishedAt && (
+                <> · <time dateTime={blog.publishedAt}>{formatArticleDate(blog.publishedAt, blog.language ?? 'tr')}</time></>
+              )}
+            </p>
+          )}
         </ScrollAnimation>
 
         {/* Makale çok uzun olduğu için ScrollAnimation ile sarmalanmıyor:

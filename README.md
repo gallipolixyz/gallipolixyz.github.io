@@ -25,7 +25,7 @@ The website is automatically deployed to GitHub Pages when changes are pushed to
 
 Enable **Enforce HTTPS** in the repository’s GitHub Pages settings to redirect HTTP traffic. The build includes the custom domain, static HTML for each content route, a sitemap, and the 404 page.
 
-Add blog metadata to `src/data/blogs.ts` and write the article in `public/blogs/<slug>.md`. Articles default to Turkish. Set `language: 'en'` for English articles.
+Add blog metadata to `src/data/blogs.ts` and write the article in `public/blogs/<slug>.md`. Articles default to Turkish. Set `language: 'en'` for English articles. Use `publishedAt` for the confirmed publication timestamp in ISO 8601 format. Historical dates come from the first deployment that contains both the listed article and its Markdown file.
 
 Add confirmed event details in `src/data/events.ts` when publishing announcements. Use local Türkiye time for the advertised date and time. Set the official recording URL after the broadcast. The site links to LinkedIn for additional announcements.
 

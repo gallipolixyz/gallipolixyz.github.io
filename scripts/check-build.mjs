@@ -57,6 +57,11 @@ await Promise.all(sitemap.map(async (url) => {
     assert.match(html, /<article[^>]*>.*?<\/header>\s*<(?:p|h2|blockquote|ul|ol|div|pre)\b/s, `Missing static article body: ${pathname}`);
     const article = graph.find((node) => node['@type'] === 'BlogPosting');
     assert.ok(article?.author?.name && article.headline && article.url === url.href, `Incomplete Article schema: ${pathname}`);
+    if (article.datePublished) {
+      assert.ok(Number.isFinite(Date.parse(article.datePublished)), `Invalid article publication date: ${pathname}`);
+      assert.ok(html.includes(`<time datetime="${article.datePublished}">`), `Missing visible article date: ${pathname}`);
+      assert.ok(html.includes(`property="article:published_time" content="${article.datePublished}"`), `Missing share date: ${pathname}`);
+    }
   }
   if (/^\/(blog|events)\/[^/]+\/$/.test(pathname)) {
     assert.ok(graph.some((node) => node['@type'] === 'BreadcrumbList' && node.itemListElement.length === 3));

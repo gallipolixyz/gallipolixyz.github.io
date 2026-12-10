@@ -45,6 +45,7 @@ export function renderBlogFeed() {
       `    <link>${escapeHtml(url)}</link>`,
       `    <guid isPermaLink="true">${escapeHtml(url)}</guid>`,
       `    <description>${escapeHtml(article.excerpt)}</description>`,
+      ...(article.publishedAt ? [`    <pubDate>${new Date(article.publishedAt).toUTCString()}</pubDate>`] : []),
       `    <dc:creator>${escapeHtml(article.author)}</dc:creator>`,
       `    <dc:language>${article.language ?? 'tr'}</dc:language>`,
       ...article.tags.map((tag) => `    <category>${escapeHtml(tag)}</category>`),

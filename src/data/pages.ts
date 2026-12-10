@@ -13,6 +13,7 @@ interface PageMeta {
   language?: 'en' | 'tr';
   author?: string;
   tags?: string[];
+  publishedAt?: string;
   redirectTo?: string;
   noindex?: boolean;
   kind?: 'article' | 'event';
@@ -41,6 +42,7 @@ for (const blog of blogs) {
     language: blog.language ?? 'tr',
     author: blog.author,
     tags: blog.tags,
+    publishedAt: blog.publishedAt,
     kind: 'article',
   };
 }
@@ -75,6 +77,7 @@ export function getPageMeta(pathname: string) {
     kind: page?.kind,
     author: page?.author,
     tags: page?.tags,
+    publishedAt: page?.publishedAt,
     redirectTo: page?.redirectTo,
     robots: !page || page.noindex ? 'noindex' : page.redirectTo ? undefined : 'max-image-preview:large',
     indexable: !!page && !page.noindex && !page.redirectTo,
@@ -94,6 +97,7 @@ export function getMetadataTags(page: ReturnType<typeof getPageMeta>) {
     { attribute: 'property', key: 'og:image:alt', value: page.imageAlt },
     { attribute: 'property', key: 'og:type', value: page.kind === 'article' ? 'article' : 'website' },
     { attribute: 'property', key: 'og:url', value: page.canonical },
+    { attribute: 'property', key: 'article:published_time', value: page.publishedAt },
     { attribute: 'name', key: 'twitter:card', value: 'summary_large_image' },
     { attribute: 'name', key: 'twitter:site', value: '@Gallipolixyz' },
     { attribute: 'name', key: 'twitter:title', value: page.title },

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
-import { blogs, getRelatedArticles } from '../src/data/blogs';
+import { blogs, formatArticleDate, getRelatedArticles } from '../src/data/blogs';
 import { learningTracks } from '../src/data/programs';
 import { mentors, team } from '../src/data/team';
 import { contactEmail, careerApplicationLink } from '../src/data/career';
@@ -94,8 +94,11 @@ export async function renderStaticContent(path: string, outputDir: string) {
     const relatedLinks = related.length ? section('related-articles', relatedTitle, `<ul>${related.map((entry) =>
       `<li>${link(entry.title, articlePath(entry.slug))}</li>`
     ).join('')}</ul>`) : '';
+    const published = page.publishedAt
+      ? ` · <time datetime="${e(page.publishedAt)}">${e(formatArticleDate(page.publishedAt, page.language))}</time>`
+      : '';
     const headingId = article.headingId ? ` id="${e(article.headingId)}"` : '';
-    return shell(`${breadcrumbs(path)}<article class="prose prose-invert max-w-none break-words"><header><h1${headingId}>${e(page.headline)}</h1><p>${e(page.author ?? '')}</p></header>${markup}</article>${relatedLinks}<p class="mt-6">${link(page.language === 'tr' ? 'Tüm yazılar' : 'All articles', '/blog/')}</p>`);
+    return shell(`${breadcrumbs(path)}<article class="prose prose-invert max-w-none break-words"><header><h1${headingId}>${e(page.headline)}</h1><p>${e(page.author ?? '')}${published}</p></header>${markup}</article>${relatedLinks}<p class="mt-6">${link(page.language === 'tr' ? 'Tüm yazılar' : 'All articles', '/blog/')}</p>`);
   }
 
   if (page.kind === 'event') {
