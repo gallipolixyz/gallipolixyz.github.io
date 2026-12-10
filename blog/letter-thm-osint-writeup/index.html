@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter - TryHackMe Writeup | Gallipoli</title>
+  <meta name="description" content="Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Meryem şahin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Letter - TryHackMe Writeup | Gallipoli">
+  <meta property="og:description" content="Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/letter-thm-osint-writeup/image7.jpeg">
+  <meta property="og:image:alt" content="Letter - TryHackMe Writeup">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/letter-thm-osint-writeup/">
+  <meta property="article:published_time" content="2026-08-30T14:27:52Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Letter - TryHackMe Writeup | Gallipoli">
+  <meta name="twitter:description" content="Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/letter-thm-osint-writeup/image7.jpeg">
+  <meta name="twitter:image:alt" content="Letter - TryHackMe Writeup">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/letter-thm-osint-writeup/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/#webpage","name":"Letter - TryHackMe Writeup","description":"Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.","url":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Letter - TryHackMe Writeup","item":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/#article","url":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/","headline":"Letter - TryHackMe Writeup","description":"Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/letter-thm-osint-writeup/image7.jpeg","keywords":["osint","tryhackme"],"datePublished":"2026-08-30T14:27:52Z","author":{"@type":"Person","name":"Meryem şahin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/letter-thm-osint-writeup/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Letter - TryHackMe Writeup</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="letter---tryhackme-writeup">Letter - TryHackMe Writeup</h1><p>Meryem şahin · <time datetime="2026-08-30T14:27:52Z">30 Ağustos 2026</time></p></header><p><img src="/blogs/img/letter-thm-osint-writeup/img1.jpg" alt="" loading="lazy" decoding="async"/></p>
+<ul>
+<li><strong>Oda Adı:</strong> Letter</li>
+<li><strong>Zorluk Seviyesi:</strong> Easy</li>
+<li><strong>Kategori:</strong> OSINT / Forensics / Hikaye Tabanlı İnceleme</li>
+<li><strong>Oda Açıklaması:</strong> Bu oda, posta dağıtıcısı temalı bir senaryo üzerinden ilerleyen, zip dosyası içinde gelen ipuçlarının (gazete küpürü ve el yazısı not) analiz edilerek hedef kişinin kimliğine ve yaşına ulaşılmasını amaçlayan eğlenceli, beginner-friendly bir OSINT meydan okumasıdır.</li>
+</ul>
+<hr/>
+<h2 id="senaryo-özeti">Senaryo Özeti</h2>
+<p>Pazartesi sabahı posta dağıtım rutini sırasında fırtınadan çıkmış gibi delik deşik ve ıslanmış gizemli bir mektupla karşılaşmamızla hikaye başlar. İş arkadaşları mektubu önemsemese de merakımıza yenik düşüp zarfı açarız. İçinden yırtılmış, su hasarı almış bir gazete küpürü ve kişisel bir el yazısı not çıkar.</p>
+<p>Temel amacımız, bu materyallerdeki parçaları birleştirerek mektupta adı geçen kişinin tam adını ve yaşını bulmak ve <code>THM{Ad_Soyad_Yas}</code> formatındaki bayrağa ulaşmaktır.</p>
+<hr/>
+<h2 id="soru-1-what-is-the-postal-code-of-the-delivery-address-on-the-envelope">Soru 1: What is the postal code of the delivery address on the envelope?</h2>
+<p><img src="/blogs/img/letter-thm-osint-writeup/img2.jpg" alt="" loading="lazy" decoding="async"/></p>
+<p>Zarftaki turuncu bir yapı gözüme çarptı. Bu yapı, Fransa&#x27;daki posta servislerinin adresleri makinelerle otomatik okutmak için kullandığı barkod sistemi olan özel bir kodlama mantığına dayanıyor.</p>
+<p>Elimdeki tabloyu kullanarak çizgileri tek tek rakamlara dönüştürdüm:</p>
+<ul>
+<li>İlk baştaki <code>..|||||</code> ifadesi başlangıç çubuğu olduğu için dikkate almadım.</li>
+<li><code>|.||.|</code> → 6</li>
+<li><code>||..||</code> → 7</li>
+<li><code>|||..|</code> → 9</li>
+<li><code>.||.||</code> → 2</li>
+</ul>
+<p>Bu işlem sonucunda elime <code>06792</code> gibi bir dizi geçti. Fransız posta kodlarının sağdan sola okunduğu kuralını uygulayıp bu sayıyı ters çevirdiğimde, mektubun hedef posta koduna ulaştım.</p>
+<p><strong>Cevap:</strong> <code>29760</code></p>
+<hr/>
+<h2 id="soru-2-what-is-the-flag">Soru 2: What is the flag?</h2>
+<p>Flag formatı <code>THM{Name_Surname_age}</code> açıklama kısmında ipucu olarak verilmişti.</p>
+<p><img src="/blogs/img/letter-thm-osint-writeup/img3.jpg" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="notetxt-i̇çeriği-türkçe-çevirisi">note.txt İçeriği (Türkçe Çevirisi)</h3>
+<blockquote>
+<p>Sevgili Édouard,
+Bugün büyükannemlerin tavanarasını toplarken bu eski gazete küpürüne rastladım. Büyük büyükbaban, o gün kahramanlık gösterdiğinde ehliyet alma yaşındayken bile değildi. Ekibin en genciydi ve kesinlikle en cesur olmayanlar arasında da değildi.
+Senin de şimdi suda olduğunu görmekten çok gurur duyardı.
+Tüm sevgilerimle, Audette</p>
+</blockquote>
+<h3 id="analiz-süreci">Analiz Süreci</h3>
+<p><img src="/blogs/img/letter-thm-osint-writeup/img4.jpg" alt="" loading="lazy" decoding="async"/></p>
+<ol>
+<li><strong>Gazete küpürünün kaynağı:</strong> Gazetedeki <em>&quot;Amundsen-t-il atteint le pôle Nord?&quot;</em> başlığını görünce hemen bu konuyu araştırmaya başladım. Küpürün Fransız <strong>L&#x27;Ouest-Éclair</strong> gazetesine ait olduğunu bu sayede çözdüm.</li>
+<li><strong>Tarih tespiti:</strong> Amundsen&#x27;in Kuzey Kutbu maceralarının haberlerine bakınca, olayların <strong>22-24 Mayıs 1925</strong> tarihleri arasında yaşandığını net bir şekilde yakaladım.</li>
+<li><strong>Olay detayı:</strong> Gazetenin bu bölümünde, 23 Mayıs&#x27;ta <strong>Audierne limanı</strong> açıklarında fırtınaya yakalanan 17 kişilik <strong>Sainte-Barbe</strong> teknesinin alabora olduğu ve kazada bir kişinin boğulduğu detayları yer alıyor.</li>
+<li><strong>Arşiv araştırması:</strong> Gazetedeki bu facia haberinden yola çıkarak, <strong>Finistère</strong> bölgesinin tarihi kayıtlarını barındıran <strong>KBC PENMARC&#x27;H</strong> arşivlerine yöneldim.</li>
+<li><strong>Kişi tespiti:</strong> Kayıtlardaki 23 Mayıs 1925 tarihli felaket listesini incelediğimde, notta geçen &quot;ehliyet yaşının altında olma&quot; ve &quot;ekibin en genci olma&quot; ipuçlarını sağlayan tek kişinin <strong>15 yaşındaki Yves-Marie Gourlaouen</strong> olduğunu net bir şekilde gördüm.</li>
+</ol>
+<p><img src="/blogs/img/letter-thm-osint-writeup/img5.jpg" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="kanıt-zinciri-özeti">Kanıt Zinciri Özeti</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Adım</th><th>Kanıt</th><th>Sonuç</th></tr></thead><tbody><tr><td>1</td><td>Gazete başlığı</td><td>L&#x27;Ouest-Éclair gazetesi</td></tr><tr><td>2</td><td>Amundsen haberleri</td><td>22-24 Mayıs 1925 tarih aralığı</td></tr><tr><td>3</td><td>Facia haberi</td><td>Audierne limanı, Sainte-Barbe teknesi kazası</td></tr><tr><td>4</td><td>Bölgesel arşiv</td><td>KBC PENMARC&#x27;H, Finistère kayıtları</td></tr><tr><td>5</td><td>Not ipuçları (yaş küçük, ekibin en genci)</td><td>Yves-Marie Gourlaouen, 15 yaşında</td></tr></tbody></table></div>
+<p><strong>Cevap:</strong> <code>THM{Yves-Marie_Gourlaouen_15}</code></p>
+<p><img src="/blogs/img/letter-thm-osint-writeup/img6.jpg" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="sonuç">Sonuç</h2>
+<p>Bu oda, fiziksel bir kanıt parçasından (barkod) dijital/tarihsel araştırmaya (gazete arşivi, bölgesel kayıtlar) uzanan klasik bir OSINT metodolojisini güzel bir şekilde örnekliyor. Zarftaki posta kodu barkodunun çözümü teknik bir beceri gerektirirken, ikinci soru büyük ölçüde tarihsel araştırma ve çıkarım yeteneği istiyor. Fransız posta tarihi ve 1925 Amundsen kutup seferi haberlerinin bilinmesi (ya da araştırılması) çözümün anahtarı oldu.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/google-dorking-arama-motorlariyla-osint/">Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e</a></li><li><a class="underline" href="/blog/library-writeup/">Library Write-up</a></li><li><a class="underline" href="/blog/chocolatefactory-writeup/">Chocolate Factory Write-up</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"letter-thm-osint-writeup","content":"\n![](/blogs/img/letter-thm-osint-writeup/img1.jpg)\n\n- **Oda Adı:** Letter\n- **Zorluk Seviyesi:** Easy\n- **Kategori:** OSINT / Forensics / Hikaye Tabanlı İnceleme\n- **Oda Açıklaması:** Bu oda, posta dağıtıcısı temalı bir senaryo üzerinden ilerleyen, zip dosyası içinde gelen ipuçlarının (gazete küpürü ve el yazısı not) analiz edilerek hedef kişinin kimliğine ve yaşına ulaşılmasını amaçlayan eğlenceli, beginner-friendly bir OSINT meydan okumasıdır.\n\n---\n\n## Senaryo Özeti\n\nPazartesi sabahı posta dağıtım rutini sırasında fırtınadan çıkmış gibi delik deşik ve ıslanmış gizemli bir mektupla karşılaşmamızla hikaye başlar. İş arkadaşları mektubu önemsemese de merakımıza yenik düşüp zarfı açarız. İçinden yırtılmış, su hasarı almış bir gazete küpürü ve kişisel bir el yazısı not çıkar.\n\nTemel amacımız, bu materyallerdeki parçaları birleştirerek mektupta adı geçen kişinin tam adını ve yaşını bulmak ve `THM{Ad_Soyad_Yas}` formatındaki bayrağa ulaşmaktır.\n\n---\n\n## Soru 1: What is the postal code of the delivery address on the envelope?\n\n![](/blogs/img/letter-thm-osint-writeup/img2.jpg)\n\nZarftaki turuncu bir yapı gözüme çarptı. Bu yapı, Fransa'daki posta servislerinin adresleri makinelerle otomatik okutmak için kullandığı barkod sistemi olan özel bir kodlama mantığına dayanıyor.\n\nElimdeki tabloyu kullanarak çizgileri tek tek rakamlara dönüştürdüm:\n\n- İlk baştaki `..|||||` ifadesi başlangıç çubuğu olduğu için dikkate almadım.\n- `|.||.|` → 6\n- `||..||` → 7\n- `|||..|` → 9\n- `.||.||` → 2\n\nBu işlem sonucunda elime `06792` gibi bir dizi geçti. Fransız posta kodlarının sağdan sola okunduğu kuralını uygulayıp bu sayıyı ters çevirdiğimde, mektubun hedef posta koduna ulaştım.\n\n**Cevap:** `29760`\n\n---\n\n## Soru 2: What is the flag?\n\nFlag formatı `THM{Name_Surname_age}` açıklama kısmında ipucu olarak verilmişti.\n\n![](/blogs/img/letter-thm-osint-writeup/img3.jpg)\n\n### note.txt İçeriği (Türkçe Çevirisi)\n\n> Sevgili Édouard,\n> Bugün büyükannemlerin tavanarasını toplarken bu eski gazete küpürüne rastladım. Büyük büyükbaban, o gün kahramanlık gösterdiğinde ehliyet alma yaşındayken bile değildi. Ekibin en genciydi ve kesinlikle en cesur olmayanlar arasında da değildi.\n> Senin de şimdi suda olduğunu görmekten çok gurur duyardı.\n> Tüm sevgilerimle, Audette\n\n### Analiz Süreci\n\n![](/blogs/img/letter-thm-osint-writeup/img4.jpg)\n\n1. **Gazete küpürünün kaynağı:** Gazetedeki *\"Amundsen-t-il atteint le pôle Nord?\"* başlığını görünce hemen bu konuyu araştırmaya başladım. Küpürün Fransız **L'Ouest-Éclair** gazetesine ait olduğunu bu sayede çözdüm.\n2. **Tarih tespiti:** Amundsen'in Kuzey Kutbu maceralarının haberlerine bakınca, olayların **22-24 Mayıs 1925** tarihleri arasında yaşandığını net bir şekilde yakaladım.\n3. **Olay detayı:** Gazetenin bu bölümünde, 23 Mayıs'ta **Audierne limanı** açıklarında fırtınaya yakalanan 17 kişilik **Sainte-Barbe** teknesinin alabora olduğu ve kazada bir kişinin boğulduğu detayları yer alıyor.\n4. **Arşiv araştırması:** Gazetedeki bu facia haberinden yola çıkarak, **Finistère** bölgesinin tarihi kayıtlarını barındıran **KBC PENMARC'H** arşivlerine yöneldim.\n5. **Kişi tespiti:** Kayıtlardaki 23 Mayıs 1925 tarihli felaket listesini incelediğimde, notta geçen \"ehliyet yaşının altında olma\" ve \"ekibin en genci olma\" ipuçlarını sağlayan tek kişinin **15 yaşındaki Yves-Marie Gourlaouen** olduğunu net bir şekilde gördüm.\n\n![](/blogs/img/letter-thm-osint-writeup/img5.jpg)\n\n### Kanıt Zinciri Özeti\n\n| Adım | Kanıt | Sonuç |\n|---|---|---|\n| 1 | Gazete başlığı | L'Ouest-Éclair gazetesi |\n| 2 | Amundsen haberleri | 22-24 Mayıs 1925 tarih aralığı |\n| 3 | Facia haberi | Audierne limanı, Sainte-Barbe teknesi kazası |\n| 4 | Bölgesel arşiv | KBC PENMARC'H, Finistère kayıtları |\n| 5 | Not ipuçları (yaş küçük, ekibin en genci) | Yves-Marie Gourlaouen, 15 yaşında |\n\n**Cevap:** `THM{Yves-Marie_Gourlaouen_15}`\n\n![](/blogs/img/letter-thm-osint-writeup/img6.jpg)\n\n---\n\n## Sonuç\n\nBu oda, fiziksel bir kanıt parçasından (barkod) dijital/tarihsel araştırmaya (gazete arşivi, bölgesel kayıtlar) uzanan klasik bir OSINT metodolojisini güzel bir şekilde örnekliyor. Zarftaki posta kodu barkodunun çözümü teknik bir beceri gerektirirken, ikinci soru büyük ölçüde tarihsel araştırma ve çıkarım yeteneği istiyor. Fransız posta tarihi ve 1925 Amundsen kutup seferi haberlerinin bilinmesi (ya da araştırılması) çözümün anahtarı oldu.","headingId":"letter---tryhackme-writeup"}</script>
+</body>
+
+</html>

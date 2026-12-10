@@ -1,0 +1,1 @@
+import e from"./c-CmHdpJuW.js";import"./clike-JGEkH1D1.js";function a(a){a.register(e),a.languages.cilkc=a.languages.insertBefore("c","function",{"parallel-keyword":{pattern:/\bcilk_(?:for|reducer|s(?:cope|pawn|ync))\b/,alias:"keyword"}}),a.languages["cilk-c"]=a.languages.cilkc}a.displayName="cilkc",a.aliases=["cilk-c"];export{a as default};

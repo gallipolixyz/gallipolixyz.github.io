@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi | Gallipoli</title>
+  <meta name="description" content="Webin kalabalık dünyasından sıyrılıp mobilin daha özel dünyasına adım atıyoruz. eMAPT sertifikasını tüm detayları ve Frida pratikleriyle inceliyoruz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Ozan İsmail Çolhak">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi | Gallipoli">
+  <meta property="og:description" content="Webin kalabalık dünyasından sıyrılıp mobilin daha özel dünyasına adım atıyoruz. eMAPT sertifikasını tüm detayları ve Frida pratikleriyle inceliyoruz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/emapt/emapt.png">
+  <meta property="og:image:alt" content="Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/emapt/">
+  <meta property="article:published_time" content="2026-04-18T21:11:37Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi | Gallipoli">
+  <meta name="twitter:description" content="Webin kalabalık dünyasından sıyrılıp mobilin daha özel dünyasına adım atıyoruz. eMAPT sertifikasını tüm detayları ve Frida pratikleriyle inceliyoruz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/emapt/emapt.png">
+  <meta name="twitter:image:alt" content="Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/emapt/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/emapt/#webpage","name":"Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi","description":"Webin kalabalık dünyasından sıyrılıp mobilin daha özel dünyasına adım atıyoruz. eMAPT sertifikasını tüm detayları ve Frida pratikleriyle inceliyoruz.","url":"https://gallipoli.xyz/blog/emapt/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/emapt/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/emapt/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/emapt/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi","item":"https://gallipoli.xyz/blog/emapt/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/emapt/#article","url":"https://gallipoli.xyz/blog/emapt/","headline":"Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi","description":"Webin kalabalık dünyasından sıyrılıp mobilin daha özel dünyasına adım atıyoruz. eMAPT sertifikasını tüm detayları ve Frida pratikleriyle inceliyoruz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/emapt/emapt.png","keywords":["certification","mobile","pentest"],"datePublished":"2026-04-18T21:11:37Z","author":{"@type":"Person","name":"Ozan İsmail Çolhak"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/emapt/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="siber-güvenlik-sertifikaları-3-emapt-sınavının-anatomisi">Siber Güvenlik Sertifikaları #3: eMAPT Sınavının Anatomisi</h1><p>Ozan İsmail Çolhak · <time datetime="2026-04-18T21:11:37Z">19 Nisan 2026</time></p></header><p><img src="/blogs/img/emapt/emapt.png" alt="eMAPT Banner" loading="lazy" decoding="async"/></p>
+<p>Bugüne kadar okuduğunuz “eMAPT sertifikasını nasıl aldım?” temalı, kişisel deneyimlere dayanan bir yazı olmayacak bu seri önden söyleyeyim bu seride hiçbir sertifikaya sahip olmayan biri olarak değerlendireceğim.</p>
+<p>Seride tamamen Siber güvenlik dünyasındaki en popüler sertifikaları resmi verilerle masaya yatırıyor, aklınızda tek bir soru işareti bırakmayacak şekilde tüm detaylarını açıklayıp ve yazımızın en sonunda 10 üzerinden puanlıyoruz.</p>
+<p>Serimizin üçüncü konuğu, mobil cihazların derinliklerine götüren, sektördeki en niş alanlardan birinin temsilcisi: <strong>eMAPT (eLearnSecurity Mobile Application Penetration Tester)</strong>.</p>
+<hr/>
+<h2 id="1-emapt-nedir-kimler-i̇çin-uygundur">1. eMAPT Nedir? Kimler İçin Uygundur?</h2>
+<p><strong>eMAPT</strong>, INE (Internetwork Expert) platformu tarafından sunulan, hem <strong>Android</strong> hem de <strong>iOS</strong> platformlarındaki gerçek dünya mobil uygulamalarındaki zafiyetleri değerlendirme ve istismar etme yeteneğinizi kanıtlayan profesyonel bir sertifikadır.</p>
+<ul>
+<li><strong>Kimler Almalı?</strong> Mobil tarafa genişlemek isteyen Pentester’lar, mobil tehdit tespiti yapan güvenlik analistleri, kendi kodlarını güvenli yazmak isteyen mobil geliştiriciler.</li>
+<li><strong>Sektörel Geçerlilik:</strong> Mobil uygulama güvenliği sektörde çok büyük bir ihtiyaç olmasına rağmen, bu alanda yetkin uzman sayısı diğer siber güvenlik taraflarına göre çok daha azdır. eMAPT, bu aranan uzman açığını kapatmak için %100 pratik bir kanıt sunar.</li>
+</ul>
+<hr/>
+<h2 id="2-emapt-müfredat-kontrol-listesi-domains--objectives">2. eMAPT Müfredat Kontrol Listesi (Domains &amp; Objectives)</h2>
+<p>Sınav, Android APK’larından iOS IPA’larına kadar geniş bir yelpazede statik ve dinamik analizi kapsar. Resmi INE sayfasından alınan ağırlıklar ve hedefler şu şekildedir:</p>
+<h3 id="a-dinamik-test-ve-runtime-çalışma-zamanı-manipülasyonu-20">A. Dinamik Test ve Runtime (Çalışma Zamanı) Manipülasyonu (%20)</h3>
+<ul>
+<li>WebViews, IPC (Inter-Process Communication) ve loglar dahil olmak üzere sistem etkileşimlerini analiz etmek.</li>
+<li><strong>SSL Pinning</strong>, Root/Jailbreak tespiti ve Anti-Debugging (Hata ayıklama karşıtı) mekanizmalarını atlatmak (Bypass).</li>
+<li><strong>Frida, Objection ve Xposed</strong> gibi araçları kullanarak çalışma zamanında (runtime) uygulama mantığını hook’lamak ve manipüle etmek.</li>
+</ul>
+<h3 id="b-keşif-ve-statik-analiz-20">B. Keşif ve Statik Analiz (%20)</h3>
+<ul>
+<li>Android ve iOS uygulamalarında manifest/plist dosyalarını ve izin bildirimlerini analiz etmek.</li>
+<li>Kod karıştırma (obfuscation) içeren APK/IPA dosyalarını decompile edip inceleyerek hardcoded (koda gömülü) sırları, mantık hatalarını ve yanlış yapılandırmaları bulmak.</li>
+</ul>
+<h3 id="c-api-ve-backend-güvenlik-testleri-15">C. API ve Backend Güvenlik Testleri (%15)</h3>
+<ul>
+<li>Arka planda çalışan dokümante edilmemiş API uç noktalarını bulmak.</li>
+<li>BOLA/BFLA, token manipülasyonu ve güvensiz veri işleme zafiyetlerini test etmek.</li>
+<li>Sertifika sabitlemeyi (Certificate Pinning) atlatarak Man-in-the-Middle (MITM) testleri ile şifreli trafiği ve kimlik doğrulamayı değerlendirmek.</li>
+</ul>
+<h3 id="d-tersine-mühendislik-reverse-engineering--deobfuscation-10">D. Tersine Mühendislik (Reverse Engineering) &amp; Deobfuscation (%10)</h3>
+<ul>
+<li>Android ve iOS binary (ikili) dosyalarını (DEX, OAT, Mach-O) tersine mühendislikle analiz edip kodu çıkarmak.</li>
+<li>Uygulama geliştiricilerin kodu gizlemek için kullandığı obfuscation tekniklerini alt etmek.</li>
+</ul>
+<h3 id="e-tehdit-modelleme-ve-temeller-20">E. Tehdit Modelleme ve Temeller (%20)</h3>
+<ul>
+<li>Android ve iOS arasındaki mimari farklılıkların tehditlere nasıl etki ettiğini anlamak.</li>
+<li>PTES, OWASP MSTG ve MASVS metodolojilerini kullanarak mobil odaklı tehdit modelleri oluşturmak ve uygulamalara bir saldırgan gözüyle yaklaşmak.</li>
+</ul>
+<h3 id="f-mobil-malware-zararlı-yazılım-analizi-10">F. Mobil Malware (Zararlı Yazılım) Analizi (%10)</h3>
+<ul>
+<li>Statik ve dinamik yöntemlerle mobil malware davranışlarını, anti-analiz ve kaçınma (evasion) tekniklerini analiz etmek.</li>
+<li>Gerçek dünya mobil APT (Gelişmiş Sürekli Tehdit) kampanyalarını değerlendirmek.</li>
+</ul>
+<h3 id="g-raporlama-ve-i̇letişim-5">G. Raporlama ve İletişim (%5)</h3>
+<ul>
+<li>Bulunan zafiyetleri teknik ve teknik olmayan kitleler için OWASP MASVS ve PTES çerçevelerinde belgelendirmek.</li>
+</ul>
+<hr/>
+<h2 id="3-nasıl-çalışılmalı">3. Nasıl Çalışılmalı?</h2>
+<ul>
+<li><strong>Statik Analizi Özümseyin:</strong> <code>jadx-gui</code> gibi araçlarla uygulamaların kaynak kodlarını okumaya alışın. Bir uygulamanın nasıl çalıştığını statik olarak anlamadan, dinamik tarafta nereye vuracağınızı bilemezsiniz.</li>
+<li><strong>Hooking Sanatında Ustalaşın:</strong> Müfredatın kalbi çalışma zamanı manipülasyonudur. Emülatörünüzü ayağa kaldırın, cihaz mimarisini tespit edin ve <strong>Frida</strong> ile pratik yapın. Mobil dünyada “random” değerleri sabitlemek, PID’leri yakalayıp fonksiyonların içine sızmak (hooking) en kritik yetenektir.</li>
+<li><strong>Lab ve CTF Önerisi:</strong> Sadece eğitim videolarıyla yetinmeyin. <strong>OWASP UnCrackable (Level 1, 2 vb.)</strong> serisi veya <strong>Challange001/002.apk</strong> gibi mobil odaklı Android CTF’leri çözebilirsiniz. Bu labların çözümleri profilimde bulunuyor. Bu uygulamaları kurup Frida ile root kontrollerini ve SSL pinning mekanizmalarını ezmeye çalışmak sizi sınava %100 hazırlayacaktır.</li>
+</ul>
+<p><strong>💡 Uygulamalı Çözüm Rehberlerim (Write-Up’lar)</strong>
+Eğer laboratuvar ortamında takılırsanız veya “Frida ile hooking pratikte nasıl yapılır?” sorusunun cevabını adım adım görmek isterseniz, bu CTF’ler için kendi sitemizde yayınladığım Türkçe çözüm rehberlerine göz atabilirsiniz:</p>
+<ul>
+<li><a href="/blog/challange1/">Challange001.apk Frida ile Çözümü</a></li>
+<li><a href="/blog/challange2/">Challange002.apk Frida ile Çözümü</a></li>
+<li><a href="/blog/uncrackable/">OWASP UnCrackable Level 1 Çözümü</a></li>
+<li><a href="/blog/uncrackable2/">OWASP UnCrackable Level 2 Çözümü</a></li>
+</ul>
+<hr/>
+<h2 id="4-sınav-formatı-ve-süreç-detayları">4. Sınav Formatı ve Süreç Detayları</h2>
+<p>Eski tip raporlamalara veda eden INE, mobil güvenlik sınavını da otomatize etmiş durumda. İşte sınavın resmi lojistik detayları:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th style="text-align:left">Parametre</th><th style="text-align:left">Resmi Detay</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Sınav Tipi</strong></td><td style="text-align:left"><strong>%100 Uygulamalı (Hands-on).</strong> Gerçek bir Android ve iOS uygulamasında zafiyet arayacağınız laboratuvar ortamı.</td></tr><tr><td style="text-align:left"><strong>Süre</strong></td><td style="text-align:left">Sınav talimatlarında belirtilen <strong>ayrılmış süre (allotted time)</strong> içinde tamamlanmalıdır.</td></tr><tr><td style="text-align:left"><strong>Raporlama</strong></td><td style="text-align:left"><strong>Yok.</strong> Uzun uzun manuel pentest raporları yazma devri bitti.</td></tr><tr><td style="text-align:left"><strong>Değerlendirme</strong></td><td style="text-align:left"><strong>Otomatik Derecelendirme (Auto-graded).</strong> Sınavı tamamladıktan sonra birkaç saat içinde, her bölümdeki performansınızı gösteren detaylı bir karne alırsınız.</td></tr><tr><td style="text-align:left"><strong>Ücretsiz Tekrar (Retake)</strong></td><td style="text-align:left">Başarısızlık durumunda 14 gün içinde kullanılabilecek <strong>1 adet ücretsiz tekrar hakkı</strong> mevcuttur.</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-sertifikayı-puanlama-ve-kapanış">5. Sertifikayı Puanlama ve Kapanış</h2>
+<p>Sektörde mobil uygulamaları pentest edebiliyorum diyebilmek, masaya çok ciddi ve nadir bulunan bir yetenek seti koymak demektir. Bu da sizi mülakatlarda veya projelerde anında birkaç adım öne çıkarır.</p>
+<p>Müfredat, günümüz mobil güvenlik ihtiyaçlarını (API arka planı, Malware analizi, Reverse Engineering) gerçekten çok sağlam bir şekilde kapsıyor. Bugünün fiyatıyla sertifikanın ücreti 450 dolar. Yılın belirli bölümlerinde yüzde 50 ye varan indirimler olabiliyor. Mobil ekosistemine göre mantıklı bir sertifika olabileceğini düşünüyorum.</p>
+<blockquote>
+<p><strong>GENEL PUAN: 8.5 / 10</strong></p>
+</blockquote></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/ceh/">Siber Güvenlik Sertifikaları #5: CEH (Certified Ethical Hacker) Sınavının Anatomisi</a></li><li><a class="underline" href="/blog/oscp/">Siber Güvenlik Sertifikaları #4: OSCP+ Sınavının Anatomisi</a></li><li><a class="underline" href="/blog/ewptx/">Siber Güvenlik Sertifikaları #2: eWPTx Sınavının Anatomisi</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"emapt","content":"\n![eMAPT Banner](/blogs/img/emapt/emapt.png)\n\nBugüne kadar okuduğunuz “eMAPT sertifikasını nasıl aldım?” temalı, kişisel deneyimlere dayanan bir yazı olmayacak bu seri önden söyleyeyim bu seride hiçbir sertifikaya sahip olmayan biri olarak değerlendireceğim.\n\nSeride tamamen Siber güvenlik dünyasındaki en popüler sertifikaları resmi verilerle masaya yatırıyor, aklınızda tek bir soru işareti bırakmayacak şekilde tüm detaylarını açıklayıp ve yazımızın en sonunda 10 üzerinden puanlıyoruz.\n\nSerimizin üçüncü konuğu, mobil cihazların derinliklerine götüren, sektördeki en niş alanlardan birinin temsilcisi: **eMAPT (eLearnSecurity Mobile Application Penetration Tester)**.\n\n---\n\n## 1. eMAPT Nedir? Kimler İçin Uygundur?\n\n**eMAPT**, INE (Internetwork Expert) platformu tarafından sunulan, hem **Android** hem de **iOS** platformlarındaki gerçek dünya mobil uygulamalarındaki zafiyetleri değerlendirme ve istismar etme yeteneğinizi kanıtlayan profesyonel bir sertifikadır.\n\n* **Kimler Almalı?** Mobil tarafa genişlemek isteyen Pentester’lar, mobil tehdit tespiti yapan güvenlik analistleri, kendi kodlarını güvenli yazmak isteyen mobil geliştiriciler.\n* **Sektörel Geçerlilik:** Mobil uygulama güvenliği sektörde çok büyük bir ihtiyaç olmasına rağmen, bu alanda yetkin uzman sayısı diğer siber güvenlik taraflarına göre çok daha azdır. eMAPT, bu aranan uzman açığını kapatmak için %100 pratik bir kanıt sunar.\n\n---\n\n## 2. eMAPT Müfredat Kontrol Listesi (Domains & Objectives)\n\nSınav, Android APK’larından iOS IPA’larına kadar geniş bir yelpazede statik ve dinamik analizi kapsar. Resmi INE sayfasından alınan ağırlıklar ve hedefler şu şekildedir:\n\n### A. Dinamik Test ve Runtime (Çalışma Zamanı) Manipülasyonu (%20)\n* WebViews, IPC (Inter-Process Communication) ve loglar dahil olmak üzere sistem etkileşimlerini analiz etmek.\n* **SSL Pinning**, Root/Jailbreak tespiti ve Anti-Debugging (Hata ayıklama karşıtı) mekanizmalarını atlatmak (Bypass).\n* **Frida, Objection ve Xposed** gibi araçları kullanarak çalışma zamanında (runtime) uygulama mantığını hook’lamak ve manipüle etmek.\n\n### B. Keşif ve Statik Analiz (%20)\n* Android ve iOS uygulamalarında manifest/plist dosyalarını ve izin bildirimlerini analiz etmek.\n* Kod karıştırma (obfuscation) içeren APK/IPA dosyalarını decompile edip inceleyerek hardcoded (koda gömülü) sırları, mantık hatalarını ve yanlış yapılandırmaları bulmak.\n\n### C. API ve Backend Güvenlik Testleri (%15)\n* Arka planda çalışan dokümante edilmemiş API uç noktalarını bulmak.\n* BOLA/BFLA, token manipülasyonu ve güvensiz veri işleme zafiyetlerini test etmek.\n* Sertifika sabitlemeyi (Certificate Pinning) atlatarak Man-in-the-Middle (MITM) testleri ile şifreli trafiği ve kimlik doğrulamayı değerlendirmek.\n\n### D. Tersine Mühendislik (Reverse Engineering) & Deobfuscation (%10)\n* Android ve iOS binary (ikili) dosyalarını (DEX, OAT, Mach-O) tersine mühendislikle analiz edip kodu çıkarmak.\n* Uygulama geliştiricilerin kodu gizlemek için kullandığı obfuscation tekniklerini alt etmek.\n\n### E. Tehdit Modelleme ve Temeller (%20)\n* Android ve iOS arasındaki mimari farklılıkların tehditlere nasıl etki ettiğini anlamak.\n* PTES, OWASP MSTG ve MASVS metodolojilerini kullanarak mobil odaklı tehdit modelleri oluşturmak ve uygulamalara bir saldırgan gözüyle yaklaşmak.\n\n### F. Mobil Malware (Zararlı Yazılım) Analizi (%10)\n* Statik ve dinamik yöntemlerle mobil malware davranışlarını, anti-analiz ve kaçınma (evasion) tekniklerini analiz etmek.\n* Gerçek dünya mobil APT (Gelişmiş Sürekli Tehdit) kampanyalarını değerlendirmek.\n\n### G. Raporlama ve İletişim (%5)\n* Bulunan zafiyetleri teknik ve teknik olmayan kitleler için OWASP MASVS ve PTES çerçevelerinde belgelendirmek.\n\n---\n\n## 3. Nasıl Çalışılmalı?\n\n* **Statik Analizi Özümseyin:** `jadx-gui` gibi araçlarla uygulamaların kaynak kodlarını okumaya alışın. Bir uygulamanın nasıl çalıştığını statik olarak anlamadan, dinamik tarafta nereye vuracağınızı bilemezsiniz.\n* **Hooking Sanatında Ustalaşın:** Müfredatın kalbi çalışma zamanı manipülasyonudur. Emülatörünüzü ayağa kaldırın, cihaz mimarisini tespit edin ve **Frida** ile pratik yapın. Mobil dünyada “random” değerleri sabitlemek, PID’leri yakalayıp fonksiyonların içine sızmak (hooking) en kritik yetenektir.\n* **Lab ve CTF Önerisi:** Sadece eğitim videolarıyla yetinmeyin. **OWASP UnCrackable (Level 1, 2 vb.)** serisi veya **Challange001/002.apk** gibi mobil odaklı Android CTF’leri çözebilirsiniz. Bu labların çözümleri profilimde bulunuyor. Bu uygulamaları kurup Frida ile root kontrollerini ve SSL pinning mekanizmalarını ezmeye çalışmak sizi sınava %100 hazırlayacaktır.\n\n**💡 Uygulamalı Çözüm Rehberlerim (Write-Up’lar)**\nEğer laboratuvar ortamında takılırsanız veya “Frida ile hooking pratikte nasıl yapılır?” sorusunun cevabını adım adım görmek isterseniz, bu CTF’ler için kendi sitemizde yayınladığım Türkçe çözüm rehberlerine göz atabilirsiniz:\n* [Challange001.apk Frida ile Çözümü](https://gallipoli.xyz/blog/challange1)\n* [Challange002.apk Frida ile Çözümü](https://gallipoli.xyz/blog/challange2)\n* [OWASP UnCrackable Level 1 Çözümü](https://gallipoli.xyz/blog/uncrackable)\n* [OWASP UnCrackable Level 2 Çözümü](https://gallipoli.xyz/blog/uncrackable2)\n\n---\n\n## 4. Sınav Formatı ve Süreç Detayları\n\nEski tip raporlamalara veda eden INE, mobil güvenlik sınavını da otomatize etmiş durumda. İşte sınavın resmi lojistik detayları:\n\n| Parametre | Resmi Detay |\n| :--- | :--- |\n| **Sınav Tipi** | **%100 Uygulamalı (Hands-on).** Gerçek bir Android ve iOS uygulamasında zafiyet arayacağınız laboratuvar ortamı. |\n| **Süre** | Sınav talimatlarında belirtilen **ayrılmış süre (allotted time)** içinde tamamlanmalıdır. |\n| **Raporlama** | **Yok.** Uzun uzun manuel pentest raporları yazma devri bitti. |\n| **Değerlendirme** | **Otomatik Derecelendirme (Auto-graded).** Sınavı tamamladıktan sonra birkaç saat içinde, her bölümdeki performansınızı gösteren detaylı bir karne alırsınız. |\n| **Ücretsiz Tekrar (Retake)** | Başarısızlık durumunda 14 gün içinde kullanılabilecek **1 adet ücretsiz tekrar hakkı** mevcuttur. |\n\n---\n\n## 5. Sertifikayı Puanlama ve Kapanış\n\nSektörde mobil uygulamaları pentest edebiliyorum diyebilmek, masaya çok ciddi ve nadir bulunan bir yetenek seti koymak demektir. Bu da sizi mülakatlarda veya projelerde anında birkaç adım öne çıkarır.\n\nMüfredat, günümüz mobil güvenlik ihtiyaçlarını (API arka planı, Malware analizi, Reverse Engineering) gerçekten çok sağlam bir şekilde kapsıyor. Bugünün fiyatıyla sertifikanın ücreti 450 dolar. Yılın belirli bölümlerinde yüzde 50 ye varan indirimler olabiliyor. Mobil ekosistemine göre mantıklı bir sertifika olabileceğini düşünüyorum.\n\n> **GENEL PUAN: 8.5 / 10**","headingId":"siber-güvenlik-sertifikaları-3-emapt-sınavının-anatomisi"}</script>
+</body>
+
+</html>

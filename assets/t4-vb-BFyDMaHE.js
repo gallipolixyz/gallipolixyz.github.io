@@ -1,0 +1,1 @@
+import t from"./t4-templating-_56eDk6a.js";import e from"./vbnet-7rK8PJIS.js";import"./basic-BDV--toe.js";function a(a){a.register(t),a.register(e),a.languages["t4-vb"]=a.languages["t4-templating"].createT4("vbnet")}a.displayName="t4-vb",a.aliases=[];export{a as default};

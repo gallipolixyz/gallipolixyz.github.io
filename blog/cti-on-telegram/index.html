@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Üzerinden Siber Tehdit İstihbaratı (CTI) | Gallipoli</title>
+  <meta name="description" content="Telegram’da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Ayşe Bayraktar">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Telegram Üzerinden Siber Tehdit İstihbaratı (CTI) | Gallipoli">
+  <meta property="og:description" content="Telegram’da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/cti-on-telegram/voyant.png">
+  <meta property="og:image:alt" content="Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/cti-on-telegram/">
+  <meta property="article:published_time" content="2025-05-29T10:54:42Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Telegram Üzerinden Siber Tehdit İstihbaratı (CTI) | Gallipoli">
+  <meta name="twitter:description" content="Telegram’da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/cti-on-telegram/voyant.png">
+  <meta name="twitter:image:alt" content="Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/cti-on-telegram/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/cti-on-telegram/#webpage","name":"Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)","description":"Telegram’da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.","url":"https://gallipoli.xyz/blog/cti-on-telegram/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/cti-on-telegram/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/cti-on-telegram/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/cti-on-telegram/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)","item":"https://gallipoli.xyz/blog/cti-on-telegram/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/cti-on-telegram/#article","url":"https://gallipoli.xyz/blog/cti-on-telegram/","headline":"Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)","description":"Telegram’da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/cti-on-telegram/voyant.png","keywords":["threat-intel","cti","telegram"],"datePublished":"2025-05-29T10:54:42Z","author":{"@type":"Person","name":"Ayşe Bayraktar"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/cti-on-telegram/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="telegram-üzerinden-siber-tehdit-i̇stihbaratı-cti">Telegram Üzerinden Siber Tehdit İstihbaratı (CTI)</h1><p>Ayşe Bayraktar · <time datetime="2025-05-29T10:54:42Z">29 Mayıs 2025</time></p></header><p>Siber güvenlik dünyasında açık kaynak istihbaratı (OSINT), günümüz dijital tehdit ortamında hayati bir rol oynuyor. Özellikle Telegram, son yıllarda sadece sıradan kullanıcıların değil, siber suçluların, hacktivistlerin ve devlet destekli aktörlerin de gözdesi haline geldi. Platformun sunduğu gizlilik ve anonimlik özellikleri, onu tehdit istihbaratı çalışmaları için altın değerinde bir kaynak yapıyor.</p>
+<p>Bu yazıda, Telegram&#x27;da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.</p>
+<h2 id="1-telegramın-tehdit-i̇stihbaratı-ekosistemi">1. Telegram&#x27;ın Tehdit İstihbaratı Ekosistemi</h2>
+<p><strong>1.1. Neden Telegram?</strong></p>
+<ul>
+<li><strong>Anonimlik vadediyor:</strong> Kullanıcılar telefon numarası gizlenerek hesap açabiliyor.</li>
+<li><strong>Kanallar ve gruplar:</strong> 200.000+ üyeli dev topluluklar bilgi paylaşımı için kullanılıyor.</li>
+<li><strong>Self-destruct mesajlar:</strong> Kaybolan mesajlar, suç delillerini yok etmek için ideal.</li>
+</ul>
+<p><strong>1.2. Tehdit Aktörlerinin Kullandığı Başlıca Yöntemler</strong></p>
+<p>Telegram&#x27;daki yasa dışı faaliyetler, genellikle belirli kalıplar etrafında dönüyor:</p>
+<ul>
+<li><strong>Malware pazarları:</strong> Ransomware, spyware ve exploitler açık artırmayla satılıyor.</li>
+<li><strong>Data leak kanalları:</strong> Ele geçirilen kredi kartları, kimlik belgeleri ve giriş bilgileri, belirli gruplar aracılığıyla servis ediliyor.</li>
+<li><strong>Phishing koordinasyon:</strong> Hedefli oltalama saldırılarının planlandığı, kitlerin ve senaryoların paylaşıldığı özel kanallar mevcut.</li>
+</ul>
+<p><em><strong>Örnek Vaka:</strong></em> 2023&#x27;te bir finans kurumuna yönelik ransomware saldırısının planları, bir Telegram kanalında tespit edilmişti.</p>
+<p>Bu yapı, Telegram&#x27;ı dijital tehditlerin organize edildiği bir alan haline getiriyor. Dolayısıyla bu platformda yapılacak analizler, ciddi güvenlik içgörüleri sunabiliyor.</p>
+<h2 id="2-telegram-verilerini-toplamak-telegram-tracker-aracı">2. Telegram Verilerini Toplamak: Telegram-Tracker Aracı</h2>
+<p>Telegram&#x27;daki mesajları otomatik olarak toplamak için pratik yöntemlerden biri, Python tabanlı <em>Telegram-Tracker</em> aracını kullanmak. Bu araç, Telegram API üzerinden belirlenen kanal veya gruplardaki verileri çekip JSON formatında dışa aktarır.</p>
+<p><strong>Adım 1: Ortamınızı Hazırlayın</strong></p>
+<ol>
+<li><strong>Python 3.x ve Git</strong> kurulu olduğundan emin olun.</li>
+<li>Terminale aşağıdaki komutları sırayla yazın:</li>
+</ol>
+<pre><code class="language-bash">git clone https://github.com/estebanpdl/telegram-api.git
+cd telegram-api
+pip install -r requirements.txt
+</code></pre>
+<p><em>Not:</em> Kurulum sırasında hata alırsanız, Python sürümünüzü kontrol edin.</p>
+<p><strong>Adım 2: Hedef Kanalı Belirleyin</strong></p>
+<p>İncelemek istediğiniz Telegram kanalının adresini alın (örnek: darkweb_leaks).</p>
+<p><strong>Adım 3: Verileri Çekin</strong></p>
+<p>Aşağıdaki komutu çalıştırarak kanal mesajlarını JSON formatında kaydedin:</p>
+<pre><code class="language-bash">python main.py --telegram-channel &lt;kanal\_adresi&gt;
+</code></pre>
+<p><em>İşlem tamamlandığında:</em></p>
+<ul>
+<li>channel_data.json dosyası oluşacak.</li>
+<li>Büyük kanallarda işlem 10-15 dakika sürebilir.</li>
+</ul>
+<p><strong>Adım 4: CSV&#x27;ye Dönüştürün</strong></p>
+<p>JSON dosyasını analiz için daha kullanışlı bir formata çevirin:</p>
+<pre><code class="language-bash">python build-datasets.py
+</code></pre>
+<p><em>Sonuç:</em></p>
+<ul>
+<li>output/data/msg_dataset.csv dosyası oluşacak.</li>
+<li>CSV&#x27;yi Excel&#x27;de açarak ilk incelemelerinizi yapabilirsiniz.</li>
+</ul>
+<h2 id="3-veri-analizi-voyant-tools-ile-görselkeşif">3. Veri Analizi: Voyant Tools ile Görsel Keşif</h2>
+<p><img src="/blogs/img/cti-on-telegram/voyant.png" alt="voyant" loading="lazy" decoding="async"/>
+Verileri analiz etmek için kullanabileceğiniz etkili araçlardan biri de web tabanlı <em>Voyant Tools</em>. Bu platform, yüklediğiniz metin dosyaları üzerinden kelime sıklıkları, grafikler ve ilişkisel haritalar üretir.</p>
+<p><strong>Adım 1: Veriyi Yükleyin</strong></p>
+<ol>
+<li><a href="https://voyant-tools.org/">Voyant Tools</a> sitesine gidin.</li>
+<li><strong>Upload</strong> butonuna tıklayarak msg_dataset.csv dosyasını seçin.</li>
+</ol>
+<p><strong>Adım 2: Temel Analiz Araçlarını Kullanın</strong></p>
+<ul>
+<li><strong>Kelime Bulutu (Cirrus):</strong> En sık geçen terimleri görselleştirin.</li>
+</ul>
+<p><em>Örnek:</em> &quot;phishing&quot;, &quot;exploit&quot; gibi terimlere odaklanın.</p>
+<ul>
+<li><strong>Trendler (Trends):</strong> Belirli kelimelerin zaman içindeki kullanım sıklığını analiz edin.</li>
+<li><strong>Bağlam Analizi (Contexts):</strong> Şüpheli terimlerin hangi cümlelerde geçtiğini inceleyin.
+<img src="/blogs/img/cti-on-telegram/filter-word.png" alt="filter" loading="lazy" decoding="async"/></li>
+</ul>
+<p><strong>Adım 3: Sonuçların Görselleştirilmesi ve Dışa Aktarılması</strong></p>
+<p>Voyant, görselleştirdiği verileri dışa aktarabilir. Bu sayede, elde edilen veriler daha etkili bir şekilde raporlanabilir ve paylaşılabilir.
+<img src="/blogs/img/cti-on-telegram/word-export.png" alt="export" loading="lazy" decoding="async"/></p>
+<h2 id="sonuç">Sonuç</h2>
+<p>Telegram üzerinde siber tehditleri tespit etmek, aslında bu tür tehditlere karşı daha güçlü bir savunma geliştirmek için büyük bir adım. Telegram-Tracker ve Voyant Tools gibi araçlarla, Telegram&#x27;daki gruplarda yer alan zararlı içerikleri hızlı bir şekilde tespit edebilir, bu tehditlere karşı daha proaktif bir yaklaşım geliştirebilirsiniz. </p>
+<p>Bu yöntemler, yalnızca tehditlerin tespit edilmesinde değil, aynı zamanda kurumların siber güvenlik duruşunu güçlendirmede de etkili olabilir. Her geçen gün daha fazla tehdit aktörü, Telegram gibi platformları kullanarak faaliyet gösteriyor, bu yüzden bu araçları kullanarak, potansiyel tehlikelere karşı her zaman bir adım önde olabilirsiniz.</p>
+<h2 id="kaynakça">Kaynakça</h2>
+<p>Aşağıda, bu rehberde kullanılan araçların ve yöntemlerin detaylı dokümantasyonlarını bulabilirsiniz. Bu kaynaklar, çalışmalarınızı derinleştirmek ve güncel bilgilere ulaşmak için idealdir:</p>
+<p><strong>1. Telegram-Tracker Aracı</strong></p>
+<ul>
+<li><strong>GitHub Reposu:<a href="https://github.com/estebanpdl/telegram-api">https://github.com/estebanpdl/telegram-api</a></strong><br/>
+<em>Açıklama:</em> Telegram API üzerinden veri çekmek için kullanılan Python tabanlı açık kaynak araç. Kurulum, kullanım ve örnek komutlar için resmi dokümantasyon.</li>
+</ul>
+<p><strong>2. Voyant Tools</strong></p>
+<ul>
+<li><strong>Resmi Web Sitesi: <a href="https://voyant-tools.org/">https://voyant-tools.org/</a></strong><br/>
+<em>Açıklama:</em> Metin analizi ve görselleştirme için kullanılan web tabanlı araç. CSV yükleme, kelime bulutu oluşturma ve filtreleme gibi temel işlevlerin adım adım anlatımı.</li>
+</ul>
+<p><strong>3. Telegram API Dokümantasyonu</strong></p>
+<ul>
+<li><strong>Geliştirici Kaynakları: <a href="https://core.telegram.org/api">https://core.telegram.org/api</a></strong><br/>
+<em>Açıklama:</em> Telegram&#x27;ın resmi API dokümantasyonu. Mesaj çekme, kanal yönetimi ve gizlilik politikaları hakkında teknik detaylar.</li>
+</ul>
+<p><strong>4. OSINT (Açık Kaynak İstihbaratı) İçin Ek Kaynaklar</strong></p>
+<ul>
+<li><strong>OSINT Framework: <a href="https://osintframework.com/">https://osintframework.com/</a></strong><br/>
+<em>Açıklama:</em> Siber tehdit avcılığı ve veri toplama için kullanılabilecek araçların kategorize edildiği kapsamlı bir rehber.</li>
+</ul>
+<hr/>
+<p><strong><em>NOT</em>:</strong> Bu tür çalışmaları yaparken her zaman yerel yasaları ve etik kuralları göz önünde bulundurun. Veri toplama sınırlarını aşmayın ve kişisel mahremiyete saygı gösterin.</p>
+<hr/>
+<p><a href="https://www.linkedin.com/in/aysebyrktr/">My LinkedIn</a></p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/lazarus/">Lazarus Group (APT 38) Rapor Analizi</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"cti-on-telegram","content":"\nSiber güvenlik dünyasında açık kaynak istihbaratı (OSINT), günümüz dijital tehdit ortamında hayati bir rol oynuyor. Özellikle Telegram, son yıllarda sadece sıradan kullanıcıların değil, siber suçluların, hacktivistlerin ve devlet destekli aktörlerin de gözdesi haline geldi. Platformun sunduğu gizlilik ve anonimlik özellikleri, onu tehdit istihbaratı çalışmaları için altın değerinde bir kaynak yapıyor.\n\nBu yazıda, Telegram'da yürütülen siber tehdit faaliyetlerini nasıl izleyeceğinizi, veri toplayacağınızı ve analiz edeceğinizi adım adım keşfedeceğiz.\n\n## 1. Telegram'ın Tehdit İstihbaratı Ekosistemi\n\n**1.1. Neden Telegram?**\n\n- **Anonimlik vadediyor:** Kullanıcılar telefon numarası gizlenerek hesap açabiliyor.\n- **Kanallar ve gruplar:** 200.000+ üyeli dev topluluklar bilgi paylaşımı için kullanılıyor.\n- **Self-destruct mesajlar:** Kaybolan mesajlar, suç delillerini yok etmek için ideal.\n\n**1.2. Tehdit Aktörlerinin Kullandığı Başlıca Yöntemler**\n\nTelegram'daki yasa dışı faaliyetler, genellikle belirli kalıplar etrafında dönüyor:\n\n- **Malware pazarları:** Ransomware, spyware ve exploitler açık artırmayla satılıyor.\n- **Data leak kanalları:** Ele geçirilen kredi kartları, kimlik belgeleri ve giriş bilgileri, belirli gruplar aracılığıyla servis ediliyor.\n- **Phishing koordinasyon:** Hedefli oltalama saldırılarının planlandığı, kitlerin ve senaryoların paylaşıldığı özel kanallar mevcut.\n\n***Örnek Vaka:*** 2023'te bir finans kurumuna yönelik ransomware saldırısının planları, bir Telegram kanalında tespit edilmişti.\n\nBu yapı, Telegram'ı dijital tehditlerin organize edildiği bir alan haline getiriyor. Dolayısıyla bu platformda yapılacak analizler, ciddi güvenlik içgörüleri sunabiliyor.\n\n## 2. Telegram Verilerini Toplamak: Telegram-Tracker Aracı\n\nTelegram'daki mesajları otomatik olarak toplamak için pratik yöntemlerden biri, Python tabanlı *Telegram-Tracker* aracını kullanmak. Bu araç, Telegram API üzerinden belirlenen kanal veya gruplardaki verileri çekip JSON formatında dışa aktarır.\n\n**Adım 1: Ortamınızı Hazırlayın**\n\n1. **Python 3.x ve Git** kurulu olduğundan emin olun.\n2. Terminale aşağıdaki komutları sırayla yazın:\n\n```bash\ngit clone https://github.com/estebanpdl/telegram-api.git\ncd telegram-api\npip install -r requirements.txt\n```\n*Not:* Kurulum sırasında hata alırsanız, Python sürümünüzü kontrol edin.\n\n**Adım 2: Hedef Kanalı Belirleyin**\n\nİncelemek istediğiniz Telegram kanalının adresini alın (örnek: darkweb\\_leaks).\n\n**Adım 3: Verileri Çekin**\n\nAşağıdaki komutu çalıştırarak kanal mesajlarını JSON formatında kaydedin:\n```bash\npython main.py --telegram-channel \u003ckanal\\_adresi>\n```\n*İşlem tamamlandığında:*\n\n- channel\\_data.json dosyası oluşacak.\n- Büyük kanallarda işlem 10-15 dakika sürebilir.\n\n**Adım 4: CSV'ye Dönüştürün**\n\nJSON dosyasını analiz için daha kullanışlı bir formata çevirin:\n```bash\npython build-datasets.py\n```\n  *Sonuç:*\n- output/data/msg\\_dataset.csv dosyası oluşacak.\n- CSV'yi Excel'de açarak ilk incelemelerinizi yapabilirsiniz.\n\n## 3. Veri Analizi: Voyant Tools ile Görsel Keşif\n![voyant](/blogs/img/cti-on-telegram/voyant.png)\nVerileri analiz etmek için kullanabileceğiniz etkili araçlardan biri de web tabanlı *Voyant Tools*. Bu platform, yüklediğiniz metin dosyaları üzerinden kelime sıklıkları, grafikler ve ilişkisel haritalar üretir.\n\n**Adım 1: Veriyi Yükleyin**\n\n1. [Voyant Tools](https://voyant-tools.org/) sitesine gidin.\n1. **Upload** butonuna tıklayarak msg\\_dataset.csv dosyasını seçin.\n\n**Adım 2: Temel Analiz Araçlarını Kullanın**\n\n- **Kelime Bulutu (Cirrus):** En sık geçen terimleri görselleştirin.\n\n*Örnek:* \"phishing\", \"exploit\" gibi terimlere odaklanın.\n\n- **Trendler (Trends):** Belirli kelimelerin zaman içindeki kullanım sıklığını analiz edin.\n- **Bağlam Analizi (Contexts):** Şüpheli terimlerin hangi cümlelerde geçtiğini inceleyin.\n![filter](/blogs/img/cti-on-telegram/filter-word.png)\n\n**Adım 3: Sonuçların Görselleştirilmesi ve Dışa Aktarılması**\n\nVoyant, görselleştirdiği verileri dışa aktarabilir. Bu sayede, elde edilen veriler daha etkili bir şekilde raporlanabilir ve paylaşılabilir.\n![export](/blogs/img/cti-on-telegram/word-export.png)\n\n## Sonuç\n\nTelegram üzerinde siber tehditleri tespit etmek, aslında bu tür tehditlere karşı daha güçlü bir savunma geliştirmek için büyük bir adım. Telegram-Tracker ve Voyant Tools gibi araçlarla, Telegram'daki gruplarda yer alan zararlı içerikleri hızlı bir şekilde tespit edebilir, bu tehditlere karşı daha proaktif bir yaklaşım geliştirebilirsiniz. \n\nBu yöntemler, yalnızca tehditlerin tespit edilmesinde değil, aynı zamanda kurumların siber güvenlik duruşunu güçlendirmede de etkili olabilir. Her geçen gün daha fazla tehdit aktörü, Telegram gibi platformları kullanarak faaliyet gösteriyor, bu yüzden bu araçları kullanarak, potansiyel tehlikelere karşı her zaman bir adım önde olabilirsiniz.\n\n## Kaynakça\n\nAşağıda, bu rehberde kullanılan araçların ve yöntemlerin detaylı dokümantasyonlarını bulabilirsiniz. Bu kaynaklar, çalışmalarınızı derinleştirmek ve güncel bilgilere ulaşmak için idealdir:\n\n**1. Telegram-Tracker Aracı**\n\n- **GitHub Reposu:\u003chttps://github.com/estebanpdl/telegram-api>**\\\n  *Açıklama:* Telegram API üzerinden veri çekmek için kullanılan Python tabanlı açık kaynak araç. Kurulum, kullanım ve örnek komutlar için resmi dokümantasyon.\n\n**2. Voyant Tools**\n\n- **Resmi Web Sitesi: \u003chttps://voyant-tools.org/>**\\\n  *Açıklama:* Metin analizi ve görselleştirme için kullanılan web tabanlı araç. CSV yükleme, kelime bulutu oluşturma ve filtreleme gibi temel işlevlerin adım adım anlatımı.\n\n**3. Telegram API Dokümantasyonu**\n\n- **Geliştirici Kaynakları: \u003chttps://core.telegram.org/api>**\\\n  *Açıklama:* Telegram'ın resmi API dokümantasyonu. Mesaj çekme, kanal yönetimi ve gizlilik politikaları hakkında teknik detaylar.\n\n**4. OSINT (Açık Kaynak İstihbaratı) İçin Ek Kaynaklar**\n\n- **OSINT Framework: \u003chttps://osintframework.com/>**\\\n  *Açıklama:* Siber tehdit avcılığı ve veri toplama için kullanılabilecek araçların kategorize edildiği kapsamlı bir rehber.\n-----\n***NOT*:** Bu tür çalışmaları yaparken her zaman yerel yasaları ve etik kuralları göz önünde bulundurun. Veri toplama sınırlarını aşmayın ve kişisel mahremiyete saygı gösterin.\n\n-----\n[My LinkedIn](https://www.linkedin.com/in/aysebyrktr/)\n","headingId":"telegram-üzerinden-siber-tehdit-i̇stihbaratı-cti"}</script>
+</body>
+
+</html>

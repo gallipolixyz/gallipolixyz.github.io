@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu | Gallipoli</title>
+  <meta name="description" content="Bu bölümde, kurduğumuz bu devasa yapının içine girip, izlemek istediğimiz cihazları sisteme nasıl bağlayacağımızı göreceğiz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu | Gallipoli">
+  <meta property="og:description" content="Bu bölümde, kurduğumuz bu devasa yapının içine girip, izlemek istediğimiz cihazları sisteme nasıl bağlayacağımızı göreceğiz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/soc-lab-6-wazuh/wazuh.webp">
+  <meta property="og:image:alt" content="SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/soc-lab-6-wazuh/">
+  <meta property="article:published_time" content="2026-05-02T12:18:44Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu | Gallipoli">
+  <meta name="twitter:description" content="Bu bölümde, kurduğumuz bu devasa yapının içine girip, izlemek istediğimiz cihazları sisteme nasıl bağlayacağımızı göreceğiz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/soc-lab-6-wazuh/wazuh.webp">
+  <meta name="twitter:image:alt" content="SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/soc-lab-6-wazuh/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/#webpage","name":"SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu","description":"Bu bölümde, kurduğumuz bu devasa yapının içine girip, izlemek istediğimiz cihazları sisteme nasıl bağlayacağımızı göreceğiz.","url":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu","item":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/#article","url":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/","headline":"SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu","description":"Bu bölümde, kurduğumuz bu devasa yapının içine girip, izlemek istediğimiz cihazları sisteme nasıl bağlayacağımızı göreceğiz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/soc-lab-6-wazuh/wazuh.webp","keywords":["soc","siem","wazuh"],"datePublished":"2026-05-02T12:18:44Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/soc-lab-6-wazuh/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="soc-lab-rehberi-bölüm-6-wazuh-dashboard-ve-i̇lk-agent-kurulumu">SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu</h1><p>Güven Emre Keskin · <time datetime="2026-05-02T12:18:44Z">2 Mayıs 2026</time></p></header><p>Kurulum asistanının işini bitirmesiyle birlikte, Wazuh sunucumuz artık ağ üzerinden hizmet vermeye hazır.</p>
+<h2 id="1-wazuh-dashboarda-i̇lk-giriş">1) Wazuh Dashboard&#x27;a İlk Giriş</h2>
+<p>Tarayıcımızı açıp belirlediğimiz statik IP adresine <a href="https://192.168.1.20/">https://192.168.1.20</a> (ubuntuya hangi ip adresini verdiyseniz onu yazmanız lazım) gittiğimizde bizi giriş ekranı karşılıyor.</p>
+<ul>
+<li>Sertifika uyarısı alırsanız &quot;Gelişmiş&quot; diyerek devam edin, bu beklenen bir durumdur.</li>
+</ul>
+<p><img src="/blogs/img/soc-lab-6-wazuh/wazuh_2.png" alt="" loading="lazy" decoding="async"/></p>
+<ol>
+<li>
+<p>Kullanıcı Bilgileri: Giriş yapmak için bir önceki adımda kurulum terminalinde size özel olarak üretilen User: admin ve ona karşılık gelen benzersiz şifreyi kullanıyoruz.</p>
+</li>
+<li>
+<p>Arayüz: Giriş yaptıktan sonra Wazuh bizi sistem sağlık kontrollerinden geçirecek ve ardından bizi tehditleri, olayları ve ajan durumlarını izleyebileceğimiz ana yönetim paneline yönlendirecektir.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="2-wazuh-genel-bakış-ve-ajan-ekleme-hazırlığı">2) Wazuh Genel Bakış ve Ajan Ekleme Hazırlığı</h2>
+<p>Sisteme giriş yaptığımızda bizi karşılayan bu panel, ağımızın güvenlik durumunu anlık olarak özetler. Ancak şu an için sistemimiz &quot;sessiz&quot; modda; çünkü verilerini toplayıp analiz edeceği uç noktalara (endpoint) henüz bağlanmadı.</p>
+<p><img src="/blogs/img/soc-lab-6-wazuh/wazuh_4.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="arayüzdeki-temel-bölümler">Arayüzdeki Temel Bölümler:</h3>
+<ul>
+<li>
+<p>Agent İstatistikleri: Üst kısımda toplam, aktif ve bağlantısı kesilmiş ajanların sayısını görebilirsiniz. Şu an hepsi sıfır olduğu için sistem bizi bir ajan eklemeye davet ediyor.</p>
+</li>
+<li>
+<p>Security Information Management: Bu bölüm altında güvenlik olaylarını (Security events) ve dosya bütünlük takiplerini (Integrity monitoring) yönetebilirsiniz.</p>
+</li>
+<li>
+<p>Auditing and Policy Monitoring: Sistem denetimleri, politika izleme ve güvenlik yapılandırma değerlendirmeleri bu panel üzerinden takip edilir.</p>
+</li>
+<li>
+<p>Ajan Ekleme (Add agent): Görselde farenin üzerinde olduğu &quot;Add agent&quot; butonu, Windows 11 veya DC gibi makinelerimizi bu merkeze bağlayacağımız sihirbazı başlatır.</p>
+</li>
+</ul>
+<h2 id="3-windows-server-i̇çin-agent-yapılandırması">3) Windows Server İçin Agent Yapılandırması</h2>
+<p>Wazuh Dashboard üzerinden &quot;Add agent&quot; butonuna tıkladığımızda karşımıza çıkan sihirbazı, Windows Server 2022 makinemize göre özelleştiriyoruz.</p>
+<p><img src="/blogs/img/soc-lab-6-wazuh/wazuhm.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-adımları">Yapılandırma Adımları:</h3>
+<ol>
+<li>
+<p>İşletim Sistemi Seçimi (Görsel 1): Kurulum yapacağımız platform Windows olduğu için &quot;WINDOWS&quot; paketini seçiyoruz. Alt kısımdaki &quot;MSI 32/64 bits&quot; seçeneği, sunucu işletim sistemimizle tam uyumlu çalışacaktır.</p>
+</li>
+<li>
+<p>Server Adresi Tanımlama (Görsel 2): Agent&#x27;ın verileri nereye göndereceğini bilmesi gerekir. Buraya Wazuh sunucumuzun statik IP adresi olan 192.168.1.20 değerini giriyoruz. Bu sayede agent, pfSense üzerinden geçerek direkt olarak merkezi yöneticiye raporlama yapabilecek.</p>
+</li>
+<li>
+<p>Agent İsimlendirme (Görsel 3): Panelde karışıklık yaşamamak için cihazımıza benzersiz bir isim veriyoruz. &quot;Assign an agent name&quot; kısmına winServer yazarak ilerliyoruz. Alt kısımdaki grup seçeneğini şimdilik &quot;Default&quot; olarak bırakıyoruz.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="4-ajan-kurulum-ve-başlatma-komutları">4) Ajan Kurulum ve Başlatma Komutları</h2>
+<p><img src="/blogs/img/soc-lab-6-wazuh/wazuhm_2.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Wazuh Dashboard&#x27;un bizim için oluşturduğu bu PowerShell komutları, ajanı indirmekten konfigüre etmeye kadar tüm süreci tek seferde halleder.</p>
+<hr/>
+<p>Hazırladığımız konfigürasyon komutlarını Windows Server makinemizde PowerShell’i yönetici yetkileriyle açarak uyguluyoruz. Bu işlem, sunucumuzu bir &quot;uç nokta&quot; (endpoint) olarak SIEM sistemimize bağlayan son teknik adımdır.</p>
+<p><img src="/blogs/img/soc-lab-6-wazuh/wazuhm_3.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="uygulama-adımları-ve-çıktılar">Uygulama Adımları ve Çıktılar:</h3>
+<ol>
+<li>
+<p>Kurulumun Başlatılması (Görsel 1): Komutu yapıştırdığımızda PowerShell, Invoke-WebRequest ile Wazuh paketini indirmeye başlar. Görselde gördüğümüz &quot;Writing web request&quot; ve yazılan byte miktarı, dosyanın başarıyla çekildiğini ve kurulumun arka planda (/q parametresiyle sessizce) başladığını doğrular.</p>
+</li>
+<li>
+<p>Servisin Tetiklenmesi (Görsel 2): Kurulum biter bitmez NET START WazuhSvc komutunu çalıştırıyoruz. Ekranda beliren &quot;The Wazuh service was started successfully&quot; mesajı, ajanın artık sunucu üzerinde bir servis olarak çalıştığını ve merkezdeki Wazuh Manager ile el sıkışmaya hazır olduğunu belirtir.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="5-bağlantı-teyidi-ve-i̇lk-log-akışı">5) Bağlantı Teyidi ve İlk Log Akışı</h2>
+<p>Windows Server tarafındaki ajan kurulumunu bitirip Wazuh Dashboard ekranına döndüğümüzde, boş olan panelin artık anlamlı verilerle dolmaya başladığını görüyoruz. Bu, SOC laboratuvarımızın operasyonel hale geldiği andır.</p>
+<p><img src="/blogs/img/soc-lab-6-wazuh/wazuhm_4.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="görsellerle-durum-analizi">Görsellerle Durum Analizi:</h3>
+<ol>
+<li>
+<p>Aktif Ajan Teyidi (Görsel 1): Ana panelde daha önce sıfır olan &quot;Total agents&quot; ve &quot;Active agents&quot; sayısının 1&#x27;e yükseldiğini görüyoruz. Bu, manager ve agent arasındaki el sıkışmanın sorunsuz gerçekleştiğini gösterir.</p>
+</li>
+<li>
+<p>Ajan Detayları (Görsel 2): Agents sekmesine girdiğimizde, winServer ismini verdiğimiz cihazın statik IP&#x27;si (192.168.1.10), işletim sistemi (Windows Server 2022) ve güncel versiyonuyla birlikte listede &quot;Active&quot; olarak yer aldığını teyit ediyoruz.</p>
+</li>
+<li>
+<p>Güvenlik Olayları ve Loglar (Görsel 3): Belki de en heyecan verici ekran burası. &quot;Security events&quot; bölümüne geçtiğimizde, sunucudan gelen ilk logları görüyoruz. Görselde dikkat çeken detaylar:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Logon/Logoff: Sunucu üzerindeki oturum açma ve kapama işlemleri anlık olarak düşmeye başlamış.</p>
+</li>
+<li>
+<p>Rule Level: Wazuh, gelen logları otomatik olarak seviyelendirmiş (Seviye 3: Bilgi amaçlı düşük riskli olaylar gibi).</p>
+</li>
+<li>
+<p>Rule Description: &quot;Windows logon success&quot; gibi net açıklamalarla sunucuda neler olup bittiğini artık terminale bakmadan, web arayüzünden izleyebiliyoruz.</p>
+</li>
+</ul>
+<hr/>
+<h3 id="sonuç">Sonuç</h3>
+<p>Laboratuvarımızın &quot;merkezi beyin&quot; kurulumunu ve ilk &quot;uç nokta&quot; bağlantısını başarıyla tamamladık. Artık winServer üzerinde yapılacak her türlü şüpheli işlem, brute-force denemesi veya sistem değişikliği Wazuh tarafından yakalanıp bize raporlanacak.</p>
+<p>Artık elimizde izlenebilir, analiz edilebilir ve gerçek zamanlı tepki verebilir bir güvenlik altyapısı var.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/soc-lab-5-ubuntu-wazuh/">SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu</a></li><li><a class="underline" href="/blog/custom-log-source-normalization/">Custom Log Source Normalization: SIEM Öncesi ve  Sonrası Tüm Aşamalar</a></li><li><a class="underline" href="/blog/usb-bellek-windows-dijital-izler/">USB Bellek Çıkarıldıktan Sonra Windows’ta Kalan İzler</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"soc-lab-6-wazuh","content":"\nKurulum asistanının işini bitirmesiyle birlikte, Wazuh sunucumuz artık ağ üzerinden hizmet vermeye hazır.\n\n## 1) Wazuh Dashboard'a İlk Giriş\n\nTarayıcımızı açıp belirlediğimiz statik IP adresine https://192.168.1.20 (ubuntuya hangi ip adresini verdiyseniz onu yazmanız lazım) gittiğimizde bizi giriş ekranı karşılıyor.\n\n* Sertifika uyarısı alırsanız \"Gelişmiş\" diyerek devam edin, bu beklenen bir durumdur.\n\n![](/blogs/img/soc-lab-6-wazuh/wazuh_2.png)\n\n1) Kullanıcı Bilgileri: Giriş yapmak için bir önceki adımda kurulum terminalinde size özel olarak üretilen User: admin ve ona karşılık gelen benzersiz şifreyi kullanıyoruz.\n\n2) Arayüz: Giriş yaptıktan sonra Wazuh bizi sistem sağlık kontrollerinden geçirecek ve ardından bizi tehditleri, olayları ve ajan durumlarını izleyebileceğimiz ana yönetim paneline yönlendirecektir.\n\n---\n\n## 2) Wazuh Genel Bakış ve Ajan Ekleme Hazırlığı\n\nSisteme giriş yaptığımızda bizi karşılayan bu panel, ağımızın güvenlik durumunu anlık olarak özetler. Ancak şu an için sistemimiz \"sessiz\" modda; çünkü verilerini toplayıp analiz edeceği uç noktalara (endpoint) henüz bağlanmadı.\n\n![](/blogs/img/soc-lab-6-wazuh/wazuh_4.png)\n\n### Arayüzdeki Temel Bölümler:\n\n* Agent İstatistikleri: Üst kısımda toplam, aktif ve bağlantısı kesilmiş ajanların sayısını görebilirsiniz. Şu an hepsi sıfır olduğu için sistem bizi bir ajan eklemeye davet ediyor.\n\n* Security Information Management: Bu bölüm altında güvenlik olaylarını (Security events) ve dosya bütünlük takiplerini (Integrity monitoring) yönetebilirsiniz.\n\n* Auditing and Policy Monitoring: Sistem denetimleri, politika izleme ve güvenlik yapılandırma değerlendirmeleri bu panel üzerinden takip edilir.\n\n* Ajan Ekleme (Add agent): Görselde farenin üzerinde olduğu \"Add agent\" butonu, Windows 11 veya DC gibi makinelerimizi bu merkeze bağlayacağımız sihirbazı başlatır.\n\n## 3) Windows Server İçin Agent Yapılandırması\n\nWazuh Dashboard üzerinden \"Add agent\" butonuna tıkladığımızda karşımıza çıkan sihirbazı, Windows Server 2022 makinemize göre özelleştiriyoruz.\n\n![](/blogs/img/soc-lab-6-wazuh/wazuhm.png)\n\n### Yapılandırma Adımları:\n\n1) İşletim Sistemi Seçimi (Görsel 1): Kurulum yapacağımız platform Windows olduğu için \"WINDOWS\" paketini seçiyoruz. Alt kısımdaki \"MSI 32/64 bits\" seçeneği, sunucu işletim sistemimizle tam uyumlu çalışacaktır.\n\n2) Server Adresi Tanımlama (Görsel 2): Agent'ın verileri nereye göndereceğini bilmesi gerekir. Buraya Wazuh sunucumuzun statik IP adresi olan 192.168.1.20 değerini giriyoruz. Bu sayede agent, pfSense üzerinden geçerek direkt olarak merkezi yöneticiye raporlama yapabilecek.\n\n3) Agent İsimlendirme (Görsel 3): Panelde karışıklık yaşamamak için cihazımıza benzersiz bir isim veriyoruz. \"Assign an agent name\" kısmına winServer yazarak ilerliyoruz. Alt kısımdaki grup seçeneğini şimdilik \"Default\" olarak bırakıyoruz.\n\n---\n\n## 4) Ajan Kurulum ve Başlatma Komutları\n\n![](/blogs/img/soc-lab-6-wazuh/wazuhm_2.png)\n\nWazuh Dashboard'un bizim için oluşturduğu bu PowerShell komutları, ajanı indirmekten konfigüre etmeye kadar tüm süreci tek seferde halleder.\n\n---\n\nHazırladığımız konfigürasyon komutlarını Windows Server makinemizde PowerShell’i yönetici yetkileriyle açarak uyguluyoruz. Bu işlem, sunucumuzu bir \"uç nokta\" (endpoint) olarak SIEM sistemimize bağlayan son teknik adımdır.\n\n![](/blogs/img/soc-lab-6-wazuh/wazuhm_3.png)\n\n### Uygulama Adımları ve Çıktılar:\n\n1) Kurulumun Başlatılması (Görsel 1): Komutu yapıştırdığımızda PowerShell, Invoke-WebRequest ile Wazuh paketini indirmeye başlar. Görselde gördüğümüz \"Writing web request\" ve yazılan byte miktarı, dosyanın başarıyla çekildiğini ve kurulumun arka planda (/q parametresiyle sessizce) başladığını doğrular.\n\n2) Servisin Tetiklenmesi (Görsel 2): Kurulum biter bitmez NET START WazuhSvc komutunu çalıştırıyoruz. Ekranda beliren \"The Wazuh service was started successfully\" mesajı, ajanın artık sunucu üzerinde bir servis olarak çalıştığını ve merkezdeki Wazuh Manager ile el sıkışmaya hazır olduğunu belirtir.\n\n---\n\n## 5) Bağlantı Teyidi ve İlk Log Akışı\n\nWindows Server tarafındaki ajan kurulumunu bitirip Wazuh Dashboard ekranına döndüğümüzde, boş olan panelin artık anlamlı verilerle dolmaya başladığını görüyoruz. Bu, SOC laboratuvarımızın operasyonel hale geldiği andır.\n\n![](/blogs/img/soc-lab-6-wazuh/wazuhm_4.png)\n\n### Görsellerle Durum Analizi:\n\n1) Aktif Ajan Teyidi (Görsel 1): Ana panelde daha önce sıfır olan \"Total agents\" ve \"Active agents\" sayısının 1'e yükseldiğini görüyoruz. Bu, manager ve agent arasındaki el sıkışmanın sorunsuz gerçekleştiğini gösterir.\n\n2) Ajan Detayları (Görsel 2): Agents sekmesine girdiğimizde, winServer ismini verdiğimiz cihazın statik IP'si (192.168.1.10), işletim sistemi (Windows Server 2022) ve güncel versiyonuyla birlikte listede \"Active\" olarak yer aldığını teyit ediyoruz.\n\n3) Güvenlik Olayları ve Loglar (Görsel 3): Belki de en heyecan verici ekran burası. \"Security events\" bölümüne geçtiğimizde, sunucudan gelen ilk logları görüyoruz. Görselde dikkat çeken detaylar:\n\n* Logon/Logoff: Sunucu üzerindeki oturum açma ve kapama işlemleri anlık olarak düşmeye başlamış.\n\n* Rule Level: Wazuh, gelen logları otomatik olarak seviyelendirmiş (Seviye 3: Bilgi amaçlı düşük riskli olaylar gibi).\n\n* Rule Description: \"Windows logon success\" gibi net açıklamalarla sunucuda neler olup bittiğini artık terminale bakmadan, web arayüzünden izleyebiliyoruz.\n\n---\n\n### Sonuç\n\nLaboratuvarımızın \"merkezi beyin\" kurulumunu ve ilk \"uç nokta\" bağlantısını başarıyla tamamladık. Artık winServer üzerinde yapılacak her türlü şüpheli işlem, brute-force denemesi veya sistem değişikliği Wazuh tarafından yakalanıp bize raporlanacak.\n\nArtık elimizde izlenebilir, analiz edilebilir ve gerçek zamanlı tepki verebilir bir güvenlik altyapısı var.","headingId":"soc-lab-rehberi-bölüm-6-wazuh-dashboard-ve-i̇lk-agent-kurulumu"}</script>
+</body>
+
+</html>

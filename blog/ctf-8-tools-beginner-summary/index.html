@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTF İçin 8 Temel Araç | Gallipoli</title>
+  <meta name="description" content="CTF’e yeni başlayanların bilmesi gereken Nmap, ffuf, Burp Suite, sqlmap, CyberChef, Wireshark, ExifTool ve John the Ripper gibi temel araçları kısa ve anlaşılır şekilde tanıtan bir rehberdir.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Osman Erdem Dutar">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="CTF İçin 8 Temel Araç | Gallipoli">
+  <meta property="og:description" content="CTF’e yeni başlayanların bilmesi gereken Nmap, ffuf, Burp Suite, sqlmap, CyberChef, Wireshark, ExifTool ve John the Ripper gibi temel araçları kısa ve anlaşılır şekilde tanıtan bir rehberdir.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/ctf-8-tools-beginner-summary/opening.png">
+  <meta property="og:image:alt" content="CTF İçin 8 Temel Araç">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/">
+  <meta property="article:published_time" content="2026-07-02T19:30:24Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="CTF İçin 8 Temel Araç | Gallipoli">
+  <meta name="twitter:description" content="CTF’e yeni başlayanların bilmesi gereken Nmap, ffuf, Burp Suite, sqlmap, CyberChef, Wireshark, ExifTool ve John the Ripper gibi temel araçları kısa ve anlaşılır şekilde tanıtan bir rehberdir.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/ctf-8-tools-beginner-summary/opening.png">
+  <meta name="twitter:image:alt" content="CTF İçin 8 Temel Araç">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/#webpage","name":"CTF İçin 8 Temel Araç","description":"CTF’e yeni başlayanların bilmesi gereken Nmap, ffuf, Burp Suite, sqlmap, CyberChef, Wireshark, ExifTool ve John the Ripper gibi temel araçları kısa ve anlaşılır şekilde tanıtan bir rehberdir.","url":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"CTF İçin 8 Temel Araç","item":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/#article","url":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/","headline":"CTF İçin 8 Temel Araç","description":"CTF’e yeni başlayanların bilmesi gereken Nmap, ffuf, Burp Suite, sqlmap, CyberChef, Wireshark, ExifTool ve John the Ripper gibi temel araçları kısa ve anlaşılır şekilde tanıtan bir rehberdir.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/ctf-8-tools-beginner-summary/opening.png","keywords":["ctf","tools","beginner"],"datePublished":"2026-07-02T19:30:24Z","author":{"@type":"Person","name":"Osman Erdem Dutar"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/ctf-8-tools-beginner-summary/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">CTF İçin 8 Temel Araç</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="every-beginner-should-know-these-8-tools-for-ctf">CTF İçin 8 Temel Araç</h1><p>Osman Erdem Dutar · <time datetime="2026-07-02T19:30:24Z">2 Temmuz 2026</time></p></header><p><img src="/blogs/img/ctf-8-tools-beginner-summary/opening.png" alt="opening" loading="lazy" decoding="async"/></p>
+<p>CTF’e yeni başlayan birisi için her şey biraz karmaşık olabilir.</p>
+<p>Bazen elinde anlamsız bir string olur. Bazen bir görsel dosyası verilir ve içinde ne araman gerektiğini veya nereye bakman gerektiğini bilemezsin. Bazen bir web sayfası açılır ama görünürde hiçbir şey yoktur. Bazen de sana bir IP adresi verilir ve sadece IP adresi ile uzun uzun bakışırsın.</p>
+<p>Benim CTF çözme sürecinde fark ettiğim şey şu oldu: sadece komut ezberleyip tool kullanmak değil, zaman kaybettiren tuzaklara kanmayıp, doğru soruları sorarak doğru yolu bulmaktır.</p>
+<p>Bazı temel sorular:</p>
+<ul>
+<li>Bir dosyanın metadata’sında ipucu olabilir mi?</li>
+<li>Verilen string encode edilmiş olabilir mi?</li>
+<li>Açık portlardan biri bana başlangıç noktası verebilir mi?</li>
+<li>Bir hash kırılabilir mi?</li>
+<li>Network trafiğinin içinde flag saklanmış olabilir mi?</li>
+</ul>
+<p>Doğru soruları sormaya başladığında tool’lar sadece terminal komutları olmaktan çıkıyor. Problem çözme sürecinin bir parçası haline geliyor.</p>
+<p>Bu yazıda, CTF’e yeni başlayan birinin bilmesi gerektiğini düşündüğüm 8 temel tool’dan bahsedeceğim. Amacım her tool’u uzman seviyesinde anlatmak değil; hangi durumda hangi tool’a bakabileceğimizi, tool’un flag’e giden yolda bize nasıl yardımcı olabileceğini sade bir şekilde göstermek.</p>
+<p>Not: Bu yazıdaki örnekler yalnızca CTF, lab ve izinli test ortamları içindir. Gerçek sistemlerde izinsiz tarama, test veya saldırı denemesi yapmak etik değildir ve hukuki sonuçlar doğurabilir.</p>
+<hr/>
+<h2 id="ctf-ve-flag-mantığı">CTF ve Flag Mantığı</h2>
+<p>CTF, “Capture The Flag” ifadesinin kısaltmasıdır. Siber güvenlik alanında pratik yapmak için kullanılan yarışma veya lab formatıdır. Amaç, bir sistemde, dosyada, web uygulamasında, network trafiğinde ya da şifrelenmiş bir verinin içinde saklanan flag’i bulmaktır.</p>
+<p>Flag genelde şu formata benzeyen özel bir metindir:</p>
+<pre><code class="language-text">flag{example_flag}
+HTB{example_flag}
+picoCTF{example_flag}
+CTF{example_flag}
+</code></pre>
+<p>CTF challenge’ları genelde web, crypto, forensics, reverse engineering, pwn, OSINT ve misc gibi kategorilere ayrılır. Başlangıç seviyesinde en çok karşılaşacağın şeylerden biri, “hangi kategoriye hangi tool ile yaklaşmalıyım?” sorusudur.</p>
+<hr/>
+<h2 id="1-nmap--nereden-başlayacağını-gösteren-araç">1. Nmap — Nereden Başlayacağını Gösteren Araç</h2>
+<h3 id="ne-işe-yarar">Ne işe yarar?</h3>
+<p><strong>Nmap</strong>, hedef sistemde açık portları ve bu portlarda çalışan servisleri keşfetmek için kullanılan temel keşif araçlarından biridir.</p>
+<p>Bir CTF makinesinde sana sadece bir IP adresi verildiyse, genellikle ilk soru şudur:</p>
+<blockquote>
+<p>Bu sistemde hangi servisler çalışıyor?</p>
+</blockquote>
+<p>Nmap doğrudan flag’i vermez; fakat hangi yöne bakman gerektiğini gösteren bir harita çıkarır.</p>
+<h3 id="temel-komut">Temel komut</h3>
+<pre><code class="language-bash">nmap -sV -sC &lt;CTF_IP&gt;
+</code></pre>
+<h3 id="önemli-parametreler">Önemli parametreler</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Parametre</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>-sV</code></td><td>Servis versiyonlarını tespit etmeye çalışır. Örneğin sadece http demek yerine Apache, nginx veya OpenSSH versiyonu gibi daha açıklayıcı bilgiler verebilir.</td></tr><tr><td><code>-sC</code></td><td>Nmap’in default script’lerini çalıştırır. Servisler hakkında ek bilgiler yakalamaya yardımcı olabilir. Beginner CTF’lerde genelde -sV ile birlikte kullanılır.</td></tr><tr><td><code>-p-</code></td><td>Tüm TCP portlarını tarar. CTF’lerde servisler bazen alışılmadık portlarda çalışabilir. Örneğin web uygulaması 80 yerine 8080, 8000 veya 3000 portunda olabilir.</td></tr><tr><td><code>-Pn</code></td><td>Hedef ping’e cevap vermese bile host’u ayakta kabul edip port taramasına geçer. Bazı CTF ortamlarında Nmap hedefi kapalı sanarsa işe yarayabilir.</td></tr><tr><td><code>-sn</code></td><td>Port taraması yapmadan ağdaki canlı hostları bulmaya çalışır. Yani “bu ağda hangi cihazlar ayakta?” sorusuna cevap arar.</td></tr><tr><td><code>-oN</code></td><td>Tarama sonucunu normal formatta bir dosyaya kaydeder. CTF çözerken not almak için çok faydalıdır.</td></tr></tbody></table></div>
+<h3 id="örnekler">Örnekler</h3>
+<pre><code class="language-bash"># Temel servis taraması
+nmap -sV -sC &lt;CTF_IP&gt;
+
+# Tüm TCP portlarını tarama
+nmap -p- &lt;CTF_IP&gt;
+
+# Belirli portlarda detaylı tarama
+nmap -sV -sC -p 22,80,8080 &lt;CTF_IP&gt;
+</code></pre>
+<h3 id="nasıl-düşünmelisin">Nasıl düşünmelisin?</h3>
+<ul>
+<li><code>80</code> veya <code>443</code> açıksa web uygulamasına bak.</li>
+<li><code>21</code> açıksa FTP servisini değerlendir.</li>
+<li><code>22</code> açıksa SSH için credential, private key veya parola ipucu araman gerekebilir.</li>
+<li><code>8080</code>, <code>8000</code>, <code>3000</code> gibi portlar da web uygulaması barındırabilir.</li>
+</ul>
+<hr/>
+<h2 id="2-ffuf--gizli-sayfa-ve-dizinleri-bulmak-i̇çin">2. ffuf — Gizli Sayfa ve Dizinleri Bulmak İçin</h2>
+<h3 id="ne-işe-yarar-1">Ne işe yarar?</h3>
+<p>Web CTF’lerinde gördüğün sayfa her zaman tüm uygulama değildir. Bazen flag doğrudan ana sayfada değil, gizli bir dizinde, unutulmuş bir backup dosyasında veya tahmin edilebilir bir endpoint’te saklanır.</p>
+<p>Web CTF’lerinde ana sayfada her şey görünmeyebilir. Flag bazen şu tarz yollarda saklanabilir:</p>
+<pre><code class="language-text">/admin
+/backup
+/uploads
+/dev
+/hidden
+/flag.txt
+</code></pre>
+<p>Bunları tek tek elle denemek büyük zaman kaybıdır. Bu iş için ffuf kullanabiliriz.</p>
+<h3 id="temel-komut-1">Temel komut</h3>
+<pre><code class="language-bash">ffuf -w wordlist.txt -u http://target.com/FUZZ
+</code></pre>
+<p>Buradaki <code>FUZZ</code>, wordlist’teki kelimelerin yerleştirileceği noktadır.</p>
+<h3 id="önemli-parametreler-1">Önemli parametreler</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Parametre</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>-w</code></td><td>Kullanılacak wordlist’i belirtir.</td></tr><tr><td><code>-u</code></td><td>Hedef URL’i belirtir.</td></tr><tr><td><code>FUZZ</code></td><td>Denenecek kelimelerin yerleştirileceği konumdur.</td></tr><tr><td><code>-e</code></td><td>Dosya uzantısı denemek için kullanılır.</td></tr><tr><td><code>-mc</code></td><td>Belirli HTTP status code’larını gösterir.</td></tr><tr><td><code>-fc</code></td><td>Belirli HTTP status code’larını filtreler.</td></tr><tr><td><code>-fs</code></td><td>Belirli response size değerlerini filtreler.</td></tr><tr><td><code>-fw</code></td><td>Kelime sayısına göre filtreleme yapar.</td></tr><tr><td><code>-H</code></td><td>Request’e header ekler.</td></tr><tr><td><code>-X</code></td><td>HTTP method belirtir.</td></tr><tr><td><code>-d</code></td><td>POST data gönderir.</td></tr><tr><td><code>-o</code></td><td>Sonucu dosyaya kaydeder.</td></tr></tbody></table></div>
+<h3 id="örnekler-1">Örnekler</h3>
+<pre><code class="language-bash"># Temel directory fuzzing
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://&lt;CTF_IP&gt;/FUZZ
+
+# Dosya uzantısı denemek
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ -e .php,.txt,.html,.bak
+
+# Belirli status code&#x27;lara odaklanmak
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ -mc 200,301,302,403
+
+# Gürültülü sonuçları response size ile filtrelemek
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ -fs 4242
+
+# Parametre fuzzing
+ffuf -w params.txt -u &quot;http://&lt;CTF_IP&gt;/page.php?FUZZ=test&quot;
+
+# Virtual host fuzzing
+ffuf -w subdomains.txt -u http://&lt;CTF_IP&gt;/ -H &quot;Host: FUZZ.example.local&quot;
+</code></pre>
+<h3 id="nasıl-düşünmelisin-1">Nasıl düşünmelisin?</h3>
+<ul>
+<li><code>200 OK</code>: Sayfa/dosya gerçekten var olabilir, tarayıcıda kontrol et.</li>
+<li><code>301</code> veya <code>302</code>: Yönlendirme vardır, hedef yolu incele.</li>
+<li><code>403 Forbidden</code>: Erişim engelli olsa da orada bir şey olduğuna dair ipucu olabilir.</li>
+<li>Çok fazla sonuç çıkıyorsa response size veya word count ile filtreleme yap.</li>
+</ul>
+<h3 id="bulduğumuz-sonuçlarla-nasıl-devam-ederiz">Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?</h3>
+<p>ffuf sana doğrudan flag vermeyebilir ama flag’e giden yolu gösteren bir diğer temel tooldur.</p>
+<p>Eğer /admin bulduysan, login paneli olabilir. Burada Burp Suite ile request’leri inceleyebilirsin.</p>
+<p>Eğer /backup bulduysan, içinde eski dosyalar, zip arşivleri, config dosyaları veya credential bilgileri olabilir.</p>
+<p>Eğer /uploads bulduysan, yüklenmiş dosyaları kontrol edebilirsin. Bazen görseller, txt dosyaları veya unutulmuş script’ler burada bulunabilir.</p>
+<p>Eğer .bak, .old, .txt gibi dosyalar bulduysan, bunların içinde kaynak kod, parola, kullanıcı adı veya flag formatına benzeyen bilgiler olabilir.</p>
+<p>Eğer parametre fuzzing ile ilginç bir parametre bulduysan, bunu Burp Suite ile inceleyebilir veya SQL injection ihtimali varsa CTF ortamında sqlmap ile test edebilirsin.</p>
+<p>Yani ffuf çıktısına bakarken kendine şu soruyu sormalısın:</p>
+<p>“Bu sonuç bana yeni bir sayfa mı, yeni bir dosya mı, yoksa yeni bir saldırı yüzeyi mi gösteriyor?”</p>
+<hr/>
+<h2 id="3-burp-suite--web-requestlerini-anlamak-i̇çin">3. Burp Suite — Web Request’lerini Anlamak İçin</h2>
+<p>Tarayıcıda bir butona bastığında, bir login formu gönderdiğinde veya bir linke tıkladığında arka planda HTTP request oluşur. Yeni başlayan biri olarak sadece sayfanın görünen kısmına bakmak kolaydır ama web CTF’lerinde asıl önemli bilgiler çoğu zaman request ve response içinde saklıdır.</p>
+<p>İşte burada Burp Suite devreye girer.</p>
+<p><img src="/blogs/img/ctf-8-tools-beginner-summary/burpsuite.png" alt="burpsuite" loading="lazy" decoding="async"/></p>
+<p>Burp Suite, tarayıcı ile web uygulaması arasındaki trafiği yakalamamızı, incelememizi ve gerektiğinde değiştirmemizi sağlar. Yani web uygulamasını sadece kullanıcı gözüyle değil, request/response seviyesinde görmemize yardımcı olur.</p>
+<p>Web CTF’lerinde önemli ipuçları sadece sayfanın görünen kısmında değil, request ve response içinde de olabilir.</p>
+<h3 id="temel-bölümler">Temel bölümler</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Bölüm</th><th>Açıklama</th></tr></thead><tbody><tr><td>Proxy</td><td>Tarayıcıdan giden ve gelen HTTP request/response trafiğini görmeni sağlar. Web uygulamasının arka planda ne gönderdiğini anlamak için en temel bölümdür.</td></tr><tr><td>Repeater</td><td>Yakaladığın bir request’i değiştirerek tekrar tekrar göndermeni sağlar. Bir parametreyi değiştirip uygulamanın nasıl cevap verdiğini test etmek için çok kullanışlıdır.</td></tr><tr><td>Decoder</td><td>Basit encode/decode işlemleri için kullanılabilir. Örneğin URL encoded, Base64 veya benzeri verileri hızlıca çözmek istediğinde işine yarayabilir.</td></tr><tr><td>Intruder</td><td>Belirli alanlarda otomatik denemeler yapmak için kullanılabilir.</td></tr></tbody></table></div>
+<h3 id="temel-kullanım-akışı">Temel kullanım akışı</h3>
+<pre><code class="language-text">1. Tarayıcıyı Burp Proxy’ye bağla.
+2. Web uygulamasında bir işlem yap.
+3. Burp’te request’i yakala.
+4. Parametreleri, cookie’leri ve header’ları incele.
+5. Gerekirse request’i Repeater’a gönder.
+6. Küçük değişikliklerle response’u gözlemle.
+</code></pre>
+<h3 id="nelere-bakmalısın">Nelere bakmalısın?</h3>
+<ul>
+<li>URL path: <code>/login</code>, <code>/admin</code>, <code>/profile</code>, <code>/api/user</code></li>
+<li>Parametreler: <code>id</code>, <code>user</code>, <code>role</code>, <code>page</code>, <code>file</code>, <code>redirect</code></li>
+<li>Cookies: encode edilmiş veya rol bilgisi içeren değerler olabilir.</li>
+<li>Headers: <code>User-Agent</code>, <code>Referer</code>, <code>X-Forwarded-For</code> gibi alanlar ipucu verebilir.</li>
+<li>Response: hata mesajı, yönlendirme, yorum satırı veya farklı status code önemli olabilir.</li>
+</ul>
+<hr/>
+<h2 id="4-sqlmap--sql-injection-testlerini-otomatikleştirmek-i̇çin">4. sqlmap — SQL Injection Testlerini Otomatikleştirmek İçin</h2>
+<h3 id="ne-işe-yarar-2">Ne işe yarar?</h3>
+<p><strong>sqlmap</strong>, SQL injection ihtimalini test etmek ve CTF/lab ortamlarında veritabanı yapısını analiz etmek için kullanılan otomasyon aracıdır.</p>
+<p>SQL injection, web uygulamasının kullanıcıdan aldığı veriyi güvenli işlemediği durumlarda ortaya çıkabilir. CTF ortamında bu zafiyet bazen flag’e giden ana yol olabilir.</p>
+<p><img src="/blogs/img/ctf-8-tools-beginner-summary/sqlmapphoto.png" alt="sqlmapphoto" loading="lazy" decoding="async"/></p>
+<h3 id="temel-kullanım-örnekleri">Temel kullanım örnekleri</h3>
+<pre><code class="language-bash"># URL parametresi üzerinde temel test
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot;
+
+# Veritabanlarını listelemeye çalışma
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; --dbs
+
+# Belirli bir veritabanındaki tabloları listeleme
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; -D &lt;database_name&gt; --tables
+
+# Belirli bir tablodaki kolonları listeleme
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; -D &lt;database_name&gt; -T &lt;table_name&gt; --columns
+
+# Belirli bir tablodaki verileri dump etme
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; -D &lt;database_name&gt; -T &lt;table_name&gt; --dump
+</code></pre>
+<h3 id="ne-zaman-kullanılır">Ne zaman kullanılır?</h3>
+<ul>
+<li>URL’de <code>id</code>, <code>page</code>, <code>product</code>, <code>user</code> gibi parametreler varsa.</li>
+<li>Uygulama SQL hatasına benzeyen mesajlar döndürüyorsa.</li>
+<li>Burp Suite ile yakalanan request’te veritabanını etkileyebilecek parametreler görünüyorsa.</li>
+<li>CTF açıklaması SQL injection ihtimalini ima ediyorsa.</li>
+</ul>
+<blockquote>
+<p>Gerçek sistemlerde izinsiz sqlmap kullanımı yasal ve etik değildir. Sadece izinli CTF/lab ortamlarında kullanılmalıdır.</p>
+</blockquote>
+<h3 id="önemli-sqlmap-flagleri">Önemli sqlmap Flag’leri</h3>
+<p>CTF çözerken en çok işimize yarayacak flaglar şunlardır:</p>
+<ul>
+<li>-u = Test edilecek hedef URL’i belirtir. Genelde içinde parametre olan URL’lerde kullanılır.</li>
+<li>--batch = sqlmap’in sorduğu sorulara varsayılan cevaplarla devam etmesini sağlar. CTF sırasında sürekli onay vermek istemediğinde kullanışlıdır.</li>
+<li>--dbs = Veritabanlarını listelemeyi dener. SQL injection doğrulandıktan sonra ilk bakılabilecek adımlardan biridir.</li>
+<li>-D = Belirli bir veritabanını seçmek için kullanılır.</li>
+<li>--tables = Seçilen veritabanındaki tabloları listelemeyi dener.</li>
+<li>-T = Belirli bir tabloyu seçmek için kullanılır.</li>
+<li>--columns = Seçilen tablodaki kolonları listelemeyi dener.</li>
+<li>-C = Belirli kolonları seçmek için kullanılır.</li>
+<li>--dump = Seçilen veriyi dışarı aktarmayı dener. CTF’lerde flag’in bulunduğu tabloyu okumak için kullanılabilir.</li>
+<li>--cookie = Eğer hedef sayfa login gerektiriyorsa, oturum cookie’si eklemek için kullanılır.</li>
+<li>-r = Burp Suite gibi bir araçtan kaydedilen raw HTTP request dosyasını sqlmap’e vermek için kullanılır. Özellikle POST request veya login gerektiren işlemlerde çok işe yarar.</li>
+</ul>
+<h3 id="sqlmap-çıktısına-göre-nasıl-düşünmeliyiz">sqlmap Çıktısına Göre Nasıl Düşünmeliyiz?</h3>
+<p>sqlmap çalıştırdığında bazen çok fazla çıktı görebilirsin. Temel seviyede önemli olan, her satırı ezberlemek değil, sonucun sana ne söylediğini anlayabilmektir.</p>
+<p>Eğer sqlmap parametrenin injectable olduğunu söylüyorsa, bu parametrenin veritabanı sorgusunu etkileyebildiği anlamına gelebilir. Bu durumda sıradaki adım veritabanlarını, tabloları ve kolonları anlamaktır.</p>
+<p>Örnek düşünce akışı şöyle olabilir:</p>
+<pre><code class="language-text">id parametresi injectable mı?
+Eğer injectable ise hangi veritabanları var?
+Bu veritabanlarında hangi tablolar var?
+Tablo isimleri arasında users, admin, flag, secret gibi dikkat çeken bir şey var mı?
+Kolonlarda username, password, flag, value gibi alanlar var mı?
+</code></pre>
+<h3 id="bulduğumuz-sonuçlarla-nasıl-devam-ederiz-1">Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?</h3>
+<p>sqlmap bir zafiyet bulursa, doğrudan her şeyi dump etmeye çalışmak yerine düzenli ilerlemek daha iyidir.</p>
+<p>Önce veritabanlarını listeleyebilirsin.
+Sonra dikkat çeken veritabanını seçebilirsin.
+Sonra tabloları kontrol edebilirsin.
+Sonra ilginç kolonlara bakabilirsin.
+En son gerçekten gerekli veriyi dump etmeyi deneyebilirsin.</p>
+<p>Örneğin tablo isimleri arasında flags diye bir tablo gördüğünü düşün. Bu durumda sıradaki hedefin bu tablonun kolonlarını görmek olur. Eğer kolonlar arasında flag veya value gibi bir alan varsa, bu alanı dump ederek challenge’ın cevabına ulaşabilirsin.</p>
+<p>Ama bazen flag direkt veritabanında olmaz. sqlmap sana kullanıcı adı ve parola verebilir. Bu bilgilerle admin paneline giriş yaparsın. Orada başka bir ipucu bulursun. Sonra belki SSH erişimine geçersin.</p>
+<p>Yani sqlmap sonucu bazen final cevap değil, sadece bir sonraki kapının anahtarıdır.</p>
+<hr/>
+<h2 id="5-cyberchef--encoding-ve-decoding-i̇çin">5. CyberChef — Encoding ve Decoding İçin</h2>
+<p>CTF’lerde bazen karşına ilk bakışta anlamsız görünen string’ler çıkar:</p>
+<pre><code class="language-text">ZmxhZ3tiYXNlNjRfaXNfZnVuX2Zvcl9jdGZ9
+</code></pre>
+<p>İlk gördüğünde bu metin şifrelenmiş gibi durabilir. Ama CTF’lerde her garip string gerçekten “şifrelenmiş” olmak zorunda değildir. Bazen veri sadece encode edilmiştir.</p>
+<p>İşte burada CyberChef devreye girer.</p>
+<p>CyberChef, tarayıcı üzerinden kullanılabilen bir veri analiz aracıdır. Base64, hex, URL encoding, ROT13, XOR, hash, compression ve daha birçok işlem için kullanılabilir.</p>
+<p>“Elimde garip bir veri var, bunu okunabilir hale getirmek için ne deneyebilirim?”</p>
+<p>CyberChef’in güzel tarafı, işlemleri recipe mantığıyla sıraya koyabilmendir. Yani bir işlemi seçersin, input’u verirsin ve output’u anında görürsün. Eğer veri birden fazla işlemden geçtiyse, bu işlemleri sırayla ekleyebilirsin.</p>
+<p><img src="/blogs/img/ctf-8-tools-beginner-summary/cyberchefphoto.png" alt="cyberchefphoto" loading="lazy" decoding="async"/></p>
+<h3 id="cyberchefte-bilmen-gereken-temel-i̇şlemler">CyberChef’te Bilmen Gereken Temel İşlemler</h3>
+<ul>
+<li>
+<p>From Base64 = Base64 ile encode edilmiş veriyi okunabilir hale getirmek için kullanılır.</p>
+</li>
+<li>
+<p>From Hex = Hex formatındaki veriyi text’e çevirmek için kullanılır.</p>
+</li>
+<li>
+<p>URL Decode = URL encoded verileri çözmek için kullanılır. Örneğin %7B gibi ifadeler gerçek karakterlere dönüşür.</p>
+</li>
+<li>
+<p>ROT13 = Harfleri alfabede 13 karakter kaydıran basit bir dönüşümdür. CTF’lerde bazen küçük ipucu olarak kullanılabilir.</p>
+</li>
+<li>
+<p>XOR = Bazı crypto veya misc challenge’larında basit XOR işlemlerini denemek için kullanılabilir.</p>
+</li>
+<li>
+<p>Magic = CyberChef’in verilen input üzerinde otomatik olarak bazı işlemleri tahmin etmeye çalıştığı özelliktir. Her zaman doğru sonucu vermez ama beginner seviyede fikir almak için kullanılabilir.</p>
+</li>
+<li>
+<p>To Hex / From Hex = Text ve hex arasında dönüşüm yapmak için kullanılır.</p>
+</li>
+<li>
+<p>Find / Regular Expression = Büyük bir çıktı içinde belirli pattern’leri aramak için kullanılabilir. Örneğin flag gibi bir ifade aramak isteyebilirsin.</p>
+</li>
+</ul>
+<p>Burada önemli bir ayrım var: CyberChef hash işlemleri yapabilir ama bu onu bir hash kırma aracı yapmaz. Eğer elinde kırılması gereken bir hash varsa John the Ripper gibi araçlar daha doğru seçim olabilir. CyberChef daha çok veriyi dönüştürmek, decode etmek ve analiz etmek için kullanılır.</p>
+<h3 id="kullanım-mantığı">Kullanım mantığı</h3>
+<pre><code class="language-text">Input verisini yapıştır.
+Bir işlem seç: Base64 Decode, From Hex, URL Decode vb.
+Output’u incele.
+Gerekirse başka işlemler ekleyerek recipe oluştur.
+</code></pre>
+<h3 id="cyberchef-çıktısına-göre-nasıl-düşünmeliyiz">CyberChef Çıktısına Göre Nasıl Düşünmeliyiz?</h3>
+<p>CyberChef kullanırken önemli olan rastgele bütün işlemleri denemek değildir. Input’un neye benzediğine bakıp mantıklı tahminler yapmaktır.</p>
+<p>Eğer string sonunda <code>=</code> karakteri varsa, Base64 olabilir. Her zaman kesin değildir ama denemeye değerdir.</p>
+<p>Eğer veri sadece <code>0-9</code> ve <code>a-f</code> karakterlerinden oluşuyorsa, hex olabilir.</p>
+<p>Eğer veri içinde <code>%20</code>, <code>%7B</code>, <code>%2F</code> gibi ifadeler varsa, URL encoded olabilir.</p>
+<p>Eğer metin okunabilir ama harfler anlamsız duruyorsa, ROT13 veya Caesar tarzı basit dönüşümler denenebilir.</p>
+<p>Eğer çıktı hâlâ anlamsızsa, veri birkaç farklı işlemden geçmiş olabilir. Bu durumda CyberChef’te recipe sırasını değiştirmek gerekebilir.</p>
+<p>Mesela şu iki recipe farklı sonuç verebilir:</p>
+<pre><code class="language-text">URL Decode -&gt; From Base64
+From Base64 -&gt; URL Decode
+</code></pre>
+<p>Bu yüzden CyberChef’te işlem sırası önemlidir.</p>
+<h3 id="bulduğumuz-sonuçlarla-nasıl-devam-ederiz-2">Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?</h3>
+<p>CyberChef bazen doğrudan flag’i verir. Özellikle beginner CTF’lerde Base64, hex veya URL encoded bir string’i decode ettiğinde flag formatını görebilirsin.</p>
+<p>Ama her zaman final cevap çıkmayabilir. Bazen CyberChef sana başka bir tool’a geçmen için ipucu verir.</p>
+<p>Örneğin decode ettiğin veri bir URL olabilir. Bu durumda web tarafına bakman gerekir.</p>
+<p>Decode ettiğin veri bir dosya adı olabilir. Bu durumda ffuf ile o dosyayı veya dizini arayabilirsin.</p>
+<p>Decode ettiğin veri bir kullanıcı adı veya parola olabilir. Bu bilgi SSH, FTP veya web login için işe yarayabilir.</p>
+<p>Decode ettiğin veri bir hash gibi görünüyorsa, John the Ripper bölümüne geçmen gerekebilir.</p>
+<p>Yani CyberChef’i sadece “flag çıkaran araç” gibi düşünmemek gerekir. Bazen flag’i verir, bazen de seni bir sonraki adıma yönlendirir.</p>
+<hr/>
+<h2 id="6-wireshark--network-trafiğinde-flag-aramak-i̇çin">6. Wireshark — Network Trafiğinde Flag Aramak İçin</h2>
+<p>Bazı CTF challenge’larında sana .pcap uzantılı bir dosya verilir. Bu dosya, yakalanmış network trafiğini içerir.</p>
+<p>İlk kez bir pcap dosyasını Wireshark ile açtığında ekranda yüzlerce, hatta binlerce paket görmek biraz korkutucu olabilir. Amacımız her paketi tek tek anlamak değil. Önce trafiği filtreleyip ilginç görünen yerlere odaklanmak yeterlidir.</p>
+<p>İşte burada Wireshark devreye girer.</p>
+<p>Wireshark, network trafiğini incelememizi sağlayan en temel analiz araçlarından biridir. CTF’lerde özellikle network forensics sorularında kullanılır. Bazen flag bir HTTP response içinde, bazen DNS query’lerinde, bazen de bir TCP stream’in içinde saklı olabilir.</p>
+<p><img src="/blogs/img/ctf-8-tools-beginner-summary/wiresharkphoto.png" alt="wiresharkphoto" loading="lazy" decoding="async"/></p>
+<h3 id="wiresharkta-bilmen-gereken-temel-kavramlar">Wireshark’ta Bilmen Gereken Temel Kavramlar</h3>
+<p><code>Packet</code> = Ağ üzerinde yakalanan her küçük veri parçasıdır.</p>
+<p><code>Protocol</code> = Paketin hangi protokole ait olduğunu gösterir. Örneğin HTTP, DNS, TCP, UDP gibi.</p>
+<p><code>Source</code> = Paketin nereden geldiğini gösterir.</p>
+<p><code>Destination</code> = Paketin nereye gittiğini gösterir.</p>
+<p><code>Info</code> = Paket hakkında kısa özet bilgi verir. Beginner seviyede çoğu zaman en hızlı ipuçları burada görülür.</p>
+<p><code>Display Filter</code> = Ekranda sadece görmek istediğin paketleri filtrelemek için kullanılır. Wireshark kullanırken en önemli alanlardan biridir.</p>
+<h3 id="önemli-wireshark-filtreleri">Önemli Wireshark Filtreleri</h3>
+<p>Şu filtreler temel seviyede en çok işimize yarayanlardır:</p>
+<p><code>http</code> = Sadece HTTP trafiğini gösterir. Web istekleri, response’lar, dosya yolları veya flag içeren sayfalar burada görünebilir.</p>
+<p><code>dns</code> = DNS trafiğini gösterir. Domain sorguları, subdomain ipuçları veya bazen gizlenmiş veriler DNS içinde olabilir.</p>
+<p><code>tcp</code> = TCP trafiğini gösterir. Daha genel bir filtredir. HTTP dışındaki TCP konuşmalarını incelemek için kullanılabilir.</p>
+<p><code>udp </code>= UDP trafiğini gösterir. DNS gibi bazı protokoller UDP üzerinden çalışabilir.</p>
+<p><code>ip.addr</code> == 10.10.10.10 = Belirli bir IP adresiyle ilgili trafiği gösterir. Çok fazla paket varsa hedef IP’ye odaklanmak için kullanışlıdır.</p>
+<p><code>frame contains &quot;flag&quot; </code>= Paketlerin içinde flag kelimesini aramak için kullanılabilir. Her zaman sonuç vermez ama CTF’lerde denemeye değerdir.</p>
+<p><code>http.request</code> = HTTP request’lerini gösterir. Hangi sayfaların istendiğini görmek için faydalıdır.</p>
+<h3 id="follow-tcp-stream-nedir">Follow TCP Stream Nedir?</h3>
+<p>Wireshark’ta beginner seviyede en işe yarayan özelliklerden biri Follow TCP Stream özelliğidir.</p>
+<p>Normal paket listesinde trafik parça parça görünür. Bu yüzden konuşmanın tamamını okumak zor olabilir. Follow TCP Stream ise belirli bir TCP konuşmasını daha okunabilir hale getirir.</p>
+<p>Örneğin HTTP trafiğinde şöyle bir istek görebilirsin:</p>
+<pre><code class="language-text">GET /secret/flag.txt HTTP/1.1
+</code></pre>
+<p>Bu pakete sağ tıklayıp Follow → TCP Stream dediğinde, o konuşmanın tamamını daha düzenli şekilde görebilirsin. Bazen request, response, dosya içeriği veya flag burada daha net görünür.</p>
+<p><img src="/blogs/img/ctf-8-tools-beginner-summary/followtcpstream.png" alt="followtcpstream" loading="lazy" decoding="async"/></p>
+<h3 id="wireshark-çıktısına-göre-nasıl-düşünmeliyiz">Wireshark Çıktısına Göre Nasıl Düşünmeliyiz?</h3>
+<p>Wireshark’ta pcap dosyasını açtığında önce kendine şu soruları sorabilirsin:</p>
+<p>Bu trafikte HTTP var mı?
+DNS sorguları ilginç mi?
+Bir dosya indirilmiş mi?
+Bir login isteği var mı?
+Paketlerin içinde <code>flag</code>, <code>admin</code>, <code>password</code>, <code>secret</code> gibi kelimeler geçiyor mu?</p>
+<p>Eğer HTTP trafiği varsa, <code>http</code> veya <code>http.request</code> filtresiyle web isteklerine bakabilirsin. Bazen istenen path doğrudan ipucu verir:</p>
+<pre><code class="language-text">GET /secret/flag.txt HTTP/1.1
+</code></pre>
+<p>Eğer DNS trafiği varsa, sorgulanan domain’lere bakabilirsin. Bazı CTF’lerde subdomain’ler veya garip DNS query’leri ipucu olabilir.</p>
+<p>Eğer çok fazla paket varsa, belirli bir IP adresine odaklanmak mantıklı olabilir:</p>
+<pre><code class="language-text">ip.addr == 10.10.10.10
+</code></pre>
+<p>Eğer bir konuşma ilginç görünüyorsa, Follow TCP Stream ile tamamını okumayı deneyebilirsin.</p>
+<h3 id="bulduğumuz-sonuçlarla-nasıl-devam-ederiz-3">Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?</h3>
+<p>Wireshark bazen doğrudan flag’i gösterebilir. Özellikle HTTP response içinde veya TCP stream içinde flag açıkça bulunabilir.</p>
+<p>Ama bazen sadece bir ipucu verir.</p>
+<p>Örneğin trafikte bir dosya adı görebilirsin. Bu dosyayı challenge içinden çıkarman gerekebilir.</p>
+<p>Bir URL path görebilirsin. Bu path’i tarayıcıda açman gerekebilir.</p>
+<p>Bir kullanıcı adı veya parola görebilirsin. Bu bilgi SSH, FTP veya web login için kullanılabilir.</p>
+<p>Bir encoded string görebilirsin. Bu durumda CyberChef ile decode etmeyi deneyebilirsin.</p>
+<p>Yani Wireshark sadece “paketlere bakma” aracı değildir. Trafikteki bilgiyi okuyup bir sonraki adıma geçmeni sağlar.</p>
+<hr/>
+<h2 id="7-exiftool--dosya-metadatasına-bakmak-i̇çin">7. ExifTool — Dosya Metadata’sına Bakmak İçin</h2>
+<h3 id="ne-işe-yarar-3">Ne işe yarar?</h3>
+<p>Forensics challenge’larında sıkça görsel, PDF veya farklı dosya türleriyle karşılaşırız. Dosya normal görünebilir ama içinde ya da metadata’sında önemli bilgiler saklanmış olabilir.</p>
+<p>İşte burada ExifTool devreye girer.</p>
+<p><img src="/blogs/img/ctf-8-tools-beginner-summary/exiftoolphoto.png" alt="exiftoolphoto" loading="lazy" decoding="async"/></p>
+<p>ExifTool, dosyaların metadata bilgilerini okumak için kullanılan çok pratik bir araçtır. Metadata’yı kısaca “dosyanın arka plandaki bilgileri” gibi düşünebiliriz. Dosyanın ne zaman oluşturulduğu, hangi yazılımla düzenlendiği, author bilgisi veya comment alanı gibi bilgiler metadata içinde bulunabilir.</p>
+<h3 id="temel-komut-2">Temel komut</h3>
+<pre><code class="language-bash">exiftool image.jpg
+</code></pre>
+<h3 id="bakılabilecek-alanlar">Bakılabilecek alanlar</h3>
+<ul>
+<li>File Name</li>
+<li>File Size</li>
+<li>File Type</li>
+<li>Create Date</li>
+<li>Modify Date</li>
+<li>Author</li>
+<li>Comment</li>
+<li>GPS Position</li>
+<li>Software</li>
+</ul>
+<p>Beginner CTF’lerde ExifTool hızlıca denemeye değer araçlardan biridir çünkü kullanımı basittir ve bazen direkt sonuç verir.</p>
+<p>Tabii her dosyada metadata’dan flag çıkmaz. Ama forensics sorularında bir dosya verildiyse, özellikle görsel veya PDF ise, ExifTool ile metadata kontrol etmek mantıklı bir ilk adımdır.</p>
+<h3 id="exiftoolda-nelere-bakmalıyız">ExifTool’da Nelere Bakmalıyız?</h3>
+<p>ExifTool çıktısında çok fazla satır olabilir. İlk başta her alanı detaylı bilmen gerekmez. Ama şu alanlar CTF’lerde dikkat çekebilir:</p>
+<ul>
+<li>Comment = Bazen flag, ipucu veya gizli bir mesaj burada olabilir.;</li>
+<li>Author = Dosyayı oluşturan kişi bilgisi olabilir. OSINT veya forensics sorularında ipucu verebilir.</li>
+<li>Creator / Producer = PDF veya görsellerin hangi araçla oluşturulduğunu gösterebilir.</li>
+<li>Software = Dosyanın hangi programla düzenlendiğini gösterebilir. Bazen challenge’ın nasıl hazırlandığına dair ipucu verir.</li>
+<li>Create Date / Modify Date = Dosyanın oluşturulma veya değiştirilme tarihini gösterir. Bazı sorularda zaman bilgisi önemli olabilir.</li>
+<li>GPS Position = Görsellerde konum bilgisi olabilir. OSINT tarzı CTF sorularında işe yarayabilir.</li>
+<li>File Type = Dosyanın gerçekten hangi türde olduğunu anlamaya yardımcı olabilir. Bazen dosya uzantısı yanıltıcı olabilir.</li>
+</ul>
+<p>Bu alanların hepsi her challenge’da önemli değildir. Ama ExifTool çıktısını okurken özellikle garip, beklenmeyen veya flag formatına benzeyen değerlere dikkat etmek iyi olur.</p>
+<h3 id="exiftool-çıktısına-göre-nasıl-düşünmeliyiz">ExifTool Çıktısına Göre Nasıl Düşünmeliyiz?</h3>
+<p>ExifTool çalıştırdığında doğrudan flag bulamayabilirsin. Bu normaldir. Önemli olan çıktıda neyin farklı veya dikkat çekici durduğunu fark etmektir.</p>
+<p>Eğer Comment alanında garip bir metin varsa, bunu inceleyebilirsin.</p>
+<p>Eğer Author alanında bir kullanıcı adı varsa, bu başka bir yerde kullanılabilir. Örneğin SSH, FTP veya web login için ipucu olabilir.</p>
+<p>Eğer Software alanında alışılmadık bir program görünüyorsa, dosyanın nasıl oluşturulduğu veya düzenlendiği hakkında fikir verebilir.</p>
+<p>Eğer GPS bilgisi varsa, bu konum bilgisi bir OSINT sorusuna bağlanabilir.</p>
+<p>Eğer dosya türü beklediğinden farklı görünüyorsa, dosyanın uzantısı değiştirilmiş olabilir. Örneğin .jpg gibi görünen bir dosya aslında başka bir tür olabilir. Böyle durumlarda file komutu veya Binwalk gibi araçlarla devam etmek mantıklı olabilir.</p>
+<p>Yani ExifTool çıktısını okurken kendine şu soruyu sorabilirsin:</p>
+<p>“Bu dosyanın arka planında, normalde görmediğim hangi bilgi saklanmış olabilir?”</p>
+<h3 id="bulduğumuz-sonuçlarla-nasıl-devam-ederiz-4">Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?</h3>
+<p>ExifTool bazen doğrudan flag’i verir. Özellikle beginner forensics challenge’larında flag Comment, Description veya benzeri bir metadata alanında saklanmış olabilir.</p>
+<p>Ama bazen ExifTool sadece bir ipucu verir.</p>
+<p>Metadata içinde bir dosya adı bulabilirsin. Bu dosyayı challenge klasöründe araman gerekebilir.</p>
+<p>Bir kullanıcı adı bulabilirsin. Bu bilgi başka bir serviste işe yarayabilir.</p>
+<p>Bir encoded string görebilirsin. Bu durumda CyberChef ile decode etmeyi deneyebilirsin.</p>
+<p>Bir konum bilgisi bulabilirsin. Bu durumda OSINT mantığıyla harita veya konum araştırması yapman gerekebilir.</p>
+<p>Hiçbir şey bulamazsan da bu kötü bir sonuç değildir. Sadece metadata tarafında bir şey olmadığını anlamış olursun. Bu durumda dosyanın içine gömülü veri var mı diye Binwalk gibi araçlara geçebilirsin.</p>
+<hr/>
+<h2 id="8-john-the-ripper--hash-kırmak-i̇çin">8. John the Ripper — Hash Kırmak İçin</h2>
+<h3 id="ne-işe-yarar-4">Ne işe yarar?</h3>
+<p><strong>John the Ripper</strong>, hash kırmak için kullanılan klasik araçlardan biridir. CTF’lerde hash, parola korumalı zip dosyası veya sistem dosyalarından çıkarılmış parola hash’leriyle karşılaşılabilir.</p>
+<p>Hash doğrudan geri çevrilebilen bir şifreleme değildir. John, wordlist’teki kelimeleri deneyerek bunların hash değerlerini hesaplar ve verilen hash ile eşleşme arar.</p>
+<h3 id="temel-kullanım">Temel kullanım</h3>
+<pre><code class="language-bash">john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+</code></pre>
+<h3 id="kırılan-sonucu-görmek">Kırılan sonucu görmek</h3>
+<pre><code class="language-bash">john --show hash.txt
+</code></pre>
+<h3 id="ne-zaman-kullanılır-1">Ne zaman kullanılır?</h3>
+<ul>
+<li>Sana doğrudan bir hash verildiyse.</li>
+<li>Parola korumalı arşiv dosyası varsa.</li>
+<li><code>/etc/shadow</code> benzeri sistem hash’leri CTF içinde verilmişse.</li>
+<li>Zip, rar veya benzeri dosyalar için önce hash çıkarma işlemi gerekiyorsa.</li>
+</ul>
+<h3 id="düşünme-biçimi">Düşünme biçimi</h3>
+<ul>
+<li>Hash türünü anlamaya çalış.</li>
+<li>Uygun formatta hash dosyası oluştur.</li>
+<li>Wordlist ile deneme yap.</li>
+<li>Sonucu başka servislerde credential olarak kullanman gerekebilir.</li>
+</ul>
+<hr/>
+<h2 id="bonus-binwalk-ve-gobuster">Bonus: Binwalk ve Gobuster</h2>
+<p>Bu yazının ana listesine 8 tool koyduk ama önemli olduğunu düşündüğüm iki araçtan da kısaca bahsetmek istiyorum: Binwalk ve Gobuster.</p>
+<p>Çünkü ikisi de CTF’lerde sıkça kullanılan araçlardandır. Gobuster zaten birçok kişinin bildiği klasik web discovery araçlarından biri. Binwalk ise özellikle forensics tarafında, dosyaların içine saklanmış verileri bulmak için oldukça önemli bir araç.</p>
+<h3 id="binwalk">Binwalk</h3>
+<p>Forensics challenge’larında bazen sana normal görünen bir dosya verilir. Bu bir görsel, firmware dosyası, arşiv veya farklı bir binary dosya olabilir.</p>
+<p>İlk bakışta dosya normal görünebilir. ExifTool ile metadata’ya bakarsın ama işe yarar bir şey çıkmaz. İşte böyle durumlarda Binwalk devreye girebilir.</p>
+<p>ExifTool ve Binwalk benzer dosya challenge’larında kullanılabilir ama aslında farklı sorular sorarlar.</p>
+<p>ExifTool şunu sorar:</p>
+<p>“Bu dosyanın metadata’sında ne var?”</p>
+<p>Binwalk ise şunu sorar:</p>
+<p>“Bu dosyanın içine başka bir dosya veya veri gömülmüş mü?”</p>
+<p>Örneğin sana suspicious.png adında bir görsel verildiğini düşün. Önce metadata’ya bakabilirsin:</p>
+<p>Temel kullanım:</p>
+<pre><code class="language-bash">exiftool suspicious.png
+</code></pre>
+<p>Eğer metadata’da bir şey bulamazsan, dosyanın içine gömülü başka veri var mı diye Binwalk deneyebilirsin:</p>
+<pre><code class="language-bash">binwalk suspicious.png
+</code></pre>
+<p>Eğer Binwalk dosya içinde gömülü bir arşiv, dosya sistemi veya farklı bir veri bulursa, çıkarmayı deneyebilirsin:</p>
+<pre><code class="language-bash">binwalk -e suspicious.png
+</code></pre>
+<p>Bu özellikle “görsel normal ama içinde bir şey var gibi” hissettiren forensics sorularında işe yarayabilir.</p>
+<p>Kısaca:</p>
+<p>ExifTool dosyanın bilgilerine bakar.
+Binwalk dosyanın içine saklanmış başka bir şey var mı diye bakar.</p>
+<p>Bu farkı bilmek forensics challenge’larında çok işine yarar. Çünkü bazen flag metadata’da değil, dosyanın içine gömülmüş başka bir dosyanın içinde olabilir.</p>
+<h3 id="gobuster">Gobuster</h3>
+<p><strong>Gobuster</strong>, web discovery için kullanılan klasik araçlardan biridir. ffuf gibi gizli dizin, dosya veya virtual host keşfi için kullanılabilir.</p>
+<p>Temel kullanım:</p>
+<pre><code class="language-bash">gobuster dir -u http://&lt;CTF_IP&gt;/ -w wordlist.txt
+</code></pre>
+<hr/>
+<h2 id="genel-ctf-yaklaşımı">Genel CTF Yaklaşımı</h2>
+<p>Araçları tek tek öğrenmek önemlidir; fakat CTF çözerken asıl değerli olan düşünme biçimidir.</p>
+<h3 id="başlangıç-kontrol-listesi">Başlangıç kontrol listesi</h3>
+<pre><code class="language-text">[ ] Hedef IP verildiyse Nmap ile port/servis keşfi yap.
+[ ] Web servisi varsa sayfa kaynağını, robots.txt dosyasını ve gizli yolları kontrol et.
+[ ] ffuf veya Gobuster ile gizli dizin/dosya ara.
+[ ] Web request’lerini Burp Suite ile incele.
+[ ] Garip string varsa CyberChef ile decode/transform dene.
+[ ] pcap dosyası varsa Wireshark ile trafiği filtrele.
+[ ] Görsel/PDF/dosya varsa ExifTool ile metadata kontrol et.
+[ ] Dosyanın içine gömülü veri ihtimali varsa Binwalk dene.
+[ ] Hash verilmişse John the Ripper ile wordlist tabanlı deneme yap.
+[ ] Bulduğun her sonucu yeni bir ipucu olarak değerlendir.
+</code></pre>
+<h3 id="araçlar-birbirini-tamamlar">Araçlar birbirini tamamlar</h3>
+<ul>
+<li>Nmap açık portları gösterir.</li>
+<li>ffuf/Gobuster gizli web yollarını bulur.</li>
+<li>Burp Suite web trafiğini anlamanı sağlar.</li>
+<li>sqlmap SQL injection ihtimalini test eder.</li>
+<li>CyberChef encode edilmiş veya dönüştürülmüş verileri anlamlandırır.</li>
+<li>Wireshark network trafiğinde flag veya ipucu arar.</li>
+<li>ExifTool metadata’yı inceler.</li>
+<li>Binwalk dosya içine gömülü verileri bulabilir.</li>
+<li>John the Ripper hash ve parola challenge’larında kullanılır.</li>
+</ul>
+<hr/>
+<h2 id="kısa-komut-cheat-sheet">Kısa Komut Cheat Sheet</h2>
+<pre><code class="language-bash"># Nmap
+nmap -sV -sC &lt;CTF_IP&gt;
+nmap -p- &lt;CTF_IP&gt;
+nmap -sV -sC -p 22,80,8080 &lt;CTF_IP&gt;
+
+# ffuf
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ -e .php,.txt,.html,.bak
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ -mc 200,301,302,403
+ffuf -w wordlist.txt -u http://&lt;CTF_IP&gt;/FUZZ -fs 4242
+
+# Burp Suite
+# Proxy -&gt; Intercept -&gt; Repeater -&gt; request/response analizi
+
+# sqlmap
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot;
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; --dbs
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; -D &lt;db&gt; --tables
+sqlmap -u &quot;http://&lt;CTF_IP&gt;/page.php?id=1&quot; -D &lt;db&gt; -T &lt;table&gt; --dump
+
+# Wireshark filtreleri
+# http
+# dns
+# tcp
+# ip.addr == &lt;IP&gt;
+# tcp.stream eq 0
+
+# ExifTool
+exiftool image.jpg
+
+# John the Ripper
+john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+john --show hash.txt
+
+# Binwalk
+binwalk file.bin
+binwalk -e file.bin
+
+# Gobuster
+gobuster dir -u http://&lt;CTF_IP&gt;/ -w wordlist.txt
+</code></pre>
+<hr/>
+<h2 id="sonuç-ve-kapaniş">SONUÇ VE KAPANIŞ</h2>
+<p>CTF öğrenirken yüzlerce tool bilmek zorunda değilsin.</p>
+<p>Başlangıçta önemli olan, en sık karşılaşacağın problem türlerini tanımak ve bu problemlere hangi araçlarla yaklaşabileceğini bilmektir.</p>
+<p>Eğer sana bir IP verilirse Nmap ile başlayabilirsin.
+Web uygulamasında gizli dizin arıyorsan ffuf kullanabilirsin.
+Request’leri anlamak istiyorsan Burp Suite açabilirsin.
+SQL injection ihtimali varsa sqlmap’i CTF ortamında deneyebilirsin.
+Garip bir string görürsen CyberChef’te deneyebilirsin.
+pcap dosyası geldiyse Wireshark ile trafiğe bakabilirsin.
+Bir dosya verildiyse ExifTool ile metadata kontrol edebilirsin.
+Hash görürsen John the Ripper ile deneyebilirsin.</p>
+<p>Bonus olarak, dosyanın içine başka bir şey gömülmüş olabilir diye Binwalk’a; ffuf alternatifi olarak da Gobuster’a bakabilirsin.</p>
+<p>CTF’leri birer bulmaca gibi düşündüğünde, başta karışık ve zorlayıcı görünen yapı bir anda eğlenceli ve öğretici bir sürece dönüşüyor. Önemli olan sadece aynı pattern’lere bağlı kalmak değil; yaratıcı çözümler bulmak ve esnek düşünebilmeyi öğrenmek.</p>
+<p>Tool’lar öğrenilir, ama düşünme biçimi zamanla kazanılır. Bu düşünme biçimini kazandıktan sonra sadece CTF’lerde değil, siber güvenliğin birçok farklı alanında daha sağlam ilerlersin.</p>
+<p>“Görmeyi öğrenin. Her şeyin birbiri ile bağlantılı olduğunu fark edeceksiniz.”
+— Leonardo da Vinci</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/library-writeup/">Library Write-up</a></li><li><a class="underline" href="/blog/chocolatefactory-writeup/">Chocolate Factory Write-up</a></li><li><a class="underline" href="/blog/htb-reactor-writeup/">Reactor: Sıfır Tıklamalı Bir RCE&#39;den Root Shell&#39;e</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"ctf-8-tools-beginner-summary","content":"\n![opening]\n\nCTF’e yeni başlayan birisi için her şey biraz karmaşık olabilir.\n\nBazen elinde anlamsız bir string olur. Bazen bir görsel dosyası verilir ve içinde ne araman gerektiğini veya nereye bakman gerektiğini bilemezsin. Bazen bir web sayfası açılır ama görünürde hiçbir şey yoktur. Bazen de sana bir IP adresi verilir ve sadece IP adresi ile uzun uzun bakışırsın.\n\nBenim CTF çözme sürecinde fark ettiğim şey şu oldu: sadece komut ezberleyip tool kullanmak değil, zaman kaybettiren tuzaklara kanmayıp, doğru soruları sorarak doğru yolu bulmaktır.\n\nBazı temel sorular:\n- Bir dosyanın metadata’sında ipucu olabilir mi?\n- Verilen string encode edilmiş olabilir mi?\n- Açık portlardan biri bana başlangıç noktası verebilir mi?\n- Bir hash kırılabilir mi?\n- Network trafiğinin içinde flag saklanmış olabilir mi?\n\nDoğru soruları sormaya başladığında tool’lar sadece terminal komutları olmaktan çıkıyor. Problem çözme sürecinin bir parçası haline geliyor.\n\nBu yazıda, CTF’e yeni başlayan birinin bilmesi gerektiğini düşündüğüm 8 temel tool’dan bahsedeceğim. Amacım her tool’u uzman seviyesinde anlatmak değil; hangi durumda hangi tool’a bakabileceğimizi, tool’un flag’e giden yolda bize nasıl yardımcı olabileceğini sade bir şekilde göstermek.\n\nNot: Bu yazıdaki örnekler yalnızca CTF, lab ve izinli test ortamları içindir. Gerçek sistemlerde izinsiz tarama, test veya saldırı denemesi yapmak etik değildir ve hukuki sonuçlar doğurabilir.\n\n\n\n---\n\n## CTF ve Flag Mantığı\n\nCTF, “Capture The Flag” ifadesinin kısaltmasıdır. Siber güvenlik alanında pratik yapmak için kullanılan yarışma veya lab formatıdır. Amaç, bir sistemde, dosyada, web uygulamasında, network trafiğinde ya da şifrelenmiş bir verinin içinde saklanan flag’i bulmaktır.\n\nFlag genelde şu formata benzeyen özel bir metindir:\n\n```text\nflag{example_flag}\nHTB{example_flag}\npicoCTF{example_flag}\nCTF{example_flag}\n```\n\nCTF challenge’ları genelde web, crypto, forensics, reverse engineering, pwn, OSINT ve misc gibi kategorilere ayrılır. Başlangıç seviyesinde en çok karşılaşacağın şeylerden biri, “hangi kategoriye hangi tool ile yaklaşmalıyım?” sorusudur.\n\n---\n\n## 1. Nmap — Nereden Başlayacağını Gösteren Araç\n\n### Ne işe yarar?\n\n**Nmap**, hedef sistemde açık portları ve bu portlarda çalışan servisleri keşfetmek için kullanılan temel keşif araçlarından biridir.\n\nBir CTF makinesinde sana sadece bir IP adresi verildiyse, genellikle ilk soru şudur:\n\n> Bu sistemde hangi servisler çalışıyor?\n\nNmap doğrudan flag’i vermez; fakat hangi yöne bakman gerektiğini gösteren bir harita çıkarır.\n\n### Temel komut\n\n```bash\nnmap -sV -sC \u003cCTF_IP>\n```\n\n### Önemli parametreler\n\n| Parametre | Açıklama |\n|---|---|\n| `-sV` | Servis versiyonlarını tespit etmeye çalışır. Örneğin sadece http demek yerine Apache, nginx veya OpenSSH versiyonu gibi daha açıklayıcı bilgiler verebilir. |\n| `-sC` | Nmap’in default script’lerini çalıştırır. Servisler hakkında ek bilgiler yakalamaya yardımcı olabilir. Beginner CTF’lerde genelde -sV ile birlikte kullanılır.|\n| `-p-` | Tüm TCP portlarını tarar. CTF’lerde servisler bazen alışılmadık portlarda çalışabilir. Örneğin web uygulaması 80 yerine 8080, 8000 veya 3000 portunda olabilir.|\n| `-Pn` | Hedef ping’e cevap vermese bile host’u ayakta kabul edip port taramasına geçer. Bazı CTF ortamlarında Nmap hedefi kapalı sanarsa işe yarayabilir. |\n| `-sn` |Port taraması yapmadan ağdaki canlı hostları bulmaya çalışır. Yani “bu ağda hangi cihazlar ayakta?” sorusuna cevap arar.|\n| `-oN` |  Tarama sonucunu normal formatta bir dosyaya kaydeder. CTF çözerken not almak için çok faydalıdır. |\n\n### Örnekler\n\n```bash\n# Temel servis taraması\nnmap -sV -sC \u003cCTF_IP>\n\n# Tüm TCP portlarını tarama\nnmap -p- \u003cCTF_IP>\n\n# Belirli portlarda detaylı tarama\nnmap -sV -sC -p 22,80,8080 \u003cCTF_IP>\n```\n\n### Nasıl düşünmelisin?\n\n- `80` veya `443` açıksa web uygulamasına bak.\n- `21` açıksa FTP servisini değerlendir.\n- `22` açıksa SSH için credential, private key veya parola ipucu araman gerekebilir.\n- `8080`, `8000`, `3000` gibi portlar da web uygulaması barındırabilir.\n\n---\n\n## 2. ffuf — Gizli Sayfa ve Dizinleri Bulmak İçin\n\n### Ne işe yarar?\n\nWeb CTF’lerinde gördüğün sayfa her zaman tüm uygulama değildir. Bazen flag doğrudan ana sayfada değil, gizli bir dizinde, unutulmuş bir backup dosyasında veya tahmin edilebilir bir endpoint’te saklanır.\n\n\nWeb CTF’lerinde ana sayfada her şey görünmeyebilir. Flag bazen şu tarz yollarda saklanabilir:\n\n```text\n/admin\n/backup\n/uploads\n/dev\n/hidden\n/flag.txt\n```\nBunları tek tek elle denemek büyük zaman kaybıdır. Bu iş için ffuf kullanabiliriz.\n\n\n\n### Temel komut\n\n```bash\nffuf -w wordlist.txt -u http://target.com/FUZZ\n```\n\nBuradaki `FUZZ`, wordlist’teki kelimelerin yerleştirileceği noktadır.\n\n### Önemli parametreler\n\n| Parametre | Açıklama |\n|---|---|\n| `-w` | Kullanılacak wordlist’i belirtir. |\n| `-u` | Hedef URL’i belirtir. |\n| `FUZZ` | Denenecek kelimelerin yerleştirileceği konumdur. |\n| `-e` | Dosya uzantısı denemek için kullanılır. |\n| `-mc` | Belirli HTTP status code’larını gösterir. |\n| `-fc` | Belirli HTTP status code’larını filtreler. |\n| `-fs` | Belirli response size değerlerini filtreler. |\n| `-fw` | Kelime sayısına göre filtreleme yapar. |\n| `-H` | Request’e header ekler. |\n| `-X` | HTTP method belirtir. |\n| `-d` | POST data gönderir. |\n| `-o` | Sonucu dosyaya kaydeder. |\n\n### Örnekler\n\n```bash\n# Temel directory fuzzing\nffuf -w /usr/share/wordlists/dirb/common.txt -u http://\u003cCTF_IP>/FUZZ\n\n# Dosya uzantısı denemek\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ -e .php,.txt,.html,.bak\n\n# Belirli status code'lara odaklanmak\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ -mc 200,301,302,403\n\n# Gürültülü sonuçları response size ile filtrelemek\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ -fs 4242\n\n# Parametre fuzzing\nffuf -w params.txt -u \"http://\u003cCTF_IP>/page.php?FUZZ=test\"\n\n# Virtual host fuzzing\nffuf -w subdomains.txt -u http://\u003cCTF_IP>/ -H \"Host: FUZZ.example.local\"\n```\n\n### Nasıl düşünmelisin?\n\n- `200 OK`: Sayfa/dosya gerçekten var olabilir, tarayıcıda kontrol et.\n- `301` veya `302`: Yönlendirme vardır, hedef yolu incele.\n- `403 Forbidden`: Erişim engelli olsa da orada bir şey olduğuna dair ipucu olabilir.\n- Çok fazla sonuç çıkıyorsa response size veya word count ile filtreleme yap.\n\n### Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?\n\nffuf sana doğrudan flag vermeyebilir ama flag’e giden yolu gösteren bir diğer temel tooldur.\n\nEğer /admin bulduysan, login paneli olabilir. Burada Burp Suite ile request’leri inceleyebilirsin.\n\nEğer /backup bulduysan, içinde eski dosyalar, zip arşivleri, config dosyaları veya credential bilgileri olabilir.\n\nEğer /uploads bulduysan, yüklenmiş dosyaları kontrol edebilirsin. Bazen görseller, txt dosyaları veya unutulmuş script’ler burada bulunabilir.\n\nEğer .bak, .old, .txt gibi dosyalar bulduysan, bunların içinde kaynak kod, parola, kullanıcı adı veya flag formatına benzeyen bilgiler olabilir.\n\nEğer parametre fuzzing ile ilginç bir parametre bulduysan, bunu Burp Suite ile inceleyebilir veya SQL injection ihtimali varsa CTF ortamında sqlmap ile test edebilirsin.\n\nYani ffuf çıktısına bakarken kendine şu soruyu sormalısın:\n\n“Bu sonuç bana yeni bir sayfa mı, yeni bir dosya mı, yoksa yeni bir saldırı yüzeyi mi gösteriyor?”\n\n---\n\n## 3. Burp Suite — Web Request’lerini Anlamak İçin\n\nTarayıcıda bir butona bastığında, bir login formu gönderdiğinde veya bir linke tıkladığında arka planda HTTP request oluşur. Yeni başlayan biri olarak sadece sayfanın görünen kısmına bakmak kolaydır ama web CTF’lerinde asıl önemli bilgiler çoğu zaman request ve response içinde saklıdır.\n\nİşte burada Burp Suite devreye girer.\n\n![burpsuite]\n\nBurp Suite, tarayıcı ile web uygulaması arasındaki trafiği yakalamamızı, incelememizi ve gerektiğinde değiştirmemizi sağlar. Yani web uygulamasını sadece kullanıcı gözüyle değil, request/response seviyesinde görmemize yardımcı olur.\n\n\nWeb CTF’lerinde önemli ipuçları sadece sayfanın görünen kısmında değil, request ve response içinde de olabilir.\n\n### Temel bölümler\n\n| Bölüm | Açıklama |\n|---|---|\n| Proxy | Tarayıcıdan giden ve gelen HTTP request/response trafiğini görmeni sağlar. Web uygulamasının arka planda ne gönderdiğini anlamak için en temel bölümdür. |\n| Repeater | Yakaladığın bir request’i değiştirerek tekrar tekrar göndermeni sağlar. Bir parametreyi değiştirip uygulamanın nasıl cevap verdiğini test etmek için çok kullanışlıdır. |\n| Decoder | Basit encode/decode işlemleri için kullanılabilir. Örneğin URL encoded, Base64 veya benzeri verileri hızlıca çözmek istediğinde işine yarayabilir. |\n| Intruder | Belirli alanlarda otomatik denemeler yapmak için kullanılabilir. |\n\n### Temel kullanım akışı\n\n```text\n1. Tarayıcıyı Burp Proxy’ye bağla.\n2. Web uygulamasında bir işlem yap.\n3. Burp’te request’i yakala.\n4. Parametreleri, cookie’leri ve header’ları incele.\n5. Gerekirse request’i Repeater’a gönder.\n6. Küçük değişikliklerle response’u gözlemle.\n```\n\n### Nelere bakmalısın?\n\n- URL path: `/login`, `/admin`, `/profile`, `/api/user`\n- Parametreler: `id`, `user`, `role`, `page`, `file`, `redirect`\n- Cookies: encode edilmiş veya rol bilgisi içeren değerler olabilir.\n- Headers: `User-Agent`, `Referer`, `X-Forwarded-For` gibi alanlar ipucu verebilir.\n- Response: hata mesajı, yönlendirme, yorum satırı veya farklı status code önemli olabilir.\n\n---\n\n## 4. sqlmap — SQL Injection Testlerini Otomatikleştirmek İçin\n\n### Ne işe yarar?\n\n**sqlmap**, SQL injection ihtimalini test etmek ve CTF/lab ortamlarında veritabanı yapısını analiz etmek için kullanılan otomasyon aracıdır.\n\nSQL injection, web uygulamasının kullanıcıdan aldığı veriyi güvenli işlemediği durumlarda ortaya çıkabilir. CTF ortamında bu zafiyet bazen flag’e giden ana yol olabilir.\n\n![sqlmapphoto]\n\n### Temel kullanım örnekleri\n\n```bash\n# URL parametresi üzerinde temel test\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\"\n\n# Veritabanlarını listelemeye çalışma\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" --dbs\n\n# Belirli bir veritabanındaki tabloları listeleme\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" -D \u003cdatabase_name> --tables\n\n# Belirli bir tablodaki kolonları listeleme\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" -D \u003cdatabase_name> -T \u003ctable_name> --columns\n\n# Belirli bir tablodaki verileri dump etme\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" -D \u003cdatabase_name> -T \u003ctable_name> --dump\n```\n\n### Ne zaman kullanılır?\n\n- URL’de `id`, `page`, `product`, `user` gibi parametreler varsa.\n- Uygulama SQL hatasına benzeyen mesajlar döndürüyorsa.\n- Burp Suite ile yakalanan request’te veritabanını etkileyebilecek parametreler görünüyorsa.\n- CTF açıklaması SQL injection ihtimalini ima ediyorsa.\n\n> Gerçek sistemlerde izinsiz sqlmap kullanımı yasal ve etik değildir. Sadece izinli CTF/lab ortamlarında kullanılmalıdır.\n\n### Önemli sqlmap Flag’leri\nCTF çözerken en çok işimize yarayacak flaglar şunlardır:\n\n- -u = Test edilecek hedef URL’i belirtir. Genelde içinde parametre olan URL’lerde kullanılır.\n- --batch = sqlmap’in sorduğu sorulara varsayılan cevaplarla devam etmesini sağlar. CTF sırasında sürekli onay vermek istemediğinde kullanışlıdır.\n- --dbs = Veritabanlarını listelemeyi dener. SQL injection doğrulandıktan sonra ilk bakılabilecek adımlardan biridir.\n- -D = Belirli bir veritabanını seçmek için kullanılır.\n- --tables = Seçilen veritabanındaki tabloları listelemeyi dener.\n- -T = Belirli bir tabloyu seçmek için kullanılır.\n- --columns = Seçilen tablodaki kolonları listelemeyi dener.\n- -C = Belirli kolonları seçmek için kullanılır.\n- --dump = Seçilen veriyi dışarı aktarmayı dener. CTF’lerde flag’in bulunduğu tabloyu okumak için kullanılabilir.\n- --cookie = Eğer hedef sayfa login gerektiriyorsa, oturum cookie’si eklemek için kullanılır.\n- -r = Burp Suite gibi bir araçtan kaydedilen raw HTTP request dosyasını sqlmap’e vermek için kullanılır. Özellikle POST request veya login gerektiren işlemlerde çok işe yarar.\n\n### sqlmap Çıktısına Göre Nasıl Düşünmeliyiz?\n\nsqlmap çalıştırdığında bazen çok fazla çıktı görebilirsin. Temel seviyede önemli olan, her satırı ezberlemek değil, sonucun sana ne söylediğini anlayabilmektir.\n\nEğer sqlmap parametrenin injectable olduğunu söylüyorsa, bu parametrenin veritabanı sorgusunu etkileyebildiği anlamına gelebilir. Bu durumda sıradaki adım veritabanlarını, tabloları ve kolonları anlamaktır.\n\nÖrnek düşünce akışı şöyle olabilir:\n\n```text\nid parametresi injectable mı?\nEğer injectable ise hangi veritabanları var?\nBu veritabanlarında hangi tablolar var?\nTablo isimleri arasında users, admin, flag, secret gibi dikkat çeken bir şey var mı?\nKolonlarda username, password, flag, value gibi alanlar var mı?\n```\n### Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?\nsqlmap bir zafiyet bulursa, doğrudan her şeyi dump etmeye çalışmak yerine düzenli ilerlemek daha iyidir.\n\nÖnce veritabanlarını listeleyebilirsin.\nSonra dikkat çeken veritabanını seçebilirsin.\nSonra tabloları kontrol edebilirsin.\nSonra ilginç kolonlara bakabilirsin.\nEn son gerçekten gerekli veriyi dump etmeyi deneyebilirsin.\n\nÖrneğin tablo isimleri arasında flags diye bir tablo gördüğünü düşün. Bu durumda sıradaki hedefin bu tablonun kolonlarını görmek olur. Eğer kolonlar arasında flag veya value gibi bir alan varsa, bu alanı dump ederek challenge’ın cevabına ulaşabilirsin.\n\nAma bazen flag direkt veritabanında olmaz. sqlmap sana kullanıcı adı ve parola verebilir. Bu bilgilerle admin paneline giriş yaparsın. Orada başka bir ipucu bulursun. Sonra belki SSH erişimine geçersin.\n\nYani sqlmap sonucu bazen final cevap değil, sadece bir sonraki kapının anahtarıdır.\n\n\n\n---\n\n## 5. CyberChef — Encoding ve Decoding İçin\n\nCTF’lerde bazen karşına ilk bakışta anlamsız görünen string’ler çıkar:\n\n```text\nZmxhZ3tiYXNlNjRfaXNfZnVuX2Zvcl9jdGZ9\n```\n\nİlk gördüğünde bu metin şifrelenmiş gibi durabilir. Ama CTF’lerde her garip string gerçekten “şifrelenmiş” olmak zorunda değildir. Bazen veri sadece encode edilmiştir.\n\n\nİşte burada CyberChef devreye girer.\n\nCyberChef, tarayıcı üzerinden kullanılabilen bir veri analiz aracıdır. Base64, hex, URL encoding, ROT13, XOR, hash, compression ve daha birçok işlem için kullanılabilir.\n\n“Elimde garip bir veri var, bunu okunabilir hale getirmek için ne deneyebilirim?”\n\nCyberChef’in güzel tarafı, işlemleri recipe mantığıyla sıraya koyabilmendir. Yani bir işlemi seçersin, input’u verirsin ve output’u anında görürsün. Eğer veri birden fazla işlemden geçtiyse, bu işlemleri sırayla ekleyebilirsin.\n\n![cyberchefphoto]\n\n### CyberChef’te Bilmen Gereken Temel İşlemler\n\n\n- From Base64 = Base64 ile encode edilmiş veriyi okunabilir hale getirmek için kullanılır.\n\n- From Hex = Hex formatındaki veriyi text’e çevirmek için kullanılır.\n\n- URL Decode = URL encoded verileri çözmek için kullanılır. Örneğin %7B gibi ifadeler gerçek karakterlere dönüşür.\n\n- ROT13 = Harfleri alfabede 13 karakter kaydıran basit bir dönüşümdür. CTF’lerde bazen küçük ipucu olarak kullanılabilir.\n\n- XOR = Bazı crypto veya misc challenge’larında basit XOR işlemlerini denemek için kullanılabilir.\n\n- Magic = CyberChef’in verilen input üzerinde otomatik olarak bazı işlemleri tahmin etmeye çalıştığı özelliktir. Her zaman doğru sonucu vermez ama beginner seviyede fikir almak için kullanılabilir.\n\n- To Hex / From Hex = Text ve hex arasında dönüşüm yapmak için kullanılır.\n\n- Find / Regular Expression = Büyük bir çıktı içinde belirli pattern’leri aramak için kullanılabilir. Örneğin flag gibi bir ifade aramak isteyebilirsin.\n\nBurada önemli bir ayrım var: CyberChef hash işlemleri yapabilir ama bu onu bir hash kırma aracı yapmaz. Eğer elinde kırılması gereken bir hash varsa John the Ripper gibi araçlar daha doğru seçim olabilir. CyberChef daha çok veriyi dönüştürmek, decode etmek ve analiz etmek için kullanılır.\n\n\n### Kullanım mantığı\n\n```text\nInput verisini yapıştır.\nBir işlem seç: Base64 Decode, From Hex, URL Decode vb.\nOutput’u incele.\nGerekirse başka işlemler ekleyerek recipe oluştur.\n```\n\n### CyberChef Çıktısına Göre Nasıl Düşünmeliyiz?\n\n\nCyberChef kullanırken önemli olan rastgele bütün işlemleri denemek değildir. Input’un neye benzediğine bakıp mantıklı tahminler yapmaktır.\n\nEğer string sonunda `=` karakteri varsa, Base64 olabilir. Her zaman kesin değildir ama denemeye değerdir.\n\nEğer veri sadece `0-9` ve `a-f` karakterlerinden oluşuyorsa, hex olabilir.\n\nEğer veri içinde `%20`, `%7B`, `%2F` gibi ifadeler varsa, URL encoded olabilir.\n\nEğer metin okunabilir ama harfler anlamsız duruyorsa, ROT13 veya Caesar tarzı basit dönüşümler denenebilir.\n\nEğer çıktı hâlâ anlamsızsa, veri birkaç farklı işlemden geçmiş olabilir. Bu durumda CyberChef’te recipe sırasını değiştirmek gerekebilir.\n\nMesela şu iki recipe farklı sonuç verebilir:\n\n```text\nURL Decode -> From Base64\nFrom Base64 -> URL Decode\n```\nBu yüzden CyberChef’te işlem sırası önemlidir.\n\n### Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?\nCyberChef bazen doğrudan flag’i verir. Özellikle beginner CTF’lerde Base64, hex veya URL encoded bir string’i decode ettiğinde flag formatını görebilirsin.\n\nAma her zaman final cevap çıkmayabilir. Bazen CyberChef sana başka bir tool’a geçmen için ipucu verir.\n\nÖrneğin decode ettiğin veri bir URL olabilir. Bu durumda web tarafına bakman gerekir.\n\nDecode ettiğin veri bir dosya adı olabilir. Bu durumda ffuf ile o dosyayı veya dizini arayabilirsin.\n\nDecode ettiğin veri bir kullanıcı adı veya parola olabilir. Bu bilgi SSH, FTP veya web login için işe yarayabilir.\n\nDecode ettiğin veri bir hash gibi görünüyorsa, John the Ripper bölümüne geçmen gerekebilir.\n\nYani CyberChef’i sadece “flag çıkaran araç” gibi düşünmemek gerekir. Bazen flag’i verir, bazen de seni bir sonraki adıma yönlendirir.\n\n\n\n---\n\n## 6. Wireshark — Network Trafiğinde Flag Aramak İçin\n\nBazı CTF challenge’larında sana .pcap uzantılı bir dosya verilir. Bu dosya, yakalanmış network trafiğini içerir.\n\nİlk kez bir pcap dosyasını Wireshark ile açtığında ekranda yüzlerce, hatta binlerce paket görmek biraz korkutucu olabilir. Amacımız her paketi tek tek anlamak değil. Önce trafiği filtreleyip ilginç görünen yerlere odaklanmak yeterlidir.\n\nİşte burada Wireshark devreye girer.\n\nWireshark, network trafiğini incelememizi sağlayan en temel analiz araçlarından biridir. CTF’lerde özellikle network forensics sorularında kullanılır. Bazen flag bir HTTP response içinde, bazen DNS query’lerinde, bazen de bir TCP stream’in içinde saklı olabilir.\n\n![wiresharkphoto]\n\n### Wireshark’ta Bilmen Gereken Temel Kavramlar\n\n`Packet` = Ağ üzerinde yakalanan her küçük veri parçasıdır.\n\n`Protocol` = Paketin hangi protokole ait olduğunu gösterir. Örneğin HTTP, DNS, TCP, UDP gibi.\n\n`Source` = Paketin nereden geldiğini gösterir.\n\n`Destination` = Paketin nereye gittiğini gösterir.\n\n`Info` = Paket hakkında kısa özet bilgi verir. Beginner seviyede çoğu zaman en hızlı ipuçları burada görülür.\n\n`Display Filter` = Ekranda sadece görmek istediğin paketleri filtrelemek için kullanılır. Wireshark kullanırken en önemli alanlardan biridir.\n\n\n\n### Önemli Wireshark Filtreleri\n\nŞu filtreler temel seviyede en çok işimize yarayanlardır:\n\n`http` = Sadece HTTP trafiğini gösterir. Web istekleri, response’lar, dosya yolları veya flag içeren sayfalar burada görünebilir.\n\n`dns` = DNS trafiğini gösterir. Domain sorguları, subdomain ipuçları veya bazen gizlenmiş veriler DNS içinde olabilir.\n\n`tcp` = TCP trafiğini gösterir. Daha genel bir filtredir. HTTP dışındaki TCP konuşmalarını incelemek için kullanılabilir.\n\n`udp `= UDP trafiğini gösterir. DNS gibi bazı protokoller UDP üzerinden çalışabilir.\n\n`ip.addr` == 10.10.10.10 = Belirli bir IP adresiyle ilgili trafiği gösterir. Çok fazla paket varsa hedef IP’ye odaklanmak için kullanışlıdır.\n\n`frame contains \"flag\" `= Paketlerin içinde flag kelimesini aramak için kullanılabilir. Her zaman sonuç vermez ama CTF’lerde denemeye değerdir.\n\n`http.request` = HTTP request’lerini gösterir. Hangi sayfaların istendiğini görmek için faydalıdır.\n\n### Follow TCP Stream Nedir?\nWireshark’ta beginner seviyede en işe yarayan özelliklerden biri Follow TCP Stream özelliğidir.\n\nNormal paket listesinde trafik parça parça görünür. Bu yüzden konuşmanın tamamını okumak zor olabilir. Follow TCP Stream ise belirli bir TCP konuşmasını daha okunabilir hale getirir.\n\nÖrneğin HTTP trafiğinde şöyle bir istek görebilirsin:\n\n```text\nGET /secret/flag.txt HTTP/1.1\n```\nBu pakete sağ tıklayıp Follow → TCP Stream dediğinde, o konuşmanın tamamını daha düzenli şekilde görebilirsin. Bazen request, response, dosya içeriği veya flag burada daha net görünür.\n\n![followtcpstream]\n\n### Wireshark Çıktısına Göre Nasıl Düşünmeliyiz?\n\nWireshark’ta pcap dosyasını açtığında önce kendine şu soruları sorabilirsin:\n\nBu trafikte HTTP var mı?\nDNS sorguları ilginç mi?\nBir dosya indirilmiş mi?\nBir login isteği var mı?\nPaketlerin içinde `flag`, `admin`, `password`, `secret` gibi kelimeler geçiyor mu?\n\nEğer HTTP trafiği varsa, `http` veya `http.request` filtresiyle web isteklerine bakabilirsin. Bazen istenen path doğrudan ipucu verir:\n\n```text\nGET /secret/flag.txt HTTP/1.1\n```\n\nEğer DNS trafiği varsa, sorgulanan domain’lere bakabilirsin. Bazı CTF’lerde subdomain’ler veya garip DNS query’leri ipucu olabilir.\n\nEğer çok fazla paket varsa, belirli bir IP adresine odaklanmak mantıklı olabilir:\n\n```text\nip.addr == 10.10.10.10\n```\n\nEğer bir konuşma ilginç görünüyorsa, Follow TCP Stream ile tamamını okumayı deneyebilirsin.\n\n\n### Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?\n\n\nWireshark bazen doğrudan flag’i gösterebilir. Özellikle HTTP response içinde veya TCP stream içinde flag açıkça bulunabilir.\n\nAma bazen sadece bir ipucu verir.\n\nÖrneğin trafikte bir dosya adı görebilirsin. Bu dosyayı challenge içinden çıkarman gerekebilir.\n\nBir URL path görebilirsin. Bu path’i tarayıcıda açman gerekebilir.\n\nBir kullanıcı adı veya parola görebilirsin. Bu bilgi SSH, FTP veya web login için kullanılabilir.\n\nBir encoded string görebilirsin. Bu durumda CyberChef ile decode etmeyi deneyebilirsin.\n\nYani Wireshark sadece “paketlere bakma” aracı değildir. Trafikteki bilgiyi okuyup bir sonraki adıma geçmeni sağlar.\n\n\n---\n\n## 7. ExifTool — Dosya Metadata’sına Bakmak İçin\n\n### Ne işe yarar?\n\nForensics challenge’larında sıkça görsel, PDF veya farklı dosya türleriyle karşılaşırız. Dosya normal görünebilir ama içinde ya da metadata’sında önemli bilgiler saklanmış olabilir.\n\nİşte burada ExifTool devreye girer.\n\n![exiftoolphoto]\n\nExifTool, dosyaların metadata bilgilerini okumak için kullanılan çok pratik bir araçtır. Metadata’yı kısaca “dosyanın arka plandaki bilgileri” gibi düşünebiliriz. Dosyanın ne zaman oluşturulduğu, hangi yazılımla düzenlendiği, author bilgisi veya comment alanı gibi bilgiler metadata içinde bulunabilir.\n\n\n### Temel komut\n\n```bash\nexiftool image.jpg\n```\n\n### Bakılabilecek alanlar\n\n- File Name\n- File Size\n- File Type\n- Create Date\n- Modify Date\n- Author\n- Comment\n- GPS Position\n- Software\n\nBeginner CTF’lerde ExifTool hızlıca denemeye değer araçlardan biridir çünkü kullanımı basittir ve bazen direkt sonuç verir.\n\nTabii her dosyada metadata’dan flag çıkmaz. Ama forensics sorularında bir dosya verildiyse, özellikle görsel veya PDF ise, ExifTool ile metadata kontrol etmek mantıklı bir ilk adımdır.\n\n\n### ExifTool’da Nelere Bakmalıyız?\nExifTool çıktısında çok fazla satır olabilir. İlk başta her alanı detaylı bilmen gerekmez. Ama şu alanlar CTF’lerde dikkat çekebilir:\n\n- Comment = Bazen flag, ipucu veya gizli bir mesaj burada olabilir.;\n- Author = Dosyayı oluşturan kişi bilgisi olabilir. OSINT veya forensics sorularında ipucu verebilir.\n- Creator / Producer = PDF veya görsellerin hangi araçla oluşturulduğunu gösterebilir.\n- Software = Dosyanın hangi programla düzenlendiğini gösterebilir. Bazen challenge’ın nasıl hazırlandığına dair ipucu verir.\n- Create Date / Modify Date = Dosyanın oluşturulma veya değiştirilme tarihini gösterir. Bazı sorularda zaman bilgisi önemli olabilir.\n- GPS Position = Görsellerde konum bilgisi olabilir. OSINT tarzı CTF sorularında işe yarayabilir.\n- File Type = Dosyanın gerçekten hangi türde olduğunu anlamaya yardımcı olabilir. Bazen dosya uzantısı yanıltıcı olabilir.\n\nBu alanların hepsi her challenge’da önemli değildir. Ama ExifTool çıktısını okurken özellikle garip, beklenmeyen veya flag formatına benzeyen değerlere dikkat etmek iyi olur.\n\n### ExifTool Çıktısına Göre Nasıl Düşünmeliyiz?\nExifTool çalıştırdığında doğrudan flag bulamayabilirsin. Bu normaldir. Önemli olan çıktıda neyin farklı veya dikkat çekici durduğunu fark etmektir.\n\nEğer Comment alanında garip bir metin varsa, bunu inceleyebilirsin.\n\nEğer Author alanında bir kullanıcı adı varsa, bu başka bir yerde kullanılabilir. Örneğin SSH, FTP veya web login için ipucu olabilir.\n\nEğer Software alanında alışılmadık bir program görünüyorsa, dosyanın nasıl oluşturulduğu veya düzenlendiği hakkında fikir verebilir.\n\nEğer GPS bilgisi varsa, bu konum bilgisi bir OSINT sorusuna bağlanabilir.\n\nEğer dosya türü beklediğinden farklı görünüyorsa, dosyanın uzantısı değiştirilmiş olabilir. Örneğin .jpg gibi görünen bir dosya aslında başka bir tür olabilir. Böyle durumlarda file komutu veya Binwalk gibi araçlarla devam etmek mantıklı olabilir.\n\nYani ExifTool çıktısını okurken kendine şu soruyu sorabilirsin:\n\n“Bu dosyanın arka planında, normalde görmediğim hangi bilgi saklanmış olabilir?”\n\n### Bulduğumuz Sonuçlarla Nasıl Devam Ederiz?\nExifTool bazen doğrudan flag’i verir. Özellikle beginner forensics challenge’larında flag Comment, Description veya benzeri bir metadata alanında saklanmış olabilir.\n\nAma bazen ExifTool sadece bir ipucu verir.\n\nMetadata içinde bir dosya adı bulabilirsin. Bu dosyayı challenge klasöründe araman gerekebilir.\n\nBir kullanıcı adı bulabilirsin. Bu bilgi başka bir serviste işe yarayabilir.\n\nBir encoded string görebilirsin. Bu durumda CyberChef ile decode etmeyi deneyebilirsin.\n\nBir konum bilgisi bulabilirsin. Bu durumda OSINT mantığıyla harita veya konum araştırması yapman gerekebilir.\n\nHiçbir şey bulamazsan da bu kötü bir sonuç değildir. Sadece metadata tarafında bir şey olmadığını anlamış olursun. Bu durumda dosyanın içine gömülü veri var mı diye Binwalk gibi araçlara geçebilirsin.\n\n\n---\n\n## 8. John the Ripper — Hash Kırmak İçin\n\n### Ne işe yarar?\n\n**John the Ripper**, hash kırmak için kullanılan klasik araçlardan biridir. CTF’lerde hash, parola korumalı zip dosyası veya sistem dosyalarından çıkarılmış parola hash’leriyle karşılaşılabilir.\n\nHash doğrudan geri çevrilebilen bir şifreleme değildir. John, wordlist’teki kelimeleri deneyerek bunların hash değerlerini hesaplar ve verilen hash ile eşleşme arar.\n\n### Temel kullanım\n\n```bash\njohn --wordlist=/usr/share/wordlists/rockyou.txt hash.txt\n```\n\n### Kırılan sonucu görmek\n\n```bash\njohn --show hash.txt\n```\n\n### Ne zaman kullanılır?\n\n- Sana doğrudan bir hash verildiyse.\n- Parola korumalı arşiv dosyası varsa.\n- `/etc/shadow` benzeri sistem hash’leri CTF içinde verilmişse.\n- Zip, rar veya benzeri dosyalar için önce hash çıkarma işlemi gerekiyorsa.\n\n### Düşünme biçimi\n\n- Hash türünü anlamaya çalış.\n- Uygun formatta hash dosyası oluştur.\n- Wordlist ile deneme yap.\n- Sonucu başka servislerde credential olarak kullanman gerekebilir.\n\n---\n\n## Bonus: Binwalk ve Gobuster\nBu yazının ana listesine 8 tool koyduk ama önemli olduğunu düşündüğüm iki araçtan da kısaca bahsetmek istiyorum: Binwalk ve Gobuster.\n\nÇünkü ikisi de CTF’lerde sıkça kullanılan araçlardandır. Gobuster zaten birçok kişinin bildiği klasik web discovery araçlarından biri. Binwalk ise özellikle forensics tarafında, dosyaların içine saklanmış verileri bulmak için oldukça önemli bir araç.\n\n\n### Binwalk\n\nForensics challenge’larında bazen sana normal görünen bir dosya verilir. Bu bir görsel, firmware dosyası, arşiv veya farklı bir binary dosya olabilir.\n\nİlk bakışta dosya normal görünebilir. ExifTool ile metadata’ya bakarsın ama işe yarar bir şey çıkmaz. İşte böyle durumlarda Binwalk devreye girebilir.\n\nExifTool ve Binwalk benzer dosya challenge’larında kullanılabilir ama aslında farklı sorular sorarlar.\n\nExifTool şunu sorar:\n\n“Bu dosyanın metadata’sında ne var?”\n\nBinwalk ise şunu sorar:\n\n“Bu dosyanın içine başka bir dosya veya veri gömülmüş mü?”\n\nÖrneğin sana suspicious.png adında bir görsel verildiğini düşün. Önce metadata’ya bakabilirsin:\n\n\nTemel kullanım:\n\n```bash\nexiftool suspicious.png\n```\n\nEğer metadata’da bir şey bulamazsan, dosyanın içine gömülü başka veri var mı diye Binwalk deneyebilirsin:\n\n```bash\nbinwalk suspicious.png\n```\n\nEğer Binwalk dosya içinde gömülü bir arşiv, dosya sistemi veya farklı bir veri bulursa, çıkarmayı deneyebilirsin:\n\n```bash\nbinwalk -e suspicious.png\n```\n\nBu özellikle “görsel normal ama içinde bir şey var gibi” hissettiren forensics sorularında işe yarayabilir.\n\nKısaca:\n\nExifTool dosyanın bilgilerine bakar.\nBinwalk dosyanın içine saklanmış başka bir şey var mı diye bakar.\n\nBu farkı bilmek forensics challenge’larında çok işine yarar. Çünkü bazen flag metadata’da değil, dosyanın içine gömülmüş başka bir dosyanın içinde olabilir.\n\n\n### Gobuster\n\n**Gobuster**, web discovery için kullanılan klasik araçlardan biridir. ffuf gibi gizli dizin, dosya veya virtual host keşfi için kullanılabilir.\n\nTemel kullanım:\n\n```bash\ngobuster dir -u http://\u003cCTF_IP>/ -w wordlist.txt\n```\n\n---\n\n## Genel CTF Yaklaşımı\n\nAraçları tek tek öğrenmek önemlidir; fakat CTF çözerken asıl değerli olan düşünme biçimidir.\n\n### Başlangıç kontrol listesi\n\n```text\n[ ] Hedef IP verildiyse Nmap ile port/servis keşfi yap.\n[ ] Web servisi varsa sayfa kaynağını, robots.txt dosyasını ve gizli yolları kontrol et.\n[ ] ffuf veya Gobuster ile gizli dizin/dosya ara.\n[ ] Web request’lerini Burp Suite ile incele.\n[ ] Garip string varsa CyberChef ile decode/transform dene.\n[ ] pcap dosyası varsa Wireshark ile trafiği filtrele.\n[ ] Görsel/PDF/dosya varsa ExifTool ile metadata kontrol et.\n[ ] Dosyanın içine gömülü veri ihtimali varsa Binwalk dene.\n[ ] Hash verilmişse John the Ripper ile wordlist tabanlı deneme yap.\n[ ] Bulduğun her sonucu yeni bir ipucu olarak değerlendir.\n```\n\n### Araçlar birbirini tamamlar\n\n- Nmap açık portları gösterir.\n- ffuf/Gobuster gizli web yollarını bulur.\n- Burp Suite web trafiğini anlamanı sağlar.\n- sqlmap SQL injection ihtimalini test eder.\n- CyberChef encode edilmiş veya dönüştürülmüş verileri anlamlandırır.\n- Wireshark network trafiğinde flag veya ipucu arar.\n- ExifTool metadata’yı inceler.\n- Binwalk dosya içine gömülü verileri bulabilir.\n- John the Ripper hash ve parola challenge’larında kullanılır.\n\n---\n\n## Kısa Komut Cheat Sheet\n\n```bash\n# Nmap\nnmap -sV -sC \u003cCTF_IP>\nnmap -p- \u003cCTF_IP>\nnmap -sV -sC -p 22,80,8080 \u003cCTF_IP>\n\n# ffuf\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ -e .php,.txt,.html,.bak\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ -mc 200,301,302,403\nffuf -w wordlist.txt -u http://\u003cCTF_IP>/FUZZ -fs 4242\n\n# Burp Suite\n# Proxy -> Intercept -> Repeater -> request/response analizi\n\n# sqlmap\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\"\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" --dbs\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" -D \u003cdb> --tables\nsqlmap -u \"http://\u003cCTF_IP>/page.php?id=1\" -D \u003cdb> -T \u003ctable> --dump\n\n# Wireshark filtreleri\n# http\n# dns\n# tcp\n# ip.addr == \u003cIP>\n# tcp.stream eq 0\n\n# ExifTool\nexiftool image.jpg\n\n# John the Ripper\njohn --wordlist=/usr/share/wordlists/rockyou.txt hash.txt\njohn --show hash.txt\n\n# Binwalk\nbinwalk file.bin\nbinwalk -e file.bin\n\n# Gobuster\ngobuster dir -u http://\u003cCTF_IP>/ -w wordlist.txt\n```\n\n---\n\n## SONUÇ VE KAPANIŞ\n\nCTF öğrenirken yüzlerce tool bilmek zorunda değilsin.\n\nBaşlangıçta önemli olan, en sık karşılaşacağın problem türlerini tanımak ve bu problemlere hangi araçlarla yaklaşabileceğini bilmektir.\n\nEğer sana bir IP verilirse Nmap ile başlayabilirsin.\nWeb uygulamasında gizli dizin arıyorsan ffuf kullanabilirsin.\nRequest’leri anlamak istiyorsan Burp Suite açabilirsin.\nSQL injection ihtimali varsa sqlmap’i CTF ortamında deneyebilirsin.\nGarip bir string görürsen CyberChef’te deneyebilirsin.\npcap dosyası geldiyse Wireshark ile trafiğe bakabilirsin.\nBir dosya verildiyse ExifTool ile metadata kontrol edebilirsin.\nHash görürsen John the Ripper ile deneyebilirsin.\n\nBonus olarak, dosyanın içine başka bir şey gömülmüş olabilir diye Binwalk’a; ffuf alternatifi olarak da Gobuster’a bakabilirsin.\n\nCTF’leri birer bulmaca gibi düşündüğünde, başta karışık ve zorlayıcı görünen yapı bir anda eğlenceli ve öğretici bir sürece dönüşüyor. Önemli olan sadece aynı pattern’lere bağlı kalmak değil; yaratıcı çözümler bulmak ve esnek düşünebilmeyi öğrenmek.\n\nTool’lar öğrenilir, ama düşünme biçimi zamanla kazanılır. Bu düşünme biçimini kazandıktan sonra sadece CTF’lerde değil, siber güvenliğin birçok farklı alanında daha sağlam ilerlersin.\n\n“Görmeyi öğrenin. Her şeyin birbiri ile bağlantılı olduğunu fark edeceksiniz.”\n— Leonardo da Vinci\n\n[opening]: /blogs/img/ctf-8-tools-beginner-summary/opening.png\n[burpsuite]: /blogs/img/ctf-8-tools-beginner-summary/burpsuite.png\n[sqlmapphoto]: /blogs/img/ctf-8-tools-beginner-summary/sqlmapphoto.png\n[cyberchefphoto]: /blogs/img/ctf-8-tools-beginner-summary/cyberchefphoto.png\n[wiresharkphoto]: /blogs/img/ctf-8-tools-beginner-summary/wiresharkphoto.png\n[followtcpstream]: /blogs/img/ctf-8-tools-beginner-summary/followtcpstream.png\n[exiftoolphoto]: /blogs/img/ctf-8-tools-beginner-summary/exiftoolphoto.png\n","headingId":"every-beginner-should-know-these-8-tools-for-ctf"}</script>
+</body>
+
+</html>

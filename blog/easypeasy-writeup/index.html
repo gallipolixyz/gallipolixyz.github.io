@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TryHackMe - EasyPeasy CTF Write-up | Gallipoli</title>
+  <meta name="description" content="TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümü.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Burak Kıraç">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="TryHackMe - EasyPeasy CTF Write-up | Gallipoli">
+  <meta property="og:description" content="TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümü.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/easypeasy/easy1.webp">
+  <meta property="og:image:alt" content="TryHackMe - EasyPeasy CTF Write-up">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/easypeasy-writeup/">
+  <meta property="article:published_time" content="2026-06-21T12:22:22Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="TryHackMe - EasyPeasy CTF Write-up | Gallipoli">
+  <meta name="twitter:description" content="TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümü.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/easypeasy/easy1.webp">
+  <meta name="twitter:image:alt" content="TryHackMe - EasyPeasy CTF Write-up">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/easypeasy-writeup/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/easypeasy-writeup/#webpage","name":"TryHackMe - EasyPeasy CTF Write-up","description":"TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümü.","url":"https://gallipoli.xyz/blog/easypeasy-writeup/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/easypeasy-writeup/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/easypeasy-writeup/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/easypeasy-writeup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"TryHackMe - EasyPeasy CTF Write-up","item":"https://gallipoli.xyz/blog/easypeasy-writeup/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/easypeasy-writeup/#article","url":"https://gallipoli.xyz/blog/easypeasy-writeup/","headline":"TryHackMe - EasyPeasy CTF Write-up","description":"TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümü.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/easypeasy/easy1.webp","keywords":["ctf","writeup","tryhackme"],"datePublished":"2026-06-21T12:22:22Z","author":{"@type":"Person","name":"Burak Kıraç"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/easypeasy-writeup/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">TryHackMe - EasyPeasy CTF Write-up</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="tryhackme-easypeasy-ctfwrite-up">TryHackMe - EasyPeasy CTF Write-up</h1><p>Burak Kıraç · <time datetime="2026-06-21T12:22:22Z">21 Haziran 2026</time></p></header><p>Odanın linki: <a href="https://tryhackme.com/room/easypeasyctf">https://tryhackme.com/room/easypeasyctf</a></p>
+<p><img src="/blogs/img/easypeasy/easy1.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Herkese merhaba, bu yazımda TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümünü paylaşacağım. Keyifli okumalar dilerim!
+Adım 1: Bilgi Toplama ve Keşif (Reconnaissance)
+Her sızma testinde olduğu gibi, operasyona hedef makine hakkında bilgi toplayarak başlıyoruz. Hedef IP adresini belirledikten sonra ilk olarak web tarayıcım üzerinden ziyaret ediyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy2.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Karşımıza standart bir Nginx hoş geldiniz sayfası çıkıyor. Sayfanın kaynak kodlarını incelediğimde işe yarar bir ipucu bulamayınca, arka planda hangi servislerin çalıştığını ve hangi portların açık olduğunu görmek için port taramasına geçiyorum.
+Port taraması için hızından dolayı RustScan aracını tercih ediyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy3.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Port Tarama Sonuçları:
+Port 80: HTTP (Nginx 1.16.1)
+Port 6498: SSH (OpenSSH 7.6p1)
+Port 65524: HTTP (Apache httpd 2.4.43)</p>
+<p>Adım 2: Port 80 Üzerinde Dizin Taraması ve İlk Flag
+Öncelikle 80 portundaki Nginx sunucusu üzerinde yoğunlaşıyorum ve gizli dizinleri keşfetmek için bir dizin taraması gerçekleştiriyorum. Yaptığım tarama sonucunda /hidden dizinini tespit ediyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy4.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu dizine gittiğimde beni sadece bir görsel karşılıyor. Sayfa kaynağında bir şey bulamayınca, bu dizinin altında da başka gizli yollar olabileceğini düşünerek Gobuster aracı ile derinlemesine bir dizin taraması başlatıyorum.
+gobuster dir -u http://&lt;HEDEF_IP&gt;/hidden/ -w /usr/share/wordlists/dirbuster/directory-list-lowercase-2.3-medium.txt
+Neden bu komut? gobuster dir komutu web dizinlerini brute-force (kaba kuvvet) yöntemiyle tarar. -u parametresi hedef adresi, -w ise tarama yaparken kullanacağımız kelime listesini (wordlist) belirtir.</p>
+<p><img src="/blogs/img/easypeasy/easy5.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Tarama sonucunda /hidden/whatever adında yeni bir dizin keşfediyorum. Bu sayfayı ziyaret edip sayfa kaynağını incelediğimde, gizlenmiş bir base64 değeri buluyorum. Bu hash&#x27;i çözdüğümde başarıyla ilk flag&#x27;e ulaşıyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy6.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/easypeasy/easy7.webp" alt="" loading="lazy" decoding="async"/></p>
+<ol>
+<li>Flag: flag{f**<strong>_f</strong>*}</li>
+</ol>
+<p>Adım 3: Port 65524 (Apache) ve Gizli İpuçları
+RustScan çıktımızda bir HTTP servisinin de 65524 portunda çalıştığını görmüştük. Bu adresi tarayıcımda açtığımda karşıma varsayılan Apache 2 Debian sayfası çıkıyor.</p>
+<p><img src="/blogs/img/easypeasy/easy8.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Web sızma testlerinde geleneksel bir alışkanlık olarak sayfa kaynağını kontrol ediyorum. Dikkatli bir inceleme sonucunda, sayfa kodlarının arasına gizlenmiş 3. Flag ile karşılaşıyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy9.webp" alt="" loading="lazy" decoding="async"/></p>
+<ol start="3">
+<li>Flag: flag{***********************}</li>
+</ol>
+<p>Keşfe devam etmek adına web sunucularında arama motorlarının taramasını kısıtlamak için kullanılan /robots.txt dosyasını kontrol ediyorum. http://&lt;HEDEF_IP&gt;:65524/robots.txt adresine gittiğimde bir User-Agent bilgisi buluyorum. Bu değeri çevrimiçi araçlar yardımıyla çözüyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy10.webp" alt="" loading="lazy" decoding="async"/></p>
+<ol start="2">
+<li>Flag: flag{1m_******_fl4g}</li>
+</ol>
+<p>Yine bu porttaki ana sayfanın kaynak kodlarını incelerken gözüme çarpan bir diğer detay, Base62 algoritması ile şifrelenmiş bir metin oluyor.</p>
+<p><img src="/blogs/img/easypeasy/easy11.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>bu değeri CyberChef veya online dekoderler vasıtasıyla çözüyorum ve karşımıza yeni bir gizli dizin çıkıyor : /n0th1ng3lsm4tt3r.</p>
+<p><img src="/blogs/img/easypeasy/easy12.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Adım 4: Steganografi ve Kullanıcı Girişi (SSH)
+Elde ettiğim yeni gizli dizini (/n0th1ng3lsm4tt3r) ziyaret ettiğimde Matrix temalı bir sayfa beni karşılıyor.</p>
+<p><img src="/blogs/img/easypeasy/easy13.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Sayfa kaynağına baktığımda ise bir adet binarycodepixabay.jpg resmi ve altında bir şifreleme özeti görüyorum.
+İlk olarak Gost Hash değerini internet üzerinde araştırarak kırıyorum ve şu parolayı elde ediyorum : mypasswordforthatjob.</p>
+<p><img src="/blogs/img/easypeasy/easy14.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/easypeasy/easy15.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Sayfadaki resmin içine bir veri gizlenmiş olabileceğinden şüphelenip resmi indiriyorum. İçindeki gizli dosyayı çıkartmak için Steghide aracını kullanıyorum.
+steghide --extract -sf binarycodepixabay.jpg
+Neden bu komut? steghide --extract resim veya ses dosyalarının içine gizlenmiş verileri ayıklar. -sf (source file) parametresi ise üzerinde işlem yapacağımız dosyayı seçer.</p>
+<p>Komutu çalıştırdıktan sonra benden istenen parolaya, az önce hash kırarak elde ettiğim mypasswordforthatjob şifresini giriyorum. İşlem başarılı oluyor ve içeriden secrettext.txt adında bir metin dosyası çıkıyor.</p>
+<p><img src="/blogs/img/easypeasy/easy16.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Dosya içeriğini okuduğumda karşıma bir kullanıcı adı ve binary kodlar çıkıyor:
+Kullanıcı Adı: boring
+Şifre (Binary): 01101001 01100011 ...
+Bu binary kodları tekrar CyberChef üzerinde metne dönüştürerek SSH parolasını netleştiriyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy17.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Username: boring
+Password: iconvertedmypasswordtobinary</p>
+<p>Artık hedef makinede geçerli bir kullanıcı hakkına sahibim. Açık olan 6498 SSH portunu kullanarak sisteme uzaktan bağlanıyorum.
+ssh boring@&lt;HEDEF_IP&gt; -p 6498</p>
+<p><img src="/blogs/img/easypeasy/easy18.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Adım 5: Yetki Yükseltme (Privilege Escalation) ve Root Flag
+Sisteme boring kullanıcısı olarak başarıyla giriş yaptıktan sonra kullanıcı flag&#x27;ini okumak istiyorum. Ancak sistem bize küçük bir oyun oynamış ve flag metnini ROT13 algoritması ile şifrelemiş. Metni basit bir ROT13 decoder ile çözerek User Flag&#x27;i alıyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy19.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/easypeasy/easy20.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>User Flag: flag{******33msn0rm4l}</p>
+<p>Sırada makineyi tamamen ele geçirmek, yani Root yetkilerine yükselmek var. İlk olarak kısıtlı yetkilerimizi görmek adına klasik sudo -l komutunu deniyorum fakat buradan bir sonuç alamıyorum. Ardından sistemde otomatik olarak arka planda çalışan görevleri incelemek için cronjobları kontrol ediyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy21.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Çıktıda en altta yer alan .mysecretcronjob.sh görevi doğrudan dikkatimi çekiyor. Bu dosyanın izinlerini kontrol etmek için şu komutu çalıştırıyorum:
+ls -la /var/www/.mysecretcronjob.sh
+Yaptığım kontrolde, bu gizli script dosyasının benim bulunduğum boring kullanıcısı tarafından yazılabilir olduğunu görüyorum.
+Saldırı Senaryomuz (Exploit):
+Sistem, her dakika bu script dosyasını root yetkileriyle otomatik olarak çalıştırıyor. Eğer ben bu dosyanın içerisine kendi zararlı Reverse Shellimi yazabilirsem, sistem bu dosyayı root olarak çalıştırdığı an bana root yetkilerinde bir bağlantı verecektir. Senaryo son derece basit ve etkili.
+Kendi Kali Linux makinemde bağlantıyı yakalayabilmek için Netcat ile bir port dinlemesi başlatıyorum:
+nc -lvnp 4444
+Ardından hedef makinede yazma yetkim olan .mysecretcronjob.sh dosyasının içine Kali makineme bağlantı gönderecek olan klasik tek satırlık reverse shell kodumu enjekte ediyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy22.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Bir dakika kadar bekledikten sonra, cronjob tetikleniyor ve Kali makineme gelen bağlantı sayesinde sisteme root (en yetkili kullanıcı) olarak erişim sağlıyorum! Hemen root dizinine giderek son flag&#x27;i de okuyorum.</p>
+<p><img src="/blogs/img/easypeasy/easy23.webp" alt="" loading="lazy" decoding="async"/></p>
+<p>Root Flag: flag{********************}</p>
+<p>Bu odayı da başarılı bir şekilde tamamladım. Siber güvenlik için temel düzeyde bilgiler içeren keyifli bir sızma testi oldu. Okuduğunuz için teşekkürler, sonraki yazılarımda görüşmek üzere.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/alice/">TryHackMe-Wonderland Writeup</a></li><li><a class="underline" href="/blog/library-writeup/">Library Write-up</a></li><li><a class="underline" href="/blog/chocolatefactory-writeup/">Chocolate Factory Write-up</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"easypeasy-writeup","content":"Odanın linki: https://tryhackme.com/room/easypeasyctf\n\n![](/blogs/img/easypeasy/easy1.webp)\n\n\nHerkese merhaba, bu yazımda TryHackMe platformunda yer alan ve siber güvenlik temellerini pekiştirmek için harika bir senaryoya sahip olan EasyPeasy makinesinin adım adım çözümünü paylaşacağım. Keyifli okumalar dilerim!\nAdım 1: Bilgi Toplama ve Keşif (Reconnaissance)\nHer sızma testinde olduğu gibi, operasyona hedef makine hakkında bilgi toplayarak başlıyoruz. Hedef IP adresini belirledikten sonra ilk olarak web tarayıcım üzerinden ziyaret ediyorum.\n\n![](/blogs/img/easypeasy/easy2.webp)\n\nKarşımıza standart bir Nginx hoş geldiniz sayfası çıkıyor. Sayfanın kaynak kodlarını incelediğimde işe yarar bir ipucu bulamayınca, arka planda hangi servislerin çalıştığını ve hangi portların açık olduğunu görmek için port taramasına geçiyorum.\nPort taraması için hızından dolayı RustScan aracını tercih ediyorum.\n\n![](/blogs/img/easypeasy/easy3.webp)\n\nPort Tarama Sonuçları:\nPort 80: HTTP (Nginx 1.16.1)\nPort 6498: SSH (OpenSSH 7.6p1)\nPort 65524: HTTP (Apache httpd 2.4.43)\n\nAdım 2: Port 80 Üzerinde Dizin Taraması ve İlk Flag\nÖncelikle 80 portundaki Nginx sunucusu üzerinde yoğunlaşıyorum ve gizli dizinleri keşfetmek için bir dizin taraması gerçekleştiriyorum. Yaptığım tarama sonucunda /hidden dizinini tespit ediyorum.\n\n![](/blogs/img/easypeasy/easy4.webp)\n\nBu dizine gittiğimde beni sadece bir görsel karşılıyor. Sayfa kaynağında bir şey bulamayınca, bu dizinin altında da başka gizli yollar olabileceğini düşünerek Gobuster aracı ile derinlemesine bir dizin taraması başlatıyorum.\ngobuster dir -u http://\u003cHEDEF_IP>/hidden/ -w /usr/share/wordlists/dirbuster/directory-list-lowercase-2.3-medium.txt\nNeden bu komut? gobuster dir komutu web dizinlerini brute-force (kaba kuvvet) yöntemiyle tarar. -u parametresi hedef adresi, -w ise tarama yaparken kullanacağımız kelime listesini (wordlist) belirtir.\n\n![](/blogs/img/easypeasy/easy5.webp)\n\nTarama sonucunda /hidden/whatever adında yeni bir dizin keşfediyorum. Bu sayfayı ziyaret edip sayfa kaynağını incelediğimde, gizlenmiş bir base64 değeri buluyorum. Bu hash'i çözdüğümde başarıyla ilk flag'e ulaşıyorum.\n\n![](/blogs/img/easypeasy/easy6.webp)\n\n![](/blogs/img/easypeasy/easy7.webp)\n\n1. Flag: flag{f****_f***}\n\nAdım 3: Port 65524 (Apache) ve Gizli İpuçları\nRustScan çıktımızda bir HTTP servisinin de 65524 portunda çalıştığını görmüştük. Bu adresi tarayıcımda açtığımda karşıma varsayılan Apache 2 Debian sayfası çıkıyor.\n\n![](/blogs/img/easypeasy/easy8.webp)\n\nWeb sızma testlerinde geleneksel bir alışkanlık olarak sayfa kaynağını kontrol ediyorum. Dikkatli bir inceleme sonucunda, sayfa kodlarının arasına gizlenmiş 3. Flag ile karşılaşıyorum.\n\n![](/blogs/img/easypeasy/easy9.webp)\n\n3. Flag: flag{***********************}\n\nKeşfe devam etmek adına web sunucularında arama motorlarının taramasını kısıtlamak için kullanılan /robots.txt dosyasını kontrol ediyorum. http://\u003cHEDEF_IP>:65524/robots.txt adresine gittiğimde bir User-Agent bilgisi buluyorum. Bu değeri çevrimiçi araçlar yardımıyla çözüyorum.\n\n![](/blogs/img/easypeasy/easy10.webp)\n\n2. Flag: flag{1m_******_fl4g}\n\nYine bu porttaki ana sayfanın kaynak kodlarını incelerken gözüme çarpan bir diğer detay, Base62 algoritması ile şifrelenmiş bir metin oluyor.\n\n![](/blogs/img/easypeasy/easy11.webp)\n\nbu değeri CyberChef veya online dekoderler vasıtasıyla çözüyorum ve karşımıza yeni bir gizli dizin çıkıyor : /n0th1ng3lsm4tt3r.\n\n![](/blogs/img/easypeasy/easy12.webp)\n\nAdım 4: Steganografi ve Kullanıcı Girişi (SSH)\nElde ettiğim yeni gizli dizini (/n0th1ng3lsm4tt3r) ziyaret ettiğimde Matrix temalı bir sayfa beni karşılıyor.\n\n![](/blogs/img/easypeasy/easy13.webp)\n\nSayfa kaynağına baktığımda ise bir adet binarycodepixabay.jpg resmi ve altında bir şifreleme özeti görüyorum.\nİlk olarak Gost Hash değerini internet üzerinde araştırarak kırıyorum ve şu parolayı elde ediyorum : mypasswordforthatjob.\n\n![](/blogs/img/easypeasy/easy14.webp)\n\n![](/blogs/img/easypeasy/easy15.webp)\n\n\nSayfadaki resmin içine bir veri gizlenmiş olabileceğinden şüphelenip resmi indiriyorum. İçindeki gizli dosyayı çıkartmak için Steghide aracını kullanıyorum.\nsteghide --extract -sf binarycodepixabay.jpg\nNeden bu komut? steghide --extract resim veya ses dosyalarının içine gizlenmiş verileri ayıklar. -sf (source file) parametresi ise üzerinde işlem yapacağımız dosyayı seçer.\n\nKomutu çalıştırdıktan sonra benden istenen parolaya, az önce hash kırarak elde ettiğim mypasswordforthatjob şifresini giriyorum. İşlem başarılı oluyor ve içeriden secrettext.txt adında bir metin dosyası çıkıyor.\n\n![](/blogs/img/easypeasy/easy16.webp)\n\nDosya içeriğini okuduğumda karşıma bir kullanıcı adı ve binary kodlar çıkıyor:\nKullanıcı Adı: boring\nŞifre (Binary): 01101001 01100011 ...\nBu binary kodları tekrar CyberChef üzerinde metne dönüştürerek SSH parolasını netleştiriyorum.\n\n![](/blogs/img/easypeasy/easy17.webp)\n\nUsername: boring\nPassword: iconvertedmypasswordtobinary\n\nArtık hedef makinede geçerli bir kullanıcı hakkına sahibim. Açık olan 6498 SSH portunu kullanarak sisteme uzaktan bağlanıyorum.\nssh boring@\u003cHEDEF_IP> -p 6498\n\n![](/blogs/img/easypeasy/easy18.webp)\n\nAdım 5: Yetki Yükseltme (Privilege Escalation) ve Root Flag\nSisteme boring kullanıcısı olarak başarıyla giriş yaptıktan sonra kullanıcı flag'ini okumak istiyorum. Ancak sistem bize küçük bir oyun oynamış ve flag metnini ROT13 algoritması ile şifrelemiş. Metni basit bir ROT13 decoder ile çözerek User Flag'i alıyorum.\n\n![](/blogs/img/easypeasy/easy19.webp)\n\n![](/blogs/img/easypeasy/easy20.webp)\n\n\nUser Flag: flag{******33msn0rm4l}\n\nSırada makineyi tamamen ele geçirmek, yani Root yetkilerine yükselmek var. İlk olarak kısıtlı yetkilerimizi görmek adına klasik sudo -l komutunu deniyorum fakat buradan bir sonuç alamıyorum. Ardından sistemde otomatik olarak arka planda çalışan görevleri incelemek için cronjobları kontrol ediyorum.\n\n![](/blogs/img/easypeasy/easy21.webp)\n\nÇıktıda en altta yer alan .mysecretcronjob.sh görevi doğrudan dikkatimi çekiyor. Bu dosyanın izinlerini kontrol etmek için şu komutu çalıştırıyorum:\nls -la /var/www/.mysecretcronjob.sh\nYaptığım kontrolde, bu gizli script dosyasının benim bulunduğum boring kullanıcısı tarafından yazılabilir olduğunu görüyorum.\nSaldırı Senaryomuz (Exploit):\nSistem, her dakika bu script dosyasını root yetkileriyle otomatik olarak çalıştırıyor. Eğer ben bu dosyanın içerisine kendi zararlı Reverse Shellimi yazabilirsem, sistem bu dosyayı root olarak çalıştırdığı an bana root yetkilerinde bir bağlantı verecektir. Senaryo son derece basit ve etkili.\nKendi Kali Linux makinemde bağlantıyı yakalayabilmek için Netcat ile bir port dinlemesi başlatıyorum:\nnc -lvnp 4444\nArdından hedef makinede yazma yetkim olan .mysecretcronjob.sh dosyasının içine Kali makineme bağlantı gönderecek olan klasik tek satırlık reverse shell kodumu enjekte ediyorum.\n\n![](/blogs/img/easypeasy/easy22.webp)\n\nBir dakika kadar bekledikten sonra, cronjob tetikleniyor ve Kali makineme gelen bağlantı sayesinde sisteme root (en yetkili kullanıcı) olarak erişim sağlıyorum! Hemen root dizinine giderek son flag'i de okuyorum.\n\n![](/blogs/img/easypeasy/easy23.webp)\n\nRoot Flag: flag{********************}\n\nBu odayı da başarılı bir şekilde tamamladım. Siber güvenlik için temel düzeyde bilgiler içeren keyifli bir sızma testi oldu. Okuduğunuz için teşekkürler, sonraki yazılarımda görüşmek üzere.\n","headingId":"tryhackme-easypeasy-ctfwrite-up"}</script>
+</body>
+
+</html>

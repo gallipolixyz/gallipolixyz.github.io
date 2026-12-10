@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://gallipoli.xyz/sitemap.xml
+Sitemap: https://gallipoli.xyz/video-sitemap.xml

@@ -1,0 +1,1 @@
+function a(a){a.languages.hsts={directive:{pattern:/\b(?:includeSubDomains|max-age|preload)(?=[\s;=]|$)/i,alias:"property"},operator:/=/,punctuation:/;/}}a.displayName="hsts",a.aliases=[];export{a as default};

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu | Gallipoli</title>
+  <meta name="description" content="Bu bölümde, laboratuvarımızdaki tüm olayları tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu | Gallipoli">
+  <meta property="og:description" content="Bu bölümde, laboratuvarımızdaki tüm olayları tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu.webp">
+  <meta property="og:image:alt" content="SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/">
+  <meta property="article:published_time" content="2026-05-02T12:18:44Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu | Gallipoli">
+  <meta name="twitter:description" content="Bu bölümde, laboratuvarımızdaki tüm olayları tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu.webp">
+  <meta name="twitter:image:alt" content="SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/#webpage","name":"SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu","description":"Bu bölümde, laboratuvarımızdaki tüm olayları tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz.","url":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu","item":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/#article","url":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/","headline":"SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu","description":"Bu bölümde, laboratuvarımızdaki tüm olayları tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu.webp","keywords":["soc","siem","linux"],"datePublished":"2026-05-02T12:18:44Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/soc-lab-5-ubuntu-wazuh/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="soc-lab-rehberi-bölüm-5-ubuntu-server-üzerine-wazuh-kurulumu">SOC Lab Rehberi Bölüm 5: Ubuntu Server Üzerine Wazuh Kurulumu</h1><p>Güven Emre Keskin · <time datetime="2026-05-02T12:18:44Z">2 Mayıs 2026</time></p></header><p>Bu bölümde, laboratuvarımızdaki tüm olayları (loglar, dosya bütünlüğü, zafiyetler) tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz. Windows Server ve Windows 11 makinelerimizden gelecek olan tüm güvenlik verileri bu merkezde toplanacak, analiz edilecek ve anlamlı alarmlara dönüştürülecektir.</p>
+<h2 id="neden-ubuntu-ve-wazuh">Neden Ubuntu ve Wazuh?</h2>
+<ul>
+<li>
+<p>Merkezi Görünürlük: Ağdaki tüm uç noktaların (endpoints) saniyelik hareketlerini izlememize olanak tanır.</p>
+</li>
+<li>
+<p>Zafiyet Analizi: Cihazlardaki eksik yamaları ve zayıf yapılandırmaları otomatik olarak tespit eder.</p>
+</li>
+<li>
+<p>Olay Müdahalesi: Tehdit tespit edildiğinde otomatik tepkiler (Active Response) tetiklememizi sağlar.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="1-ubuntu-2204-lts-iso-dosyasını-i̇ndirme">1) Ubuntu 22.04 LTS ISO Dosyasını İndirme</h2>
+<p>Wazuh kurulumu için performans ve güvenlik açısından en uyumlu platformlardan biri olan Ubuntu 22.04 LTS (Jammy Jellyfish) sürümünü tercih ediyoruz. &quot;LTS&quot; (Long Term Support) takısı, bu sürümün uzun yıllar boyunca güvenlik güncellemeleri alacağını ve laboratuvar ortamımız için kararlı bir yapı sunacağını garanti eder.</p>
+<ul>
+<li>
+<p>Resmi Kaynak: Kurulum medyasını her zaman Ubuntu&#x27;nun resmi web sitesinden indirmeye özen gösteriyoruz.</p>
+</li>
+<li>
+<p>Versiyon Seçimi: Sunucu kaynaklarını idareli kullanmak ve sadece ihtiyacımız olan servisleri çalıştırmak için &quot;Desktop&quot; yerine &quot;Ubuntu Server&quot; imajını indiriyoruz.</p>
+</li>
+</ul>
+<h2 id="2-sanal-makine-oluşturma">2) Sanal Makine Oluşturma</h2>
+<p>ISO dosyasını hazırladığımıza göre, sanal makinemizin iskeletini oluşturmaya başlayabiliriz.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_1.png" alt="" loading="lazy" decoding="async"/></p>
+<p>VirtualBox arayüzünde &quot;New&quot; butonuna basarak Wazuh sunucumuz için yeni bir sanal makine oluşturuyoruz.</p>
+<h3 id="yapılandırma-detayları">Yapılandırma Detayları:</h3>
+<ol>
+<li>
+<p>VM Name: Karışıklığı önlemek için makineye &quot;ubuntuServer&quot; ismini veriyoruz.</p>
+</li>
+<li>
+<p>ISO Image: İndirdiğimiz ubuntu-22.04.5-live-server-amd64.iso dosyasını bu kısımdan sisteme gösteriyoruz. VirtualBox, seçtiğimiz ISO sayesinde işletim sistemi türünü (Linux) ve versiyonunu (Ubuntu 64-bit) otomatik olarak algılıyor.</p>
+</li>
+<li>
+<p>Unattended Installation: Bu seçeneği işaretlemeden ilerliyoruz. Kurulum adımlarını, özellikle ağ ve disk yapılandırmasını manuel olarak yaparak laboratuvar ortamımıza tam hakimiyet sağlamayı hedefliyoruz.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="3-donanım-kaynaklarının-belirlenmesi">3) Donanım Kaynaklarının Belirlenmesi</h2>
+<p>Wazuh, merkezi bir SIEM (Security Information and Event Management) çözümü olarak çalıştığı için verileri hızlı işleyebilmek adına yeterli belleğe ve işlem gücüne ihtiyaç duyar. Sanal makinemizin &quot;Hardware&quot; sekmesinde bu kaynakları belirliyoruz.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_2.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="donanım-yapılandırması">Donanım Yapılandırması:</h3>
+<ol>
+<li>
+<p>Base Memory (RAM): Wazuh Manager ve Indexer bileşenlerinin rahat çalışabilmesi için RAM miktarını 6144 MB (6 GB) olarak ayarlıyoruz. 4 GB altına düşmek, özellikle indeksleme sırasında sistemde donmalara neden olabilir.</p>
+</li>
+<li>
+<p>Processors (CPU): Veri paketlerini analiz ederken işlemcinin darboğaz yapmaması için 2 CPU çekirdeği tahsis ediyoruz. Bu, arka plandaki arama ve kural eşleştirme süreçlerini hızlandıracaktır.</p>
+</li>
+<li>
+<p>EFI Desteği: &quot;Use EFI&quot; seçeneğini boş bırakarak standart BIOS kurulumuyla devam ediyoruz.</p>
+</li>
+</ol>
+<ul>
+<li>Önemli Not: Eğer ana makinenizin (Host) toplam RAM miktarı kısıtlıysa, bu değeri en az 4096 MB (4 GB) seviyesinde tutmaya çalışın. Bellek yetersizliği, Wazuh Dashboard&#x27;un açılmamasına veya logların geç işlenmesine yol açabilir.</li>
+</ul>
+<hr/>
+<h2 id="4-sanal-disk-oluşturma">4) Sanal Disk Oluşturma</h2>
+<p>Wazuh, ağınızdaki cihazlardan gelen verileri analiz etmekle kalmaz, aynı zamanda bu verileri ileride geriye dönük inceleme yapabilmeniz için depolar. Bu nedenle, Ubuntu sunucumuz için ayıracağımız disk alanı, laboratuvarın kullanım ömrünü belirleyen unsurlardan biri olacaktır.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_3.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="disk-yapılandırma-detayları">Disk Yapılandırma Detayları:</h3>
+<ol>
+<li>
+<p>Create a New Virtual Hard Disk: Yeni bir kurulum yaptığımız için sıfırdan bir sanal disk oluşturuyoruz.</p>
+</li>
+<li>
+<p>Disk Size: SIEM sistemleri veri biriktirdikçe disk alanını hızla doldurabilir. Bu sebeple, güvenli bir alan sağlamak adına disk boyutunu 50 GB olarak belirliyoruz. Bu kapasite, laboratuvar ortamındaki birkaç cihazın loglarını uzun süre saklamak için yeterli olacaktır.</p>
+</li>
+<li>
+<p>Hard Disk File Type: Varsayılan VDI (VirtualBox Disk Image) formatında bırakıyoruz.</p>
+</li>
+<li>
+<p>Dinamik Tahsis: &quot;Pre-allocate Full Size&quot; kutucuğunu işaretlemiyoruz. Böylece 50 GB&#x27;lık alan ana makinenizin diskinden hemen eksilmez; Ubuntu içerisine veri yazıldıkça dosya boyutu kademeli olarak artar.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="5-ubuntu-server-kurulumu">5) Ubuntu Server Kurulumu</h2>
+<p>Sanal makineyi başlattığımızda, bağladığımız ISO dosyası üzerinden kurulum medyası yüklenmeye başlar. Bu bölümde karşımıza çıkan ilk pencereler, kurulumun gidişatını belirleyecektir.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_1.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="kurulum-adımları">Kurulum Adımları:</h3>
+<ol>
+<li>
+<p>GNU GRUB Menüsü (Görsel 1): Makine açıldığında karşımıza gelen ilk ekrandır. Burada en üstteki &quot;Try or Install Ubuntu Server&quot; seçeneği üzerinde Enter tuşuna basarak kurulumu resmen başlatıyoruz.</p>
+</li>
+<li>
+<p>Dil Seçimi (Görsel 2): Kurulum arayüzünde kullanmak istediğimiz dili seçiyoruz. Genellikle dokümantasyon ve hata takibi kolaylığı açısından &quot;English&quot; seçeneğiyle ilerlemek, siber güvenlik laboratuvarlarında bir standarttır.</p>
+</li>
+<li>
+<p>Installer Güncellemesi (Görsel 3): Kurulum sihirbazı internete erişebiliyorsa, kendisi için bir güncelleme olup olmadığını denetler. Mevcut sürümle stabil bir şekilde devam etmek ve zaman kazanmak adına &quot;Continue without updating&quot; seçeneğini işaretleyerek mevcut yükleyici ile yolumuza devam ediyoruz.</p>
+</li>
+</ol>
+<hr/>
+<p>İşletim sisteminin dili kadar, sunucu başında veya terminalde komut yazarken sorun yaşamamak için klavye düzenini doğru seçmek de oldukça önemlidir.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_2.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-adımları">Yapılandırma Adımları:</h3>
+<ol>
+<li>
+<p>Klavye Yapılandırması (Görsel 1): Varsayılan olarak &quot;English (US)&quot; düzeni gelir. Seçiminizi yaptıktan sonra &quot;Done&quot; ile ilerliyoruz.</p>
+</li>
+<li>
+<p>Kurulum Tipi (Görsel 2): Burada karşımıza iki ana seçenek çıkıyor:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Ubuntu Server: Sunucu yönetimi için gerekli olan temel araçların ve paketlerin dahil olduğu standart kurulumdur. Wazuh gibi kapsamlı bir SIEM platformu kuracağımız için ihtiyacımız olan bağımlılıkların hazır gelmesi adına bu seçeneği (X) işaretli bırakıyoruz.</p>
+</li>
+<li>
+<p>Ubuntu Server (minimized): İnsan müdahalesinin beklenmediği, çok küçük boyutlu çalışma ortamları içindir. Bizim senaryomuz için uygun değildir.</p>
+</li>
+<li>
+<p>Third-party Drivers: Özel donanım sürücülerine ihtiyacımız olmadığı için bu kutucuğu boş bırakıp &quot;Done&quot; diyerek devam ediyoruz.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="statik-ip-yapılandırması-ve-ağ-ayarları">Statik IP Yapılandırması ve Ağ Ayarları</h2>
+<p>Bir SIEM sunucusu, ağdaki diğer tüm cihazlardan (agent&#x27;lardan) veri toplayacağı için IP adresinin değişmemesi hayati önem taşır. Bu nedenle, Ubuntu kurulumunda otomatik IP (DHCP) yerine manuel (Statik) yapılandırmayı tercih ediyoruz.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_3.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="adım-adım-ağ-yapılandırması">Adım Adım Ağ Yapılandırması:</h3>
+<ol>
+<li>
+<p>IPv4 Düzenleme (Görsel 1): Ağ arayüzümüzün (enp0s3) üzerine gelip &quot;Edit IPv4&quot; seçeneğine tıklıyoruz. Varsayılan olarak gelen DHCP seçeneğini &quot;Manual&quot; olarak değiştirerek kendi değerlerimizi girmeye hazır hale geliyoruz.</p>
+</li>
+<li>
+<p>Manuel Bilgilerin Girilmesi (Görsel 2): Laboratuvar planımıza uygun olarak şu bilgileri tanımlıyoruz:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Subnet: 192.168.1.0/24 (Ağ maskemiz).</p>
+</li>
+<li>
+<p>Address: 192.168.1.20 (Wazuh sunucumuza ayırdığımız özel IP).</p>
+</li>
+<li>
+<p>Gateway: 192.168.1.1 (Trafiği yönlendiren pfSense adresimiz).</p>
+</li>
+<li>
+<p>Name Servers: 8.8.8.8, 8.8.4.4 (İnternet erişimi ve paket indirmeleri için Google DNS&#x27;leri).</p>
+</li>
+</ul>
+<p>Doğrulama (Görsel 3): Ayarları kaydettiğimizde, arayüz tipinin &quot;static&quot; olarak güncellendiğini ve belirlediğimiz 192.168.1.20 adresinin atandığını görüyoruz. Artık sunucumuz ağda sabit bir adrese sahip.</p>
+<hr/>
+<h3 id="kaynak-yönetimi-ve-depolama-yapılandırması">Kaynak Yönetimi ve Depolama Yapılandırması</h3>
+<p>İnternet erişimimizi statik IP ile sağladıktan sonra, Ubuntu&#x27;nun ihtiyaç duyacağı paketleri nereden çekeceğini ve 50 GB&#x27;lık disk alanımızı nasıl kullanacağını netleştiriyoruz.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_4.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="sürecin-detayları">Sürecin Detayları:</h3>
+<ol>
+<li>
+<p>Proxy Ayarları (Görsel 1): Laboratuvar ortamımızda internete çıkış için özel bir ara sunucu (proxy) kullanmadığımızdan, bu alanı boş bırakarak doğrudan &quot;Done&quot; diyoruz. Trafiğimiz direkt pfSense üzerinden akacak.</p>
+</li>
+<li>
+<p>Mirror Adresi (Görsel 2): Ubuntu, paketleri indirmek için varsayılan olarak konuma en yakın sunucuyu seçer. Görselde görüldüğü üzere sistem testi geçmiş ve paket listelerini başarıyla okumuş durumda. Bu, internet bağlantımızın sorunsuz çalıştığının bir başka kanıtıdır.</p>
+</li>
+<li>
+<p>Depolama Düzeni (Görsel 3): Diski yapılandırırken işleri karmaşıklaştırmadan &quot;Use an entire disk&quot; seçeneğiyle ilerliyoruz. &quot;Set up this disk as an LVM group&quot; seçeneğinin işaretli olması kritiktir; LVM (Logical Volume Management) sayesinde ileride disk alanımız yetmezse kolayca genişletme yapabiliriz. Şifreleme (encryption) ihtiyacımız olmadığı için o kısmı boş bırakıp &quot;Done&quot; ile süreci onaylıyoruz.</p>
+</li>
+</ol>
+<hr/>
+<p>Ubuntu kurulumunun bu aşamasında, sunucunun ana yöneticisini tanımlıyor ve ileride makineye terminal üzerinden rahatça bağlanabilmek için gerekli kapıları açıyoruz.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_5.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-detayları-1">Yapılandırma Detayları:</h3>
+<ol>
+<li>
+<p>Profil Bilgileri (Görsel 1): Sunucumuza giriş yapmak için kullanacağımız ana hesabı oluşturuyoruz. Burada basitlik olması adına kullanıcı adını ve sunucu ismini &quot;ubuntu&quot; olarak belirliyoruz. Güçlü bir şifre seçmek, laboratuvar ortamı olsa bile güvenlik alışkanlığı kazanmak açısından önemlidir.</p>
+</li>
+<li>
+<p>Ubuntu Pro (Görsel 2): Canonical&#x27;ın sunduğu Ubuntu Pro aboneliği için bir teklif ekranı karşımıza çıkıyor. Mevcut laboratuvar senaryomuzda bu ek özelliklere ihtiyacımız olmadığı için &quot;Skip for now&quot; seçeneğiyle bu adımı geçiyoruz.</p>
+</li>
+<li>
+<p>SSH Yapılandırması (Görsel 3): Kurulumun en kullanışlı adımlarından biri burası. Sunucumuza sanal makine ekranı yerine kendi bilgisayarımızdaki bir terminalden (Termius, Putty veya PowerShell gibi) bağlanabilmek için &quot;Install OpenSSH server&quot; seçeneğini işaretliyoruz. Bu, ileride komutları kopyalayıp yapıştırırken bize büyük kolaylık sağlayacak.</p>
+</li>
+</ol>
+<hr/>
+<p>Artık yapılandırma tarafında yapacak bir işlemimiz kalmadı. Bu son adımlarda Ubuntu, çekirdek dosyalarını diske kopyalarken bize ek popüler servisleri kurmak isteyip istemediğimizi soruyor.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_6.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="kurulumun-tamamlanması">Kurulumun Tamamlanması:</h3>
+<ol>
+<li>
+<p>Featured Server Snaps (Görsel 1): Bu ekran, Docker, AWS CLI veya Prometheus gibi sık kullanılan araçları tek tıkla kurmanıza olanak tanır. Ancak biz tertemiz ve optimize bir sistem istediğimiz için, ayrıca Wazuh kendi bağımlılıklarını kendisi yöneteceği için buradaki hiçbir seçeneği işaretlemiyoruz. Direkt &quot;Done&quot; diyerek geçiyoruz.</p>
+</li>
+<li>
+<p>Sistem Kurulumu (Görsel 2): &quot;Installing system&quot; ekranında Ubuntu; disk bölümlendirme, dosya sistemini oluşturma ve paketleri internetten çekip kurma işlemlerini başlatır. Görselde gördüğümüz loglar, sistemin her şeyi plana uygun şekilde yerleştirdiğini gösteriyor. Bu işlem, internet hızınıza ve disk performansınıza bağlı olarak birkaç dakika sürebilir.</p>
+</li>
+</ol>
+<ul>
+<li>Kurulum bittiğinde altta &quot;Reboot Now&quot; seçeneği belirecek. Makineyi yeniden başlattığımızda siyah ekranda Ubuntu login satırını göreceğiz.</li>
+</ul>
+<hr/>
+<h2 id="i̇lk-giriş">İlk Giriş</h2>
+<p>Kurulum sonrası sistem yeniden başladı ve bizi siyah terminal ekranı karşıladı. Belirlediğimiz kullanıcı bilgileriyle sisteme giriş yaptığımızda, Ubuntu bizi sistemin sağlık durumunu özetleyen bir karşılama mesajıyla selamlıyor.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_4.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="6-wazuh-kurulumu-öncesi-sistem-güncellemesi-ve-yetkilendirme">6) Wazuh Kurulumu Öncesi Sistem Güncellemesi ve Yetkilendirme</h2>
+<p>Wazuh gibi kapsamlı bir güvenlik platformunu kurmaya başlamadan önce, sunucunun tüm paketlerinin güncel olduğundan ve gerekli yönetici izinlerine sahip olduğumuzdan emin olmalıyız.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_5.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="i̇zlenen-adımlar">İzlenen Adımlar:</h3>
+<ol>
+<li>
+<p>Root Yetkisi Alma: İşlemleri kesintisiz yürütebilmek için sudo su komutuyla root kullanıcısına geçiş yapıyoruz. Bu, kurulum sırasında karşımıza çıkabilecek izin engellerini ortadan kaldırır.</p>
+</li>
+<li>
+<p>Depo Güncelleme: sudo apt update komutuyla Ubuntu&#x27;nun paket depolarını kontrol ederek en güncel yazılım listelerini çekiyoruz.</p>
+</li>
+<li>
+<p>Tam Sistem Yükseltmesi: sudo apt upgrade -y komutunu kullanarak, işletim sistemi üzerindeki tüm mevcut paketleri en son sürümlerine yükseltiyoruz. -y parametresi, tüm onay sorularını otomatik olarak &quot;evet&quot; şeklinde yanıtlamamızı sağlar.</p>
+</li>
+</ol>
+<hr/>
+<p>Sistem güncellemeleri (upgrade) tamamlanırken, Ubuntu bazı servislerin hala eski kütüphane dosyalarını kullandığını fark eder. Sistemin kararlılığını korumak ve güvenlik yamalarının tam anlamıyla devreye girmesini sağlamak için bu servislerin yeniden başlatılması gerekir.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_6.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="bu-ekranda-ne-yapıyoruz">Bu Ekranda Ne Yapıyoruz?</h3>
+<ol>
+<li>
+<p>Otomatik Seçim: Ubuntu genellikle güncellenmiş kütüphanelere bağlı olan servisleri (ssh.service, polkit.service vb.) bizim için otomatik olarak işaretler.</p>
+</li>
+<li>
+<p>Onay ve Geçiş: Listelenen servislerin yeniden başlatılmasında bir sakınca yoktur. Tab tuşunu kullanarak  seçeneği üzerine geliyor ve Enter ile işlemi onaylıyoruz.</p>
+</li>
+<li>
+<p>Kesintisiz Bağlantı: SSH servisi yeniden başlatılsa bile mevcut terminal bağlantınız genellikle kopmaz; ancak bir sonraki bağlantıda yeni kütüphaneler aktif olacaktır.</p>
+</li>
+</ol>
+<p>Bu adımı da geçtiğimize göre, artık sunucumuz Wazuh kurulumu için %100 güncel ve hazır durumda.</p>
+<hr/>
+<h2 id="7-wazuh-kurulumu">7) Wazuh Kurulumu</h2>
+<p>Ubuntu sunucumuzu hazırladıktan sonra, Wazuh&#x27;un resmi kurulum asistanını kullanıyoruz:</p>
+<p>curl -sO <a href="https://packages.wazuh.com/4.7/wazuh-install.sh">https://packages.wazuh.com/4.7/wazuh-install.sh</a> &amp;&amp; sudo bash wazuh-install.sh -a</p>
+<p>komutu ile wazuhun tüm bileşenlerini (Indexer, Server ve Dashboard) sırasıyla kuruyoruz.</p>
+<p><img src="/blogs/img/soc-lab-5-ubuntu-wazuh/wazuh/wazuh_1.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="kurulum-sonrası-kritik-bilgiler">Kurulum Sonrası Kritik Bilgiler:</h3>
+<p>Ekranın en altında yer alan &quot;User&quot; ve &quot;Password&quot; bilgileri, web arayüzüne ilk girişte kullanacağımız anahtarlardır. Bunu bir kenara not etmek veya görseli güvenli bir yerde saklamak çok önemlidir çünkü bu bilgiler her kurulumda rastgele ve benzersiz olarak üretilir.</p>
+<p>Daha sonra istersek parolamızı wazuh web arayüzünden veya terminal üzerinden değiştirebiliriz.</p>
+<hr/></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/soc-lab-6-wazuh/">SOC Lab Rehberi Bölüm 6: Wazuh Dashboard ve İlk Agent Kurulumu</a></li><li><a class="underline" href="/blog/custom-log-source-normalization/">Custom Log Source Normalization: SIEM Öncesi ve  Sonrası Tüm Aşamalar</a></li><li><a class="underline" href="/blog/htb-reactor-writeup/">Reactor: Sıfır Tıklamalı Bir RCE&#39;den Root Shell&#39;e</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"soc-lab-5-ubuntu-wazuh","content":"\nBu bölümde, laboratuvarımızdaki tüm olayları (loglar, dosya bütünlüğü, zafiyetler) tek bir merkezden izlememizi sağlayacak olan Wazuh platformunu kuruyoruz. Windows Server ve Windows 11 makinelerimizden gelecek olan tüm güvenlik verileri bu merkezde toplanacak, analiz edilecek ve anlamlı alarmlara dönüştürülecektir.\n\n### Neden Ubuntu ve Wazuh?\n\n* Merkezi Görünürlük: Ağdaki tüm uç noktaların (endpoints) saniyelik hareketlerini izlememize olanak tanır.\n\n* Zafiyet Analizi: Cihazlardaki eksik yamaları ve zayıf yapılandırmaları otomatik olarak tespit eder.\n\n* Olay Müdahalesi: Tehdit tespit edildiğinde otomatik tepkiler (Active Response) tetiklememizi sağlar.\n\n---\n\n## 1) Ubuntu 22.04 LTS ISO Dosyasını İndirme\n\nWazuh kurulumu için performans ve güvenlik açısından en uyumlu platformlardan biri olan Ubuntu 22.04 LTS (Jammy Jellyfish) sürümünü tercih ediyoruz. \"LTS\" (Long Term Support) takısı, bu sürümün uzun yıllar boyunca güvenlik güncellemeleri alacağını ve laboratuvar ortamımız için kararlı bir yapı sunacağını garanti eder.\n\n* Resmi Kaynak: Kurulum medyasını her zaman Ubuntu'nun resmi web sitesinden indirmeye özen gösteriyoruz.\n\n* Versiyon Seçimi: Sunucu kaynaklarını idareli kullanmak ve sadece ihtiyacımız olan servisleri çalıştırmak için \"Desktop\" yerine \"Ubuntu Server\" imajını indiriyoruz.\n\n## 2) Sanal Makine Oluşturma\n\nISO dosyasını hazırladığımıza göre, sanal makinemizin iskeletini oluşturmaya başlayabiliriz.\n\n![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_1.png)\n\nVirtualBox arayüzünde \"New\" butonuna basarak Wazuh sunucumuz için yeni bir sanal makine oluşturuyoruz.\n\n### Yapılandırma Detayları:\n\n1) VM Name: Karışıklığı önlemek için makineye \"ubuntuServer\" ismini veriyoruz.\n\n2) ISO Image: İndirdiğimiz ubuntu-22.04.5-live-server-amd64.iso dosyasını bu kısımdan sisteme gösteriyoruz. VirtualBox, seçtiğimiz ISO sayesinde işletim sistemi türünü (Linux) ve versiyonunu (Ubuntu 64-bit) otomatik olarak algılıyor.\n\n3) Unattended Installation: Bu seçeneği işaretlemeden ilerliyoruz. Kurulum adımlarını, özellikle ağ ve disk yapılandırmasını manuel olarak yaparak laboratuvar ortamımıza tam hakimiyet sağlamayı hedefliyoruz.\n\n---\n\n## 3) Donanım Kaynaklarının Belirlenmesi\n\nWazuh, merkezi bir SIEM (Security Information and Event Management) çözümü olarak çalıştığı için verileri hızlı işleyebilmek adına yeterli belleğe ve işlem gücüne ihtiyaç duyar. Sanal makinemizin \"Hardware\" sekmesinde bu kaynakları belirliyoruz.\n\n![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_2.png)\n\n### Donanım Yapılandırması:\n\n1) Base Memory (RAM): Wazuh Manager ve Indexer bileşenlerinin rahat çalışabilmesi için RAM miktarını 6144 MB (6 GB) olarak ayarlıyoruz. 4 GB altına düşmek, özellikle indeksleme sırasında sistemde donmalara neden olabilir.\n\n2) Processors (CPU): Veri paketlerini analiz ederken işlemcinin darboğaz yapmaması için 2 CPU çekirdeği tahsis ediyoruz. Bu, arka plandaki arama ve kural eşleştirme süreçlerini hızlandıracaktır.\n\n3) EFI Desteği: \"Use EFI\" seçeneğini boş bırakarak standart BIOS kurulumuyla devam ediyoruz.\n\n* Önemli Not: Eğer ana makinenizin (Host) toplam RAM miktarı kısıtlıysa, bu değeri en az 4096 MB (4 GB) seviyesinde tutmaya çalışın. Bellek yetersizliği, Wazuh Dashboard'un açılmamasına veya logların geç işlenmesine yol açabilir.\n\n---\n\n## 4) Sanal Disk Oluşturma\n\nWazuh, ağınızdaki cihazlardan gelen verileri analiz etmekle kalmaz, aynı zamanda bu verileri ileride geriye dönük inceleme yapabilmeniz için depolar. Bu nedenle, Ubuntu sunucumuz için ayıracağımız disk alanı, laboratuvarın kullanım ömrünü belirleyen unsurlardan biri olacaktır.\n\n![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_3.png)\n\n### Disk Yapılandırma Detayları:\n\n1) Create a New Virtual Hard Disk: Yeni bir kurulum yaptığımız için sıfırdan bir sanal disk oluşturuyoruz.\n\n2) Disk Size: SIEM sistemleri veri biriktirdikçe disk alanını hızla doldurabilir. Bu sebeple, güvenli bir alan sağlamak adına disk boyutunu 50 GB olarak belirliyoruz. Bu kapasite, laboratuvar ortamındaki birkaç cihazın loglarını uzun süre saklamak için yeterli olacaktır.\n\n3) Hard Disk File Type: Varsayılan VDI (VirtualBox Disk Image) formatında bırakıyoruz.\n\n4) Dinamik Tahsis: \"Pre-allocate Full Size\" kutucuğunu işaretlemiyoruz. Böylece 50 GB'lık alan ana makinenizin diskinden hemen eksilmez; Ubuntu içerisine veri yazıldıkça dosya boyutu kademeli olarak artar.\n\n---\n\n## 5) Ubuntu Server Kurulumu\n\nSanal makineyi başlattığımızda, bağladığımız ISO dosyası üzerinden kurulum medyası yüklenmeye başlar. Bu bölümde karşımıza çıkan ilk pencereler, kurulumun gidişatını belirleyecektir.\n\n![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_1.png)\n\n### Kurulum Adımları:\n\n1) GNU GRUB Menüsü (Görsel 1): Makine açıldığında karşımıza gelen ilk ekrandır. Burada en üstteki \"Try or Install Ubuntu Server\" seçeneği üzerinde Enter tuşuna basarak kurulumu resmen başlatıyoruz.\n\n2) Dil Seçimi (Görsel 2): Kurulum arayüzünde kullanmak istediğimiz dili seçiyoruz. Genellikle dokümantasyon ve hata takibi kolaylığı açısından \"English\" seçeneğiyle ilerlemek, siber güvenlik laboratuvarlarında bir standarttır.\n\n3) Installer Güncellemesi (Görsel 3): Kurulum sihirbazı internete erişebiliyorsa, kendisi için bir güncelleme olup olmadığını denetler. Mevcut sürümle stabil bir şekilde devam etmek ve zaman kazanmak adına \"Continue without updating\" seçeneğini işaretleyerek mevcut yükleyici ile yolumuza devam ediyoruz.\n\n---\n\nİşletim sisteminin dili kadar, sunucu başında veya terminalde komut yazarken sorun yaşamamak için klavye düzenini doğru seçmek de oldukça önemlidir.\n\n![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_2.png)\n\n### Yapılandırma Adımları:\n\n1) Klavye Yapılandırması (Görsel 1): Varsayılan olarak \"English (US)\" düzeni gelir. Seçiminizi yaptıktan sonra \"Done\" ile ilerliyoruz.\n\n2) Kurulum Tipi (Görsel 2): Burada karşımıza iki ana seçenek çıkıyor:\n\n* Ubuntu Server: Sunucu yönetimi için gerekli olan temel araçların ve paketlerin dahil olduğu standart kurulumdur. Wazuh gibi kapsamlı bir SIEM platformu kuracağımız için ihtiyacımız olan bağımlılıkların hazır gelmesi adına bu seçeneği (X) işaretli bırakıyoruz.\n\n* Ubuntu Server (minimized): İnsan müdahalesinin beklenmediği, çok küçük boyutlu çalışma ortamları içindir. Bizim senaryomuz için uygun değildir.\n\n* Third-party Drivers: Özel donanım sürücülerine ihtiyacımız olmadığı için bu kutucuğu boş bırakıp \"Done\" diyerek devam ediyoruz.\n\n ---\n\n ## Statik IP Yapılandırması ve Ağ Ayarları\n\n Bir SIEM sunucusu, ağdaki diğer tüm cihazlardan (agent'lardan) veri toplayacağı için IP adresinin değişmemesi hayati önem taşır. Bu nedenle, Ubuntu kurulumunda otomatik IP (DHCP) yerine manuel (Statik) yapılandırmayı tercih ediyoruz.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_3.png)\n\n### Adım Adım Ağ Yapılandırması:\n\n1) IPv4 Düzenleme (Görsel 1): Ağ arayüzümüzün (enp0s3) üzerine gelip \"Edit IPv4\" seçeneğine tıklıyoruz. Varsayılan olarak gelen DHCP seçeneğini \"Manual\" olarak değiştirerek kendi değerlerimizi girmeye hazır hale geliyoruz.\n\n2) Manuel Bilgilerin Girilmesi (Görsel 2): Laboratuvar planımıza uygun olarak şu bilgileri tanımlıyoruz:\n\n* Subnet: 192.168.1.0/24 (Ağ maskemiz).\n\n* Address: 192.168.1.20 (Wazuh sunucumuza ayırdığımız özel IP).\n\n* Gateway: 192.168.1.1 (Trafiği yönlendiren pfSense adresimiz).\n\n* Name Servers: 8.8.8.8, 8.8.4.4 (İnternet erişimi ve paket indirmeleri için Google DNS'leri).\n\nDoğrulama (Görsel 3): Ayarları kaydettiğimizde, arayüz tipinin \"static\" olarak güncellendiğini ve belirlediğimiz 192.168.1.20 adresinin atandığını görüyoruz. Artık sunucumuz ağda sabit bir adrese sahip.\n\n---\n\n### Kaynak Yönetimi ve Depolama Yapılandırması\n\nİnternet erişimimizi statik IP ile sağladıktan sonra, Ubuntu'nun ihtiyaç duyacağı paketleri nereden çekeceğini ve 50 GB'lık disk alanımızı nasıl kullanacağını netleştiriyoruz.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_4.png)\n\n### Sürecin Detayları:\n\n1) Proxy Ayarları (Görsel 1): Laboratuvar ortamımızda internete çıkış için özel bir ara sunucu (proxy) kullanmadığımızdan, bu alanı boş bırakarak doğrudan \"Done\" diyoruz. Trafiğimiz direkt pfSense üzerinden akacak.\n\n2) Mirror Adresi (Görsel 2): Ubuntu, paketleri indirmek için varsayılan olarak konuma en yakın sunucuyu seçer. Görselde görüldüğü üzere sistem testi geçmiş ve paket listelerini başarıyla okumuş durumda. Bu, internet bağlantımızın sorunsuz çalıştığının bir başka kanıtıdır.\n\n3) Depolama Düzeni (Görsel 3): Diski yapılandırırken işleri karmaşıklaştırmadan \"Use an entire disk\" seçeneğiyle ilerliyoruz. \"Set up this disk as an LVM group\" seçeneğinin işaretli olması kritiktir; LVM (Logical Volume Management) sayesinde ileride disk alanımız yetmezse kolayca genişletme yapabiliriz. Şifreleme (encryption) ihtiyacımız olmadığı için o kısmı boş bırakıp \"Done\" ile süreci onaylıyoruz.\n\n---\n\nUbuntu kurulumunun bu aşamasında, sunucunun ana yöneticisini tanımlıyor ve ileride makineye terminal üzerinden rahatça bağlanabilmek için gerekli kapıları açıyoruz.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_5.png)\n\n### Yapılandırma Detayları:\n\n1) Profil Bilgileri (Görsel 1): Sunucumuza giriş yapmak için kullanacağımız ana hesabı oluşturuyoruz. Burada basitlik olması adına kullanıcı adını ve sunucu ismini \"ubuntu\" olarak belirliyoruz. Güçlü bir şifre seçmek, laboratuvar ortamı olsa bile güvenlik alışkanlığı kazanmak açısından önemlidir.\n\n2) Ubuntu Pro (Görsel 2): Canonical'ın sunduğu Ubuntu Pro aboneliği için bir teklif ekranı karşımıza çıkıyor. Mevcut laboratuvar senaryomuzda bu ek özelliklere ihtiyacımız olmadığı için \"Skip for now\" seçeneğiyle bu adımı geçiyoruz.\n\n3) SSH Yapılandırması (Görsel 3): Kurulumun en kullanışlı adımlarından biri burası. Sunucumuza sanal makine ekranı yerine kendi bilgisayarımızdaki bir terminalden (Termius, Putty veya PowerShell gibi) bağlanabilmek için \"Install OpenSSH server\" seçeneğini işaretliyoruz. Bu, ileride komutları kopyalayıp yapıştırırken bize büyük kolaylık sağlayacak.\n\n---\n\nArtık yapılandırma tarafında yapacak bir işlemimiz kalmadı. Bu son adımlarda Ubuntu, çekirdek dosyalarını diske kopyalarken bize ek popüler servisleri kurmak isteyip istemediğimizi soruyor.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntum_6.png)\n\n### Kurulumun Tamamlanması:\n\n1) Featured Server Snaps (Görsel 1): Bu ekran, Docker, AWS CLI veya Prometheus gibi sık kullanılan araçları tek tıkla kurmanıza olanak tanır. Ancak biz tertemiz ve optimize bir sistem istediğimiz için, ayrıca Wazuh kendi bağımlılıklarını kendisi yöneteceği için buradaki hiçbir seçeneği işaretlemiyoruz. Direkt \"Done\" diyerek geçiyoruz.\n\n2) Sistem Kurulumu (Görsel 2): \"Installing system\" ekranında Ubuntu; disk bölümlendirme, dosya sistemini oluşturma ve paketleri internetten çekip kurma işlemlerini başlatır. Görselde gördüğümüz loglar, sistemin her şeyi plana uygun şekilde yerleştirdiğini gösteriyor. Bu işlem, internet hızınıza ve disk performansınıza bağlı olarak birkaç dakika sürebilir.\n\n* Kurulum bittiğinde altta \"Reboot Now\" seçeneği belirecek. Makineyi yeniden başlattığımızda siyah ekranda Ubuntu login satırını göreceğiz.\n\n---\n\n## İlk Giriş\n\nKurulum sonrası sistem yeniden başladı ve bizi siyah terminal ekranı karşıladı. Belirlediğimiz kullanıcı bilgileriyle sisteme giriş yaptığımızda, Ubuntu bizi sistemin sağlık durumunu özetleyen bir karşılama mesajıyla selamlıyor.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_4.png)\n\n ---\n\n # 6) Wazuh Kurulumu Öncesi Sistem Güncellemesi ve Yetkilendirme\n\nWazuh gibi kapsamlı bir güvenlik platformunu kurmaya başlamadan önce, sunucunun tüm paketlerinin güncel olduğundan ve gerekli yönetici izinlerine sahip olduğumuzdan emin olmalıyız.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_5.png)\n\n### İzlenen Adımlar:\n\n1) Root Yetkisi Alma: İşlemleri kesintisiz yürütebilmek için sudo su komutuyla root kullanıcısına geçiş yapıyoruz. Bu, kurulum sırasında karşımıza çıkabilecek izin engellerini ortadan kaldırır.\n\n2) Depo Güncelleme: sudo apt update komutuyla Ubuntu'nun paket depolarını kontrol ederek en güncel yazılım listelerini çekiyoruz.\n\n3) Tam Sistem Yükseltmesi: sudo apt upgrade -y komutunu kullanarak, işletim sistemi üzerindeki tüm mevcut paketleri en son sürümlerine yükseltiyoruz. -y parametresi, tüm onay sorularını otomatik olarak \"evet\" şeklinde yanıtlamamızı sağlar.\n\n---\n\nSistem güncellemeleri (upgrade) tamamlanırken, Ubuntu bazı servislerin hala eski kütüphane dosyalarını kullandığını fark eder. Sistemin kararlılığını korumak ve güvenlik yamalarının tam anlamıyla devreye girmesini sağlamak için bu servislerin yeniden başlatılması gerekir.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/ubuntu/ubuntu_6.png)\n\n### Bu Ekranda Ne Yapıyoruz?\n\n1) Otomatik Seçim: Ubuntu genellikle güncellenmiş kütüphanelere bağlı olan servisleri (ssh.service, polkit.service vb.) bizim için otomatik olarak işaretler.\n\n2) Onay ve Geçiş: Listelenen servislerin yeniden başlatılmasında bir sakınca yoktur. Tab tuşunu kullanarak  seçeneği üzerine geliyor ve Enter ile işlemi onaylıyoruz.\n\n3) Kesintisiz Bağlantı: SSH servisi yeniden başlatılsa bile mevcut terminal bağlantınız genellikle kopmaz; ancak bir sonraki bağlantıda yeni kütüphaneler aktif olacaktır.\n\nBu adımı da geçtiğimize göre, artık sunucumuz Wazuh kurulumu için %100 güncel ve hazır durumda.\n\n---\n\n## 7) Wazuh Kurulumu\n\nUbuntu sunucumuzu hazırladıktan sonra, Wazuh'un resmi kurulum asistanını kullanıyoruz:\n\ncurl -sO https://packages.wazuh.com/4.7/wazuh-install.sh && sudo bash wazuh-install.sh -a\n\nkomutu ile wazuhun tüm bileşenlerini (Indexer, Server ve Dashboard) sırasıyla kuruyoruz.\n\n ![](/blogs/img/soc-lab-5-ubuntu-wazuh/wazuh/wazuh_1.png)\n\n### Kurulum Sonrası Kritik Bilgiler:\n\nEkranın en altında yer alan \"User\" ve \"Password\" bilgileri, web arayüzüne ilk girişte kullanacağımız anahtarlardır. Bunu bir kenara not etmek veya görseli güvenli bir yerde saklamak çok önemlidir çünkü bu bilgiler her kurulumda rastgele ve benzersiz olarak üretilir.\n\nDaha sonra istersek parolamızı wazuh web arayüzünden veya terminal üzerinden değiştirebiliriz.\n\n---","headingId":"soc-lab-rehberi-bölüm-5-ubuntu-server-üzerine-wazuh-kurulumu"}</script>
+</body>
+
+</html>

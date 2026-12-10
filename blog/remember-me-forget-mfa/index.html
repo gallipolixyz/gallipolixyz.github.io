@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remember Me. Forget MFA | Gallipoli</title>
+  <meta name="description" content="Sometimes the most interesting vulnerabilities are not where you expect them. This finding started exactly like that. The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working. But something got my attention. &quot;What happens when Remember Me is checked?&quot;">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Kayra Oksuz">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Remember Me. Forget MFA | Gallipoli">
+  <meta property="og:description" content="Sometimes the most interesting vulnerabilities are not where you expect them. This finding started exactly like that. The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working. But something got my attention. &quot;What happens when Remember Me is checked?&quot;">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/remember-me-forget-mfa/cover.png">
+  <meta property="og:image:alt" content="Remember Me. Forget MFA">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/remember-me-forget-mfa/">
+  <meta property="article:published_time" content="2026-03-18T20:46:57Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Remember Me. Forget MFA | Gallipoli">
+  <meta name="twitter:description" content="Sometimes the most interesting vulnerabilities are not where you expect them. This finding started exactly like that. The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working. But something got my attention. &quot;What happens when Remember Me is checked?&quot;">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/remember-me-forget-mfa/cover.png">
+  <meta name="twitter:image:alt" content="Remember Me. Forget MFA">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/remember-me-forget-mfa/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/remember-me-forget-mfa/#webpage","name":"Remember Me. Forget MFA","description":"Sometimes the most interesting vulnerabilities are not where you expect them. This finding started exactly like that. The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working. But something got my attention. \"What happens when Remember Me is checked?\"","url":"https://gallipoli.xyz/blog/remember-me-forget-mfa/","inLanguage":"en","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/remember-me-forget-mfa/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/remember-me-forget-mfa/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/remember-me-forget-mfa/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Remember Me. Forget MFA","item":"https://gallipoli.xyz/blog/remember-me-forget-mfa/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/remember-me-forget-mfa/#article","url":"https://gallipoli.xyz/blog/remember-me-forget-mfa/","headline":"Remember Me. Forget MFA","description":"Sometimes the most interesting vulnerabilities are not where you expect them. This finding started exactly like that. The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working. But something got my attention. \"What happens when Remember Me is checked?\"","inLanguage":"en","image":"https://gallipoli.xyz/blogs/img/remember-me-forget-mfa/cover.png","keywords":["bug-bounty","auth","web"],"datePublished":"2026-03-18T20:46:57Z","author":{"@type":"Person","name":"Kayra Oksuz"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/remember-me-forget-mfa/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Remember Me. Forget MFA</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="remember-me-forget-mfa">Remember Me. Forget MFA</h1><p>Kayra Oksuz · <time datetime="2026-03-18T20:46:57Z">March 18, 2026</time></p></header><p>Some of the most interesting vulnerabilities are not where you expect them.</p>
+<p>This finding started exactly like that.</p>
+<p>The target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working.</p>
+<p>But something got my attention.</p>
+<p><em>&quot;What happens when Remember Me is checked?&quot;</em></p>
+<p><img src="/blogs/img/remember-me-forget-mfa/cover.png" alt="Cover Image" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="how-i-noticed-it">How I Noticed It</h2>
+<p>When testing 2FA, you usually check the same things.</p>
+<p>OTP brute force. Code reuse. Response manipulation.</p>
+<p>I tried all of them. None worked.</p>
+<p>So I thought differently.</p>
+<p>I looked at the authentication flow itself. I was getting to the OTP screen. Code was being asked. Normal.</p>
+<p>But then I tried something:</p>
+<p>I closed the browser without entering the code.</p>
+<p>Opened it again.</p>
+<p>I was directly on the dashboard.</p>
+<p>OTP was never entered.</p>
+<hr/>
+<h2 id="what-was-happening-behind-the-scenes">What Was Happening Behind the Scenes</h2>
+<p><img src="/blogs/img/remember-me-forget-mfa/otp-flow.png" alt="Flow Image" loading="lazy" decoding="async"/></p>
+<p>The application had two different login paths.</p>
+<p><strong>Path 1 — Normal login:</strong> Email + Password -&gt; OTP screen -&gt; Verify OTP -&gt; Access</p>
+<p><strong>Path 2 — Remember me cookie:</strong> remember_me token -&gt; Direct access</p>
+<p>There was no MFA check on the second path.</p>
+<p>But the real problem was here.</p>
+<p>The <code>remember_me</code> token was being set before OTP was verified.</p>
+<p>Authentication was not complete yet. But the &quot;remember this user&quot; decision was already made.</p>
+<p>When the browser closed, the session cookie was deleted. The OTP screen was gone. The half-finished authentication disappeared.</p>
+<p>But the <code>remember_me</code> cookie was still there.</p>
+<p>When the application saw the cookie on return, it did one thing:</p>
+<p>Logged the user in.</p>
+<p>MFA? Not asked.</p>
+<hr/>
+<h2 id="vulnerable-code">Vulnerable Code</h2>
+<p><img src="/blogs/img/remember-me-forget-mfa/vulnerable-code.png" alt="Code Image" loading="lazy" decoding="async"/></p>
+<p>The problem was clear.</p>
+<p>In the login endpoint, <code>req.session.isAuthenticated = true</code> is set before MFA is completed. The user gets redirected to the OTP screen, but the session is already open.</p>
+<p>The <code>restoreSession</code> middleware sees the <code>remember_me</code> cookie and restores the session directly. Was MFA completed? No check.</p>
+<p>The dashboard only looks at the <code>isAuthenticated</code> flag. It never asks if OTP was verified.</p>
+<p>All three points share the same assumption: if a user is authenticated, they passed MFA. But they did not.</p>
+<hr/>
+<h2 id="impact">Impact</h2>
+<p>This was not just &quot;leaving a session open.&quot;</p>
+<p>The attack scenario was simple:</p>
+<ul>
+<li>Get access to the target&#x27;s credentials</li>
+<li>Go to the login page, check &quot;Remember Me&quot;</li>
+<li>Log in, OTP screen will appear</li>
+<li>Close the browser and reopen it, go to the same target</li>
+<li>2FA is automatically bypassed</li>
+</ul>
+<p>The protection that 2FA was supposed to provide was completely gone.</p>
+<hr/>
+<h2 id="timeline">Timeline</h2>
+<p>06 Jan 2026 — Report submitted</p>
+<p>07 Jan 2026 — Triaged</p>
+<p>12 Jan 2026 — Not Applicable</p>
+<p>12 Jan 2026 — Disputed</p>
+<p>13 Jan 2026 — Valid — $750</p>
+<p>27 Jan 2026 — Resolved</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">Related articles</h2><ul><li><a class="underline" href="/blog/how-i-took-down-an-entire-application/">How I Took Down an Entire Application Using google.com and Earned a $2,000 Bounty</a></li><li><a class="underline" href="/blog/five-bounties-one-bug/">Five Bounties, One Bug: Exploiting the Same SSRF via Five Unique Techniques</a></li><li><a class="underline" href="/blog/xss-payload-dissection-formatted/">Understanding SVG XSS Payloads: A Tale of Two CVEs</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">All articles</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"remember-me-forget-mfa","content":"\nSome of the most interesting vulnerabilities are not where you expect them.\n\nThis finding started exactly like that.\n\nThe target application had two-factor authentication. Everything looked fine. OTP code was coming, the screen was there, the flow was working.\n\nBut something got my attention.\n\n*\"What happens when Remember Me is checked?\"*\n\n![Cover Image](/blogs/img/remember-me-forget-mfa/cover.png)\n\n---\n\n## How I Noticed It\n\nWhen testing 2FA, you usually check the same things.\n\nOTP brute force. Code reuse. Response manipulation.\n\nI tried all of them. None worked.\n\nSo I thought differently.\n\nI looked at the authentication flow itself. I was getting to the OTP screen. Code was being asked. Normal.\n\nBut then I tried something:\n\nI closed the browser without entering the code.\n\nOpened it again.\n\nI was directly on the dashboard.\n\nOTP was never entered.\n\n---\n\n## What Was Happening Behind the Scenes\n\n![Flow Image](/blogs/img/remember-me-forget-mfa/otp-flow.png)\n\nThe application had two different login paths.\n\n**Path 1 — Normal login:** Email + Password -> OTP screen -> Verify OTP -> Access\n\n**Path 2 — Remember me cookie:** remember_me token -> Direct access\n\nThere was no MFA check on the second path.\n\nBut the real problem was here.\n\nThe `remember_me` token was being set before OTP was verified.\n\nAuthentication was not complete yet. But the \"remember this user\" decision was already made.\n\nWhen the browser closed, the session cookie was deleted. The OTP screen was gone. The half-finished authentication disappeared.\n\nBut the `remember_me` cookie was still there.\n\nWhen the application saw the cookie on return, it did one thing:\n\nLogged the user in.\n\nMFA? Not asked.\n\n---\n\n## Vulnerable Code\n\n![Code Image](/blogs/img/remember-me-forget-mfa/vulnerable-code.png)\n\nThe problem was clear.\n\nIn the login endpoint, `req.session.isAuthenticated = true` is set before MFA is completed. The user gets redirected to the OTP screen, but the session is already open.\n\nThe `restoreSession` middleware sees the `remember_me` cookie and restores the session directly. Was MFA completed? No check.\n\nThe dashboard only looks at the `isAuthenticated` flag. It never asks if OTP was verified.\n\nAll three points share the same assumption: if a user is authenticated, they passed MFA. But they did not.\n\n---\n\n## Impact\n\nThis was not just \"leaving a session open.\"\n\nThe attack scenario was simple:\n\n- Get access to the target's credentials\n- Go to the login page, check \"Remember Me\"\n- Log in, OTP screen will appear\n- Close the browser and reopen it, go to the same target\n- 2FA is automatically bypassed\n\nThe protection that 2FA was supposed to provide was completely gone.\n\n---\n\n## Timeline\n\n06 Jan 2026 — Report submitted\n\n07 Jan 2026 — Triaged\n\n12 Jan 2026 — Not Applicable\n\n12 Jan 2026 — Disputed\n\n13 Jan 2026 — Valid — $750\n\n27 Jan 2026 — Resolved","headingId":"remember-me-forget-mfa"}</script>
+</body>
+
+</html>

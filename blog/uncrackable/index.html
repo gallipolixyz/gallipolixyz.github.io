@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering | Gallipoli</title>
+  <meta name="description" content="Bu makalede UnCrackable-Level1 Android challenge’ını adım adım çözüyoruz. Root kontrolü bypass, smali manipülasyonu, APK yeniden imzalama ve AES ile şifrelenmiş secret string’in çözümünü içerir.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Ozan İsmail Çolhak">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering | Gallipoli">
+  <meta property="og:description" content="Bu makalede UnCrackable-Level1 Android challenge’ını adım adım çözüyoruz. Root kontrolü bypass, smali manipülasyonu, APK yeniden imzalama ve AES ile şifrelenmiş secret string’in çözümünü içerir.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/uncrackable/1.png">
+  <meta property="og:image:alt" content="OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/uncrackable/">
+  <meta property="article:published_time" content="2026-01-01T20:54:46Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering | Gallipoli">
+  <meta name="twitter:description" content="Bu makalede UnCrackable-Level1 Android challenge’ını adım adım çözüyoruz. Root kontrolü bypass, smali manipülasyonu, APK yeniden imzalama ve AES ile şifrelenmiş secret string’in çözümünü içerir.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/uncrackable/1.png">
+  <meta name="twitter:image:alt" content="OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/uncrackable/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/uncrackable/#webpage","name":"OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering","description":"Bu makalede UnCrackable-Level1 Android challenge’ını adım adım çözüyoruz. Root kontrolü bypass, smali manipülasyonu, APK yeniden imzalama ve AES ile şifrelenmiş secret string’in çözümünü içerir.","url":"https://gallipoli.xyz/blog/uncrackable/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/uncrackable/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/uncrackable/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/uncrackable/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering","item":"https://gallipoli.xyz/blog/uncrackable/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/uncrackable/#article","url":"https://gallipoli.xyz/blog/uncrackable/","headline":"OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering","description":"Bu makalede UnCrackable-Level1 Android challenge’ını adım adım çözüyoruz. Root kontrolü bypass, smali manipülasyonu, APK yeniden imzalama ve AES ile şifrelenmiş secret string’in çözümünü içerir.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/uncrackable/1.png","keywords":["mobile","reverse-engineering","android"],"datePublished":"2026-01-01T20:54:46Z","author":{"@type":"Person","name":"Ozan İsmail Çolhak"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/uncrackable/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="owasp-uncrackable-level1-çözümü-android-reverse-engineering">OWASP UnCrackable Level 1 Çözümü: Android Reverse Engineering</h1><p>Ozan İsmail Çolhak · <time datetime="2026-01-01T20:54:46Z">1 Ocak 2026</time></p></header><p>Bu yazıda tekrardan bir mobil ctf çözümüyle birlikteyiz. <strong>UnCrackable-Level1</strong> Android reverse engineering challenge&#x27;ının çözümünü adım adım anlatıyorum. Amaç; root kontrolünü bypass etmek, uygulamayı yeniden paketlemek ve gizli (secret) string&#x27;i ortaya çıkarmak.</p>
+<hr/>
+<h2 id="kurulum-ve-hazırlık">Kurulum ve Hazırlık</h2>
+<p>İlk adımda çalışma dizini olarak <code>555</code> isimli bir klasör oluşturdum. Bu klasörün içine aşağıdaki dosyaları yerleştirdim:</p>
+<ul>
+<li><code>apktool</code></li>
+<li><code>keystore.jks</code></li>
+<li>Verilen challenge APK dosyası
+<img src="/blogs/img/uncrackable/1.png" alt="APK unpack işlemi" loading="lazy" decoding="async"/></li>
+</ul>
+<p>Ardından <code>apktool</code> kullanarak APK&#x27;yı debug modunda açtım ve dosyaları <code>UnCrackable-Level1</code> klasörüne çıkardım.</p>
+<p><img src="/blogs/img/uncrackable/2.png" alt="APK unpack işlemi" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="kod-analizi-jadx">Kod Analizi (jadx)</h2>
+<p>Sonraki adımda elde ettiğim dosyaları <strong>jadx</strong> ile inceledim. Uygulamanın çalışırken <strong>root kontrolü</strong> yaptığını ve bu kontrolü manipüle etmem gerektiğini fark ettim.</p>
+<p><img src="/blogs/img/uncrackable/3.png" alt="jadx arayüzü" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="smali-dosyalarının-i̇ncelenmesi">Smali Dosyalarının İncelenmesi</h2>
+<p>Root kontrolünün nerede yapıldığını bulmak için ilgili <strong>smali</strong> dosyasını açtım. Burada <code>if</code> yapıları içinde kontrol edilen koşulları gördüm.</p>
+<p><img src="/blogs/img/uncrackable/4.png" alt="smali if yapıları" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="root-kontrolünü-bypass-etme">Root Kontrolünü Bypass Etme</h2>
+<p>Bu aşamada kritik noktaya geldik.
+Smali dosyasında bulunan <code>cond_0</code> etiketlerini <code>cond_1</code> olarak değiştirerek kontrol akışını tersine çevirdim.</p>
+<p>Bu değişiklik sayesinde:</p>
+<ul>
+<li>Uygulama her durumda <strong>root&#x27;suz gibi davranıyor</strong></li>
+<li>Root kontrolü tamamen bypass edilmiş oluyor</li>
+</ul>
+<p><img src="/blogs/img/uncrackable/5.png" alt="cond değişikliği" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="apkyı-yeniden-oluşturma-ve-i̇mzalama">APK&#x27;yı Yeniden Oluşturma ve İmzalama</h2>
+<p>Değişiklikleri kaydettikten sonra APK&#x27;yı yeniden oluşturmamız gerekiyor.</p>
+<h3 id="apk-oluşturma">APK Oluşturma</h3>
+<pre><code class="language-bash">apktool_2.12.1.jar b UnCrackable-Level1 -o yeniapk.apk
+</code></pre>
+<h3 id="apk-i̇mzalama">APK İmzalama</h3>
+<pre><code class="language-bash">C:\Users\Ozan\AppData\Local\Android\Sdk\build-tools\35.0.0\apksigner.bat sign \
+--ks keystore.jks \
+--out yeniappsigned.apk \
+yeniapk.apk
+</code></pre>
+<p>Bu işlemlerden sonra <strong>imzalı ve çalışabilir</strong> yeni APK dosyamız hazır oldu.</p>
+<p><img src="/blogs/img/uncrackable/6.png" alt="apk imzalama" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="secret-stringi-arama">Secret String&#x27;i Arama</h2>
+<p>Uygulamayı çalıştırdığımda benden bir <strong>secret string</strong> beklediğini gördüm. Bunun üzerine tüm kodlarda <code>secret</code> kelimesini arattım.</p>
+<p><img src="/blogs/img/uncrackable/7.png" alt="secret araması" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="yanlış-i̇z-success--fail-yapıları">Yanlış İz: Success / Fail Yapıları</h2>
+<p>İlk etapta <code>secret</code> ile ilişkili <strong>success / retry</strong> gibi kontroller içeren bir yapı buldum. Ancak bu aradığım şifre değildi.
+Analize devam ederek diğer smali dosyalarına yöneldim (örneğin <code>a.smali</code>).</p>
+<p><img src="/blogs/img/uncrackable/8.png" alt="yanlış secret yapısı" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="gerçek-secretın-bulunması">Gerçek Secret&#x27;ın Bulunması</h2>
+<p>Burada aradığım yapıyı buldum 🎯
+Şifreli veri:</p>
+<ul>
+<li>AES ile şifrelenmiş</li>
+<li>Decode edilmiş hali ve <strong>AES key</strong> birlikte bulunuyor</li>
+</ul>
+<p><img src="/blogs/img/uncrackable/9.png" alt="şifreli secret ve key" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="şifrenin-çözülmesi-cyberchef">Şifrenin Çözülmesi (CyberChef)</h2>
+<p>Son adımda:</p>
+<ul>
+<li><strong>Key</strong> kısmına AES anahtarını</li>
+<li><strong>Input</strong> kısmına şifreli veriyi yapıştırdım</li>
+</ul>
+<p>Başta farklı modları denedim ve hata aldım. En sonunda doğru modun <strong>ECB</strong> olduğunu tespit ettim.</p>
+<p>Sonuç olarak secret string başarıyla çözüldü.</p>
+<p><img src="/blogs/img/uncrackable/10.png" alt="cyberchef çözüm" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="sonuç">Sonuç</h2>
+<p>Bu çözümde:</p>
+<ul>
+<li>Root kontrolü smali seviyesinde bypass edildi</li>
+<li>APK yeniden paketlenip imzalandı</li>
+<li>AES ile şifrelenmiş secret başarıyla çözüldü</li>
+</ul>
+<p>Bu tarz challenge&#x27;lar Android reverse engineering mantığını kavramak için oldukça öğretici. Özellikle <strong>smali manipülasyonu</strong> ve <strong>crypto analiz</strong> pratikleri açısından çok faydalı.
+Bir sonraki blogumuzda UnCrackable-Level2 çözümü olacak o biraz daha kapsamlı olacaktır ona da bakmanızı öneriyorum.</p>
+<hr/></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/uncrackable2/">OWASP UnCrackable Level 2 Çözümü: Android Native Reverse Engineering</a></li><li><a class="underline" href="/blog/native/">Android Native Katmanı: ELF ve Dinamik Linker</a></li><li><a class="underline" href="/blog/frida-labs/">Frida ile Android Uygulama Hooking — Lab 0x1: Method Hooking</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"uncrackable","content":"\nBu yazıda tekrardan bir mobil ctf çözümüyle birlikteyiz. **UnCrackable-Level1** Android reverse engineering challenge'ının çözümünü adım adım anlatıyorum. Amaç; root kontrolünü bypass etmek, uygulamayı yeniden paketlemek ve gizli (secret) string'i ortaya çıkarmak.\n\n---\n\n## Kurulum ve Hazırlık\n\nİlk adımda çalışma dizini olarak `555` isimli bir klasör oluşturdum. Bu klasörün içine aşağıdaki dosyaları yerleştirdim:\n\n* `apktool`\n* `keystore.jks`\n* Verilen challenge APK dosyası\n![APK unpack işlemi](/blogs/img/uncrackable/1.png)\n\nArdından `apktool` kullanarak APK'yı debug modunda açtım ve dosyaları `UnCrackable-Level1` klasörüne çıkardım.\n\n![APK unpack işlemi](/blogs/img/uncrackable/2.png)\n\n---\n\n## Kod Analizi (jadx)\n\nSonraki adımda elde ettiğim dosyaları **jadx** ile inceledim. Uygulamanın çalışırken **root kontrolü** yaptığını ve bu kontrolü manipüle etmem gerektiğini fark ettim.\n\n![jadx arayüzü](/blogs/img/uncrackable/3.png)\n\n---\n\n## Smali Dosyalarının İncelenmesi\n\nRoot kontrolünün nerede yapıldığını bulmak için ilgili **smali** dosyasını açtım. Burada `if` yapıları içinde kontrol edilen koşulları gördüm.\n\n![smali if yapıları](/blogs/img/uncrackable/4.png)\n\n---\n\n## Root Kontrolünü Bypass Etme\n\nBu aşamada kritik noktaya geldik.\nSmali dosyasında bulunan `cond_0` etiketlerini `cond_1` olarak değiştirerek kontrol akışını tersine çevirdim.\n\nBu değişiklik sayesinde:\n\n* Uygulama her durumda **root'suz gibi davranıyor**\n* Root kontrolü tamamen bypass edilmiş oluyor\n\n![cond değişikliği](/blogs/img/uncrackable/5.png)\n\n---\n\n## APK'yı Yeniden Oluşturma ve İmzalama\n\nDeğişiklikleri kaydettikten sonra APK'yı yeniden oluşturmamız gerekiyor.\n\n### APK Oluşturma\n\n```bash\napktool_2.12.1.jar b UnCrackable-Level1 -o yeniapk.apk\n```\n\n### APK İmzalama\n\n```bash\nC:\\Users\\Ozan\\AppData\\Local\\Android\\Sdk\\build-tools\\35.0.0\\apksigner.bat sign \\\n--ks keystore.jks \\\n--out yeniappsigned.apk \\\nyeniapk.apk\n```\n\nBu işlemlerden sonra **imzalı ve çalışabilir** yeni APK dosyamız hazır oldu.\n\n![apk imzalama](/blogs/img/uncrackable/6.png)\n\n---\n\n## Secret String'i Arama\n\nUygulamayı çalıştırdığımda benden bir **secret string** beklediğini gördüm. Bunun üzerine tüm kodlarda `secret` kelimesini arattım.\n\n![secret araması](/blogs/img/uncrackable/7.png)\n\n---\n\n## Yanlış İz: Success / Fail Yapıları\n\nİlk etapta `secret` ile ilişkili **success / retry** gibi kontroller içeren bir yapı buldum. Ancak bu aradığım şifre değildi.\nAnalize devam ederek diğer smali dosyalarına yöneldim (örneğin `a.smali`).\n\n![yanlış secret yapısı](/blogs/img/uncrackable/8.png)\n\n---\n\n## Gerçek Secret'ın Bulunması\n\nBurada aradığım yapıyı buldum 🎯\nŞifreli veri:\n\n* AES ile şifrelenmiş\n* Decode edilmiş hali ve **AES key** birlikte bulunuyor\n\n![şifreli secret ve key](/blogs/img/uncrackable/9.png)\n\n---\n\n## Şifrenin Çözülmesi (CyberChef)\n\nSon adımda:\n\n* **Key** kısmına AES anahtarını\n* **Input** kısmına şifreli veriyi yapıştırdım\n\nBaşta farklı modları denedim ve hata aldım. En sonunda doğru modun **ECB** olduğunu tespit ettim.\n\nSonuç olarak secret string başarıyla çözüldü.\n\n![cyberchef çözüm](/blogs/img/uncrackable/10.png)\n\n---\n\n## Sonuç\n\nBu çözümde:\n\n* Root kontrolü smali seviyesinde bypass edildi\n* APK yeniden paketlenip imzalandı\n* AES ile şifrelenmiş secret başarıyla çözüldü\n\nBu tarz challenge'lar Android reverse engineering mantığını kavramak için oldukça öğretici. Özellikle **smali manipülasyonu** ve **crypto analiz** pratikleri açısından çok faydalı.\nBir sonraki blogumuzda UnCrackable-Level2 çözümü olacak o biraz daha kapsamlı olacaktır ona da bakmanızı öneriyorum.\n\n---\n\n","headingId":"owasp-uncrackable-level1-çözümü-android-reverse-engineering"}</script>
+</body>
+
+</html>

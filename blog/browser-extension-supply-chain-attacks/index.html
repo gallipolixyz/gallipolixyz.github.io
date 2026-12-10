@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Extension Supply Chain Attacks | Gallipoli</title>
+  <meta name="description" content="Extensions run inside your browser with access to every tab you open — and they auto-update silently. How extension supply chain attacks work, why they’re effective, and what you can do about them.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Matjaz Madon">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Browser Extension Supply Chain Attacks | Gallipoli">
+  <meta property="og:description" content="Extensions run inside your browser with access to every tab you open — and they auto-update silently. How extension supply chain attacks work, why they’re effective, and what you can do about them.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/browser-extension/browser-extension.png">
+  <meta property="og:image:alt" content="Browser Extension Supply Chain Attacks">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/">
+  <meta property="article:published_time" content="2026-07-08T06:24:39Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Browser Extension Supply Chain Attacks | Gallipoli">
+  <meta name="twitter:description" content="Extensions run inside your browser with access to every tab you open — and they auto-update silently. How extension supply chain attacks work, why they’re effective, and what you can do about them.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/browser-extension/browser-extension.png">
+  <meta name="twitter:image:alt" content="Browser Extension Supply Chain Attacks">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/#webpage","name":"Browser Extension Supply Chain Attacks","description":"Extensions run inside your browser with access to every tab you open — and they auto-update silently. How extension supply chain attacks work, why they’re effective, and what you can do about them.","url":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/","inLanguage":"en","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Browser Extension Supply Chain Attacks","item":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/#article","url":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/","headline":"Browser Extension Supply Chain Attacks","description":"Extensions run inside your browser with access to every tab you open — and they auto-update silently. How extension supply chain attacks work, why they’re effective, and what you can do about them.","inLanguage":"en","image":"https://gallipoli.xyz/blogs/img/browser-extension/browser-extension.png","keywords":["supply-chain","browser","security"],"datePublished":"2026-07-08T06:24:39Z","author":{"@type":"Person","name":"Matjaz Madon"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/browser-extension-supply-chain-attacks/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Browser Extension Supply Chain Attacks</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="browser-extension-supply-chain-attacks">Browser Extension Supply Chain Attacks</h1><p>Matjaz Madon · <time datetime="2026-07-08T06:24:39Z">July 8, 2026</time></p></header><p>Browser extensions seem small and harmless. They block ads, check your grammar, or add useful features to your browser. But many of them have permission to read the websites you visit, access your cookies, and sometimes even see what you type.</p>
+<p><img src="/blogs/img/browser-extension/browser-extension.png" alt="Browser extension diagram" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="why-extensions-are-such-a-good-target">Why extensions are such a good target</h2>
+<p>Installing an extension means placing trust in three things at once:</p>
+<ul>
+<li>the developer who wrote it</li>
+<li>the Chrome Web Store or Firefox Add-ons review process</li>
+<li>every update that developer ever pushes, forever</li>
+</ul>
+<p>That&#x27;s a long chain, and extensions get privileges most websites can only dream of:</p>
+<ul>
+<li><strong>Broad host permissions (<code>&lt;all_urls&gt;</code>)</strong> — reading and modifying pages on your bank, your inbox, your company&#x27;s internal tools</li>
+<li><strong>Cookie and storage access</strong> — session tokens, auth state,...</li>
+<li><strong>Network interception</strong> — injecting scripts, exfiltrating data</li>
+<li><strong>Background scripts</strong> — running even when you&#x27;re nowhere near the tab</li>
+</ul>
+<hr/>
+<h2 id="how-these-attacks-actually-happen">How these attacks actually happen</h2>
+<h3 id="1-developer-account-takeover">1. Developer account takeover</h3>
+<p>Nothing is wrong with the extension itself. What&#x27;s compromised is the developer&#x27;s account — a phished password, a reused credential, no MFA on the store login.</p>
+<p>The attacker ships a new version under the same name, same icon, same five-year-old five-star reviews. Auto-update does the rest. This is by far the most common pattern in real-world incidents.</p>
+<h3 id="2-quiet-ownership-changes">2. Quiet ownership changes</h3>
+<p>Sometimes a developer builds something genuinely useful, gathers a big user base, and then sells it — sometimes for a surprisingly small sum.</p>
+<p>The buyer&#x27;s first update adds ad injection, affiliate hijacking, or quiet data collection. Everyone who installed the original extension is now running someone else&#x27;s code.</p>
+<h3 id="3-typosquatting-and-lookalikes">3. Typosquatting and lookalikes</h3>
+<p>The same trick that works on npm works here too:</p>
+<ul>
+<li><code>AdBlock</code> vs. <code>AdBlok</code></li>
+<li>fake wallet extensions dressed up as MetaMask or Phantom</li>
+<li>&quot;PDF converter&quot; tools that exist purely to harvest credentials</li>
+</ul>
+<p>They clone the icon, get close enough on the name, and buy enough fake reviews to rank.</p>
+<h3 id="4-compromised-open-source-maintainers">4. Compromised open-source maintainers</h3>
+<p>Plenty of extensions are open source, which sounds like a safeguard — until a malicious pull request slips in through a dependency bump or a minified build artifact that nobody actually reads line by line.</p>
+<h3 id="5-build-pipeline-compromise">5. Build pipeline compromise</h3>
+<p>Even a careful, honest developer can get burned here. If someone steals the CI credentials or npm tokens used to build the extension, they can inject code at build time. GitHub shows clean source. The <code>.crx</code> file that actually ships does not.</p>
+<hr/>
+<h2 id="what-this-looks-like-in-practice">What this looks like in practice</h2>
+<p>These aren&#x27;t hypotheticals — they&#x27;re patterns that show up again and again in incident reports:</p>
+<p><strong>Cookie theft.</strong> A quiet update adds a background script that reads cookies on a handful of target domains and phones the data home. Nothing visibly changes on screen.</p>
+<p><strong>Affiliate hijacking.</strong> The extension starts rewriting links on shopping sites to slot in the attacker&#x27;s referral code. It&#x27;s theft of revenue rather than data, but it&#x27;s still a supply chain compromise.</p>
+<p><strong>Crypto wallet drainers.</strong> A wallet extension keeps its normal interface intact while quietly swapping recipient addresses or shipping out seed phrases in the background.</p>
+<p><strong>Enterprise creep.</strong> An employee installs something small and useful — a tab manager, a meeting-notes tool, a grammar checker — and months later it has a path into SaaS admin panels, source repos, or internal wikis.</p>
+<hr/>
+<h2 id="auto-update-the-double-edged-sword">Auto-update: the double-edged sword</h2>
+<p>Browsers update extensions automatically, and most of the time that&#x27;s a good thing — it patches real vulnerabilities fast. But it also means an attacker only needs one successful publish, and the rest happens on its own.</p>
+<p>Almost nobody:</p>
+<ul>
+<li>reads changelogs</li>
+<li>notices when permissions change (stores often skip re-prompting if the permission set stays technically the same)</li>
+<li>questions whether the extension they installed three years ago is still running the same code</li>
+</ul>
+<p>A compromised update can sit there for weeks before anyone catches it.</p>
+<hr/>
+<h2 id="the-permission-problem">The permission problem</h2>
+<p>Extensions ask for permission once, at install. The trouble is how blunt that permission usually is:</p>
+<pre><code>&quot;Read and change all your data on all websites&quot;
+</code></pre>
+<p>One line, and it covers your bank, your email, and your company&#x27;s internal dashboard all at once.</p>
+<p>Store review has gotten stricter over the years, but:</p>
+<ul>
+<li>broad permissions remain completely normal for legitimate tools</li>
+<li>permissions rarely get scaled back, and occasionally creep upward in an update</li>
+<li>minified, obfuscated code is genuinely hard to audit at store scale</li>
+</ul>
+<p>Nobody is really reading the code — not you, and not the store&#x27;s automated review either.</p>
+<hr/>
+<h2 id="how-to-actually-reduce-the-risk">How to actually reduce the risk</h2>
+<h3 id="treat-extensions-like-production-dependencies">Treat extensions like production dependencies</h3>
+<p>The npm mindset applies directly here:</p>
+<ul>
+<li>install fewer of them</li>
+<li>stick to well-maintained tools from sources you trust</li>
+<li>be suspicious of anything asking for <code>&lt;all_urls&gt;</code> when a narrower host list would clearly do</li>
+</ul>
+<p>If you wouldn&#x27;t hand a random npm package root access to your CI pipeline, don&#x27;t hand a random extension access to every tab you open.</p>
+<h3 id="keep-an-eye-on-updates-where-you-can">Keep an eye on updates where you can</h3>
+<p>Chrome Enterprise and managed browser policies let organizations block auto-update on specific extensions or restrict installs to an allowlist.</p>
+<p>For personal use, it&#x27;s worth doing a periodic clean-out: check what&#x27;s actually installed, and remove anything you don&#x27;t recognize or haven&#x27;t touched in months.</p>
+<h3 id="watch-for-ownership-changes">Watch for ownership changes</h3>
+<p>Before installing something popular, it&#x27;s worth a quick check:</p>
+<ul>
+<li>when was it last updated?</li>
+<li>do recent reviews mention anything odd?</li>
+<li>did the GitHub repo go quiet while store updates kept shipping — or did it recently change hands?</li>
+</ul>
+<p>A sudden jump in requested permissions, or a new publisher name, is worth pausing on.</p>
+<h3 id="keep-high-risk-browsing-separate">Keep high-risk browsing separate</h3>
+<p>Run a dedicated browser profile — zero extensions — for banking, admin panels, and production access.</p>
+<p>Your everyday browser with fifteen extensions installed doesn&#x27;t need to be the same one you use to manage AWS or approve a wire transfer.</p>
+<h3 id="watch-outbound-traffic">Watch outbound traffic</h3>
+<p>For security teams, endpoint and network monitoring can catch an extension phoning home to a new domain right after an update. A grammar checker has no business suddenly talking to a server in another country.</p>
+<h3 id="allowlist-at-the-org-level">Allowlist at the org level</h3>
+<p>Extensions deserve a place in the software inventory, not an exception from it:</p>
+<ul>
+<li>allowlist approved extensions only</li>
+<li>block <code>&lt;all_urls&gt;</code> unless there&#x27;s a real reason for it</li>
+<li>use MDM or browser management to shut down sideloading</li>
+</ul>
+<hr/>
+<h2 id="what-the-stores-are--and-arent--catching">What the stores are — and aren&#x27;t — catching</h2>
+<p>Chrome, Firefox, and Edge all require some combination of developer verification, code review, and Manifest V3 constraints. That catches a lot of outright malware.</p>
+<p>It catches much less of:</p>
+<ul>
+<li>a legitimate account that&#x27;s been quietly taken over</li>
+<li>an extension that only turns malicious after a delay, or only for a subset of users</li>
+<li>exfiltration disguised as ordinary analytics traffic</li>
+</ul>
+<p>The store is a gate. It was never a guarantee.</p>
+<hr/>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>A browser extension supply chain attack rarely looks like a hack. The icon hasn&#x27;t changed. The name hasn&#x27;t changed. The update just installed itself overnight, and nothing on the surface gives it away.</p>
+<p>Install less. Keep your high-trust browsing separate. And remember that any extension you didn&#x27;t write yourself is software that can change without asking you first — because it can.</p>
+<hr/>
+<h2 id="about-the-author">About the author</h2>
+<p>Matjaz Madon, MSc Computer Science, BSc Math. Interested in AI and Cybersecurity.</p>
+<p><a href="https://www.linkedin.com/in/matjazmadon">Connect on LinkedIn</a></p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">Related articles</h2><ul><li><a class="underline" href="/blog/supply-chain-attacks/">Supply Chain Attacks on Software Dependencies</a></li><li><a class="underline" href="/blog/web-cache-deception/">Web Cache Deception Vulnerability</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">All articles</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"browser-extension-supply-chain-attacks","content":"\nBrowser extensions seem small and harmless. They block ads, check your grammar, or add useful features to your browser. But many of them have permission to read the websites you visit, access your cookies, and sometimes even see what you type.\n\n![Browser extension diagram](/blogs/img/browser-extension/browser-extension.png)\n\n---\n\n## Why extensions are such a good target\n\nInstalling an extension means placing trust in three things at once:\n\n- the developer who wrote it\n- the Chrome Web Store or Firefox Add-ons review process\n- every update that developer ever pushes, forever\n\nThat's a long chain, and extensions get privileges most websites can only dream of:\n\n- **Broad host permissions (`\u003call_urls>`)** — reading and modifying pages on your bank, your inbox, your company's internal tools\n- **Cookie and storage access** — session tokens, auth state,...\n- **Network interception** — injecting scripts, exfiltrating data\n- **Background scripts** — running even when you're nowhere near the tab\n\n\n---\n\n## How these attacks actually happen\n\n### 1. Developer account takeover\n\nNothing is wrong with the extension itself. What's compromised is the developer's account — a phished password, a reused credential, no MFA on the store login.\n\nThe attacker ships a new version under the same name, same icon, same five-year-old five-star reviews. Auto-update does the rest. This is by far the most common pattern in real-world incidents.\n\n### 2. Quiet ownership changes\n\nSometimes a developer builds something genuinely useful, gathers a big user base, and then sells it — sometimes for a surprisingly small sum.\n\nThe buyer's first update adds ad injection, affiliate hijacking, or quiet data collection. Everyone who installed the original extension is now running someone else's code.\n\n### 3. Typosquatting and lookalikes\n\nThe same trick that works on npm works here too:\n\n- `AdBlock` vs. `AdBlok`\n- fake wallet extensions dressed up as MetaMask or Phantom\n- \"PDF converter\" tools that exist purely to harvest credentials\n\nThey clone the icon, get close enough on the name, and buy enough fake reviews to rank.\n\n### 4. Compromised open-source maintainers\n\nPlenty of extensions are open source, which sounds like a safeguard — until a malicious pull request slips in through a dependency bump or a minified build artifact that nobody actually reads line by line.\n\n### 5. Build pipeline compromise\n\nEven a careful, honest developer can get burned here. If someone steals the CI credentials or npm tokens used to build the extension, they can inject code at build time. GitHub shows clean source. The `.crx` file that actually ships does not.\n\n---\n\n## What this looks like in practice\n\nThese aren't hypotheticals — they're patterns that show up again and again in incident reports:\n\n**Cookie theft.** A quiet update adds a background script that reads cookies on a handful of target domains and phones the data home. Nothing visibly changes on screen.\n\n**Affiliate hijacking.** The extension starts rewriting links on shopping sites to slot in the attacker's referral code. It's theft of revenue rather than data, but it's still a supply chain compromise.\n\n**Crypto wallet drainers.** A wallet extension keeps its normal interface intact while quietly swapping recipient addresses or shipping out seed phrases in the background.\n\n**Enterprise creep.** An employee installs something small and useful — a tab manager, a meeting-notes tool, a grammar checker — and months later it has a path into SaaS admin panels, source repos, or internal wikis.\n\n---\n\n## Auto-update: the double-edged sword\n\nBrowsers update extensions automatically, and most of the time that's a good thing — it patches real vulnerabilities fast. But it also means an attacker only needs one successful publish, and the rest happens on its own.\n\nAlmost nobody:\n\n- reads changelogs\n- notices when permissions change (stores often skip re-prompting if the permission set stays technically the same)\n- questions whether the extension they installed three years ago is still running the same code\n\nA compromised update can sit there for weeks before anyone catches it.\n\n---\n\n## The permission problem\n\nExtensions ask for permission once, at install. The trouble is how blunt that permission usually is:\n\n```\n\"Read and change all your data on all websites\"\n```\n\nOne line, and it covers your bank, your email, and your company's internal dashboard all at once.\n\nStore review has gotten stricter over the years, but:\n\n- broad permissions remain completely normal for legitimate tools\n- permissions rarely get scaled back, and occasionally creep upward in an update\n- minified, obfuscated code is genuinely hard to audit at store scale\n\nNobody is really reading the code — not you, and not the store's automated review either.\n\n---\n\n## How to actually reduce the risk\n\n### Treat extensions like production dependencies\n\nThe npm mindset applies directly here:\n\n- install fewer of them\n- stick to well-maintained tools from sources you trust\n- be suspicious of anything asking for `\u003call_urls>` when a narrower host list would clearly do\n\nIf you wouldn't hand a random npm package root access to your CI pipeline, don't hand a random extension access to every tab you open.\n\n### Keep an eye on updates where you can\n\nChrome Enterprise and managed browser policies let organizations block auto-update on specific extensions or restrict installs to an allowlist.\n\nFor personal use, it's worth doing a periodic clean-out: check what's actually installed, and remove anything you don't recognize or haven't touched in months.\n\n### Watch for ownership changes\n\nBefore installing something popular, it's worth a quick check:\n\n- when was it last updated?\n- do recent reviews mention anything odd?\n- did the GitHub repo go quiet while store updates kept shipping — or did it recently change hands?\n\nA sudden jump in requested permissions, or a new publisher name, is worth pausing on.\n\n### Keep high-risk browsing separate\n\nRun a dedicated browser profile — zero extensions — for banking, admin panels, and production access.\n\nYour everyday browser with fifteen extensions installed doesn't need to be the same one you use to manage AWS or approve a wire transfer.\n\n### Watch outbound traffic\n\nFor security teams, endpoint and network monitoring can catch an extension phoning home to a new domain right after an update. A grammar checker has no business suddenly talking to a server in another country.\n\n### Allowlist at the org level\n\nExtensions deserve a place in the software inventory, not an exception from it:\n\n- allowlist approved extensions only\n- block `\u003call_urls>` unless there's a real reason for it\n- use MDM or browser management to shut down sideloading\n\n---\n\n## What the stores are — and aren't — catching\n\nChrome, Firefox, and Edge all require some combination of developer verification, code review, and Manifest V3 constraints. That catches a lot of outright malware.\n\nIt catches much less of:\n\n- a legitimate account that's been quietly taken over\n- an extension that only turns malicious after a delay, or only for a subset of users\n- exfiltration disguised as ordinary analytics traffic\n\nThe store is a gate. It was never a guarantee.\n\n---\n\n## The bottom line\n\nA browser extension supply chain attack rarely looks like a hack. The icon hasn't changed. The name hasn't changed. The update just installed itself overnight, and nothing on the surface gives it away.\n\nInstall less. Keep your high-trust browsing separate. And remember that any extension you didn't write yourself is software that can change without asking you first — because it can.\n\n---\n\n## About the author\n\nMatjaz Madon, MSc Computer Science, BSc Math. Interested in AI and Cybersecurity.\n\n[Connect on LinkedIn](https://www.linkedin.com/in/matjazmadon)\n","headingId":"browser-extension-supply-chain-attacks"}</script>
+</body>
+
+</html>

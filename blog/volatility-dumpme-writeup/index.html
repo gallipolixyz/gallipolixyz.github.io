@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DumpMe Memory Forensics Challenge Write-Up | Gallipoli</title>
+  <meta name="description" content="Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım çözüyoruz. RAM dökümünden sistem ve zararlı analizini içerir.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Ozan İsmail Çolhak">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="DumpMe Memory Forensics Challenge Write-Up | Gallipoli">
+  <meta property="og:description" content="Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım çözüyoruz. RAM dökümünden sistem ve zararlı analizini içerir.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/DumpMeWriteUp/windowsinfo.png">
+  <meta property="og:image:alt" content="DumpMe Memory Forensics Challenge Write-Up">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/volatility-dumpme-writeup/">
+  <meta property="article:published_time" content="2025-12-20T12:36:05Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="DumpMe Memory Forensics Challenge Write-Up | Gallipoli">
+  <meta name="twitter:description" content="Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım çözüyoruz. RAM dökümünden sistem ve zararlı analizini içerir.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/DumpMeWriteUp/windowsinfo.png">
+  <meta name="twitter:image:alt" content="DumpMe Memory Forensics Challenge Write-Up">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/volatility-dumpme-writeup/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/#webpage","name":"DumpMe Memory Forensics Challenge Write-Up","description":"Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım çözüyoruz. RAM dökümünden sistem ve zararlı analizini içerir.","url":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"DumpMe Memory Forensics Challenge Write-Up","item":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/#article","url":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/","headline":"DumpMe Memory Forensics Challenge Write-Up","description":"Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım çözüyoruz. RAM dökümünden sistem ve zararlı analizini içerir.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/DumpMeWriteUp/windowsinfo.png","keywords":["forensics","volatility","ctf"],"datePublished":"2025-12-20T12:36:05Z","author":{"@type":"Person","name":"Ozan İsmail Çolhak"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/volatility-dumpme-writeup/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">DumpMe Memory Forensics Challenge Write-Up</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="dumpme-memory-forensics-challenge-write-up">DumpMe Memory Forensics Challenge Write-Up</h1><p>Ozan İsmail Çolhak · <time datetime="2025-12-20T12:36:05Z">20 Aralık 2025</time></p></header><h2 id="bu-yazıda-cyberdefenders-dumpme-bellek-analizi-senaryosunu-volatility-3-ve-volatility-2-kullanarak-adım-adım-çözüyoruz-amaç-bir-windows-7-sistemine-ait-ram-dökümünden-sistem-bilgileri-zararlı-süreçler-ağ-bağlantıları-ve-kullanıcı-artefaktlarını-ortaya-çıkarmak-senaryodaki-16-soruyu-tek-tek-bulacağız">Bu yazıda, <strong>CyberDefenders DumpMe</strong> bellek analizi senaryosunu <strong>Volatility 3</strong> ve <strong>Volatility 2</strong> kullanarak adım adım çözüyoruz. Amaç; bir Windows 7 sistemine ait RAM dökümünden sistem bilgileri, zararlı süreçler, ağ bağlantıları ve kullanıcı artefaktlarını ortaya çıkarmak. Senaryodaki 16 soruyu tek tek bulacağız.</h2>
+<h2 id="kurulum-ve-hazırlık">Kurulum ve Hazırlık</h2>
+<p>Volatility 2 ve 3 ü bilgisayarınızda kurulu şekilde hazırlamak şart.
+Analize başlamadan önce güncel bir çalışma ortamı oluşturalım:</p>
+<pre><code class="language-bash"># Pip güncelleme ve Volatility 3 kurulumu
+pip install --upgrade pip
+pip install volatility3
+</code></pre>
+<pre><code class="language-bash"># Sanal ortam (venv) oluşturma ve aktif etme
+python3 -m venv venv
+source bin/activate
+</code></pre>
+<p>Ardından, bellek dökümümüzün (.mem) bulunduğu dizine gidiyoruz:</p>
+<pre><code class="language-bash">cd /home/kali/Downloads/Adli/temp_extract_dir
+</code></pre>
+<hr/>
+<h2 id="sistem-bilgilerini-belirleme-os-info">Sistem Bilgilerini Belirleme (OS Info)</h2>
+<p>Analizin ilk adımı, imajın hangi işletim sistemine ait olduğunu ve mimarisini belirlemektir. Volatility 3&#x27;te <code>windows.info</code> plugin&#x27;ini kullanıyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.info
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/windowsinfo.png" alt="windows.info çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Not:</strong> Bu komut sonucunda Kernel Base, Layer Name ve OS versiyonu gibi kritik detayları elde ederiz.</p>
+<hr/>
+<h2 id="16-soruya-başlayalım">16 Soruya Başlayalım</h2>
+<h3 id="soru-1-triage-memorymem-dosyasının-sha1-hash-değeri-nedir">Soru 1: Triage-Memory.mem dosyasının SHA1 hash değeri nedir?</h3>
+<p>Analize başlamadan önce imajın bütünlüğünü doğrulamak için hash değerini alıyoruz. <code>sha1sum</code> aracı ile bu işlemi gerçekleştirebiliriz:</p>
+<pre><code class="language-bash">sha1sum Triage-Memory.mem
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/sha1sum.png" alt="sha1sum çıktısı" loading="lazy" decoding="async"/></p>
+<hr/>
+<h3 id="soru-2-bu-makine-için-en-uygun-volatility-profili-hangisidir">Soru 2: Bu makine için en uygun Volatility profili hangisidir?</h3>
+<p><code>windows.info</code> komutu ile elde ettiğimiz çıktıda <strong>NTBuildLab</strong> kısmına bakarak uygun profili belirliyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.info
+</code></pre>
+<p><strong>Yanıt:</strong> <code>Win7SP1x64 (Build 7601)</code></p>
+<hr/>
+<p>Analiz derinleşiyor. Şimdi elde ettiğimiz bulguları teknik detaylarla inceleyelim.</p>
+<hr/>
+<h3 id="soru-3-notepadexe-işleminin-process-idsi-pid-nedir">Soru 3: notepad.exe işleminin process ID&#x27;si (PID) nedir?</h3>
+<p>Sistemdeki aktif işlemleri ve bunların PID değerlerini görmek için <code>pslist</code> plugin&#x27;ini kullanıyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.pslist
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/pslist.png" alt="pslist çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>3032</code></p>
+<hr/>
+<h3 id="soru-4-wscriptexenin-çocuk-child-işleminin-adı-nedir">Soru 4: wscript.exe&#x27;nin çocuk (child) işleminin adı nedir?</h3>
+<p>İşlemler arasındaki ana-çocuk (parent-child) ilişkisini hiyerarşik bir yapıda görmek için <code>pstree</code> komutunu kullanıyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.pstree
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/pstree.png" alt="pstree çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>\vhjReUDEuumrX.vbs</code></p>
+<hr/>
+<h3 id="soru-5-ram-dökümü-alındığı-anda-makinenin-ip-adresi-neydi">Soru 5: RAM dökümü alındığı anda makinenin IP adresi neydi?</h3>
+<p>Ağ bağlantılarını ve aktif soketleri incelemek için <code>netscan</code> plugin&#x27;ini kullanıyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.netscan
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/netscan.png" alt="netscan çıktısı" loading="lazy" decoding="async"/></p>
+<p>Yapılan incelemede aşağıdaki bağlantılar tespit edilmiştir:</p>
+<ul>
+<li><strong>Kurban IP:</strong> <code>10.0.0.101</code></li>
+<li><strong>Saldırgan IP:</strong> <code>10.0.0.106</code></li>
+</ul>
+<hr/>
+<h3 id="soru-6-enfekte-pide-göre-saldırganın-ip-adresi-nedir">Soru 6: Enfekte PID&#x27;e göre saldırganın IP adresi nedir?</h3>
+<p>Bellek bölgelerinde enjekte edilmiş şüpheli kodları bulmak için <code>malfind</code> plugin&#x27;ini kullanıyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.malfind
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/malfind.png" alt="malfind çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Enfekte PID:</strong> <code>3496</code>
+(wscript.exe üzerinden tetiklenen süreç)</p>
+<hr/>
+<h3 id="soru-7-vcruntime140dll-ile-ilişkili-kaç-tane-işlem-vardır">Soru 7: VCRUNTIME140.dll ile ilişkili kaç tane işlem vardır?</h3>
+<p>Belirli bir DLL&#x27;in hangi süreçler tarafından yüklendiğini görmek için <code>dlllist</code> plugin&#x27;ini kullanıyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.dlllist | grep &quot;VCRUNTIME140.dll&quot;
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/dlllist.png" alt="dlllist grep çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>5</code> adet işlem</p>
+<hr/>
+<h3 id="soru-8-enfekte-işlemi-dump-ettikten-sonra-elde-edilen-dosyanın-md5-hash-değeri-nedir">Soru 8: Enfekte işlemi dump ettikten sonra elde edilen dosyanın MD5 hash değeri nedir?</h3>
+<p>Zararlı süreci dışarı aktarmak için dump işlemi gerçekleştiriyoruz:</p>
+<pre><code class="language-bash">vol -f Triage-Memory.mem windows.dumpfiles --pid 3496
+</code></pre>
+<p>Dump edilen dosya üzerinde hash hesaplıyoruz:</p>
+<pre><code class="language-bash">md5sum dumped_file.bin
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/md5sum.png" alt="dump + md5sum çıktısı" loading="lazy" decoding="async"/></p>
+<hr/>
+<h3 id="soru-9-bob-hesabının-lm-hash-değeri-nedir">Soru 9: Bob hesabının LM hash değeri nedir?</h3>
+<p>Kullanıcı parola hash&#x27;lerini almak için bu aşamada ilk defa Volatility 2 kullanıyoruz çünkü Volatility 3 ile çözülmüyor çok denememe rağmen yapamadım siz gene uğraşabilirsiniz:</p>
+<pre><code class="language-bash">python2 vol.py -f Triage-Memory.mem --profile=Win7SP1x64 hashdump
+</code></pre>
+<p><strong>Yanıt:</strong>
+<code>aad3b435b51404eeaad3b435b51404ee</code></p>
+<hr/>
+<h3 id="soru-10-0xfffffa800577ba10-adresindeki-vad-düğümünün-memory-protection-türü-nedir">Soru 10: 0xfffffa800577ba10 adresindeki VAD düğümünün memory protection türü nedir?</h3>
+<p><img src="/blogs/img/DumpMeWriteUp/vadinfo.png" alt="vadwalk/vadinfo çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>PAGE_READONLY</code></p>
+<hr/>
+<h3 id="soru-11-0x00000000033c0000---0x00000000033dffff-arasındaki-vadın-koruma-türü-nedir">Soru 11: 0x00000000033c0000 - 0x00000000033dffff arasındaki VAD&#x27;ın koruma türü nedir?</h3>
+<p><img src="/blogs/img/DumpMeWriteUp/vadwalk.png" alt="vadwalk çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>PAGE_NOACCESS</code></p>
+<hr/>
+<h3 id="soru-12-makinede-çalıştırılmış-vbs-scriptinin-adı-nedir">Soru 12: Makinede çalıştırılmış VBS scriptinin adı nedir?</h3>
+<p><strong>Yanıt:</strong> <code>vhjReUDEuumrX.vbs</code></p>
+<hr/>
+<h3 id="soru-13-2019-03-07-230658-utc-tarihinde-çalıştırılan-programın-adı-nedir">Soru 13: 2019-03-07 23:06:58 UTC tarihinde çalıştırılan programın adı nedir?</h3>
+<p><img src="/blogs/img/DumpMeWriteUp/skype_time.png" alt="zaman damgası çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>Skype.exe</code></p>
+<hr/>
+<h3 id="soru-14-bellek-dökümü-alındığı-sırada-notepadexe-içine-ne-yazılmıştı">Soru 14: Bellek dökümü alındığı sırada notepad.exe içine ne yazılmıştı?</h3>
+<p><img src="/blogs/img/DumpMeWriteUp/notepad_dump.png" alt="notepad dump + strings çıktısı" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong>
+<code>flag{G00d_J0b_Dud3_Y0u_F0und_1t}</code></p>
+<hr/>
+<h3 id="soru-15-59045-numaralı-file-recorda-karşılık-gelen-dosyanın-kısa-adı-short-name-nedir">Soru 15: 59045 numaralı file record&#x27;a karşılık gelen dosyanın kısa adı (short name) nedir?</h3>
+<pre><code class="language-bash">python2 vol.py -f Triage-Memory.mem --profile=Win7SP1x64 mftparser
+</code></pre>
+<p><img src="/blogs/img/DumpMeWriteUp/mft_record.png" alt="mftparser çıktısı 1" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/DumpMeWriteUp/mft_record2.png" alt="mftparser çıktısı 2" loading="lazy" decoding="async"/></p>
+<p><strong>Yanıt:</strong> <code>EMPLOY~1.XLS</code></p>
+<hr/>
+<pre><code>### Soru 16: Bu makine meterpreter ile exploit edilmişti. Enfekte PID nedir?
+</code></pre>
+<p><strong>Enfekte PID:</strong> <code>3496 (UWkpjFjDzM.exe)</code></p>
+<hr/>
+<h2 id="sonuç">Sonuç</h2>
+<p>Bu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım inceledik. RAM dökümünden sistem, süreç, ağ ve zararlı artefaktları ortaya çıkararak gerçek bir DFIR analizinde izlenecek temel yaklaşımı uyguladık. Çalışma, bellek adli bilişimin olay müdahalesinde ne kadar kritik bir rol oynadığını açıkça göstermektedir.</p>
+<hr/></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/library-writeup/">Library Write-up</a></li><li><a class="underline" href="/blog/chocolatefactory-writeup/">Chocolate Factory Write-up</a></li><li><a class="underline" href="/blog/edr-atlatan-keylogger-bellek-analizi/">EDR Alarm Vermediğinde Keylogger&#39;ı Bellek Dökümünde Aramak</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"volatility-dumpme-writeup","content":"\nBu yazıda, **CyberDefenders DumpMe** bellek analizi senaryosunu **Volatility 3** ve **Volatility 2** kullanarak adım adım çözüyoruz. Amaç; bir Windows 7 sistemine ait RAM dökümünden sistem bilgileri, zararlı süreçler, ağ bağlantıları ve kullanıcı artefaktlarını ortaya çıkarmak. Senaryodaki 16 soruyu tek tek bulacağız.\n---\n\n## Kurulum ve Hazırlık\n\nVolatility 2 ve 3 ü bilgisayarınızda kurulu şekilde hazırlamak şart.\nAnalize başlamadan önce güncel bir çalışma ortamı oluşturalım:\n\n```bash\n# Pip güncelleme ve Volatility 3 kurulumu\npip install --upgrade pip\npip install volatility3\n```\n\n```bash\n# Sanal ortam (venv) oluşturma ve aktif etme\npython3 -m venv venv\nsource bin/activate\n```\n\nArdından, bellek dökümümüzün (.mem) bulunduğu dizine gidiyoruz:\n\n```bash\ncd /home/kali/Downloads/Adli/temp_extract_dir\n```\n\n---\n## Sistem Bilgilerini Belirleme (OS Info) \n\nAnalizin ilk adımı, imajın hangi işletim sistemine ait olduğunu ve mimarisini belirlemektir. Volatility 3'te `windows.info` plugin'ini kullanıyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.info\n```\n\n![windows.info çıktısı](/blogs/img/DumpMeWriteUp/windowsinfo.png)\n\n**Not:** Bu komut sonucunda Kernel Base, Layer Name ve OS versiyonu gibi kritik detayları elde ederiz.\n\n---\n## 16 Soruya Başlayalım\n### Soru 1: Triage-Memory.mem dosyasının SHA1 hash değeri nedir?\n\nAnalize başlamadan önce imajın bütünlüğünü doğrulamak için hash değerini alıyoruz. `sha1sum` aracı ile bu işlemi gerçekleştirebiliriz:\n\n```bash\nsha1sum Triage-Memory.mem\n```\n\n![sha1sum çıktısı](/blogs/img/DumpMeWriteUp/sha1sum.png)\n\n---\n### Soru 2: Bu makine için en uygun Volatility profili hangisidir?\n\n`windows.info` komutu ile elde ettiğimiz çıktıda **NTBuildLab** kısmına bakarak uygun profili belirliyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.info\n```\n\n**Yanıt:** `Win7SP1x64 (Build 7601)`\n\n---\nAnaliz derinleşiyor. Şimdi elde ettiğimiz bulguları teknik detaylarla inceleyelim.\n\n---\n### Soru 3: notepad.exe işleminin process ID'si (PID) nedir?\n\nSistemdeki aktif işlemleri ve bunların PID değerlerini görmek için `pslist` plugin'ini kullanıyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.pslist\n```\n\n![pslist çıktısı](/blogs/img/DumpMeWriteUp/pslist.png)\n\n**Yanıt:** `3032`\n\n---\n### Soru 4: wscript.exe'nin çocuk (child) işleminin adı nedir?\n\nİşlemler arasındaki ana-çocuk (parent-child) ilişkisini hiyerarşik bir yapıda görmek için `pstree` komutunu kullanıyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.pstree\n```\n\n![pstree çıktısı](/blogs/img/DumpMeWriteUp/pstree.png)\n\n**Yanıt:** `\\vhjReUDEuumrX.vbs`\n\n---\n### Soru 5: RAM dökümü alındığı anda makinenin IP adresi neydi?\n\nAğ bağlantılarını ve aktif soketleri incelemek için `netscan` plugin'ini kullanıyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.netscan\n```\n\n![netscan çıktısı](/blogs/img/DumpMeWriteUp/netscan.png)\n\nYapılan incelemede aşağıdaki bağlantılar tespit edilmiştir:\n\n* **Kurban IP:** `10.0.0.101`\n* **Saldırgan IP:** `10.0.0.106`\n\n---\n### Soru 6: Enfekte PID'e göre saldırganın IP adresi nedir?\n\nBellek bölgelerinde enjekte edilmiş şüpheli kodları bulmak için `malfind` plugin'ini kullanıyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.malfind\n```\n\n![malfind çıktısı](/blogs/img/DumpMeWriteUp/malfind.png)\n\n**Enfekte PID:** `3496`\n(wscript.exe üzerinden tetiklenen süreç)\n\n---\n### Soru 7: VCRUNTIME140.dll ile ilişkili kaç tane işlem vardır?\n\nBelirli bir DLL'in hangi süreçler tarafından yüklendiğini görmek için `dlllist` plugin'ini kullanıyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.dlllist | grep \"VCRUNTIME140.dll\"\n```\n\n![dlllist grep çıktısı](/blogs/img/DumpMeWriteUp/dlllist.png)\n\n**Yanıt:** `5` adet işlem\n\n---\n### Soru 8: Enfekte işlemi dump ettikten sonra elde edilen dosyanın MD5 hash değeri nedir?\n\nZararlı süreci dışarı aktarmak için dump işlemi gerçekleştiriyoruz:\n\n```bash\nvol -f Triage-Memory.mem windows.dumpfiles --pid 3496\n```\n\nDump edilen dosya üzerinde hash hesaplıyoruz:\n\n```bash\nmd5sum dumped_file.bin\n```\n\n![dump + md5sum çıktısı](/blogs/img/DumpMeWriteUp/md5sum.png)\n\n---\n### Soru 9: Bob hesabının LM hash değeri nedir?\n\nKullanıcı parola hash'lerini almak için bu aşamada ilk defa Volatility 2 kullanıyoruz çünkü Volatility 3 ile çözülmüyor çok denememe rağmen yapamadım siz gene uğraşabilirsiniz:\n\n```bash\npython2 vol.py -f Triage-Memory.mem --profile=Win7SP1x64 hashdump\n```\n\n**Yanıt:**\n`aad3b435b51404eeaad3b435b51404ee`\n\n---\n### Soru 10: 0xfffffa800577ba10 adresindeki VAD düğümünün memory protection türü nedir?\n\n![vadwalk/vadinfo çıktısı](/blogs/img/DumpMeWriteUp/vadinfo.png)\n\n**Yanıt:** `PAGE_READONLY`\n\n---\n### Soru 11: 0x00000000033c0000 - 0x00000000033dffff arasındaki VAD'ın koruma türü nedir?\n\n![vadwalk çıktısı](/blogs/img/DumpMeWriteUp/vadwalk.png)\n\n**Yanıt:** `PAGE_NOACCESS`\n\n---\n### Soru 12: Makinede çalıştırılmış VBS scriptinin adı nedir?\n\n**Yanıt:** `vhjReUDEuumrX.vbs`\n\n---\n### Soru 13: 2019-03-07 23:06:58 UTC tarihinde çalıştırılan programın adı nedir?\n\n![zaman damgası çıktısı](/blogs/img/DumpMeWriteUp/skype_time.png)\n\n**Yanıt:** `Skype.exe`\n\n---\n### Soru 14: Bellek dökümü alındığı sırada notepad.exe içine ne yazılmıştı?\n\n![notepad dump + strings çıktısı](/blogs/img/DumpMeWriteUp/notepad_dump.png)\n\n**Yanıt:**\n`flag{G00d_J0b_Dud3_Y0u_F0und_1t}`\n\n---\n### Soru 15: 59045 numaralı file record'a karşılık gelen dosyanın kısa adı (short name) nedir?\n\n```bash\npython2 vol.py -f Triage-Memory.mem --profile=Win7SP1x64 mftparser\n```\n\n![mftparser çıktısı 1](/blogs/img/DumpMeWriteUp/mft_record.png)\n\n![mftparser çıktısı 2](/blogs/img/DumpMeWriteUp/mft_record2.png)\n\n**Yanıt:** `EMPLOY~1.XLS`\n\n---\n    ### Soru 16: Bu makine meterpreter ile exploit edilmişti. Enfekte PID nedir?\n\n**Enfekte PID:** `3496 (UWkpjFjDzM.exe)`\n\n---\n\n## Sonuç\n\nBu yazıda, CyberDefenders DumpMe bellek analizi senaryosunu Volatility 3 ve Volatility 2 kullanarak adım adım inceledik. RAM dökümünden sistem, süreç, ağ ve zararlı artefaktları ortaya çıkararak gerçek bir DFIR analizinde izlenecek temel yaklaşımı uyguladık. Çalışma, bellek adli bilişimin olay müdahalesinde ne kadar kritik bir rol oynadığını açıkça göstermektedir.\n\n---\n\n","headingId":"dumpme-memory-forensics-challenge-write-up"}</script>
+</body>
+
+</html>

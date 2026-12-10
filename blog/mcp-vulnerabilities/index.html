@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mcp Vulnerabilities | Gallipoli</title>
+  <meta name="description" content="A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="aymaan-balbale">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Mcp Vulnerabilities | Gallipoli">
+  <meta property="og:description" content="A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/mcp_vulnerabilities/image1.png">
+  <meta property="og:image:alt" content="Mcp Vulnerabilities">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/mcp-vulnerabilities/">
+  <meta property="article:published_time" content="2026-10-08T15:55:39Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Mcp Vulnerabilities | Gallipoli">
+  <meta name="twitter:description" content="A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/mcp_vulnerabilities/image1.png">
+  <meta name="twitter:image:alt" content="Mcp Vulnerabilities">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/mcp-vulnerabilities/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/mcp-vulnerabilities/#webpage","name":"Mcp Vulnerabilities","description":"A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).","url":"https://gallipoli.xyz/blog/mcp-vulnerabilities/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/mcp-vulnerabilities/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/mcp-vulnerabilities/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/mcp-vulnerabilities/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Mcp Vulnerabilities","item":"https://gallipoli.xyz/blog/mcp-vulnerabilities/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/mcp-vulnerabilities/#article","url":"https://gallipoli.xyz/blog/mcp-vulnerabilities/","headline":"Mcp Vulnerabilities","description":"A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/mcp_vulnerabilities/image1.png","keywords":["MCP","LLM Security","AI Security","CVE","Command Injection","AppSec"],"datePublished":"2026-10-08T15:55:39Z","author":{"@type":"Person","name":"aymaan-balbale"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/mcp-vulnerabilities/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Mcp Vulnerabilities</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="mcp-vulnerabilities-two-real-world-cases">Mcp Vulnerabilities</h1><p>aymaan-balbale · <time datetime="2026-10-08T15:55:39Z">8 Ekim 2026</time></p></header><p>The Model Context Protocol (MCP) is an open specification designed to standardize how Large Language Models (LLMs) and AI agents connect to tools and data sources, whether they are enterprise databases or external APIs. MCP has simplified agentic workflows. Before it, integrating a model required function-calling schemas, fragmented API wrappers, and ad-hoc client configurations.</p>
+<p>MCP acts as a universal translator. Instead of the AI needing to learn the &quot;language&quot; of every software tool, MCP makes all tools talk to the AI using one shared, standard language.</p>
+<p><img src="/blogs/img/mcp_vulnerabilities/image1.png" alt="Model Context Protocol Architecture" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Let&#x27;s look at two real-world cases.</p>
+<hr/>
+<h2 id="1-nginx-ui-unauthenticated-mcp-endpoint">1. Nginx-UI: Unauthenticated MCP Endpoint</h2>
+<ul>
+<li><strong>CVE:</strong> CVE-2026-33032</li>
+<li><strong>CWE:</strong> CWE-306, Missing Authentication for Critical Function</li>
+<li><strong>CVSS:</strong> 9.8 Critical</li>
+<li><strong>Affected:</strong> Nginx-UI up to 2.3.3 according to the researcher analysis; the official CVE record lists 2.3.5 and earlier (see the note below)</li>
+<li><strong>Fixed:</strong> 2.3.4 (the latest release, 2.3.6, is the safest target)</li>
+</ul>
+<blockquote>
+<p><strong>Version note:</strong> Sources disagree on the exact affected range. Because of this discrepancy, the safest remediation is to update to the latest Nginx-UI release rather than stopping at 2.3.4.</p>
+</blockquote>
+<p>Nginx-UI is a web interface for managing and configuring Nginx.</p>
+<p>An administrative MCP server should enforce a security flow such as:</p>
+<p>Request → Authentication → Authorization → Tool Execution</p>
+<ul>
+<li><strong>Authentication</strong> answers: Who are you?</li>
+<li><strong>Authorization</strong> answers: Are you allowed to perform this operation?</li>
+<li><strong>Tool execution</strong> performs the requested privileged action.</li>
+</ul>
+<p>Authentication is supposed to establish the identity of the party making a request before that request can reach privileged functionality. In a secure design, a request goes through authentication, then authorization, and only then execution of the requested operation.</p>
+<p>Traditional web applications already have this problem, but MCP makes it particularly interesting because the interface is explicitly designed to expose tools. Authentication on one endpoint does not automatically protect every other component of an application.</p>
+<p>The problem in Nginx-UI was that the MCP handshake endpoint and the endpoint that processes MCP messages did not enforce the same security requirements. The initial /mcp endpoint was protected by authentication, but /mcp_message lacked the corresponding authentication middleware.</p>
+<p>The vulnerability can also be understood as a confused deputy problem. Nginx-UI holds administrative authority over the Nginx service, while an unauthenticated remote user should hold none of that authority. When the application accepts an unauthenticated MCP request and performs an administrative operation on the requester&#x27;s behalf, Nginx-UI becomes a privileged deputy acting for an untrusted party. The attacker does not need direct operating-system access to Nginx. They use the application&#x27;s existing authority to perform actions that should only be available to an administrator.</p>
+<p>The vulnerability demonstrates a fundamental principle of secure protocol design: session establishment and authorization are separate security properties. Creating or recognizing an MCP session does not prove that the party using a later endpoint is authorized to perform administrative operations. A secure implementation must maintain the relationship between a session, its authenticated identity, and the permissions tied to that identity throughout the entire interaction. Nginx-UI failed to maintain that relationship at the /mcp_message execution boundary.</p>
+<hr/>
+<h2 id="2-mcp-remote-cve-2025-6514">2. mcp-remote: CVE-2025-6514</h2>
+<ul>
+<li><strong>CVE:</strong> CVE-2025-6514</li>
+<li><strong>Severity:</strong> Critical</li>
+<li><strong>CVSS:</strong> 9.6</li>
+<li><strong>CWE:</strong> CWE-78, OS Command Injection</li>
+<li><strong>Affected:</strong> mcp-remote &gt;= 0.0.5 and &lt; 0.1.16</li>
+<li><strong>Fixed:</strong> 0.1.16</li>
+</ul>
+<p>The mcp-remote component operates as a bridge between an MCP client and a remote MCP server. During the connection and authorization process, the client receives information from the remote server, including the authorization endpoint. The problem occurs because the client processes this attacker-controlled information in a way that can influence operating-system command execution.</p>
+<p>The security principle involved is the separation between trusted program instructions and untrusted data. Information received from a remote server should be treated as data, regardless of whether it appears inside a protocol message, configuration value, URL, or metadata field.</p>
+<p>A secure program treats a URL as an argument to a program. An unsafe implementation instead builds a command from a string containing that URL and passes the resulting string to an operating-system command interpreter. In this vulnerability, attacker-controlled information from the authorization flow could reach an operating-system command execution path without adequate protection against command injection. Command injection occurs when data that should remain a value instead becomes part of the syntax interpreted by a command processor.</p>
+<p>Developers often think about security mainly at the point where an MCP client begins invoking tools. However, a remote server can already influence the client during connection establishment, discovery, metadata processing, and authentication. These stages must be treated as security-sensitive operations.</p>
+<p>The consequence is particularly serious because the vulnerable component runs on the user&#x27;s machine, not on the remote MCP server. A malicious MCP server does not need to compromise itself. It can provide specially crafted input to a vulnerable client and potentially cause the client machine to execute commands with the privileges of the affected process.</p>
+<p><img src="/blogs/img/mcp_vulnerabilities/image2.png" alt="mcp-remote OS Command Injection (CVE-2025-6514)" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="security-lessons">Security lessons</h2>
+<ul>
+<li>Authenticate every endpoint involved in tool execution.</li>
+<li>Don&#x27;t assume authentication on an initialization endpoint protects later endpoints.</li>
+<li>Apply authorization at the actual privileged operation.</li>
+<li>Default security controls to deny, not allow.</li>
+<li>Treat MCP tools as privileged APIs.</li>
+<li>Separate session establishment from authorization.</li>
+<li>Log tool invocations and administrative operations.</li>
+</ul>
+<p>Upgrade mcp-remote to 0.1.16 or later. For Nginx-UI, update to 2.3.4 or later, preferably the latest release.</p>
+<hr/>
+<h2 id="references">References</h2>
+<ul>
+<li>Nginx-UI, GitHub Security Advisory GHSA-h6c2-x2m2-mwhf (CVE-2026-33032): <a href="https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-h6c2-x2m2-mwhf">https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-h6c2-x2m2-mwhf</a></li>
+<li>NVD, CVE-2026-33032: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33032">https://nvd.nist.gov/vuln/detail/CVE-2026-33032</a></li>
+<li>mcp-remote, GitHub Advisory GHSA-6xpm-ggf7-wc3p (CVE-2025-6514): <a href="https://github.com/advisories/GHSA-6xpm-ggf7-wc3p">https://github.com/advisories/GHSA-6xpm-ggf7-wc3p</a></li>
+<li>NVD, CVE-2025-6514: <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6514">https://nvd.nist.gov/vuln/detail/CVE-2025-6514</a></li>
+<li>JFrog Research, &quot;Critical RCE vulnerability in mcp-remote (CVE-2025-6514)&quot;: <a href="https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability">https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability</a></li>
+</ul>
+<blockquote>
+<p>source: <a href="https://github.com/advisories/GHSA-6xpm-ggf7-wc3p">https://github.com/advisories/GHSA-6xpm-ggf7-wc3p</a></p>
+</blockquote></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/prompt-injection/">Prompt İnjection</a></li><li><a class="underline" href="/blog/cve-2019-15107-webmin-rce-on-void/">CVE-2019-15107: Webmin RCE Zafiyeti</a></li><li><a class="underline" href="/blog/cve-2025-29927-nextjs-middleware-bypass/">CVE-2025-29927: Next.js Middleware Bypass Zafiyeti</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"mcp-vulnerabilities","content":"\nThe Model Context Protocol (MCP) is an open specification designed to standardize how Large Language Models (LLMs) and AI agents connect to tools and data sources, whether they are enterprise databases or external APIs. MCP has simplified agentic workflows. Before it, integrating a model required function-calling schemas, fragmented API wrappers, and ad-hoc client configurations.\n\nMCP acts as a universal translator. Instead of the AI needing to learn the \"language\" of every software tool, MCP makes all tools talk to the AI using one shared, standard language.\n\n![Model Context Protocol Architecture](/blogs/img/mcp_vulnerabilities/image1.png)\n\n---\n\nLet's look at two real-world cases.\n\n---\n\n## 1. Nginx-UI: Unauthenticated MCP Endpoint\n\n- **CVE:** CVE-2026-33032\n- **CWE:** CWE-306, Missing Authentication for Critical Function\n- **CVSS:** 9.8 Critical\n- **Affected:** Nginx-UI up to 2.3.3 according to the researcher analysis; the official CVE record lists 2.3.5 and earlier (see the note below)\n- **Fixed:** 2.3.4 (the latest release, 2.3.6, is the safest target)\n\n> **Version note:** Sources disagree on the exact affected range. Because of this discrepancy, the safest remediation is to update to the latest Nginx-UI release rather than stopping at 2.3.4.\n\nNginx-UI is a web interface for managing and configuring Nginx.\n\nAn administrative MCP server should enforce a security flow such as:\n\nRequest → Authentication → Authorization → Tool Execution\n\n- **Authentication** answers: Who are you?\n- **Authorization** answers: Are you allowed to perform this operation?\n- **Tool execution** performs the requested privileged action.\n\nAuthentication is supposed to establish the identity of the party making a request before that request can reach privileged functionality. In a secure design, a request goes through authentication, then authorization, and only then execution of the requested operation.\n\nTraditional web applications already have this problem, but MCP makes it particularly interesting because the interface is explicitly designed to expose tools. Authentication on one endpoint does not automatically protect every other component of an application.\n\nThe problem in Nginx-UI was that the MCP handshake endpoint and the endpoint that processes MCP messages did not enforce the same security requirements. The initial /mcp endpoint was protected by authentication, but /mcp_message lacked the corresponding authentication middleware.\n\nThe vulnerability can also be understood as a confused deputy problem. Nginx-UI holds administrative authority over the Nginx service, while an unauthenticated remote user should hold none of that authority. When the application accepts an unauthenticated MCP request and performs an administrative operation on the requester's behalf, Nginx-UI becomes a privileged deputy acting for an untrusted party. The attacker does not need direct operating-system access to Nginx. They use the application's existing authority to perform actions that should only be available to an administrator.\n\nThe vulnerability demonstrates a fundamental principle of secure protocol design: session establishment and authorization are separate security properties. Creating or recognizing an MCP session does not prove that the party using a later endpoint is authorized to perform administrative operations. A secure implementation must maintain the relationship between a session, its authenticated identity, and the permissions tied to that identity throughout the entire interaction. Nginx-UI failed to maintain that relationship at the /mcp_message execution boundary.\n\n---\n\n## 2. mcp-remote: CVE-2025-6514\n\n- **CVE:** CVE-2025-6514\n- **Severity:** Critical\n- **CVSS:** 9.6\n- **CWE:** CWE-78, OS Command Injection\n- **Affected:** mcp-remote >= 0.0.5 and \u003c 0.1.16\n- **Fixed:** 0.1.16\n\nThe mcp-remote component operates as a bridge between an MCP client and a remote MCP server. During the connection and authorization process, the client receives information from the remote server, including the authorization endpoint. The problem occurs because the client processes this attacker-controlled information in a way that can influence operating-system command execution.\n\nThe security principle involved is the separation between trusted program instructions and untrusted data. Information received from a remote server should be treated as data, regardless of whether it appears inside a protocol message, configuration value, URL, or metadata field.\n\nA secure program treats a URL as an argument to a program. An unsafe implementation instead builds a command from a string containing that URL and passes the resulting string to an operating-system command interpreter. In this vulnerability, attacker-controlled information from the authorization flow could reach an operating-system command execution path without adequate protection against command injection. Command injection occurs when data that should remain a value instead becomes part of the syntax interpreted by a command processor.\n\nDevelopers often think about security mainly at the point where an MCP client begins invoking tools. However, a remote server can already influence the client during connection establishment, discovery, metadata processing, and authentication. These stages must be treated as security-sensitive operations.\n\nThe consequence is particularly serious because the vulnerable component runs on the user's machine, not on the remote MCP server. A malicious MCP server does not need to compromise itself. It can provide specially crafted input to a vulnerable client and potentially cause the client machine to execute commands with the privileges of the affected process.\n\n![mcp-remote OS Command Injection (CVE-2025-6514)](/blogs/img/mcp_vulnerabilities/image2.png)\n\n---\n\n## Security lessons\n\n- Authenticate every endpoint involved in tool execution.\n- Don't assume authentication on an initialization endpoint protects later endpoints.\n- Apply authorization at the actual privileged operation.\n- Default security controls to deny, not allow.\n- Treat MCP tools as privileged APIs.\n- Separate session establishment from authorization.\n- Log tool invocations and administrative operations.\n\nUpgrade mcp-remote to 0.1.16 or later. For Nginx-UI, update to 2.3.4 or later, preferably the latest release.\n\n---\n\n## References\n\n- Nginx-UI, GitHub Security Advisory GHSA-h6c2-x2m2-mwhf (CVE-2026-33032): \u003chttps://github.com/0xJacky/nginx-ui/security/advisories/GHSA-h6c2-x2m2-mwhf>\n- NVD, CVE-2026-33032: \u003chttps://nvd.nist.gov/vuln/detail/CVE-2026-33032>\n- mcp-remote, GitHub Advisory GHSA-6xpm-ggf7-wc3p (CVE-2025-6514): \u003chttps://github.com/advisories/GHSA-6xpm-ggf7-wc3p>\n- NVD, CVE-2025-6514: \u003chttps://nvd.nist.gov/vuln/detail/CVE-2025-6514>\n- JFrog Research, \"Critical RCE vulnerability in mcp-remote (CVE-2025-6514)\": \u003chttps://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability>\n> source: \u003chttps://github.com/advisories/GHSA-6xpm-ggf7-wc3p>\n","headingId":"mcp-vulnerabilities-two-real-world-cases"}</script>
+</body>
+
+</html>

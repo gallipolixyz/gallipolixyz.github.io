@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi | Gallipoli</title>
+  <meta name="description" content="Eğitim amaçlı bir PCAP dosyası üzerinden saldırı trafiğini paket düzeyinde inceliyoruz: DNS ve HTTP filtreleriyle şüpheli aktivite tespiti, Follow TCP Stream ile veri sızıntısı analizi, ARP/DNS spoofing ve port taraması göstergeleri.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Bağdagül Çağlar">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi | Gallipoli">
+  <meta property="og:description" content="Eğitim amaçlı bir PCAP dosyası üzerinden saldırı trafiğini paket düzeyinde inceliyoruz: DNS ve HTTP filtreleriyle şüpheli aktivite tespiti, Follow TCP Stream ile veri sızıntısı analizi, ARP/DNS spoofing ve port taraması göstergeleri.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/01-wireshark-arayuz.png">
+  <meta property="og:image:alt" content="Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/">
+  <meta property="article:published_time" content="2026-08-10T11:28:21Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi | Gallipoli">
+  <meta name="twitter:description" content="Eğitim amaçlı bir PCAP dosyası üzerinden saldırı trafiğini paket düzeyinde inceliyoruz: DNS ve HTTP filtreleriyle şüpheli aktivite tespiti, Follow TCP Stream ile veri sızıntısı analizi, ARP/DNS spoofing ve port taraması göstergeleri.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/01-wireshark-arayuz.png">
+  <meta name="twitter:image:alt" content="Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/#webpage","name":"Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi","description":"Eğitim amaçlı bir PCAP dosyası üzerinden saldırı trafiğini paket düzeyinde inceliyoruz: DNS ve HTTP filtreleriyle şüpheli aktivite tespiti, Follow TCP Stream ile veri sızıntısı analizi, ARP/DNS spoofing ve port taraması göstergeleri.","url":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi","item":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/#article","url":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/","headline":"Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi","description":"Eğitim amaçlı bir PCAP dosyası üzerinden saldırı trafiğini paket düzeyinde inceliyoruz: DNS ve HTTP filtreleriyle şüpheli aktivite tespiti, Follow TCP Stream ile veri sızıntısı analizi, ARP/DNS spoofing ve port taraması göstergeleri.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/01-wireshark-arayuz.png","keywords":["wireshark","network-analysis","cybersecurity","pcap"],"datePublished":"2026-08-10T11:28:21Z","author":{"@type":"Person","name":"Bağdagül Çağlar"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/wireshark-ile-derin-ag-trafigi-analizi/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="wireshark-ile-derin-ağ-trafiği-analizi-paket-paket-güvenlik-i̇ncelemesi">Wireshark ile Derin Ağ Trafiği Analizi: Paket Paket Güvenlik İncelemesi</h1><p>Bağdagül Çağlar · <time datetime="2026-08-10T11:28:21Z">10 Ağustos 2026</time></p></header><p>Wireshark, bilgisayar ağları üzerinde iletilen verileri paket düzeyinde yakalayan ve okunabilir hale getiren ücretsiz, açık kaynaklı bir ağ protokol analizörüdür. Hem eğitim süreçlerinde hem de profesyonel siber güvenlik operasyonlarında temel bir araç olarak kullanılır. Ağ üzerinde gerçekleşen veri alışverişini detaylı bir şekilde çözümler ve şüpheli paketlerin tespit edilmesini sağlar.</p>
+<p>Ağ üzerindeki sistemler birbirleriyle haberleşirken verileri küçük parçalara, yani &quot;paketlere&quot; bölerek iletirler. Wireshark, bu paketlerin içeriğine inerek verinin hangi IP adresinden çıktığını, hangi hedefe gittiğini ve iletişim sırasında hangi protokollerin kullanıldığını yapısal olarak gösterir.</p>
+<p>Bu yazıda aktif bir ağ üzerinden canlı trafik analizi yapmayacağız. Bunun yerine, eğitim amacıyla daha önceden oluşturulmuş bir ağ trafik kaydını (PCAP dosyası) inceleyeceğiz. Amacımız, ağ üzerinde çoktan olup bitmiş bir saldırının teknik kayıtlarını açmak ve zararlı aktivitenin adımlarını paket düzeyinde geriye dönük olarak analiz etmektir.</p>
+<h2 id="paket-protokol-pcap">Paket, Protokol, PCAP</h2>
+<ul>
+<li><strong>Paket:</strong> Ağ üzerinde veriler tek bir bütün halinde dolaşmaz. Bunun yerine &quot;paket&quot; dediğimiz küçük mantıksal veri bloklarına parçalanarak iletilir. Bu veri bloklarının her birinin başlık (header) kısmında kaynak IP adresi, hedef IP adresi ve port numaraları gibi yönlendirme bilgileri yer alır. Kısacası, internette veya yerel bir ağda cihazlar arasında gönderilen verinin en temel yapı taşıdır.</li>
+<li><strong>Protokol:</strong> Bilgisayarların ve ağ cihazlarının birbiriyle sorunsuz, hatasız ve güvenli bir şekilde iletişim kurmasını sağlayan standart kurallar bütünüdür. Sistemlerin kendi aralarında nasıl haberleşeceğinin çerçevesini çizer. TCP, UDP, IP, DNS veya HTTP gibi isimler aslında bu farklı iletişim kurallarını belirtir ve ağ üzerinde her bir protokolün üstlendiği spesifik bir teknik görev vardır.</li>
+<li><strong>PCAP:</strong> &quot;Packet Capture&quot; (Paket Yakalama) teriminin kısaltmasıdır. Teknik olarak, ağ trafiğinin dökümünü tutan dosya formatını (.pcap) ve işletim sisteminin ağ kartından veri yakalamasına imkân tanıyan altyapıyı ifade eder. Siber güvenlik analizlerinde ve ağ sorunlarının giderilmesinde sistemin &quot;kara kutu&quot; kaydı olarak kullanılır.</li>
+</ul>
+<h2 id="pcap-dosyası-açma">PCAP Dosyası Açma</h2>
+<p>Eğer daha önce kaydedilmiş bir ağ trafiği dosyanız varsa (.pcap veya .pcapng uzantılı), bunu <strong>File → Open</strong> menüsüyle açabilirsiniz. Bu yöntem, özellikle eğitim amaçlı veya olay sonrası inceleme yaparken çok kullanışlıdır.</p>
+<h2 id="wireshark-arayüzü">Wireshark Arayüzü</h2>
+<p>Wireshark&#x27;ı açıp elimizdeki PCAP dosyasını içeri aktardığımızda, ekranda beliren binlerce satır ilk bakışta tam bir kaos gibi görünebilir. Ancak bu durum gözünüzü korkutmasın; filtreleme mantığını öğrendiğiniz an o karmaşa yerini tamamen odaklanmış, net bir analiz ortamına bırakacak.</p>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/01-wireshark-arayuz.png" alt="Wireshark arayüzünün üç ana paneli: paket listesi, paket detayları ve hex dökümü" loading="lazy" decoding="async"/></p>
+<p>Çalışma alanı, veriyi okumamızı kolaylaştırmak için görsel olarak temelde üç ana panele ayrılır:</p>
+<ul>
+<li><strong>Üst (Paket Listesi):</strong> Ağ trafiğinin kronolojik zaman çizelgesidir; tüm iletişim burada alt alta sıralanır.</li>
+<li><strong>Orta (Paket Detayları):</strong> Seçtiğiniz paketin kapsüllenme (encapsulation) mimarisini gösterir. Verinin iç içe geçmiş protokol katmanlarını (örneğin Ethernet → IP → TCP → HTTP hiyerarşisini) adım adım burada inceleriz.</li>
+<li><strong>Alt (Paket Baytları):</strong> Verinin ağ donanımından geçen en saf halidir; yani arka plandaki onaltılık (hex) dökümüdür. İleri seviye bir inceleme yapılmadığı sürece, başlangıç aşamasında bu bölüm şimdilik görmezden gelinebilir.</li>
+</ul>
+<h2 id="paket-katmanları">Paket Katmanları</h2>
+<p>Wireshark üzerinde bir ağ paketini incelediğinizde, hiyerarşik olarak şu katmanları görürsünüz:</p>
+<ul>
+<li><strong>Frame (Paket Meta Verisi):</strong> Yakalanan paketin boyutu, zamanı ve yapısı gibi temel meta verilerini özetler.</li>
+<li><strong>Ethernet II (Veri Bağlantı Katmanı):</strong> Ağ içindeki cihazlar arası donanımsal iletişimi sağlar. Kaynak ve hedef MAC adreslerini barındırır.</li>
+<li><strong>Internet Protocol Version 4 (Ağ Katmanı):</strong> Paketin ağlar arası mantıksal yönlendirmesini yapar. Kaynak ve hedef IP adreslerini içerir.</li>
+<li><strong>Transmission Control Protocol (Taşıma Katmanı):</strong> Uçtan uca veri iletimini yönetir. Port numaralarını ve bağlantı durum bayraklarını (flags) gösterir.</li>
+<li><strong>Application Layer (Uygulama Katmanı):</strong> Servisin ürettiği asıl veriyi taşır. HTTP, DNS veya SSH gibi protokollere ait içerikler burada incelenir.</li>
+</ul>
+<h2 id="filtreleme-teknikleri">Filtreleme Teknikleri</h2>
+<p>Wireshark&#x27;ta yüksek hacimli ağ trafiğini anlamlandırabilmek için iki temel filtreleme yöntemi kullanılır:</p>
+<ul>
+<li><strong>Yakalama Filtreleri (Capture Filters):</strong> Paketler ağ arayüzünden kaydedilirken çalışır ve BPF (Berkeley Packet Filter) sözdizimini temel alır. Eşleşmeyen paketler diske hiç yazılmayacağı için veri kaybı yaratır; bu nedenle güvenlik analizlerinde çok dar filtreler kullanmaktan kaçınılmalıdır.</li>
+</ul>
+<pre><code>host 192.168.1.1
+port 80
+net 192.168.1.0/24
+not port 22
+host 192.168.1.1 and port 80
+</code></pre>
+<ul>
+<li><strong>Görüntüleme Filtreleri (Display Filters):</strong> Paketler yakalanıp kaydedildikten sonra çalışan bu filtreler, Wireshark&#x27;ın kendi sözdizimini kullanır. Arka plandaki veriyi kesinlikle silmez; yalnızca belirlediğiniz kriterlere uyan paketleri ekranda gösterir. Veri kaybına yol açmadığı için kullanımı son derece güvenlidir.</li>
+</ul>
+<blockquote>
+<p>⚠️ Güvenlik analizlerindeki temel kural şudur: Kayıt aşamasında trafiği daraltmak bazı verilerin tamamen kaybolmasına neden olurken, görüntülemeyi daraltmak sadece incelemek istediğiniz paketlere odaklanmanızı sağlar.</p>
+</blockquote>
+<h2 id="örnek-pcap-analizi-şüpheli-dns-ve-http-trafiğinin-tespiti">Örnek PCAP Analizi: Şüpheli DNS ve HTTP Trafiğinin Tespiti</h2>
+<p>Gerçek saldırı trafiklerini incelemek için <em>malware-traffic-analysis.net</em> üzerinden aldığım bir PCAP dosyasını adım adım analiz ettim. Ham trafiğe filtresiz baktığımda karmaşık bir veri yığınıyla karşılaştım. Ancak sırasıyla dns ve http filtrelerini uyguladığımda şüpheli aktiviteleri görüntüledim:</p>
+<ul>
+<li><strong>dns Filtresi:</strong> Ağdaki alan adı sorgularını incelediğimde, normal bir kullanıcının asla yönelmeyeceği oldukça şüpheli bir domain sorgusu dikkatimi çekti.</li>
+<li><strong>http Filtresi:</strong> Şifrelenmemiş web isteklerini filtrelediğimde, phishing saldırılarında fatura eki gibi maskelenerek indirilen .exe veya .zip uzantılı zararlı bir dosyanın indirme isteğini yakaladım.</li>
+</ul>
+<blockquote>
+<p>http filtresi uygulandığında, 153.92.1.49 IP adresine yönelen bir <strong>POST</strong> isteği (No. 24601) görülmektedir. Bu paket, Lumma Stealer zararlısının topladığı verileri komuta kontrol sunucusuna (whitepepper.su) aktardığı bağlantıdır.</p>
+</blockquote>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/02-supheli-akis.png" alt="153.92.1.49 IP adresine yapılan şüpheli POST isteği" loading="lazy" decoding="async"/></p>
+<p><strong>Hypertext Transfer Protocol</strong> detaylarında şu bilgiler öne çıkar:</p>
+<ul>
+<li><strong>POST /api/set_agent?id=…:</strong> Saldırganın API uç noktasına (endpoint) yapılan veri iletimi.</li>
+<li><strong>Host: whitepepper.su:</strong> Saldırganın komuta kontrol (C2) sunucusu.</li>
+<li><strong>Content-Length: 8023 bytes:</strong> Dışarı sızdırılan verinin boyutu (şifreler, cüzdan bilgileri vb.).</li>
+<li><strong>User-Agent: Mozilla/5.0…:</strong> Zararlı yazılımın trafik analizi araçlarını atlatmak için kendini meşru bir tarayıcı gibi göstermesi.</li>
+</ul>
+<p>Şifrelenmemiş HTTP trafiği, paket içeriğinin (payload) düz metin olarak okunmasını sağlar; bu sayede sızdırılan veriler doğrudan incelenebilir.</p>
+<h2 id="filtreleme-örnekleri-ve-pratik-uygulamalar">Filtreleme Örnekleri ve Pratik Uygulamalar</h2>
+<p>Wireshark&#x27;ta filtreleme yaparken kullanabileceğiniz yüzlerce farklı operatör ve parametre bulunur. Ancak günlük analizlerde en sık ihtiyaç duyacağınız filtreler şunlardır:</p>
+<p><strong>IP Tabanlı Filtreler</strong></p>
+<p>Belirli bir cihazın trafiğini izlemek istediğinizde:</p>
+<pre><code>ip.addr == 192.168.1.100   # Hem kaynak hem hedef
+ip.src == 192.168.1.100    # Sadece kaynak IP
+ip.dst == 192.168.1.100    # Sadece hedef IP
+ip.version == 4            # Sadece IPv4
+ip.ttl &gt; 64                 # TTL değeri 64&#x27;ten büyük
+</code></pre>
+<p><strong>Port ve Protokol Filtreleri</strong></p>
+<p>Belirli servisleri veya protokolleri izlemek için:</p>
+<pre><code>tcp.port == 80    # HTTP trafiği
+tcp.port == 443   # HTTPS trafiği
+udp.port == 53    # DNS sorguları
+dns               # Tüm DNS trafiği
+http              # Tüm HTTP trafiği
+tls               # TLS/SSL trafiği
+</code></pre>
+<p><strong>Mantıksal Operatörlerle Karmaşık Filtreler</strong></p>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/03-filtre-ornekleri.png" alt="ip.addr == 153.92.1.49 filtresi ile daraltılmış TCP/TLS trafiği" loading="lazy" decoding="async"/></p>
+<pre><code>ip.addr == 192.168.1.100 and tcp.port == 443
+dns.qry.name contains &quot;malware&quot; or http.host contains &quot;suspicious&quot;
+tcp.flags.syn == 1 and tcp.flags.ack == 0   # Sadece SYN paketleri
+</code></pre>
+<h2 id="i̇statistikler-ve-raporlama">İstatistikler ve Raporlama</h2>
+<p>Wireshark, yakalanan ağ trafiği üzerinde kapsamlı istatistikler sunar. Çok sayıda paket arasında kaybolmamak için analize başlamadan önce <strong>Statistics</strong> menüsünü kullanarak trafiğin genel bir özetini çıkarabilirsiniz.</p>
+<h2 id="capture-file-properties-yakalama-dosyası-özellikleri">Capture File Properties (Yakalama Dosyası Özellikleri)</h2>
+<p>Analize başlarken ilk adım olarak <strong>Statistics → Capture File Properties</strong> sekmesini inceleyin. Bu ekran, dosyaya ait şu temel bilgileri sunar:</p>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/04-capture-file-properties.png" alt="Capture File Properties penceresi: dosya, süre, arayüz ve istatistik bilgileri" loading="lazy" decoding="async"/></p>
+<ul>
+<li>Dosya adı ve boyutu</li>
+<li>Hash değerleri (SHA256, SHA1 - veri bütünlüğünü doğrulamak için kritik)</li>
+<li>İlk ve son paketin zaman bilgisi ile toplam süre</li>
+<li>Yakalanan toplam paket sayısı</li>
+<li>Kayıt aşamasında kullanılan filtreler (varsa)</li>
+</ul>
+<h2 id="protocol-hierarchy-protokol-hiyerarşisi">Protocol Hierarchy (Protokol Hiyerarşisi)</h2>
+<p><strong>Statistics → Protocol Hierarchy</strong> sekmesi, yakalanan trafiğin protokol dağılımını hiyerarşik bir yapıda sunar. Bu görünüm sayesinde, ağ üzerinde hangi protokollerin yoğunlukta olduğunu hızlıca tespit edip analiz edebilirsiniz.</p>
+<pre><code>Frame                                    100.0%  167 pkts
+└─ Ethernet                              100.0%  167 pkts
+   └─ Internet Protocol Version 4        100.0%  167 pkts
+      ├─ Transmission Control Protocol   100.0%  167 pkts
+      │  ├─ Transport Layer Security      47.9%   80 pkts
+      │  └─ HTTP                           1.1%    2 pkts
+      └─ DNS                               2.4%    4 pkts
+</code></pre>
+<p>Herhangi bir protokol üzerine sağ tıklayıp &quot;Apply as Filter&quot; diyerek, sadece o protokole ait trafiği filtreleyebilirsiniz.</p>
+<h2 id="conversations-konuşmalar">Conversations (Konuşmalar)</h2>
+<p><strong>Statistics → Conversations</strong> menüsü, ağ üzerindeki cihazların karşılıklı iletişimini listeler. Bu ekranda şu detaylar yer alır:</p>
+<ul>
+<li>Kaynak ve hedef adres çiftleri (IP/MAC)</li>
+<li>İletilen toplam paket sayısı</li>
+<li>Transfer edilen veri hacmi (Bayt)</li>
+</ul>
+<p>Veri sızıntısı şüphesi bulunan durumlarda, &quot;Bytes&quot; sütununa göre sıralama yaparak ağdaki en büyük veri transferlerini hızlıca tespit edebilirsiniz.</p>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/05-conversations.png" alt="Conversations sekmesinde IPv4 uç noktaları arasındaki veri hacmi" loading="lazy" decoding="async"/></p>
+<p>Özellikle dış ağa doğru gerçekleşen tek yönlü ve yüksek hacimli veri akışları, bir veri sızıntısının temel göstergelerinden biridir.</p>
+<h2 id="http-analizleri">HTTP Analizleri</h2>
+<p>Statistics → HTTP altında çeşitli analiz araçları bulunur:</p>
+<p><strong>Packet Counter:</strong> HTTP istek ve yanıtlarının dağılımı</p>
+<pre><code>Total HTTP Packets: 7340
+
+HTTP Request Packets: 3843 (52.36%)
+- GET: 13
+- POST: 3454
+- SEARCH: 321
+
+HTTP Response Packets: 3497 (47.64%)
+- 2xx Success: 3489 (99.77%)
+- 4xx Client Error: 0
+- 5xx Server Error: 0
+</code></pre>
+<p><strong>Requests:</strong> Ziyaret edilen web sitelerinin listesini sunar. Listeden herhangi bir URL&#x27;ye tıklayarak, o adrese ait ağ trafiğini ve veri yükleme aşamalarını ayrıntılı olarak analiz edebilirsiniz.</p>
+<h2 id="follow-tcp-stream-tcp-i̇letişiminin-analizi">Follow TCP Stream: TCP İletişiminin Analizi</h2>
+<p>Bir TCP akışının (stream) tamamını incelemek için ilgili pakete sağ tıklayıp <strong>Follow → TCP Stream</strong> seçeneğini kullanabilirsiniz. Wireshark, ilgili akıştaki tüm paketleri birleştirerek veri içeriğini (payload) tek parça halinde sunar.</p>
+<p>Özellikle şifrelenmemiş HTTP trafiğinde; indirilen dosya adları, iletilen parolalar veya komut satırı girdileri doğrudan düz metin olarak okunabilir. Bu özellik, olay incelemelerinde sistem kayıtlarının (log) ötesine geçerek zararlı aktivitelerin doğrudan ağ trafiği üzerinden analiz edilmesini sağlar.</p>
+<p>Lumma Stealer örneğinde, whitepepper.su sunucusuna yapılan POST isteğine ait veri akışının tamamını inceleyebiliriz.</p>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/06-tcp-stream.png" alt="Follow TCP Stream penceresinde renklendirilmiş istek/yanıt akışı" loading="lazy" decoding="async"/></p>
+<p>Wireshark, &quot;Follow TCP Stream&quot; penceresinde bu iletişimi renklendirerek sunar:</p>
+<ul>
+<li><strong>Kırmızı Metin:</strong> İstemciden (enfekte sistemden) saldırganın sunucusuna aktarılan, yani sızdırılan veri yükünü temsil eder.</li>
+<li><strong>Mavi Metin:</strong> Saldırganın sunucusundan (komuta kontrol) dönen yanıtı gösterir.</li>
+</ul>
+<p>Bu veri akışını incelediğimizde; dışarı sızdırılan sistem bilgileri, tarayıcı geçmişi, kayıtlı parolalar ve kripto cüzdan dosyaları gibi hassas içerikleri doğrudan düz metin olarak okuyabiliyoruz.</p>
+<h2 id="export-objects-trafik-i̇çindeki-dosyaları-kurtarmak">Export Objects: Trafik İçindeki Dosyaları Kurtarmak</h2>
+<p>Wireshark analizlerinde, ağ trafiği üzerinden aktarılan dosyaları (objeleri) dışa aktarmanız (export) gerekebilir. Özellikle HTTP, FTP veya SMB gibi protokoller üzerinden taşınan dosyaları doğrudan sisteminize kaydederek detaylıca inceleyebilirsiniz.</p>
+<p>Bu işlem için sırasıyla şu adımları izleyebilirsiniz:</p>
+<ol>
+<li><strong>File → Export Objects</strong> menüsüne gidin.</li>
+<li>Dosyanın aktarıldığı protokolü (HTTP, SMB, FTP vb.) seçin.</li>
+<li>Açılan pencerede, dışa aktarmak istediğiniz spesifik dosyayı belirleyin.</li>
+<li><strong>Save</strong> butonuna tıklayarak dosyayı sisteminize kaydedin.</li>
+</ol>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/07-export-objects.png" alt="Export Objects listesinde HTTP üzerinden aktarılan dosyalar" loading="lazy" decoding="async"/></p>
+<p>Bu özellik, özellikle malware analizi yaparken, zararlı yazılımın indirdiği dosyaları incelemek için çok kullanışlıdır.</p>
+<h2 id="zararlı-aktivite-tespiti-güvenlik-i̇ncelemelerinde-wireshark">Zararlı Aktivite Tespiti: Güvenlik İncelemelerinde Wireshark</h2>
+<p>Ağ güvenliği, yalnızca saldırıları tespit etmekle kalmaz, aynı zamanda gerçek zamanlı izleme ve loglama ile ağ trafiğini sürekli olarak izlemeyi de içerir. Wireshark, bu süreçte kullanıcılara güçlü bir altyapı sağlar.</p>
+<h2 id="arp-spoofing-arp-cache-poisoning-tespiti">ARP Spoofing (ARP Cache Poisoning) Tespiti</h2>
+<p>ARP (Address Resolution Protocol) Spoofing, yerel ağdaki (LAN) veri trafiğini ele geçirmek için kullanılan bir saldırı yöntemidir. Saldırgan, ağa sahte ARP yanıtları göndererek cihazların IP ve MAC adresi eşleşmelerini manipüle eder. Bu sayede cihazları yanıltarak ağ trafiğini kendi sistemi üzerinden geçmeye zorlar ve hedef sistemler arasındaki iletişimi doğrudan izleyebilir.</p>
+<p><strong>Wireshark ile ARP Spoofing Tespiti:</strong></p>
+<ul>
+<li><strong>a) ARP Paketlerini Analiz Etmek:</strong> <code>arp</code> filtresi, ağda geçen tüm ARP paketlerini gösterir.</li>
+<li><strong>b) Çift IP-MAC Eşleşmesi:</strong> Wireshark üzerinde, aynı IP adresine ait birden fazla MAC adresinin tespit edilmesi, ARP spoofing saldırısının belirtisi olabilir.</li>
+</ul>
+<h2 id="dns-poisoning-tespiti">DNS Poisoning Tespiti</h2>
+<p>DNS poisoning, saldırganların ağdaki DNS sunucusunu manipüle ederek kullanıcıları zararlı sitelere yönlendirdiği bir saldırı türüdür.</p>
+<p><strong>Wireshark ile DNS Poisoning Tespiti:</strong></p>
+<p>a) DNS Trafiğini İzlemek:</p>
+<pre><code>dns
+</code></pre>
+<p><img src="/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/08-supheli-dns.png" alt="dns.qry.name contains &quot;whitepepper&quot; filtresi ile şüpheli DNS sorguları" loading="lazy" decoding="async"/>
+b) Şüpheli DNS Yanıtları:</p>
+<p>Özellikle bilinmeyen veya şüpheli IP adreslerine yapılan DNS yönlendirmeleri, DNS poisoning&#x27;in tipik bir belirtisidir.</p>
+<h2 id="port-tarama-port-scanning-tespiti">Port Tarama (Port Scanning) Tespiti</h2>
+<p>SYN Taraması Tespiti:</p>
+<pre><code>tcp.flags.syn == 1 and tcp.flags.ack == 0
+</code></pre>
+<p>Bu filtre, sadece SYN bayrağı taşıyan paketleri gösterir. Eğer bir IP adresinden kısa sürede çok sayıda farklı porta SYN paketi geliyorsa, bu port taraması işareti olabilir.</p>
+<h2 id="veri-sızıntısı-data-exfiltration-tespiti">Veri Sızıntısı (Data Exfiltration) Tespiti</h2>
+<p>Veri sızıntısı incelemelerinde disk kayıtları hangi verilerin kopyalandığını, ağ trafiği ise bu verilerin nereye aktarıldığını gösterir. Örneğin, bir çalışanın müşteri listesini kopyalaması disk üzerinde iz bırakır; ancak bu dosyanın kurum ağı dışına sızdırılıp sızdırılmadığı yalnızca ağ trafiği analiziyle doğrulanabilir.</p>
+<h3 id="i̇zlenmesi-gereken-trafik-desenleri">İzlenmesi Gereken Trafik Desenleri</h3>
+<ul>
+<li><strong>Büyük Veri Transferleri:</strong> Olası veri sızıntılarını tespit etmek için <strong>Statistics → Conversations</strong> menüsü üzerinden kayıtları aktarılan veri boyutuna (bayt) göre sıralayın. Bu işlem, ağ dışına tek yönlü olarak çıkarılan yüksek hacimli şüpheli transferleri saptamanızı sağlar.</li>
+<li><strong>Düzenli Aralıklı Küçük Paketler (Beaconing):</strong> Zararlı yazılımların komuta kontrol (C2) sunucularıyla kurduğu iletişimin temel göstergesidir. Enfekte olmuş sistemin, saldırgana &quot;aktifim&quot; mesajı vermek amacıyla periyodik olarak gönderdiği düşük boyutlu ağ paketlerini ifade eder.</li>
+</ul>
+<pre><code>tcp.len &lt; 200
+</code></pre>
+<ul>
+<li><strong>Alışılmadık Portta TLS:</strong> Şifreli ağ iletişiminin (TLS) standart olarak 443 numaralı port üzerinden gerçekleşmesi beklenir. Eğer 4444 veya 8080 gibi standart dışı portlarda TLS trafiği tespit ederseniz, bu durum genellikle zararlı yazılımların güvenlik duvarlarını atlatmak ve komuta kontrol (C2) bağlantısını gizlemek amacıyla trafiğini şifrelediğinin güçlü bir göstergesidir.</li>
+</ul>
+<pre><code>tls &amp;&amp; !(tcp.port == 443)
+</code></pre>
+<ul>
+<li><strong>DNS Tünelleme (DNS Tunneling):</strong> Güvenlik duvarlarını atlatmak amacıyla, sızdırılan verilerin veya zararlı yazılım iletişiminin standart DNS sorguları içine gizlenerek aktarılmasıdır. Trafikte, anlamsız karakter dizilerinden oluşan ve anormal uzunluktaki alt alan adlarına (subdomain) sahip yoğun DNS istekleri görmek bu saldırı tekniğinin temel belirtisidir.</li>
+</ul>
+<pre><code>dns.qry.name.len &gt; 50
+</code></pre>
+<p>Normal DNS sorguları kısa olur. 50 karakterden uzun sorgular şüphelidir.</p>
+<h2 id="gerçek-zamanlı-i̇zleme-ve-loglama">Gerçek Zamanlı İzleme ve Loglama</h2>
+<p>Ağ güvenliği, yalnızca saldırıları tespit etmekle kalmaz, aynı zamanda gerçek zamanlı izleme ve loglama ile ağ trafiğini sürekli olarak izlemeyi de içerir. Gerçek zamanlı izleme, ağdaki anormal aktiviteleri hemen fark etmenizi sağlar.</p>
+<h2 id="pcap-kaydetme-ve-otomatik-raporlama">PCAP Kaydetme ve Otomatik Raporlama</h2>
+<p><strong>PCAP Dosyası Kaydetme:</strong></p>
+<ol>
+<li>Capture → Start butonuna tıklayarak ağ trafiğini yakalayın.</li>
+<li>File → Save As seçeneğiyle PCAP formatında kaydedin.</li>
+</ol>
+<p><strong>Filtreler ile PCAP Kaydetme:</strong></p>
+<p>Filtreleme yaparak yalnızca ilginç veriyi kaydedebilirsiniz. Örneğin, yalnızca HTTP trafiğini kaydetmek için:</p>
+<pre><code>tcp.port == 80
+</code></pre>
+<p><strong>Otomatik Raporlama:</strong></p>
+<p>Wireshark, kaydedilen ağ trafiğini analiz ederken otomatik raporlar oluşturabilir. Bu raporlar, ağ trafiği hakkında özet bilgiler sunar ve potansiyel tehditlerin hızlıca tespit edilmesini sağlar.</p>
+<h2 id="wireshark-dahili-araçlar">Wireshark Dahili Araçlar</h2>
+<p>Wireshark ile birlikte kurulu gelen bazı ek araçlar bulunur:</p>
+<p><strong>Mergecap:</strong> İki farklı pcap dosyasını birleştirebilmek için kullanılır. Birden fazla ağ segmentinden veya farklı zaman dilimlerinden yakalanan trafiği tek bir dosyada birleştirerek bütünsel analiz yapabilirsiniz.</p>
+<p><strong>capinfos:</strong> Elinizde bulunan pcap dosyaları hakkında bilgi toplamak için kullanılır:</p>
+<ul>
+<li>Dosya tipi</li>
+<li>Dosya boyutu</li>
+<li>Paket sayısı</li>
+<li>İlk ve son paket zamanları</li>
+<li>Toplam süre</li>
+<li>Ortalama paket boyutu ve hızı</li>
+</ul>
+<h2 id="pratik-i̇puçları">Pratik İpuçları</h2>
+<p><strong>1. Hedefe Odaklanın:</strong> Bütün ağı dinlemek yerine sadece şüpheli veya kritik sistemlerin trafiğini izlemek işinizi çok kolaylaştırır.</p>
+<p><strong>2. Zaman Damgalarına (Timestamp) Dikkat Edin:</strong> Olayların hangi sırayla gerçekleştiğini ve aralarındaki gecikmeleri net olarak anlamak için paketlerin geliş zamanlarını her zaman referans alın.</p>
+<p><strong>3. Kayıtları Güvenle Saklayın:</strong> PCAP dosyalarını olay müdahalesi ve güvenlik analizleri için mutlaka arşivleyin. Unutmayın: İlk başta yakalayıp diske yazmadığınız bir paketi sonradan geri getiremezsiniz.</p>
+<p><strong>4. Şifreli Trafikte Üstveriyi (Metadata) Kullanın:</strong> HTTPS gibi şifreli bir trafikte içeriği okumak için TLS/SSL şifresini çözmek (decryption) gerekebilir. Ancak buna her zaman gerek yok; çoğunlukla sadece şu detaylara bakarak da hedefi analiz edebilirsiniz:</p>
+<ul>
+<li>SNI (Server Name Indication)</li>
+<li>Sertifika bilgileri</li>
+<li>JA3/JA4 istemci parmak izleri</li>
+<li>Paketlerin veri hacmi ve zamanlama düzeni</li>
+</ul>
+<p><strong>5. İstatistiklerle İlerleyin:</strong> Paketleri baştan aşağı tek tek okumaya çalışmak ciddi bir vakit kaybıdır. Bunun yerine şu sırayla genelden özele doğru gidin:</p>
+<ul>
+<li><strong>Genel durumu görün:</strong> Statistics → Capture File Properties</li>
+<li><strong>Protokol dağılımına bakın:</strong> Statistics → Protocol Hierarchy</li>
+<li><strong>Kim kiminle haberleşmiş inceleyin:</strong> Statistics → Conversations</li>
+<li><strong>İsim çözümlemelerini kontrol edin:</strong> Statistics → DNS (veya dns filtresi)</li>
+<li><strong>İçeriği okuyun:</strong> Şüpheli paket → Sağ Tık → Follow → TCP Stream</li>
+<li><strong>Dosyaları dışarı aktarın:</strong> File → Export Objects</li>
+</ul>
+<p><strong>6. Capture Filter ve Display Filter Farkını Bilin:</strong></p>
+<ul>
+<li><strong>Capture Filter:</strong> Daha kayıt aşamasında devreye girer (BPF sözdizimi ile). Kurala uymayan paketler diske hiç yazılmaz, doğrudan kaybolur.</li>
+<li><strong>Display Filter:</strong> Kaydı aldıktan sonra, analiz sırasında çalışır (Wireshark sözdizimi ile). Veriyi silmez, sadece ekrandaki kalabalığı gizler.</li>
+<li><strong>Kural:</strong> Güvenlik olaylarını incelerken geniş yakalayın, dar görüntüleyin. Kayıt anında filtre uygulamak veri kaybına neden olabilir, bu yüzden filtrelemeyi sadece analiz ekranında yapmak en iyisidir.</li>
+</ul>
+<p><strong>7. Veri Bütünlüğünü Sağlayın (Hash Alın):</strong> Ağ trafiğini kaydettikten sonra PCAP dosyalarının mutlaka hash değerini (örn. SHA256) hesaplayıp not edin. Bu kayıtlar inceleme süreçleri için kritiktir, bu yüzden dosyanın analiz boyunca hiç değiştirilmediğini bu hash değeriyle doğrulayabilmemiz gerekir.</p>
+<h2 id="ekstra-notlar">Ekstra Notlar</h2>
+<p><strong>Wireshark şifreli trafiği çözebilir mi?</strong> Elinizde anahtar yoksa, hayır. Şifreyi çözebilmek için sunucunun özel anahtarına (private key) veya tarayıcının ürettiği oturum anahtarı kayıtlarına (SSLKEYLOGFILE) ihtiyacınız vardır. Bu dosyalara da genellikle sadece kendi kurduğunuz test ortamlarında erişebilirsiniz.</p>
+<p><strong>tcpdump ile Wireshark arasındaki fark nedir?</strong> tcpdump komut satırında çalışır ve özellikle grafik arayüzü olmayan sunucularda trafiği yakalamak için çok pratiktir. Wireshark ise grafik arayüz üzerinden detaylı analiz yapmak için kullanılır. Sektördeki en yaygın pratik şudur: Trafiği sunucuda tcpdump ile yakala, oluşan PCAP dosyasını kendi bilgisayarına al ve Wireshark ile incele.</p>
+<p><strong>Ne kadar PCAP saklamalıyım?</strong> Ağdaki her paketi eksiksiz kaydetmek diskte devasa bir yer kaplar. Bu yüzden genellikle sadece en kritik sistemlerin trafiği kısa süreli tam paket kaydı (full packet capture) olarak tutulur. Ağın geri kalanı için, sadece bağlantı detaylarını gösteren ve daha az yer kaplayan uzun süreli akış (flow) kayıtları saklanır.</p>
+<p><strong>Güvenlik olaylarını incelerken PCAP tek başına yeterli mi?</strong> Hayır, tek başına yeterli değildir. Ağ kayıtları size verinin nereye gittiğini gösterir ancak tam bir sonuca varmak için ağ verisinin, disk kayıtları ve bellek (RAM) dökümleriyle birleştirilip çapraz analiz edilmesi gerekir.</p>
+<p><strong>Wireshark öğrenmek için ağ bilgisi şart mı?</strong> Evet. Temel seviyede TCP/IP mantığını bilmeniz gerekir. Ekranda gördüğünüz paketleri doğru analiz edebilmek için, arka planda o protokollerin (TCP, UDP, DNS, HTTP vb.) nasıl iletişim kurduğunu ve kurallara nasıl uyduğunu bilmek zorunludur.</p>
+<h2 id="sonuç">Sonuç</h2>
+<p>Toparlamak gerekirse; Wireshark, ağ trafiğini analiz etmek ve zararlı aktiviteleri tespit etmek için elimizdeki en net araç. Temel filtreleme mantığını kavradığınızda; ARP Spoofing veya DNS Poisoning gibi trafiği manipüle eden saldırıları doğrudan paket seviyesinde yakalayabiliyorsunuz. Trafiği anlık izleyebilmek ve detaylı kayıt tutabilmek de ağdaki anormal hareketleri hızlıca fark edip aksiyon almayı sağlıyor.</p>
+<p>İşin özü aslında şu: Ağ üzerinde göremediğiniz bir tehdidi engelleyemezsiniz. Wireshark, trafiği görünür kılarak hem test süreçlerinde hem de canlı operasyonlarda bu kör noktaları tamamen ortadan kaldırıyor.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/php2shell/">PHP2Shell Krizi: CVE-2026-109618 &amp; CVE-2026-109619</a></li><li><a class="underline" href="/blog/toolsuzsizma/">Her Zaman Tool Kullanmak Zorunda Değilsin</a></li><li><a class="underline" href="/blog/rag-sistemlerinde-veri-guvenligi/">RAG Sistemlerinde Veri Güvenliği: LLM’e Her Veriyi Vermek Neden Tehlikeli?</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"wireshark-ile-derin-ag-trafigi-analizi","content":"\nWireshark, bilgisayar ağları üzerinde iletilen verileri paket düzeyinde yakalayan ve okunabilir hale getiren ücretsiz, açık kaynaklı bir ağ protokol analizörüdür. Hem eğitim süreçlerinde hem de profesyonel siber güvenlik operasyonlarında temel bir araç olarak kullanılır. Ağ üzerinde gerçekleşen veri alışverişini detaylı bir şekilde çözümler ve şüpheli paketlerin tespit edilmesini sağlar.\n\nAğ üzerindeki sistemler birbirleriyle haberleşirken verileri küçük parçalara, yani \"paketlere\" bölerek iletirler. Wireshark, bu paketlerin içeriğine inerek verinin hangi IP adresinden çıktığını, hangi hedefe gittiğini ve iletişim sırasında hangi protokollerin kullanıldığını yapısal olarak gösterir.\n\nBu yazıda aktif bir ağ üzerinden canlı trafik analizi yapmayacağız. Bunun yerine, eğitim amacıyla daha önceden oluşturulmuş bir ağ trafik kaydını (PCAP dosyası) inceleyeceğiz. Amacımız, ağ üzerinde çoktan olup bitmiş bir saldırının teknik kayıtlarını açmak ve zararlı aktivitenin adımlarını paket düzeyinde geriye dönük olarak analiz etmektir.\n\n## Paket, Protokol, PCAP\n\n- **Paket:** Ağ üzerinde veriler tek bir bütün halinde dolaşmaz. Bunun yerine \"paket\" dediğimiz küçük mantıksal veri bloklarına parçalanarak iletilir. Bu veri bloklarının her birinin başlık (header) kısmında kaynak IP adresi, hedef IP adresi ve port numaraları gibi yönlendirme bilgileri yer alır. Kısacası, internette veya yerel bir ağda cihazlar arasında gönderilen verinin en temel yapı taşıdır.\n- **Protokol:** Bilgisayarların ve ağ cihazlarının birbiriyle sorunsuz, hatasız ve güvenli bir şekilde iletişim kurmasını sağlayan standart kurallar bütünüdür. Sistemlerin kendi aralarında nasıl haberleşeceğinin çerçevesini çizer. TCP, UDP, IP, DNS veya HTTP gibi isimler aslında bu farklı iletişim kurallarını belirtir ve ağ üzerinde her bir protokolün üstlendiği spesifik bir teknik görev vardır.\n- **PCAP:** \"Packet Capture\" (Paket Yakalama) teriminin kısaltmasıdır. Teknik olarak, ağ trafiğinin dökümünü tutan dosya formatını (.pcap) ve işletim sisteminin ağ kartından veri yakalamasına imkân tanıyan altyapıyı ifade eder. Siber güvenlik analizlerinde ve ağ sorunlarının giderilmesinde sistemin \"kara kutu\" kaydı olarak kullanılır.\n\n## PCAP Dosyası Açma\n\nEğer daha önce kaydedilmiş bir ağ trafiği dosyanız varsa (.pcap veya .pcapng uzantılı), bunu **File → Open** menüsüyle açabilirsiniz. Bu yöntem, özellikle eğitim amaçlı veya olay sonrası inceleme yaparken çok kullanışlıdır.\n\n## Wireshark Arayüzü\n\nWireshark'ı açıp elimizdeki PCAP dosyasını içeri aktardığımızda, ekranda beliren binlerce satır ilk bakışta tam bir kaos gibi görünebilir. Ancak bu durum gözünüzü korkutmasın; filtreleme mantığını öğrendiğiniz an o karmaşa yerini tamamen odaklanmış, net bir analiz ortamına bırakacak.\n\n![Wireshark arayüzünün üç ana paneli: paket listesi, paket detayları ve hex dökümü](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/01-wireshark-arayuz.png)\n\nÇalışma alanı, veriyi okumamızı kolaylaştırmak için görsel olarak temelde üç ana panele ayrılır:\n\n- **Üst (Paket Listesi):** Ağ trafiğinin kronolojik zaman çizelgesidir; tüm iletişim burada alt alta sıralanır.\n- **Orta (Paket Detayları):** Seçtiğiniz paketin kapsüllenme (encapsulation) mimarisini gösterir. Verinin iç içe geçmiş protokol katmanlarını (örneğin Ethernet → IP → TCP → HTTP hiyerarşisini) adım adım burada inceleriz.\n- **Alt (Paket Baytları):** Verinin ağ donanımından geçen en saf halidir; yani arka plandaki onaltılık (hex) dökümüdür. İleri seviye bir inceleme yapılmadığı sürece, başlangıç aşamasında bu bölüm şimdilik görmezden gelinebilir.\n\n## Paket Katmanları\n\nWireshark üzerinde bir ağ paketini incelediğinizde, hiyerarşik olarak şu katmanları görürsünüz:\n\n- **Frame (Paket Meta Verisi):** Yakalanan paketin boyutu, zamanı ve yapısı gibi temel meta verilerini özetler.\n- **Ethernet II (Veri Bağlantı Katmanı):** Ağ içindeki cihazlar arası donanımsal iletişimi sağlar. Kaynak ve hedef MAC adreslerini barındırır.\n- **Internet Protocol Version 4 (Ağ Katmanı):** Paketin ağlar arası mantıksal yönlendirmesini yapar. Kaynak ve hedef IP adreslerini içerir.\n- **Transmission Control Protocol (Taşıma Katmanı):** Uçtan uca veri iletimini yönetir. Port numaralarını ve bağlantı durum bayraklarını (flags) gösterir.\n- **Application Layer (Uygulama Katmanı):** Servisin ürettiği asıl veriyi taşır. HTTP, DNS veya SSH gibi protokollere ait içerikler burada incelenir.\n\n## Filtreleme Teknikleri\n\nWireshark'ta yüksek hacimli ağ trafiğini anlamlandırabilmek için iki temel filtreleme yöntemi kullanılır:\n\n- **Yakalama Filtreleri (Capture Filters):** Paketler ağ arayüzünden kaydedilirken çalışır ve BPF (Berkeley Packet Filter) sözdizimini temel alır. Eşleşmeyen paketler diske hiç yazılmayacağı için veri kaybı yaratır; bu nedenle güvenlik analizlerinde çok dar filtreler kullanmaktan kaçınılmalıdır.\n\n```\nhost 192.168.1.1\nport 80\nnet 192.168.1.0/24\nnot port 22\nhost 192.168.1.1 and port 80\n```\n\n- **Görüntüleme Filtreleri (Display Filters):** Paketler yakalanıp kaydedildikten sonra çalışan bu filtreler, Wireshark'ın kendi sözdizimini kullanır. Arka plandaki veriyi kesinlikle silmez; yalnızca belirlediğiniz kriterlere uyan paketleri ekranda gösterir. Veri kaybına yol açmadığı için kullanımı son derece güvenlidir.\n\n> ⚠️ Güvenlik analizlerindeki temel kural şudur: Kayıt aşamasında trafiği daraltmak bazı verilerin tamamen kaybolmasına neden olurken, görüntülemeyi daraltmak sadece incelemek istediğiniz paketlere odaklanmanızı sağlar.\n\n## Örnek PCAP Analizi: Şüpheli DNS ve HTTP Trafiğinin Tespiti\n\nGerçek saldırı trafiklerini incelemek için *malware-traffic-analysis.net* üzerinden aldığım bir PCAP dosyasını adım adım analiz ettim. Ham trafiğe filtresiz baktığımda karmaşık bir veri yığınıyla karşılaştım. Ancak sırasıyla dns ve http filtrelerini uyguladığımda şüpheli aktiviteleri görüntüledim:\n\n- **dns Filtresi:** Ağdaki alan adı sorgularını incelediğimde, normal bir kullanıcının asla yönelmeyeceği oldukça şüpheli bir domain sorgusu dikkatimi çekti.\n- **http Filtresi:** Şifrelenmemiş web isteklerini filtrelediğimde, phishing saldırılarında fatura eki gibi maskelenerek indirilen .exe veya .zip uzantılı zararlı bir dosyanın indirme isteğini yakaladım.\n\n> http filtresi uygulandığında, 153.92.1.49 IP adresine yönelen bir **POST** isteği (No. 24601) görülmektedir. Bu paket, Lumma Stealer zararlısının topladığı verileri komuta kontrol sunucusuna (whitepepper.su) aktardığı bağlantıdır.\n\n![153.92.1.49 IP adresine yapılan şüpheli POST isteği](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/02-supheli-akis.png)\n\n**Hypertext Transfer Protocol** detaylarında şu bilgiler öne çıkar:\n\n- **POST /api/set_agent?id=…:** Saldırganın API uç noktasına (endpoint) yapılan veri iletimi.\n- **Host: whitepepper.su:** Saldırganın komuta kontrol (C2) sunucusu.\n- **Content-Length: 8023 bytes:** Dışarı sızdırılan verinin boyutu (şifreler, cüzdan bilgileri vb.).\n- **User-Agent: Mozilla/5.0…:** Zararlı yazılımın trafik analizi araçlarını atlatmak için kendini meşru bir tarayıcı gibi göstermesi.\n\nŞifrelenmemiş HTTP trafiği, paket içeriğinin (payload) düz metin olarak okunmasını sağlar; bu sayede sızdırılan veriler doğrudan incelenebilir.\n\n## Filtreleme Örnekleri ve Pratik Uygulamalar\n\nWireshark'ta filtreleme yaparken kullanabileceğiniz yüzlerce farklı operatör ve parametre bulunur. Ancak günlük analizlerde en sık ihtiyaç duyacağınız filtreler şunlardır:\n\n**IP Tabanlı Filtreler**\n\nBelirli bir cihazın trafiğini izlemek istediğinizde:\n\n```\nip.addr == 192.168.1.100   # Hem kaynak hem hedef\nip.src == 192.168.1.100    # Sadece kaynak IP\nip.dst == 192.168.1.100    # Sadece hedef IP\nip.version == 4            # Sadece IPv4\nip.ttl > 64                 # TTL değeri 64'ten büyük\n```\n\n**Port ve Protokol Filtreleri**\n\nBelirli servisleri veya protokolleri izlemek için:\n\n```\ntcp.port == 80    # HTTP trafiği\ntcp.port == 443   # HTTPS trafiği\nudp.port == 53    # DNS sorguları\ndns               # Tüm DNS trafiği\nhttp              # Tüm HTTP trafiği\ntls               # TLS/SSL trafiği\n```\n\n**Mantıksal Operatörlerle Karmaşık Filtreler**\n\n![ip.addr == 153.92.1.49 filtresi ile daraltılmış TCP/TLS trafiği](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/03-filtre-ornekleri.png)\n```\nip.addr == 192.168.1.100 and tcp.port == 443\ndns.qry.name contains \"malware\" or http.host contains \"suspicious\"\ntcp.flags.syn == 1 and tcp.flags.ack == 0   # Sadece SYN paketleri\n```\n\n## İstatistikler ve Raporlama\n\nWireshark, yakalanan ağ trafiği üzerinde kapsamlı istatistikler sunar. Çok sayıda paket arasında kaybolmamak için analize başlamadan önce **Statistics** menüsünü kullanarak trafiğin genel bir özetini çıkarabilirsiniz.\n\n## Capture File Properties (Yakalama Dosyası Özellikleri)\n\nAnalize başlarken ilk adım olarak **Statistics → Capture File Properties** sekmesini inceleyin. Bu ekran, dosyaya ait şu temel bilgileri sunar:\n\n![Capture File Properties penceresi: dosya, süre, arayüz ve istatistik bilgileri](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/04-capture-file-properties.png)\n- Dosya adı ve boyutu\n- Hash değerleri (SHA256, SHA1 - veri bütünlüğünü doğrulamak için kritik)\n- İlk ve son paketin zaman bilgisi ile toplam süre\n- Yakalanan toplam paket sayısı\n- Kayıt aşamasında kullanılan filtreler (varsa)\n\n## Protocol Hierarchy (Protokol Hiyerarşisi)\n\n**Statistics → Protocol Hierarchy** sekmesi, yakalanan trafiğin protokol dağılımını hiyerarşik bir yapıda sunar. Bu görünüm sayesinde, ağ üzerinde hangi protokollerin yoğunlukta olduğunu hızlıca tespit edip analiz edebilirsiniz.\n\n```\nFrame                                    100.0%  167 pkts\n└─ Ethernet                              100.0%  167 pkts\n   └─ Internet Protocol Version 4        100.0%  167 pkts\n      ├─ Transmission Control Protocol   100.0%  167 pkts\n      │  ├─ Transport Layer Security      47.9%   80 pkts\n      │  └─ HTTP                           1.1%    2 pkts\n      └─ DNS                               2.4%    4 pkts\n```\n\nHerhangi bir protokol üzerine sağ tıklayıp \"Apply as Filter\" diyerek, sadece o protokole ait trafiği filtreleyebilirsiniz.\n\n## Conversations (Konuşmalar)\n\n**Statistics → Conversations** menüsü, ağ üzerindeki cihazların karşılıklı iletişimini listeler. Bu ekranda şu detaylar yer alır:\n\n- Kaynak ve hedef adres çiftleri (IP/MAC)\n- İletilen toplam paket sayısı\n- Transfer edilen veri hacmi (Bayt)\n\nVeri sızıntısı şüphesi bulunan durumlarda, \"Bytes\" sütununa göre sıralama yaparak ağdaki en büyük veri transferlerini hızlıca tespit edebilirsiniz.\n\n![Conversations sekmesinde IPv4 uç noktaları arasındaki veri hacmi](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/05-conversations.png)\n\n\nÖzellikle dış ağa doğru gerçekleşen tek yönlü ve yüksek hacimli veri akışları, bir veri sızıntısının temel göstergelerinden biridir.\n\n## HTTP Analizleri\n\nStatistics → HTTP altında çeşitli analiz araçları bulunur:\n\n**Packet Counter:** HTTP istek ve yanıtlarının dağılımı\n\n```\nTotal HTTP Packets: 7340\n\nHTTP Request Packets: 3843 (52.36%)\n- GET: 13\n- POST: 3454\n- SEARCH: 321\n\nHTTP Response Packets: 3497 (47.64%)\n- 2xx Success: 3489 (99.77%)\n- 4xx Client Error: 0\n- 5xx Server Error: 0\n```\n\n**Requests:** Ziyaret edilen web sitelerinin listesini sunar. Listeden herhangi bir URL'ye tıklayarak, o adrese ait ağ trafiğini ve veri yükleme aşamalarını ayrıntılı olarak analiz edebilirsiniz.\n\n## Follow TCP Stream: TCP İletişiminin Analizi\n\nBir TCP akışının (stream) tamamını incelemek için ilgili pakete sağ tıklayıp **Follow → TCP Stream** seçeneğini kullanabilirsiniz. Wireshark, ilgili akıştaki tüm paketleri birleştirerek veri içeriğini (payload) tek parça halinde sunar.\n\nÖzellikle şifrelenmemiş HTTP trafiğinde; indirilen dosya adları, iletilen parolalar veya komut satırı girdileri doğrudan düz metin olarak okunabilir. Bu özellik, olay incelemelerinde sistem kayıtlarının (log) ötesine geçerek zararlı aktivitelerin doğrudan ağ trafiği üzerinden analiz edilmesini sağlar.\n\nLumma Stealer örneğinde, whitepepper.su sunucusuna yapılan POST isteğine ait veri akışının tamamını inceleyebiliriz.\n\n![Follow TCP Stream penceresinde renklendirilmiş istek/yanıt akışı](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/06-tcp-stream.png)\n\nWireshark, \"Follow TCP Stream\" penceresinde bu iletişimi renklendirerek sunar:\n\n- **Kırmızı Metin:** İstemciden (enfekte sistemden) saldırganın sunucusuna aktarılan, yani sızdırılan veri yükünü temsil eder.\n- **Mavi Metin:** Saldırganın sunucusundan (komuta kontrol) dönen yanıtı gösterir.\n\nBu veri akışını incelediğimizde; dışarı sızdırılan sistem bilgileri, tarayıcı geçmişi, kayıtlı parolalar ve kripto cüzdan dosyaları gibi hassas içerikleri doğrudan düz metin olarak okuyabiliyoruz.\n\n## Export Objects: Trafik İçindeki Dosyaları Kurtarmak\n\nWireshark analizlerinde, ağ trafiği üzerinden aktarılan dosyaları (objeleri) dışa aktarmanız (export) gerekebilir. Özellikle HTTP, FTP veya SMB gibi protokoller üzerinden taşınan dosyaları doğrudan sisteminize kaydederek detaylıca inceleyebilirsiniz.\n\nBu işlem için sırasıyla şu adımları izleyebilirsiniz:\n\n1. **File → Export Objects** menüsüne gidin.\n2. Dosyanın aktarıldığı protokolü (HTTP, SMB, FTP vb.) seçin.\n3. Açılan pencerede, dışa aktarmak istediğiniz spesifik dosyayı belirleyin.\n4. **Save** butonuna tıklayarak dosyayı sisteminize kaydedin.\n\n![Export Objects listesinde HTTP üzerinden aktarılan dosyalar](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/07-export-objects.png)\n\nBu özellik, özellikle malware analizi yaparken, zararlı yazılımın indirdiği dosyaları incelemek için çok kullanışlıdır.\n\n## Zararlı Aktivite Tespiti: Güvenlik İncelemelerinde Wireshark\n\nAğ güvenliği, yalnızca saldırıları tespit etmekle kalmaz, aynı zamanda gerçek zamanlı izleme ve loglama ile ağ trafiğini sürekli olarak izlemeyi de içerir. Wireshark, bu süreçte kullanıcılara güçlü bir altyapı sağlar.\n\n## ARP Spoofing (ARP Cache Poisoning) Tespiti\n\nARP (Address Resolution Protocol) Spoofing, yerel ağdaki (LAN) veri trafiğini ele geçirmek için kullanılan bir saldırı yöntemidir. Saldırgan, ağa sahte ARP yanıtları göndererek cihazların IP ve MAC adresi eşleşmelerini manipüle eder. Bu sayede cihazları yanıltarak ağ trafiğini kendi sistemi üzerinden geçmeye zorlar ve hedef sistemler arasındaki iletişimi doğrudan izleyebilir.\n\n**Wireshark ile ARP Spoofing Tespiti:**\n\n- **a) ARP Paketlerini Analiz Etmek:** `arp` filtresi, ağda geçen tüm ARP paketlerini gösterir.\n- **b) Çift IP-MAC Eşleşmesi:** Wireshark üzerinde, aynı IP adresine ait birden fazla MAC adresinin tespit edilmesi, ARP spoofing saldırısının belirtisi olabilir.\n\n## DNS Poisoning Tespiti\n\nDNS poisoning, saldırganların ağdaki DNS sunucusunu manipüle ederek kullanıcıları zararlı sitelere yönlendirdiği bir saldırı türüdür.\n\n**Wireshark ile DNS Poisoning Tespiti:**\n\na) DNS Trafiğini İzlemek:\n\n```\ndns\n```\n\n![dns.qry.name contains \"whitepepper\" filtresi ile şüpheli DNS sorguları](/blogs/img/wireshark-ile-derin-ag-trafigi-analizi/08-supheli-dns.png)\nb) Şüpheli DNS Yanıtları:\n\nÖzellikle bilinmeyen veya şüpheli IP adreslerine yapılan DNS yönlendirmeleri, DNS poisoning'in tipik bir belirtisidir.\n\n## Port Tarama (Port Scanning) Tespiti\n\nSYN Taraması Tespiti:\n\n```\ntcp.flags.syn == 1 and tcp.flags.ack == 0\n```\n\nBu filtre, sadece SYN bayrağı taşıyan paketleri gösterir. Eğer bir IP adresinden kısa sürede çok sayıda farklı porta SYN paketi geliyorsa, bu port taraması işareti olabilir.\n\n## Veri Sızıntısı (Data Exfiltration) Tespiti\n\nVeri sızıntısı incelemelerinde disk kayıtları hangi verilerin kopyalandığını, ağ trafiği ise bu verilerin nereye aktarıldığını gösterir. Örneğin, bir çalışanın müşteri listesini kopyalaması disk üzerinde iz bırakır; ancak bu dosyanın kurum ağı dışına sızdırılıp sızdırılmadığı yalnızca ağ trafiği analiziyle doğrulanabilir.\n\n### İzlenmesi Gereken Trafik Desenleri\n\n- **Büyük Veri Transferleri:** Olası veri sızıntılarını tespit etmek için **Statistics → Conversations** menüsü üzerinden kayıtları aktarılan veri boyutuna (bayt) göre sıralayın. Bu işlem, ağ dışına tek yönlü olarak çıkarılan yüksek hacimli şüpheli transferleri saptamanızı sağlar.\n- **Düzenli Aralıklı Küçük Paketler (Beaconing):** Zararlı yazılımların komuta kontrol (C2) sunucularıyla kurduğu iletişimin temel göstergesidir. Enfekte olmuş sistemin, saldırgana \"aktifim\" mesajı vermek amacıyla periyodik olarak gönderdiği düşük boyutlu ağ paketlerini ifade eder.\n\n```\ntcp.len \u003c 200\n```\n\n- **Alışılmadık Portta TLS:** Şifreli ağ iletişiminin (TLS) standart olarak 443 numaralı port üzerinden gerçekleşmesi beklenir. Eğer 4444 veya 8080 gibi standart dışı portlarda TLS trafiği tespit ederseniz, bu durum genellikle zararlı yazılımların güvenlik duvarlarını atlatmak ve komuta kontrol (C2) bağlantısını gizlemek amacıyla trafiğini şifrelediğinin güçlü bir göstergesidir.\n\n```\ntls && !(tcp.port == 443)\n```\n\n- **DNS Tünelleme (DNS Tunneling):** Güvenlik duvarlarını atlatmak amacıyla, sızdırılan verilerin veya zararlı yazılım iletişiminin standart DNS sorguları içine gizlenerek aktarılmasıdır. Trafikte, anlamsız karakter dizilerinden oluşan ve anormal uzunluktaki alt alan adlarına (subdomain) sahip yoğun DNS istekleri görmek bu saldırı tekniğinin temel belirtisidir.\n\n```\ndns.qry.name.len > 50\n```\n\nNormal DNS sorguları kısa olur. 50 karakterden uzun sorgular şüphelidir.\n\n## Gerçek Zamanlı İzleme ve Loglama\n\nAğ güvenliği, yalnızca saldırıları tespit etmekle kalmaz, aynı zamanda gerçek zamanlı izleme ve loglama ile ağ trafiğini sürekli olarak izlemeyi de içerir. Gerçek zamanlı izleme, ağdaki anormal aktiviteleri hemen fark etmenizi sağlar.\n\n## PCAP Kaydetme ve Otomatik Raporlama\n\n**PCAP Dosyası Kaydetme:**\n\n1. Capture → Start butonuna tıklayarak ağ trafiğini yakalayın.\n2. File → Save As seçeneğiyle PCAP formatında kaydedin.\n\n**Filtreler ile PCAP Kaydetme:**\n\nFiltreleme yaparak yalnızca ilginç veriyi kaydedebilirsiniz. Örneğin, yalnızca HTTP trafiğini kaydetmek için:\n\n```\ntcp.port == 80\n```\n\n**Otomatik Raporlama:**\n\nWireshark, kaydedilen ağ trafiğini analiz ederken otomatik raporlar oluşturabilir. Bu raporlar, ağ trafiği hakkında özet bilgiler sunar ve potansiyel tehditlerin hızlıca tespit edilmesini sağlar.\n\n## Wireshark Dahili Araçlar\n\nWireshark ile birlikte kurulu gelen bazı ek araçlar bulunur:\n\n**Mergecap:** İki farklı pcap dosyasını birleştirebilmek için kullanılır. Birden fazla ağ segmentinden veya farklı zaman dilimlerinden yakalanan trafiği tek bir dosyada birleştirerek bütünsel analiz yapabilirsiniz.\n\n**capinfos:** Elinizde bulunan pcap dosyaları hakkında bilgi toplamak için kullanılır:\n\n- Dosya tipi\n- Dosya boyutu\n- Paket sayısı\n- İlk ve son paket zamanları\n- Toplam süre\n- Ortalama paket boyutu ve hızı\n\n## Pratik İpuçları\n\n**1. Hedefe Odaklanın:** Bütün ağı dinlemek yerine sadece şüpheli veya kritik sistemlerin trafiğini izlemek işinizi çok kolaylaştırır.\n\n**2. Zaman Damgalarına (Timestamp) Dikkat Edin:** Olayların hangi sırayla gerçekleştiğini ve aralarındaki gecikmeleri net olarak anlamak için paketlerin geliş zamanlarını her zaman referans alın.\n\n**3. Kayıtları Güvenle Saklayın:** PCAP dosyalarını olay müdahalesi ve güvenlik analizleri için mutlaka arşivleyin. Unutmayın: İlk başta yakalayıp diske yazmadığınız bir paketi sonradan geri getiremezsiniz.\n\n**4. Şifreli Trafikte Üstveriyi (Metadata) Kullanın:** HTTPS gibi şifreli bir trafikte içeriği okumak için TLS/SSL şifresini çözmek (decryption) gerekebilir. Ancak buna her zaman gerek yok; çoğunlukla sadece şu detaylara bakarak da hedefi analiz edebilirsiniz:\n\n- SNI (Server Name Indication)\n- Sertifika bilgileri\n- JA3/JA4 istemci parmak izleri\n- Paketlerin veri hacmi ve zamanlama düzeni\n\n**5. İstatistiklerle İlerleyin:** Paketleri baştan aşağı tek tek okumaya çalışmak ciddi bir vakit kaybıdır. Bunun yerine şu sırayla genelden özele doğru gidin:\n\n- **Genel durumu görün:** Statistics → Capture File Properties\n- **Protokol dağılımına bakın:** Statistics → Protocol Hierarchy\n- **Kim kiminle haberleşmiş inceleyin:** Statistics → Conversations\n- **İsim çözümlemelerini kontrol edin:** Statistics → DNS (veya dns filtresi)\n- **İçeriği okuyun:** Şüpheli paket → Sağ Tık → Follow → TCP Stream\n- **Dosyaları dışarı aktarın:** File → Export Objects\n\n**6. Capture Filter ve Display Filter Farkını Bilin:**\n\n- **Capture Filter:** Daha kayıt aşamasında devreye girer (BPF sözdizimi ile). Kurala uymayan paketler diske hiç yazılmaz, doğrudan kaybolur.\n- **Display Filter:** Kaydı aldıktan sonra, analiz sırasında çalışır (Wireshark sözdizimi ile). Veriyi silmez, sadece ekrandaki kalabalığı gizler.\n- **Kural:** Güvenlik olaylarını incelerken geniş yakalayın, dar görüntüleyin. Kayıt anında filtre uygulamak veri kaybına neden olabilir, bu yüzden filtrelemeyi sadece analiz ekranında yapmak en iyisidir.\n\n**7. Veri Bütünlüğünü Sağlayın (Hash Alın):** Ağ trafiğini kaydettikten sonra PCAP dosyalarının mutlaka hash değerini (örn. SHA256) hesaplayıp not edin. Bu kayıtlar inceleme süreçleri için kritiktir, bu yüzden dosyanın analiz boyunca hiç değiştirilmediğini bu hash değeriyle doğrulayabilmemiz gerekir.\n\n## Ekstra Notlar\n\n**Wireshark şifreli trafiği çözebilir mi?** Elinizde anahtar yoksa, hayır. Şifreyi çözebilmek için sunucunun özel anahtarına (private key) veya tarayıcının ürettiği oturum anahtarı kayıtlarına (SSLKEYLOGFILE) ihtiyacınız vardır. Bu dosyalara da genellikle sadece kendi kurduğunuz test ortamlarında erişebilirsiniz.\n\n**tcpdump ile Wireshark arasındaki fark nedir?** tcpdump komut satırında çalışır ve özellikle grafik arayüzü olmayan sunucularda trafiği yakalamak için çok pratiktir. Wireshark ise grafik arayüz üzerinden detaylı analiz yapmak için kullanılır. Sektördeki en yaygın pratik şudur: Trafiği sunucuda tcpdump ile yakala, oluşan PCAP dosyasını kendi bilgisayarına al ve Wireshark ile incele.\n\n**Ne kadar PCAP saklamalıyım?** Ağdaki her paketi eksiksiz kaydetmek diskte devasa bir yer kaplar. Bu yüzden genellikle sadece en kritik sistemlerin trafiği kısa süreli tam paket kaydı (full packet capture) olarak tutulur. Ağın geri kalanı için, sadece bağlantı detaylarını gösteren ve daha az yer kaplayan uzun süreli akış (flow) kayıtları saklanır.\n\n**Güvenlik olaylarını incelerken PCAP tek başına yeterli mi?** Hayır, tek başına yeterli değildir. Ağ kayıtları size verinin nereye gittiğini gösterir ancak tam bir sonuca varmak için ağ verisinin, disk kayıtları ve bellek (RAM) dökümleriyle birleştirilip çapraz analiz edilmesi gerekir.\n\n**Wireshark öğrenmek için ağ bilgisi şart mı?** Evet. Temel seviyede TCP/IP mantığını bilmeniz gerekir. Ekranda gördüğünüz paketleri doğru analiz edebilmek için, arka planda o protokollerin (TCP, UDP, DNS, HTTP vb.) nasıl iletişim kurduğunu ve kurallara nasıl uyduğunu bilmek zorunludur.\n\n## Sonuç\n\nToparlamak gerekirse; Wireshark, ağ trafiğini analiz etmek ve zararlı aktiviteleri tespit etmek için elimizdeki en net araç. Temel filtreleme mantığını kavradığınızda; ARP Spoofing veya DNS Poisoning gibi trafiği manipüle eden saldırıları doğrudan paket seviyesinde yakalayabiliyorsunuz. Trafiği anlık izleyebilmek ve detaylı kayıt tutabilmek de ağdaki anormal hareketleri hızlıca fark edip aksiyon almayı sağlıyor.\n\nİşin özü aslında şu: Ağ üzerinde göremediğiniz bir tehdidi engelleyemezsiniz. Wireshark, trafiği görünür kılarak hem test süreçlerinde hem de canlı operasyonlarda bu kör noktaları tamamen ortadan kaldırıyor.\n","headingId":"wireshark-ile-derin-ağ-trafiği-analizi-paket-paket-güvenlik-i̇ncelemesi"}</script>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Chain Attacks on Software Dependencies | Gallipoli</title>
+  <meta name="description" content="Attackers don’t hack your app—they poison what it trusts. A quick breakdown of how dependency-based supply chain attacks work, why they’re effective, and what the Axios npm compromise revealed.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Matjaz Madon">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Supply Chain Attacks on Software Dependencies | Gallipoli">
+  <meta property="og:description" content="Attackers don’t hack your app—they poison what it trusts. A quick breakdown of how dependency-based supply chain attacks work, why they’re effective, and what the Axios npm compromise revealed.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/supply-chain/supply-chain.png">
+  <meta property="og:image:alt" content="Supply Chain Attacks on Software Dependencies">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/supply-chain-attacks/">
+  <meta property="article:published_time" content="2026-04-28T06:57:55Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Supply Chain Attacks on Software Dependencies | Gallipoli">
+  <meta name="twitter:description" content="Attackers don’t hack your app—they poison what it trusts. A quick breakdown of how dependency-based supply chain attacks work, why they’re effective, and what the Axios npm compromise revealed.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/supply-chain/supply-chain.png">
+  <meta name="twitter:image:alt" content="Supply Chain Attacks on Software Dependencies">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/supply-chain-attacks/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/supply-chain-attacks/#webpage","name":"Supply Chain Attacks on Software Dependencies","description":"Attackers don’t hack your app—they poison what it trusts. A quick breakdown of how dependency-based supply chain attacks work, why they’re effective, and what the Axios npm compromise revealed.","url":"https://gallipoli.xyz/blog/supply-chain-attacks/","inLanguage":"en","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/supply-chain-attacks/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/supply-chain-attacks/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/supply-chain-attacks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Supply Chain Attacks on Software Dependencies","item":"https://gallipoli.xyz/blog/supply-chain-attacks/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/supply-chain-attacks/#article","url":"https://gallipoli.xyz/blog/supply-chain-attacks/","headline":"Supply Chain Attacks on Software Dependencies","description":"Attackers don’t hack your app—they poison what it trusts. A quick breakdown of how dependency-based supply chain attacks work, why they’re effective, and what the Axios npm compromise revealed.","inLanguage":"en","image":"https://gallipoli.xyz/blogs/img/supply-chain/supply-chain.png","keywords":["supply-chain","security","javascript"],"datePublished":"2026-04-28T06:57:55Z","author":{"@type":"Person","name":"Matjaz Madon"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/supply-chain-attacks/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Supply Chain Attacks on Software Dependencies</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="supply-chain-attacks-on-software-dependencies">Supply Chain Attacks on Software Dependencies</h1><p>Matjaz Madon · <time datetime="2026-04-28T06:57:55Z">April 28, 2026</time></p></header><p>A supply chain attack happens when attackers compromise a dependency, package, or tool you trust.
+Attackers infiltrate a vendor or component before it reaches you, so the compromise is already baked in.</p>
+<h2 id=""><img src="/blogs/img/supply-chain/supply-chain.png" alt="Supply chain diagram" loading="lazy" decoding="async"/></h2>
+<h2 id="how-does-it-work">How does it work?</h2>
+<p>You install a normal dependency:</p>
+<pre><code>npm install axios
+</code></pre>
+<p>But one of its dependencies (or the package itself) was tampered with. Now during install or runtime, it can:</p>
+<ul>
+<li>execute hidden scripts</li>
+<li>download malware</li>
+<li>steal secrets</li>
+</ul>
+<p>And your app will still work.</p>
+<hr/>
+<h2 id="where-is-the-risk">Where is the risk?</h2>
+<p>The supply chain is the whole pipeline:</p>
+<ul>
+<li>design</li>
+<li>development</li>
+<li>distribution</li>
+<li>updates</li>
+<li>deployment</li>
+<li>maintenance</li>
+</ul>
+<p>At <em>any</em> step, something can be injected. Maliciously or by mistake.</p>
+<hr/>
+<h2 id="common-ways-attackers-pull-this-off">Common ways attackers pull this off</h2>
+<h3 id="1-hijacking-updates">1. Hijacking updates</h3>
+<p>Compromise the vendor and push a malicious update.</p>
+<h3 id="2-compromising-open-source-dependencies">2. Compromising open-source dependencies</h3>
+<p>Classic move:</p>
+<ul>
+<li>upload a malicious package</li>
+<li>make it look legit (or typo it)</li>
+<li>wait for developers to install it</li>
+</ul>
+<p>Example: fake Python packages like <code>djago</code>, <code>diango</code>, etc., mimicking Django.</p>
+<p>Same functionality, plus a backdoor.</p>
+<hr/>
+<h2 id="real-example-axios-npm-compromise-2026">Real example: Axios npm compromise (2026)</h2>
+<p>A recent case involved the popular npm package Axios.</p>
+<ul>
+<li>Malicious versions (<code>1.14.1</code>, <code>0.30.4</code>) were published</li>
+<li>No visible change to the main code</li>
+<li>Instead, a <strong>hidden dependency</strong> was added</li>
+</ul>
+<p>That dependency:</p>
+<ul>
+<li>ran automatically during <code>npm install</code></li>
+<li>executed a <code>postinstall</code> script</li>
+<li>connected to a command-and-control server</li>
+<li>downloaded a <strong>remote access trojan (RAT)</strong></li>
+</ul>
+<p>Cross-platform impact:</p>
+<ul>
+<li>macOS → dropped native binary</li>
+<li>Windows → PowerShell RAT with persistence</li>
+<li>Linux → Python loader</li>
+</ul>
+<p>Even worse:</p>
+<ul>
+<li>triggered in <strong>CI/CD pipelines</strong></li>
+<li>persisted across reboots</li>
+<li>removed traces to look clean after install</li>
+</ul>
+<p>Attribution points to a North Korean state-sponsored group (Sapphire Sleet).</p>
+<p><a href="https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/">Source</a></p>
+<hr/>
+<h2 id="why-these-attacks-are-so-effective">Why these attacks are so effective</h2>
+<h3 id="1-privileged-access">1. Privileged access</h3>
+<p>Dependencies and tools often run with high permissions.</p>
+<ul>
+<li>build systems</li>
+<li>package managers</li>
+<li>CI/CD</li>
+</ul>
+<h3 id="2-trusted-communication">2. Trusted communication</h3>
+<p>Software constantly talks to vendors:</p>
+<ul>
+<li>updates</li>
+<li>patches</li>
+<li>telemetry</li>
+</ul>
+<p>Attackers abuse that channel.</p>
+<hr/>
+<h2 id="how-to-avoid-it">How to avoid it</h2>
+<h3 id="1-stop-auto-updating-blindly">1. Stop auto-updating blindly</h3>
+<p>This is non-negotiable.</p>
+<p>Instead of:</p>
+<pre><code class="language-json">&quot;axios&quot;: &quot;^1.14.0&quot;
+</code></pre>
+<p>Use:</p>
+<pre><code class="language-json">&quot;axios&quot;: &quot;1.14.0&quot;
+</code></pre>
+<p>You upgrade manually. Not npm.</p>
+<h3 id="2-be-suspicious-of-install-time-scripts">2. Be suspicious of install-time scripts</h3>
+<p>Anything that runs during install is a risk.</p>
+<ul>
+<li><code>postinstall</code></li>
+<li><code>preinstall</code></li>
+</ul>
+<p>If possible:</p>
+<pre><code>npm ci --ignore-scripts
+</code></pre>
+<h3 id="3-treat-vendors-as-part-of-your-threat-model">3. Treat vendors as part of your threat model</h3>
+<p>You don’t control them, but they can compromise you.</p>
+<p>Basic due diligence:</p>
+<ul>
+<li>how do they handle vulnerabilities?</li>
+<li>do they provide patches?</li>
+<li>do they publish component inventories?</li>
+</ul>
+<h3 id="4-reduce-blast-radius">4. Reduce blast radius</h3>
+<p>Assume something will get through.</p>
+<ul>
+<li>limit privileges</li>
+<li>monitor outbound traffic</li>
+</ul>
+<p>If a dependency suddenly talks to a random server, you should catch it.</p>
+<hr/>
+<h2 id="final-note">Final note</h2>
+<p>Supply chain attacks dont break systems, they become part of them.</p>
+<hr/>
+<h2 id="about-the-author">About the author</h2>
+<p>Matjaz Madon, MSc Computer Science, BSc Math. Interested in AI and Cybersecurity.</p>
+<p><a href="https://www.linkedin.com/in/matjazmadon">Connect on LinkedIn</a></p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">Related articles</h2><ul><li><a class="underline" href="/blog/browser-extension-supply-chain-attacks/">Browser Extension Supply Chain Attacks</a></li><li><a class="underline" href="/blog/web-cache-deception/">Web Cache Deception Vulnerability</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">All articles</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"supply-chain-attacks","content":"\nA supply chain attack happens when attackers compromise a dependency, package, or tool you trust.\nAttackers infiltrate a vendor or component before it reaches you, so the compromise is already baked in.\n\n![Supply chain diagram](/blogs/img/supply-chain/supply-chain.png)\n---\n\n## How does it work?\nYou install a normal dependency:\n\n```\nnpm install axios\n```\n\n\nBut one of its dependencies (or the package itself) was tampered with. Now during install or runtime, it can:\n\n- execute hidden scripts  \n- download malware  \n- steal secrets  \n\nAnd your app will still work. \n\n---\n\n## Where is the risk?\n\nThe supply chain is the whole pipeline:\n\n- design  \n- development  \n- distribution  \n- updates  \n- deployment  \n- maintenance  \n\nAt *any* step, something can be injected. Maliciously or by mistake.\n\n---\n\n## Common ways attackers pull this off\n\n### 1. Hijacking updates\n\nCompromise the vendor and push a malicious update.\n\n### 2. Compromising open-source dependencies\n\nClassic move:\n\n- upload a malicious package  \n- make it look legit (or typo it)  \n- wait for developers to install it  \n\nExample: fake Python packages like `djago`, `diango`, etc., mimicking Django.\n\nSame functionality, plus a backdoor.\n\n---\n\n## Real example: Axios npm compromise (2026)\n\nA recent case involved the popular npm package Axios.\n\n- Malicious versions (`1.14.1`, `0.30.4`) were published\n- No visible change to the main code\n- Instead, a **hidden dependency** was added\n\nThat dependency:\n\n- ran automatically during `npm install`\n- executed a `postinstall` script\n- connected to a command-and-control server\n- downloaded a **remote access trojan (RAT)**\n\nCross-platform impact:\n\n- macOS → dropped native binary  \n- Windows → PowerShell RAT with persistence  \n- Linux → Python loader  \n\nEven worse:\n\n- triggered in **CI/CD pipelines**\n- persisted across reboots\n- removed traces to look clean after install\n\nAttribution points to a North Korean state-sponsored group (Sapphire Sleet).\n\n[Source](https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/)\n\n---\n\n## Why these attacks are so effective\n\n### 1. Privileged access\n\nDependencies and tools often run with high permissions.\n\n- build systems  \n- package managers  \n- CI/CD  \n\n### 2. Trusted communication\n\nSoftware constantly talks to vendors:\n\n- updates  \n- patches  \n- telemetry  \n\nAttackers abuse that channel.\n\n---\n\n## How to avoid it\n\n### 1. Stop auto-updating blindly\n\nThis is non-negotiable.\n\nInstead of:\n\n```json\n\"axios\": \"^1.14.0\"\n```\n\nUse:\n\n```json\n\"axios\": \"1.14.0\"\n```\n\nYou upgrade manually. Not npm.\n\n### 2. Be suspicious of install-time scripts\n\nAnything that runs during install is a risk.\n\n- `postinstall`\n- `preinstall`\n\nIf possible:\n\n```\nnpm ci --ignore-scripts\n```\n\n### 3. Treat vendors as part of your threat model\n\nYou don’t control them, but they can compromise you.\n\nBasic due diligence:\n\n- how do they handle vulnerabilities?  \n- do they provide patches?  \n- do they publish component inventories?  \n\n### 4. Reduce blast radius\n\nAssume something will get through.\n\n- limit privileges  \n- monitor outbound traffic  \n\nIf a dependency suddenly talks to a random server, you should catch it.\n\n---\n\n## Final note\n\nSupply chain attacks dont break systems, they become part of them. \n\n---\n\n## About the author\n\nMatjaz Madon, MSc Computer Science, BSc Math. Interested in AI and Cybersecurity. \n\n[Connect on LinkedIn](https://www.linkedin.com/in/matjazmadon)","headingId":"supply-chain-attacks-on-software-dependencies"}</script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları | Gallipoli</title>
+  <meta name="description" content="Bu makalede C2 frameworklerinin ne olduğunu, nasıl çalıştığını, amaçlarını ve en popüler C2 araçlarını keşfedeceğiz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Hilal Kavas">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları | Gallipoli">
+  <meta property="og:description" content="Bu makalede C2 frameworklerinin ne olduğunu, nasıl çalıştığını, amaçlarını ve en popüler C2 araçlarını keşfedeceğiz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/c2-framework-nedir/image1.png">
+  <meta property="og:image:alt" content="C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/c2-framework-nedir/">
+  <meta property="article:published_time" content="2025-08-14T21:00:33Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları | Gallipoli">
+  <meta name="twitter:description" content="Bu makalede C2 frameworklerinin ne olduğunu, nasıl çalıştığını, amaçlarını ve en popüler C2 araçlarını keşfedeceğiz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/c2-framework-nedir/image1.png">
+  <meta name="twitter:image:alt" content="C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/c2-framework-nedir/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/c2-framework-nedir/#webpage","name":"C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları","description":"Bu makalede C2 frameworklerinin ne olduğunu, nasıl çalıştığını, amaçlarını ve en popüler C2 araçlarını keşfedeceğiz.","url":"https://gallipoli.xyz/blog/c2-framework-nedir/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/c2-framework-nedir/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/c2-framework-nedir/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/c2-framework-nedir/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları","item":"https://gallipoli.xyz/blog/c2-framework-nedir/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/c2-framework-nedir/#article","url":"https://gallipoli.xyz/blog/c2-framework-nedir/","headline":"C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları","description":"Bu makalede C2 frameworklerinin ne olduğunu, nasıl çalıştığını, amaçlarını ve en popüler C2 araçlarını keşfedeceğiz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/c2-framework-nedir/image1.png","keywords":["red-teaming","c2","malware"],"datePublished":"2025-08-14T21:00:33Z","author":{"@type":"Person","name":"Hilal Kavas"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/c2-framework-nedir/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="c2-framework-nedir-amaçları-faydaları-ve-en-popüler-c2-araçları">C2 Framework Nedir? Amaçları, Faydaları ve En Popüler C2 Araçları</h1><p>Hilal Kavas · <time datetime="2025-08-14T21:00:33Z">15 Ağustos 2025</time></p></header><p>Siber güvenlik saldırılarının perde arkasındaki asıl silah: <strong>C2 Frameworkleri.</strong> Saldırganın sisteminiz üzerindeki kontrolünü sürdürmesini sağlayan bu yapıları tanımak, savunma tarafı için büyük avantaj sağlar. Bu yazıda, bir <strong>C2 (Command and Control) frameworkü nedir</strong>, neden kullanılır ve hangi araçlar sektörde öne çıkıyor, hepsini teknik yönleriyle anlatacağım.</p>
+<h2 id="i̇çindekiler-tablosu"><strong>İçindekiler Tablosu</strong></h2>
+<ul>
+<li>
+<p>C2 Framework Nedir?</p>
+</li>
+<li>
+<p>C2 Frameworklerinin Amacı Nedir?</p>
+</li>
+<li>
+<p>C2 Frameworklerinin Faydaları Nelerdir?</p>
+</li>
+<li>
+<p>En Popüler C2 Frameworkleri Nelerdir?</p>
+</li>
+</ul>
+<h2 id="c2-framework-nedir"><strong>C2 Framework Nedir?</strong></h2>
+<p>C2 (Command and Control) frameworkü, bir saldırganın hedef sistemlerle iletişim kurmasını ve onları uzaktan yönetmesini sağlayan <strong>yazılım altyapısıdır.</strong></p>
+<p>C2 frameworkleri, zararlı yazılım yüklendikten sonra saldırganın:</p>
+<ul>
+<li>
+<p>Sistemde komut çalıştırmasına,</p>
+</li>
+<li>
+<p>Dosya transferi yapmasına,</p>
+</li>
+<li>
+<p>Ekran görüntüsü almasına,</p>
+</li>
+<li>
+<p>Keylogger gibi işlemler gerçekleştirmesine,</p>
+</li>
+</ul>
+<p>imkân tanır. Temelde, <strong>saldırganın uzaktaki cihaza sanki yerel makinesiymiş gibi erişmesini sağlar.</strong></p>
+<h2 id="bir-c2-frameworkünün-amacı-nedir"><strong>Bir C2 Frameworkünün Amacı Nedir?</strong></h2>
+<p>Bir saldırgan için C2 framework kullanmanın temel amaçları:</p>
+<ul>
+<li>
+<p><strong>Uzaktan Erişim:</strong> Cihaza fiziksel temas olmadan yönetim sağlar.</p>
+</li>
+<li>
+<p><strong>Otomasyon:</strong> Tekrarlanan işlemler (örneğin, beacon gönderme, bilgi toplama) otomatik yapılabilir.</p>
+</li>
+<li>
+<p><strong>Çoklu İstemci Yönetimi:</strong> Birden fazla ele geçirilmiş cihazı tek bir panelden kontrol edebilme.</p>
+</li>
+<li>
+<p><strong>Komut Modülleri:</strong> Sistem komutları, PowerShell scriptleri, özel payloadlar gönderebilme.</p>
+</li>
+<li>
+<p><strong>Gizlenme:</strong> HTTPS, DNS, custom protocol gibi farklı iletişim yolları sayesinde tespit edilmeden çalışabilme.</p>
+</li>
+</ul>
+<p>Kısaca, bir C2 frameworkü saldırgana <strong>komuta merkezi</strong> sağlar.</p>
+<h2 id="bir-c2-frameworkünün-faydaları-nelerdir"><strong>Bir C2 Frameworkünün Faydaları Nelerdir?</strong></h2>
+<p>Saldırganlar açısından C2 frameworklerinin avantajları:</p>
+<ul>
+<li>
+<p><strong>Kolay kullanım:</strong> Web tabanlı veya CLI arayüzler sayesinde hızlı yönetim.</p>
+</li>
+<li>
+<p><strong>Esneklik:</strong> Modüler yapıları sayesinde yeni işlevler eklenebilir.</p>
+</li>
+<li>
+<p><strong>Gizlilik:</strong> Trafik şifreleme (SSL/TLS), custom protocol kullanımı.</p>
+</li>
+<li>
+<p><strong>Otomatik Beaconing:</strong> Belirlenen aralıklarla hedef sistemin C2 sunucusuna bağlanması.</p>
+</li>
+<li>
+<p><strong>Dosya yükleme/çekme, ekran görüntüsü alma gibi temel yetenekler.</strong></p>
+</li>
+</ul>
+<p><strong>Defans tarafı için:</strong> C2 frameworklerinin nasıl çalıştığını anlamak, saldırganın varlığını daha hızlı tespit etmek demektir.</p>
+<h2 id="en-popüler-c2-frameworkleri-nelerdir"><strong>En Popüler C2 Frameworkleri Nelerdir?</strong></h2>
+<ul>
+<li>
+<h3 id="cobalt-strike"><a href="https://www.cobaltstrike.com/">Cobalt Strike</a></h3>
+</li>
+<li>
+<h3 id="sliver"><a href="https://bishopfox.com/tools/sliver">Sliver</a></h3>
+</li>
+<li>
+<h3 id="mythic"><a href="https://docs.mythic-c2.net/">Mythic</a></h3>
+</li>
+<li>
+<h3 id="brute-ratel-c4"><a href="https://bruteratel.com/">Brute Ratel C4</a></h3>
+</li>
+<li>
+<h3 id="pupy-c2"><a href="https://hunt.io/malware-families/pupy-c2">Pupy C2</a></h3>
+</li>
+</ul>
+<p><img src="/blogs/img/c2-framework-nedir/image1.png" alt="image1" loading="lazy" decoding="async"/></p>
+<h3 id="cobalt-strike-1"><strong>Cobalt Strike</strong></h3>
+<p><img src="/blogs/img/c2-framework-nedir/image2.png" alt="image2" loading="lazy" decoding="async"/></p>
+<ul>
+<li>
+<p>En bilinen ticari C2 frameworküdür.</p>
+</li>
+<li>
+<p><strong>Beacon</strong> adı verilen ajanlar kullanır.</p>
+</li>
+<li>
+<p>HTTPS, DNS, SMB gibi farklı iletişim kanalları desteklenir.</p>
+</li>
+<li>
+<p>Mimikatz, PowerShell modülleri, pivoting gibi özellikler barındırır.( Blue Team tarafında da en çok simülasyon yapılan framework.)</p>
+</li>
+</ul>
+<h3 id="sliver-1"><strong>Sliver</strong></h3>
+<p><img src="/blogs/img/c2-framework-nedir/image3.png" alt="image3" loading="lazy" decoding="async"/></p>
+<ul>
+<li>
+<p>Açık kaynak ve ücretsizdir.</p>
+</li>
+<li>
+<p>Golang tabanlıdır, Linux/Mac/Windows desteği sunar.</p>
+</li>
+<li>
+<p>Komut modülleri, otomatize edilmiş implantlar ve HTTP/DNS/MTLS desteği bulunur.</p>
+</li>
+</ul>
+<h3 id="mythic-1"><strong>Mythic</strong></h3>
+<p><img src="/blogs/img/c2-framework-nedir/image4.png" alt="image4" loading="lazy" decoding="async"/></p>
+<ul>
+<li>
+<p>Python tabanlı modern bir framework.</p>
+</li>
+<li>
+<p>Web arayüzünden ajan yönetimi yapılabilir.</p>
+</li>
+<li>
+<p>Docker desteğiyle hızlı kurulum.</p>
+</li>
+<li>
+<p>HTTP, HTTPS, DNS gibi protokollerle iletişim sağlar.</p>
+</li>
+</ul>
+<h3 id="brute-ratel-c4-1"><strong>Brute Ratel C4</strong></h3>
+<p><img src="/blogs/img/c2-framework-nedir/image5.png" alt="image5" loading="lazy" decoding="async"/></p>
+<ul>
+<li>
+<p>Cobalt Strike&#x27;a alternatif olarak çıkan, gelişmiş gizlilik odaklı bir framework.</p>
+</li>
+<li>
+<p>Modern tespit sistemlerinden kaçmak için özel olarak optimize edilmiştir.</p>
+</li>
+<li>
+<p>Oldukça güçlü OPSEC özelliklerine sahiptir.</p>
+</li>
+</ul>
+<h3 id="pupy-c2-1"><strong>Pupy C2</strong></h3>
+<p><img src="/blogs/img/c2-framework-nedir/image6.png" alt="image6" loading="lazy" decoding="async"/></p>
+<ul>
+<li>
+<p>Python tabanlıdır.</p>
+</li>
+<li>
+<p>Fileless payload çalıştırma desteği sunar.</p>
+</li>
+<li>
+<p>TCP, HTTP, WebSocket, DNS gibi protokoller üzerinden C2 bağlantısı kurar.</p>
+</li>
+</ul>
+<h2 id="sonuç"><strong>Sonuç</strong></h2>
+<p>Bir C2 frameworkünün nasıl çalıştığını anlamak, saldırıları tespit ve engelleme konusunda büyük fark yaratır. Özellikle SOC analistleri, tehdit avcıları ve IR ekiplerinin en popüler frameworklerin ağ davranışlarını öğrenmeleri kritik öneme sahiptir.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/opnsense-trafik-analiz/">Gelenekselden Modern&#39;e C2 Altyapıları ve OPNsense ile Trafik Analizi</a></li><li><a class="underline" href="/blog/lazarus/">Lazarus Group (APT 38) Rapor Analizi</a></li><li><a class="underline" href="/blog/web-to-ad-red-teaming/">Full Red Teaming Senaryo: Web&#39;den Active Directory&#39;ye</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"c2-framework-nedir","content":"\nSiber güvenlik saldırılarının perde arkasındaki asıl silah: **C2 Frameworkleri.** Saldırganın sisteminiz üzerindeki kontrolünü sürdürmesini sağlayan bu yapıları tanımak, savunma tarafı için büyük avantaj sağlar. Bu yazıda, bir **C2 (Command and Control) frameworkü nedir**, neden kullanılır ve hangi araçlar sektörde öne çıkıyor, hepsini teknik yönleriyle anlatacağım.\n\n## **İçindekiler Tablosu**\n\n* C2 Framework Nedir?\n\n* C2 Frameworklerinin Amacı Nedir?\n\n* C2 Frameworklerinin Faydaları Nelerdir?\n\n* En Popüler C2 Frameworkleri Nelerdir?\n\n## **C2 Framework Nedir?**\n\nC2 (Command and Control) frameworkü, bir saldırganın hedef sistemlerle iletişim kurmasını ve onları uzaktan yönetmesini sağlayan **yazılım altyapısıdır.**\n\nC2 frameworkleri, zararlı yazılım yüklendikten sonra saldırganın:\n\n* Sistemde komut çalıştırmasına,\n\n* Dosya transferi yapmasına,\n\n* Ekran görüntüsü almasına,\n\n* Keylogger gibi işlemler gerçekleştirmesine,\n\nimkân tanır. Temelde, **saldırganın uzaktaki cihaza sanki yerel makinesiymiş gibi erişmesini sağlar.**\n\n## **Bir C2 Frameworkünün Amacı Nedir?**\n\nBir saldırgan için C2 framework kullanmanın temel amaçları:\n\n* **Uzaktan Erişim:** Cihaza fiziksel temas olmadan yönetim sağlar.\n\n* **Otomasyon:** Tekrarlanan işlemler (örneğin, beacon gönderme, bilgi toplama) otomatik yapılabilir.\n\n* **Çoklu İstemci Yönetimi:** Birden fazla ele geçirilmiş cihazı tek bir panelden kontrol edebilme.\n\n* **Komut Modülleri:** Sistem komutları, PowerShell scriptleri, özel payloadlar gönderebilme.\n\n* **Gizlenme:** HTTPS, DNS, custom protocol gibi farklı iletişim yolları sayesinde tespit edilmeden çalışabilme.\n\nKısaca, bir C2 frameworkü saldırgana **komuta merkezi** sağlar.\n\n## **Bir C2 Frameworkünün Faydaları Nelerdir?**\n\nSaldırganlar açısından C2 frameworklerinin avantajları:\n\n*  **Kolay kullanım:** Web tabanlı veya CLI arayüzler sayesinde hızlı yönetim.\n\n*  **Esneklik:** Modüler yapıları sayesinde yeni işlevler eklenebilir.\n\n*  **Gizlilik:** Trafik şifreleme (SSL/TLS), custom protocol kullanımı.\n\n*  **Otomatik Beaconing:** Belirlenen aralıklarla hedef sistemin C2 sunucusuna bağlanması.\n\n*  **Dosya yükleme/çekme, ekran görüntüsü alma gibi temel yetenekler.**\n\n**Defans tarafı için:** C2 frameworklerinin nasıl çalıştığını anlamak, saldırganın varlığını daha hızlı tespit etmek demektir.\n\n## **En Popüler C2 Frameworkleri Nelerdir?**\n\n* ### [Cobalt Strike](https://www.cobaltstrike.com/)\n\n* ### [Sliver](https://bishopfox.com/tools/sliver) \n\n* ### [Mythic](https://docs.mythic-c2.net/) \n\n* ### [Brute Ratel C4](https://bruteratel.com/)\n\n* ### [Pupy C2](https://hunt.io/malware-families/pupy-c2)\n\n![image1](/blogs/img/c2-framework-nedir/image1.png)\n\n### **Cobalt Strike**\n\n![image2](/blogs/img/c2-framework-nedir/image2.png)\n\n* En bilinen ticari C2 frameworküdür.\n\n* **Beacon** adı verilen ajanlar kullanır.\n\n* HTTPS, DNS, SMB gibi farklı iletişim kanalları desteklenir.\n\n* Mimikatz, PowerShell modülleri, pivoting gibi özellikler barındırır.( Blue Team tarafında da en çok simülasyon yapılan framework.)\n\n### **Sliver**\n\n![image3](/blogs/img/c2-framework-nedir/image3.png)\n\n* Açık kaynak ve ücretsizdir.\n\n* Golang tabanlıdır, Linux/Mac/Windows desteği sunar.\n\n* Komut modülleri, otomatize edilmiş implantlar ve HTTP/DNS/MTLS desteği bulunur.\n\n### **Mythic** \n\n![image4](/blogs/img/c2-framework-nedir/image4.png)\n\n* Python tabanlı modern bir framework.\n\n* Web arayüzünden ajan yönetimi yapılabilir.\n\n* Docker desteğiyle hızlı kurulum.\n\n* HTTP, HTTPS, DNS gibi protokollerle iletişim sağlar.\n\n### **Brute Ratel C4**\n\n![image5](/blogs/img/c2-framework-nedir/image5.png)\n\n* Cobalt Strike'a alternatif olarak çıkan, gelişmiş gizlilik odaklı bir framework.\n\n* Modern tespit sistemlerinden kaçmak için özel olarak optimize edilmiştir.\n\n* Oldukça güçlü OPSEC özelliklerine sahiptir.\n\n### **Pupy C2**\n\n![image6](/blogs/img/c2-framework-nedir/image6.png)\n\n* Python tabanlıdır.\n\n* Fileless payload çalıştırma desteği sunar.\n\n* TCP, HTTP, WebSocket, DNS gibi protokoller üzerinden C2 bağlantısı kurar.\n\n## **Sonuç**\n\nBir C2 frameworkünün nasıl çalıştığını anlamak, saldırıları tespit ve engelleme konusunda büyük fark yaratır. Özellikle SOC analistleri, tehdit avcıları ve IR ekiplerinin en popüler frameworklerin ağ davranışlarını öğrenmeleri kritik öneme sahiptir.","headingId":"c2-framework-nedir-amaçları-faydaları-ve-en-popüler-c2-araçları"}</script>
+</body>
+
+</html>

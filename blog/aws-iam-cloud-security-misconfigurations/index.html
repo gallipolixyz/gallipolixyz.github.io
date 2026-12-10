@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları | Gallipoli</title>
+  <meta name="description" content="Bulut ortamlarında güvenlik çevre çizgisi (perimeter) kimliktir. AWS IAM mimarisi, en sık yapılan misconfiguration (hatalı yapılandırma) türleri, IAM Privilege Escalation vektörleri ve IMDSv1/v2 zafiyetleri üzerine detaylı bir teknik inceleme.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Efe Kırbaş">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları | Gallipoli">
+  <meta property="og:description" content="Bulut ortamlarında güvenlik çevre çizgisi (perimeter) kimliktir. AWS IAM mimarisi, en sık yapılan misconfiguration (hatalı yapılandırma) türleri, IAM Privilege Escalation vektörleri ve IMDSv1/v2 zafiyetleri üzerine detaylı bir teknik inceleme.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/aws-iam-cloud-security-misconfigurations/banner.png">
+  <meta property="og:image:alt" content="Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/">
+  <meta property="article:published_time" content="2026-07-28T14:40:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları | Gallipoli">
+  <meta name="twitter:description" content="Bulut ortamlarında güvenlik çevre çizgisi (perimeter) kimliktir. AWS IAM mimarisi, en sık yapılan misconfiguration (hatalı yapılandırma) türleri, IAM Privilege Escalation vektörleri ve IMDSv1/v2 zafiyetleri üzerine detaylı bir teknik inceleme.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/aws-iam-cloud-security-misconfigurations/banner.png">
+  <meta name="twitter:image:alt" content="Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/#webpage","name":"Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları","description":"Bulut ortamlarında güvenlik çevre çizgisi (perimeter) kimliktir. AWS IAM mimarisi, en sık yapılan misconfiguration (hatalı yapılandırma) türleri, IAM Privilege Escalation vektörleri ve IMDSv1/v2 zafiyetleri üzerine detaylı bir teknik inceleme.","url":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları","item":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/#article","url":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/","headline":"Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları","description":"Bulut ortamlarında güvenlik çevre çizgisi (perimeter) kimliktir. AWS IAM mimarisi, en sık yapılan misconfiguration (hatalı yapılandırma) türleri, IAM Privilege Escalation vektörleri ve IMDSv1/v2 zafiyetleri üzerine detaylı bir teknik inceleme.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/aws-iam-cloud-security-misconfigurations/banner.png","keywords":["aws","cloud","security"],"datePublished":"2026-07-28T14:40:00Z","author":{"@type":"Person","name":"Efe Kırbaş"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/aws-iam-cloud-security-misconfigurations/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="bulut-güvenliği-aws-iam-temelleri-ve-sık-yapılan-yapılandırma-hataları-misconfigurations">Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları</h1><p>Efe Kırbaş · <time datetime="2026-07-28T14:40:00Z">28 Temmuz 2026</time></p></header><p>Geleneksel ağ güvenliğinde güvenlik duvarları (Firewalls) ve IP tabanlı koruma hatları ana savunma mekanizmasını oluştururken, bulut bilişim (Cloud Computing) ile birlikte güvenlik paradigması kökten bir değişime uğramıştır. Günümüz bulut mimarilerinde <strong>&quot;Identity is the new perimeter&quot;</strong> (Yeni güvenlik çevresi kimliktir) ilkesi geçerlidir.</p>
+<p>Amazon Web Services (AWS) ekosisteminde erişim denetiminin kalbi olan <strong>IAM (Identity and Access Management)</strong>, doğru yapılandırılmadığında tüm bulut altyapısını saldırganların erişimine açık hale getirebilir. Cloud Security Alliance (CSA) ve güvenlik araştırmalarına göre, bulut ortamlarındaki veri ihlallerinin büyük çoğunluğu sıfırıncı gün (zero-day) açıklarından değil, <strong>hatalı yapılandırmalardan (misconfigurations)</strong> ve <strong>aşırı yetkilendirilmiş (over-privileged) kimliklerden</strong> kaynaklanmaktadır.</p>
+<p>Bu yazıda, AWS IAM mimarisini, en sık karşılaşılan kritik IAM misconfiguration türlerini, IAM Privilege Escalation (Yetki Yükseltme) tekniklerini ve bu zafiyetlerin önüne geçmek için uygulanması gereken sıkılaştırma (hardening) yöntemlerini teknik ayrıntılarıyla inceleyeceğiz.</p>
+<h2 id=""><img src="/blogs/img/aws-iam-cloud-security-misconfigurations/banner.png" alt="AWS IAM Cloud Security" loading="lazy" decoding="async"/></h2>
+<h2 id="1-aws-iam-temel-mimarisi-ve-çalışma-prensipleri">1. AWS IAM Temel Mimarisi ve Çalışma Prensipleri</h2>
+<p>AWS IAM, kaynaklara kimin (Authentication - Kimlik Doğrulama) ve hangi yetkilerle (Authorization - Yetkilendirme) erişebileceğini belirleyen servistir. IAM mimarisi dört ana bileşen üzerine kuruludur:</p>
+<p><img src="/blogs/img/aws-iam-cloud-security-misconfigurations/iam-architecture.png" alt="AWS IAM Architecture" loading="lazy" decoding="async"/></p>
+<ol>
+<li><strong>IAM Users &amp; Groups</strong>: İnsan veya servis temsilcileri. Kullanıcılar doğrudan yetkilendirilebileceği gibi, sürdürülebilirlik açısından gruplara atanıp yetkileri gruplar üzerinden almalıdır.</li>
+<li><strong>IAM Roles</strong>: Belirli bir kimliğe kalıcı olarak bağlı olmayan, geçici güvenlik kimlik bilgileri (Temporary Credentials) sağlayan mekanizmadır. EC2, Lambda veya dış sistemler (cross-account) bir IAM Role üstlenerek (AssumeRole) işlem yapar.</li>
+<li><strong>IAM Policies</strong>: JSON formatında yazılan yetki tanımlarıdır. İki tür policy bulunur:
+<ul>
+<li><strong>Identity-based Policies</strong>: User, Group veya Role&#x27;e bağlanan politikalar.</li>
+<li><strong>Resource-based Policies</strong>: S3 Bucket Policy, KMS Key Policy veya SQS Queue Policy gibi doğrudan kaynağa bağlanan politikalar.</li>
+</ul>
+</li>
+<li><strong>Trust Policies</strong>: Bir IAM Role&#x27;ün kimler tarafından üstlenebileceğini (AssumeRole) belirleyen özel resource-based politikalardır.</li>
+</ol>
+<h3 id="bir-iam-policy-anatomy-örneği">Bir IAM Policy Anatomy Örneği:</h3>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;AllowS3ReadAccess&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: [
+        &quot;s3:GetObject&quot;,
+        &quot;s3:ListBucket&quot;
+      ],
+      &quot;Resource&quot;: [
+        &quot;arn:aws:s3:::my-company-confidential-bucket&quot;,
+        &quot;arn:aws:s3:::my-company-confidential-bucket/*&quot;
+      ],
+      &quot;Condition&quot;: {
+        &quot;Bool&quot;: {
+          &quot;aws:SecureTransport&quot;: &quot;true&quot;
+        }
+      }
+    }
+  ]
+}
+</code></pre>
+<p>AWS yetkilendirme mantığına (Evaluation Logic) göre:</p>
+<ul>
+<li>Varsayılan olarak tüm istekler <strong>Implicit Deny</strong> (zımni ret) durumundadır.</li>
+<li>Açık bir <strong>Allow</strong> yoksa istek reddedilir.</li>
+<li>Herhangi bir seviyede tek bir <strong>Explicit Deny</strong> (açık ret) varsa, diğer tüm Allow kurallarını ezerek isteği kesin olarak engeller.</li>
+</ul>
+<hr/>
+<h2 id="2-kritik-iam-misconfigurations-ve-i̇stismar-vektörleri">2. Kritik IAM Misconfigurations ve İstismar Vektörleri</h2>
+<p>Bulut altyapılarında en yaygın ve tehlikeli IAM yapılandırma hataları şunlardır:</p>
+<h3 id="a-over-privileged-roles-ve-wildcard--kullanımı">A. Over-privileged Roles ve Wildcard (<code>*</code>) Kullanımı</h3>
+<p>En sık yapılan geliştirici hatası, &quot;işler hızlı yürüsün&quot; mantığıyla politikalara <code>*</code> (wildcard) vermektir.</p>
+<p><strong>Hatalı Yapılandırma Örneği:</strong></p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: &quot;*&quot;,
+      &quot;Resource&quot;: &quot;*&quot;
+    }
+  ]
+}
+</code></pre>
+<p>Veya daha sinsi bir örnek olarak <code>Action: &quot;s3:*&quot;</code> vermek. Bu durum sadece Okuma/Yazma değil, Bucket Policy silme (<code>s3:DeleteBucketPolicy</code>), Public yapma (<code>s3:PutBucketPolicy</code>) ve hatta logları yok etme yetkisi verir.</p>
+<h3 id="b-iam-privilege-escalation-yetki-yükseltme-yolları">B. IAM Privilege Escalation (Yetki Yükseltme) Yolları</h3>
+<p>Kısıtlı yetkiye sahip bir IAM kullanıcısı veya servis rolü, hatalı izinler yüzünden <code>AdministratorAccess</code> yetkisine ulaşabilir. En kritik yetki yükseltme teknikleri şunlardır:</p>
+<p><img src="/blogs/img/aws-iam-cloud-security-misconfigurations/iam-privesc.png" alt="IAM Privilege Escalation Attack Flow" loading="lazy" decoding="async"/></p>
+<h4 id="1-iamcreatepolicyversion--iamsetdefaultpolicyversion">1. <code>iam:CreatePolicyVersion</code> &amp; <code>iam:SetDefaultPolicyVersion</code></h4>
+<p>Eğer bir kullanıcının mevcut bir policy üzerinde yeni bir versiyon oluşturma yetkisi varsa:</p>
+<pre><code class="language-bash">aws iam create-policy-version \
+  --policy-arn arn:aws:iam::123456789012:policy/MyRestrictedPolicy \
+  --policy-document file://admin-bypass.json \
+  --set-as-default
+</code></pre>
+<p>Saldırgan, var olan kısıtlı politikaya <code>Action: &quot;*&quot;</code> ekleyerek anında admin yetkisi kazanır.</p>
+<h4 id="2-iampassrole--ec2--lambda-i̇stismarı">2. <code>iam:PassRole</code> + EC2 / Lambda İstismarı</h4>
+<p>Eğer saldırgan kısıtlı bir IAM yetkisine sahipse ancak <code>iam:PassRole</code> ve <code>ec2:RunInstances</code> (veya <code>lambda:CreateFunction</code>) yetkilerine izin verildiyse:</p>
+<ul>
+<li>Saldırgan, içinde <code>AdministratorAccess</code> rolü bulunan bir IAM Role&#x27;ü (<code>iam:PassRole</code> ile) yeni oluşturacağı bir EC2 örneğine veya Lambda fonksiyonuna bağlar.</li>
+<li>Ardından Lambda fonksiyonunu tetikleyerek veya EC2 Instance Metadata servisinden geçici admin yetkilerini (AccessKey, SecretKey, SessionToken) çekerek hesabı ele geçirir.</li>
+</ul>
+<h4 id="3-iamattachuserpolicy-veya-iamattachrolepolicy">3. <code>iam:AttachUserPolicy</code> veya <code>iam:AttachRolePolicy</code></h4>
+<p>Bir kullanıcının kendi hesabına veya kontrol edebildiği bir role politika bağlama yetkisi bulunması durumunda:</p>
+<pre><code class="language-bash">aws iam attach-user-policy \
+  --user-name low-priv-user \
+  --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
+</code></pre>
+<hr/>
+<h2 id="3-ec2-instance-metadata-service-imds-ve-ssrf-tehlikesi">3. EC2 Instance Metadata Service (IMDS) ve SSRF Tehlikesi</h2>
+<p>EC2 örnekleri üstlendikleri IAM Role kimlik bilgilerini yerel bir metadata endpoint&#x27;i üzerinden alır: <code>http://169.254.169.254/latest/meta-data/iam/security-credentials/&lt;role-name&gt;</code>.</p>
+<h3 id="imdsv1-zafiyeti-ve-ssrf-server-side-request-forgery">IMDSv1 Zafiyeti ve SSRF (Server-Side Request Forgery)</h3>
+<p>IMDSv1 sürümünde metadata sunucusuna atılan basit bir <code>GET</code> isteği yeterlidir:</p>
+<pre><code class="language-bash"># Web uygulamasındaki SSRF açığı üzerinden 169.254.169.254 adresine istek atıldığında:
+curl http://169.254.169.254/latest/meta-data/iam/security-credentials/EC2-Admin-Role
+</code></pre>
+<p><strong>Çıktı:</strong></p>
+<pre><code class="language-json">{
+  &quot;Code&quot; : &quot;Success&quot;,
+  &quot;LastUpdated&quot; : &quot;2026-07-26T18:00:00Z&quot;,
+  &quot;Type&quot; : &quot;AWS-HMAC&quot;,
+  &quot;AccessKeyId&quot; : &quot;ASIA...&quot;,
+  &quot;SecretAccessKey&quot; : &quot;wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY&quot;,
+  &quot;Token&quot; : &quot;IQoJb3JpZ2luX2Vj...&quot;,
+  &quot;Expiration&quot; : &quot;2026-07-27T00:00:00Z&quot;
+}
+</code></pre>
+<p>Saldırgan bu <code>AccessKeyId</code>, <code>SecretAccessKey</code> ve <code>Token</code> değerlerini alıp kendi bilgisayarındaki <code>aws-cli</code> aracında tanımlayarak EC2 sunucusunun sahip olduğu tüm IAM yetkileriyle AWS API&#x27;sine erişir!</p>
+<h3 id="çözüm-imdsv2-token-based-authentication">Çözüm: IMDSv2 (Token-Based Authentication)</h3>
+<p>IMDSv2, metadata erişiminde <code>PUT</code> isteği ile zaman sınırlı bir Session Token alınmasını ve <code>GET</code> isteğinde <code>X-aws-ec2-metadata-token</code> başlığının (header) gönderilmesini zorunlu kılar. SSRF zafiyetlerinde saldırganlar genellikle özel HTTP başlığı ekleyemediği veya <code>PUT</code> isteği atamadığı için IMDSv2 SSRF ile credential sızdırılmasını engeller.</p>
+<pre><code class="language-bash"># 1. Aşama: Session token al
+TOKEN=`curl -X PUT &quot;http://169.254.169.254/latest/api/token&quot; -H &quot;X-aws-ec2-metadata-token-ttl-seconds: 21600&quot;`
+
+# 2. Aşama: Token ile metadata oku
+curl -H &quot;X-aws-ec2-metadata-token: $TOKEN&quot; http://169.254.169.254/latest/meta-data/iam/security-credentials/
+</code></pre>
+<hr/>
+<h2 id="4-cross-account-yetkilendirme-hataları-ve-confused-deputy-problemi">4. Cross-Account Yetkilendirme Hataları ve &quot;Confused Deputy&quot; Problemi</h2>
+<p>Farklı AWS hesapları arasında güven ilişkisi (Trust Relationship) kurulurken <code>AssumeRole</code> mekanizması kullanılır.</p>
+<p><strong>Yanlış Yapılandırılmış Trust Policy Örneği:</strong></p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Principal&quot;: {
+        &quot;AWS&quot;: &quot;arn:aws:iam::999999999999:root&quot;
+      },
+      &quot;Action&quot;: &quot;sts:AssumeRole&quot;
+    }
+  ]
+}
+</code></pre>
+<p>Eğer 999999999999 numaralı hesap bir SaaS hizmeti veriyorsa ve siz role şart koşmaksızın erişim izni verdiyseniz, başka bir SaaS müşterisi kendi hesabından sizin rolünüzü <code>sts:AssumeRole</code> ile üstlenebilir (<strong>Confused Deputy Attack</strong>).</p>
+<h3 id="çözüm-stsexternalid-kullanımı">Çözüm: <code>sts:ExternalId</code> Kullanımı</h3>
+<p>Cross-account rollerde güvenliği sağlamak için <code>Condition</code> bloğunda rastgele ve gizli bir <code>ExternalId</code> doğrulanmalıdır:</p>
+<pre><code class="language-json">&quot;Condition&quot;: {
+  &quot;StringEquals&quot;: {
+    &quot;sts:ExternalId&quot;: &quot;UniqueSecretClientKey12345&quot;
+  }
+}
+</code></pre>
+<hr/>
+<h2 id="5-aws-iam-sıkılaştırma-ve-güvenlik-best-practiceleri">5. AWS IAM Sıkılaştırma ve Güvenlik Best Practice&#x27;leri</h2>
+<p>AWS ortamınızdaki IAM misconfiguration risklerini minimize etmek için uygulanması gereken kritik adımlar:</p>
+<p><img src="/blogs/img/aws-iam-cloud-security-misconfigurations/misconfigurations-table.png" alt="Most Common Cloud Misconfigurations" loading="lazy" decoding="async"/></p>
+<ol>
+<li>
+<p><strong>En Az Yetki Prensibi (Principle of Least Privilege - PoLP)</strong>:</p>
+<ul>
+<li>Kullanıcılara ve servislere yalnızca ihtiyaç duydukları aksiyon ve kaynaklar tanımlanmalıdır.</li>
+<li><strong>AWS IAM Access Analyzer</strong> ve <strong>CloudTrail</strong> logları kullanılarak kullanılmayan yetkiler tespit edilmeli ve temizlenmelidir.</li>
+</ul>
+</li>
+<li>
+<p><strong>IMDSv2&#x27;ye Geçişi Zorunlu Kılın</strong>:</p>
+<ul>
+<li>Tüm EC2 örneklerinde IMDSv1 devre dışı bırakılmalıdır:</li>
+</ul>
+<pre><code class="language-bash">aws ec2 modify-instance-metadata-options \
+  --instance-id i-1234567890def \
+  --http-tokens required \
+  --http-endpoint enabled
+</code></pre>
+</li>
+<li>
+<p><strong>SCP (Service Control Policies) ve Permission Boundaries Kullanımı</strong>:</p>
+<ul>
+<li>AWS Organizations seviyesinde Service Control Policy (SCP) tanımlayarak, alt hesaplarda root kullanıcısı dahil belirli kritik aksiyonların (örneğin <code>CloudTrail</code> loglarını kapatma, <code>GuardDuty</code> devre dışı bırakma) yapılmasını engelleyin.</li>
+</ul>
+</li>
+<li>
+<p><strong>Kök Kullanıcı (Root User) Güvenliği &amp; MFA</strong>:</p>
+<ul>
+<li>Root hesabı günlük işlemler için asla kullanılmamalı, donanımsal MFA (MFA Hardware Key) ile korunmalı ve Access Key oluşturulmamalıdır.</li>
+<li>Tüm IAM kullanıcıları için zorunlu MFA politikası (Force MFA Policy) uygulanmalıdır.</li>
+</ul>
+</li>
+<li>
+<p><strong>Geçici Kimlik Bilgilerine (Temporary Credentials) Geçiş</strong>:</p>
+<ul>
+<li>Uzun ömürlü IAM Access Key kullanımı sonlandırılmalı, AWS IAM Identity Center (Single Sign-On - SSO), AWS Secrets Manager ve Kubernetes için IRSA (IAM Roles for Service Accounts) kullanılmalıdır.</li>
+</ul>
+</li>
+<li>
+<p><strong>Otomatik Güvenlik Taramaları (CSPM &amp; Static Code Analysis)</strong>:</p>
+<ul>
+<li>IaC (Terraform, CloudFormation) kodlarınızı dağıtmadan önce <code>checkov</code>, <code>tfsec</code> veya <code>trivy</code> ile tarayın.</li>
+<li>AWS hesabınızda <strong>AWS Security Hub</strong>, <strong>GuardDuty</strong> ve <strong>Prowler</strong> gibi CSPM araçlarını sürekli çalıştırın.</li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h2 id="sonuç">Sonuç</h2>
+<p>Bulut güvenliğinde en büyük risk, karmaşık IAM mimarilerinde gözden kaçan tek bir hatalı wildcard veya aşırı yetkili bir role seçimidir. Saldırganlar bulut altyapılarına sızmak için genellikle karmaşık zero-day açıklarına ihtiyaç duymazlar; açıkta unutulmuş bir S3 bucket, IMDSv1 üzerinden sızdırılan bir EC2 rolü veya kısıtlanmamış bir <code>iam:PassRole</code> yetkisi tüm altyapının kontrolünü ele geçirmek için yeterlidir.</p>
+<p>Güvenli bir bulut altyapısı inşa etmek; sürekli izleme, sıkılaştırılmış IAM politikaları, duyarlı erişim denetimleri ve otomatize edilmiş güvenlik taramaları ile mümkündür.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/aws-iam-privilege-escalation-and-cross-account-vulnerability-chains/">AWS Ortamlarında IAM Yetki Yükseltme ve Çapraz Hesap Zafiyet Zincirleri</a></li><li><a class="underline" href="/blog/cloud-ssrf-metadata-risks/">SSRF Bulutta Neden Bu Kadar Tehlikeli?</a></li><li><a class="underline" href="/blog/bulut-bilisim-yapilandirma-hatalari/">Bulut Bilişim Güvenliği: Yapılandırma Hataları </a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"aws-iam-cloud-security-misconfigurations","content":"\nGeleneksel ağ güvenliğinde güvenlik duvarları (Firewalls) ve IP tabanlı koruma hatları ana savunma mekanizmasını oluştururken, bulut bilişim (Cloud Computing) ile birlikte güvenlik paradigması kökten bir değişime uğramıştır. Günümüz bulut mimarilerinde **\"Identity is the new perimeter\"** (Yeni güvenlik çevresi kimliktir) ilkesi geçerlidir. \n\nAmazon Web Services (AWS) ekosisteminde erişim denetiminin kalbi olan **IAM (Identity and Access Management)**, doğru yapılandırılmadığında tüm bulut altyapısını saldırganların erişimine açık hale getirebilir. Cloud Security Alliance (CSA) ve güvenlik araştırmalarına göre, bulut ortamlarındaki veri ihlallerinin büyük çoğunluğu sıfırıncı gün (zero-day) açıklarından değil, **hatalı yapılandırmalardan (misconfigurations)** ve **aşırı yetkilendirilmiş (over-privileged) kimliklerden** kaynaklanmaktadır.\n\nBu yazıda, AWS IAM mimarisini, en sık karşılaşılan kritik IAM misconfiguration türlerini, IAM Privilege Escalation (Yetki Yükseltme) tekniklerini ve bu zafiyetlerin önüne geçmek için uygulanması gereken sıkılaştırma (hardening) yöntemlerini teknik ayrıntılarıyla inceleyeceğiz.\n\n![AWS IAM Cloud Security](/blogs/img/aws-iam-cloud-security-misconfigurations/banner.png)\n---\n\n## 1. AWS IAM Temel Mimarisi ve Çalışma Prensipleri\n\nAWS IAM, kaynaklara kimin (Authentication - Kimlik Doğrulama) ve hangi yetkilerle (Authorization - Yetkilendirme) erişebileceğini belirleyen servistir. IAM mimarisi dört ana bileşen üzerine kuruludur:\n\n![AWS IAM Architecture](/blogs/img/aws-iam-cloud-security-misconfigurations/iam-architecture.png)\n\n1. **IAM Users & Groups**: İnsan veya servis temsilcileri. Kullanıcılar doğrudan yetkilendirilebileceği gibi, sürdürülebilirlik açısından gruplara atanıp yetkileri gruplar üzerinden almalıdır.\n2. **IAM Roles**: Belirli bir kimliğe kalıcı olarak bağlı olmayan, geçici güvenlik kimlik bilgileri (Temporary Credentials) sağlayan mekanizmadır. EC2, Lambda veya dış sistemler (cross-account) bir IAM Role üstlenerek (AssumeRole) işlem yapar.\n3. **IAM Policies**: JSON formatında yazılan yetki tanımlarıdır. İki tür policy bulunur:\n   - **Identity-based Policies**: User, Group veya Role'e bağlanan politikalar.\n   - **Resource-based Policies**: S3 Bucket Policy, KMS Key Policy veya SQS Queue Policy gibi doğrudan kaynağa bağlanan politikalar.\n4. **Trust Policies**: Bir IAM Role'ün kimler tarafından üstlenebileceğini (AssumeRole) belirleyen özel resource-based politikalardır.\n\n### Bir IAM Policy Anatomy Örneği:\n\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"AllowS3ReadAccess\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:GetObject\",\n        \"s3:ListBucket\"\n      ],\n      \"Resource\": [\n        \"arn:aws:s3:::my-company-confidential-bucket\",\n        \"arn:aws:s3:::my-company-confidential-bucket/*\"\n      ],\n      \"Condition\": {\n        \"Bool\": {\n          \"aws:SecureTransport\": \"true\"\n        }\n      }\n    }\n  ]\n}\n```\n\nAWS yetkilendirme mantığına (Evaluation Logic) göre:\n- Varsayılan olarak tüm istekler **Implicit Deny** (zımni ret) durumundadır.\n- Açık bir **Allow** yoksa istek reddedilir.\n- Herhangi bir seviyede tek bir **Explicit Deny** (açık ret) varsa, diğer tüm Allow kurallarını ezerek isteği kesin olarak engeller.\n\n---\n\n## 2. Kritik IAM Misconfigurations ve İstismar Vektörleri\n\nBulut altyapılarında en yaygın ve tehlikeli IAM yapılandırma hataları şunlardır:\n\n### A. Over-privileged Roles ve Wildcard (`*`) Kullanımı\n\nEn sık yapılan geliştirici hatası, \"işler hızlı yürüsün\" mantığıyla politikalara `*` (wildcard) vermektir. \n\n**Hatalı Yapılandırma Örneği:**\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}\n```\nVeya daha sinsi bir örnek olarak `Action: \"s3:*\"` vermek. Bu durum sadece Okuma/Yazma değil, Bucket Policy silme (`s3:DeleteBucketPolicy`), Public yapma (`s3:PutBucketPolicy`) ve hatta logları yok etme yetkisi verir.\n\n### B. IAM Privilege Escalation (Yetki Yükseltme) Yolları\n\nKısıtlı yetkiye sahip bir IAM kullanıcısı veya servis rolü, hatalı izinler yüzünden `AdministratorAccess` yetkisine ulaşabilir. En kritik yetki yükseltme teknikleri şunlardır:\n\n![IAM Privilege Escalation Attack Flow](/blogs/img/aws-iam-cloud-security-misconfigurations/iam-privesc.png)\n\n#### 1. `iam:CreatePolicyVersion` & `iam:SetDefaultPolicyVersion`\nEğer bir kullanıcının mevcut bir policy üzerinde yeni bir versiyon oluşturma yetkisi varsa:\n```bash\naws iam create-policy-version \\\n  --policy-arn arn:aws:iam::123456789012:policy/MyRestrictedPolicy \\\n  --policy-document file://admin-bypass.json \\\n  --set-as-default\n```\nSaldırgan, var olan kısıtlı politikaya `Action: \"*\"` ekleyerek anında admin yetkisi kazanır.\n\n#### 2. `iam:PassRole` + EC2 / Lambda İstismarı\nEğer saldırgan kısıtlı bir IAM yetkisine sahipse ancak `iam:PassRole` ve `ec2:RunInstances` (veya `lambda:CreateFunction`) yetkilerine izin verildiyse:\n- Saldırgan, içinde `AdministratorAccess` rolü bulunan bir IAM Role'ü (`iam:PassRole` ile) yeni oluşturacağı bir EC2 örneğine veya Lambda fonksiyonuna bağlar.\n- Ardından Lambda fonksiyonunu tetikleyerek veya EC2 Instance Metadata servisinden geçici admin yetkilerini (AccessKey, SecretKey, SessionToken) çekerek hesabı ele geçirir.\n\n#### 3. `iam:AttachUserPolicy` veya `iam:AttachRolePolicy`\nBir kullanıcının kendi hesabına veya kontrol edebildiği bir role politika bağlama yetkisi bulunması durumunda:\n```bash\naws iam attach-user-policy \\\n  --user-name low-priv-user \\\n  --policy-arn arn:aws:iam::aws:policy/AdministratorAccess\n```\n\n---\n\n## 3. EC2 Instance Metadata Service (IMDS) ve SSRF Tehlikesi\n\nEC2 örnekleri üstlendikleri IAM Role kimlik bilgilerini yerel bir metadata endpoint'i üzerinden alır: `http://169.254.169.254/latest/meta-data/iam/security-credentials/\u003crole-name>`.\n\n### IMDSv1 Zafiyeti ve SSRF (Server-Side Request Forgery)\nIMDSv1 sürümünde metadata sunucusuna atılan basit bir `GET` isteği yeterlidir:\n\n```bash\n# Web uygulamasındaki SSRF açığı üzerinden 169.254.169.254 adresine istek atıldığında:\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/EC2-Admin-Role\n```\n**Çıktı:**\n```json\n{\n  \"Code\" : \"Success\",\n  \"LastUpdated\" : \"2026-07-26T18:00:00Z\",\n  \"Type\" : \"AWS-HMAC\",\n  \"AccessKeyId\" : \"ASIA...\",\n  \"SecretAccessKey\" : \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\",\n  \"Token\" : \"IQoJb3JpZ2luX2Vj...\",\n  \"Expiration\" : \"2026-07-27T00:00:00Z\"\n}\n```\nSaldırgan bu `AccessKeyId`, `SecretAccessKey` ve `Token` değerlerini alıp kendi bilgisayarındaki `aws-cli` aracında tanımlayarak EC2 sunucusunun sahip olduğu tüm IAM yetkileriyle AWS API'sine erişir!\n\n### Çözüm: IMDSv2 (Token-Based Authentication)\nIMDSv2, metadata erişiminde `PUT` isteği ile zaman sınırlı bir Session Token alınmasını ve `GET` isteğinde `X-aws-ec2-metadata-token` başlığının (header) gönderilmesini zorunlu kılar. SSRF zafiyetlerinde saldırganlar genellikle özel HTTP başlığı ekleyemediği veya `PUT` isteği atamadığı için IMDSv2 SSRF ile credential sızdırılmasını engeller.\n\n```bash\n# 1. Aşama: Session token al\nTOKEN=`curl -X PUT \"http://169.254.169.254/latest/api/token\" -H \"X-aws-ec2-metadata-token-ttl-seconds: 21600\"`\n\n# 2. Aşama: Token ile metadata oku\ncurl -H \"X-aws-ec2-metadata-token: $TOKEN\" http://169.254.169.254/latest/meta-data/iam/security-credentials/\n```\n\n---\n\n## 4. Cross-Account Yetkilendirme Hataları ve \"Confused Deputy\" Problemi\n\nFarklı AWS hesapları arasında güven ilişkisi (Trust Relationship) kurulurken `AssumeRole` mekanizması kullanılır. \n\n**Yanlış Yapılandırılmış Trust Policy Örneği:**\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Principal\": {\n        \"AWS\": \"arn:aws:iam::999999999999:root\"\n      },\n      \"Action\": \"sts:AssumeRole\"\n    }\n  ]\n}\n```\nEğer 999999999999 numaralı hesap bir SaaS hizmeti veriyorsa ve siz role şart koşmaksızın erişim izni verdiyseniz, başka bir SaaS müşterisi kendi hesabından sizin rolünüzü `sts:AssumeRole` ile üstlenebilir (**Confused Deputy Attack**).\n\n### Çözüm: `sts:ExternalId` Kullanımı\nCross-account rollerde güvenliği sağlamak için `Condition` bloğunda rastgele ve gizli bir `ExternalId` doğrulanmalıdır:\n\n```json\n\"Condition\": {\n  \"StringEquals\": {\n    \"sts:ExternalId\": \"UniqueSecretClientKey12345\"\n  }\n}\n```\n\n---\n\n## 5. AWS IAM Sıkılaştırma ve Güvenlik Best Practice'leri\n\nAWS ortamınızdaki IAM misconfiguration risklerini minimize etmek için uygulanması gereken kritik adımlar:\n\n![Most Common Cloud Misconfigurations](/blogs/img/aws-iam-cloud-security-misconfigurations/misconfigurations-table.png)\n\n1. **En Az Yetki Prensibi (Principle of Least Privilege - PoLP)**:\n   - Kullanıcılara ve servislere yalnızca ihtiyaç duydukları aksiyon ve kaynaklar tanımlanmalıdır.\n   - **AWS IAM Access Analyzer** ve **CloudTrail** logları kullanılarak kullanılmayan yetkiler tespit edilmeli ve temizlenmelidir.\n\n2. **IMDSv2'ye Geçişi Zorunlu Kılın**:\n   - Tüm EC2 örneklerinde IMDSv1 devre dışı bırakılmalıdır:\n   ```bash\n   aws ec2 modify-instance-metadata-options \\\n     --instance-id i-1234567890def \\\n     --http-tokens required \\\n     --http-endpoint enabled\n   ```\n\n3. **SCP (Service Control Policies) ve Permission Boundaries Kullanımı**:\n   - AWS Organizations seviyesinde Service Control Policy (SCP) tanımlayarak, alt hesaplarda root kullanıcısı dahil belirli kritik aksiyonların (örneğin `CloudTrail` loglarını kapatma, `GuardDuty` devre dışı bırakma) yapılmasını engelleyin.\n\n4. **Kök Kullanıcı (Root User) Güvenliği & MFA**:\n   - Root hesabı günlük işlemler için asla kullanılmamalı, donanımsal MFA (MFA Hardware Key) ile korunmalı ve Access Key oluşturulmamalıdır.\n   - Tüm IAM kullanıcıları için zorunlu MFA politikası (Force MFA Policy) uygulanmalıdır.\n\n5. **Geçici Kimlik Bilgilerine (Temporary Credentials) Geçiş**:\n   - Uzun ömürlü IAM Access Key kullanımı sonlandırılmalı, AWS IAM Identity Center (Single Sign-On - SSO), AWS Secrets Manager ve Kubernetes için IRSA (IAM Roles for Service Accounts) kullanılmalıdır.\n\n6. **Otomatik Güvenlik Taramaları (CSPM & Static Code Analysis)**:\n   - IaC (Terraform, CloudFormation) kodlarınızı dağıtmadan önce `checkov`, `tfsec` veya `trivy` ile tarayın.\n   - AWS hesabınızda **AWS Security Hub**, **GuardDuty** ve **Prowler** gibi CSPM araçlarını sürekli çalıştırın.\n\n---\n\n## Sonuç\n\nBulut güvenliğinde en büyük risk, karmaşık IAM mimarilerinde gözden kaçan tek bir hatalı wildcard veya aşırı yetkili bir role seçimidir. Saldırganlar bulut altyapılarına sızmak için genellikle karmaşık zero-day açıklarına ihtiyaç duymazlar; açıkta unutulmuş bir S3 bucket, IMDSv1 üzerinden sızdırılan bir EC2 rolü veya kısıtlanmamış bir `iam:PassRole` yetkisi tüm altyapının kontrolünü ele geçirmek için yeterlidir.\n\nGüvenli bir bulut altyapısı inşa etmek; sürekli izleme, sıkılaştırılmış IAM politikaları, duyarlı erişim denetimleri ve otomatize edilmiş güvenlik taramaları ile mümkündür.\n","headingId":"bulut-güvenliği-aws-iam-temelleri-ve-sık-yapılan-yapılandırma-hataları-misconfigurations"}</script>
+</body>
+
+</html>

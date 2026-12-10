@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Gallipoli Cybersecurity Blog</title>
+  <link>https://gallipoli.xyz/blog/</link>
+  <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
+  <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Agentic Security’ye Giriş ve OWASP Top 10 Agentic AI 2026</title>
+    <link>https://gallipoli.xyz/blog/agentic-security-owasp-top-10-2026/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/agentic-security-owasp-top-10-2026/</guid>
+    <description>Bu yazıda Agentic Security’ye giriş yapıyor ve OWASP’ın 2026 listesindeki ilk beş riski ele alıyoruz.</description>
+    <pubDate>Thu, 10 Dec 2026 07:40:01 GMT</pubDate>
+    <dc:creator>Berat Öcal</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Agentic Security</category>
+    <category>OWASP</category>
+    <category>Agentic AI</category>
+  </item>
+  <item>
+    <title>Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e</title>
+    <link>https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/</guid>
+    <description>Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.</description>
+    <pubDate>Thu, 03 Dec 2026 13:32:52 GMT</pubDate>
+    <dc:creator>Yusuf Sercan İşci</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Google Dorking</category>
+    <category>OSINT</category>
+    <category>Arama Motorları</category>
+    <category>Googlebot</category>
+  </item>
+  <item>
+    <title>HTB Oopsie Write-up</title>
+    <link>https://gallipoli.xyz/blog/oopsie/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/oopsie/</guid>
+    <description>Bu yazıda HackTheBox platformundaki Oopsie makinesini çözeceğiz.</description>
+    <pubDate>Thu, 03 Dec 2026 13:40:37 GMT</pubDate>
+    <dc:creator>Berat Öcal</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Privilege Escalation</category>
+    <category>PATH Hijacking</category>
+    <category>write-up</category>
+    <category>hackthebox</category>
+  </item>
+  <item>
+    <title>Git and GitHub</title>
+    <link>https://gallipoli.xyz/blog/version-control-git-github/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/version-control-git-github/</guid>
+    <description>A beginner-friendly walkthrough of version control with Git and GitHub.</description>
+    <pubDate>Sun, 15 Nov 2026 05:42:32 GMT</pubDate>
+    <dc:creator>aymaan-balbale</dc:creator>
+    <dc:language>en</dc:language>
+    <category>git</category>
+    <category>github</category>
+    <category>version-control</category>
+    <category>devsecops</category>
+  </item>
+  <item>
+    <title>Library Write-up</title>
+    <link>https://gallipoli.xyz/blog/library-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/library-writeup/</guid>
+    <description>Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz</description>
+    <pubDate>Sun, 08 Nov 2026 18:06:08 GMT</pubDate>
+    <dc:creator>Abdulkadir Kayacan</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>ctf</category>
+    <category>tryhackme</category>
+    <category>write-up</category>
+  </item>
+  <item>
+    <title>Silinmiş Bir Dosyanın Peşinde: Dijital Delil Kurtarma Senaryosu</title>
+    <link>https://gallipoli.xyz/blog/dijital-delil-kurtarma/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/dijital-delil-kurtarma/</guid>
+    <description>Bu yazıda silinmiş dosyaların dijital delil kurtarma senaryosu ile nasıl bulunabileceğini öğreneceğiz.</description>
+    <pubDate>Sun, 08 Nov 2026 18:06:08 GMT</pubDate>
+    <dc:creator>Abdulkadir Kayacan</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>adli bilişim</category>
+    <category>digital forensics</category>
+    <category>dijital delil</category>
+  </item>
+  <item>
+    <title>OAuth/OIDC İstemci Tarafı Zafiyetleri: Laboratuvarda Adım Adım</title>
+    <link>https://gallipoli.xyz/blog/oauth-201/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/oauth-201/</guid>
+    <description>Keycloak ve elle yazılmış bir Flask istemcisiyle kurulan laboratuvarda redirect_uri, state, aud, nonce ve imza doğrulamasındaki beş hatanın sömürüsü ve düzeltmesi.</description>
+    <pubDate>Sun, 01 Nov 2026 12:28:11 GMT</pubDate>
+    <dc:creator>Onur Kütük</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>oauth</category>
+    <category>oidc</category>
+    <category>web security</category>
+    <category>keycloak</category>
+  </item>
+  <item>
+    <title>NTDS.dit Nedir? Active Directory Veritabanının Güvenlik Önemi</title>
+    <link>https://gallipoli.xyz/blog/ntds-dit-active-directory/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/ntds-dit-active-directory/</guid>
+    <description>Active Directory ağındaki tüm kimlik bilgilerinin tutulduğu NTDS.dit dosyası nedir, içinde neler vardır, neden saldırganların ilk hedefidir ve nasıl korunup izlenir? Sade bir dille ve görsellerle anlatım.</description>
+    <pubDate>Wed, 28 Oct 2026 08:27:01 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Siber Güvenlik</category>
+    <category>Active Directory</category>
+    <category>NTDS.dit</category>
+    <category>Windows Server</category>
+    <category>Blue Team</category>
+  </item>
+  <item>
+    <title>Chocolate Factory Write-up</title>
+    <link>https://gallipoli.xyz/blog/chocolatefactory-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/chocolatefactory-writeup/</guid>
+    <description>Bu yazıda Tryhackme platformunda bulunan chocolate factory isimli ctfi çözeceğiz</description>
+    <pubDate>Wed, 28 Oct 2026 08:26:04 GMT</pubDate>
+    <dc:creator>Abdulkadir Kayacan</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>ctf</category>
+    <category>tryhackme</category>
+    <category>write-up</category>
+  </item>
+  <item>
+    <title>Bir Hacker, Aynı Wi-Fi Ağındaki İnsanlar Hakkında Ne Kadar Bilgi Edinebilir?</title>
+    <link>https://gallipoli.xyz/blog/wifi-vulns/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/wifi-vulns/</guid>
+    <description>Bu yazıda hackerlerin bir wifi ağındaki insanlar hakkında ne kadar bilgi edinebileceğini öğreneceğiz.</description>
+    <pubDate>Wed, 28 Oct 2026 08:26:04 GMT</pubDate>
+    <dc:creator>Abdulkadir Kayacan</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>wifi</category>
+    <category>wifi-attack</category>
+    <category>hacker</category>
+  </item>
+  <item>
+    <title>VulnNet - Active Directory Sızma Testi Write-Up</title>
+    <link>https://gallipoli.xyz/blog/vulnnet-active-directory-sizma-testi/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/vulnnet-active-directory-sizma-testi/</guid>
+    <description>Redis şifresiz erişimi, UNC path injection ile NTLMv2 hash yakalama, hashcat ile kırma ve PrintNightmare (CVE-2021-1675) ile Active Directory ortamında SYSTEM olma adımları.</description>
+    <pubDate>Wed, 28 Oct 2026 08:14:06 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Active Directory</category>
+    <category>Penetration Testing</category>
+    <category>TryHackMe</category>
+    <category>Redis</category>
+    <category>PrintNightmare</category>
+  </item>
+  <item>
+    <title>PHP2Shell Krizi: CVE-2026-109618 &amp; CVE-2026-109619</title>
+    <link>https://gallipoli.xyz/blog/php2shell/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/php2shell/</guid>
+    <description>PHP çekirdeğindeki iki kritik güvenlik açığının teknik analizi, yapay zeka destekli keşif süreci, yama stratejileri ve tehdit avı yöntemleri.</description>
+    <pubDate>Sat, 24 Oct 2026 11:35:23 GMT</pubDate>
+    <dc:creator>bcaglarr</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>cybersecurity</category>
+    <category>php</category>
+    <category>rce</category>
+    <category>vulnerability</category>
+    <category>incident-response</category>
+  </item>
+  <item>
+    <title>Her Zaman Tool Kullanmak Zorunda Değilsin</title>
+    <link>https://gallipoli.xyz/blog/toolsuzsizma/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/toolsuzsizma/</guid>
+    <description>Bir pentest aracı açmadan sadece mantık, OSINT, web zafiyetleri ve temel sistem komutlarıyla sızma testi yaklaşımı.</description>
+    <pubDate>Fri, 23 Oct 2026 20:12:24 GMT</pubDate>
+    <dc:creator>Yusuf Eren Koçak</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>cybersecurity</category>
+    <category>pentest</category>
+    <category>osint</category>
+    <category>web</category>
+  </item>
+  <item>
+    <title>DevOps</title>
+    <link>https://gallipoli.xyz/blog/devops/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/devops/</guid>
+    <description>Geliştirme ve operasyon ekiplerini bir araya getiren DevOps kültürü: yaşam döngüsü, CI/CD, bulut altyapısı, otomasyon, DevSecOps ve popüler araçlar.</description>
+    <pubDate>Mon, 19 Oct 2026 20:34:55 GMT</pubDate>
+    <dc:creator>Meryem Şahin</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>devops</category>
+    <category>ci/cd</category>
+    <category>bulut</category>
+    <category>otomasyon</category>
+    <category>docker</category>
+    <category>kubernetes</category>
+  </item>
+  <item>
+    <title>Mülakat Soruları ve Cevapları: Siber Güvenlik, Yazılım ve Ağ Alanında Hazırlık Rehberi</title>
+    <link>https://gallipoli.xyz/blog/teknik-mulakat-sorulari/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/teknik-mulakat-sorulari/</guid>
+    <description>Siber güvenlik, yazılım ve ağ alanında mülakatlara hazırlık için sorular ve cevaplar. Temel kavramlar, teknik sorular ve pratik ipuçları.</description>
+    <pubDate>Mon, 19 Oct 2026 20:34:55 GMT</pubDate>
+    <dc:creator>Meryem Şahin</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>siber güvenlik</category>
+    <category>yazılım</category>
+    <category>ağ</category>
+    <category>mülakat</category>
+  </item>
+  <item>
+    <title>Web Güvenliğinde İsim Benzerliği Kurbanları: CSRF ve SSRF Arasındaki Farklar</title>
+    <link>https://gallipoli.xyz/blog/csrf-ve-ssrf-farklari/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/csrf-ve-ssrf-farklari/</guid>
+    <description>CSRF ve SSRF zafiyetlerinin anatomisi, Same-Origin Policy ilişkisi, DNS Rebinding, alternatif protokoller ve korunma yöntemleri.</description>
+    <pubDate>Thu, 15 Oct 2026 16:14:48 GMT</pubDate>
+    <dc:creator>Halil İbrahim Eroğlu</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>web security</category>
+    <category>csrf</category>
+    <category>ssrf</category>
+    <category>owasp</category>
+  </item>
+  <item>
+    <title>OAuth 2.0 ve OpenID Connect 101</title>
+    <link>https://gallipoli.xyz/blog/oauth-101/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/oauth-101/</guid>
+    <description>OAuth 2.0 ve OpenID Connect protokollerinin temelleri ve güvenlik mekanizmaları.</description>
+    <pubDate>Wed, 07 Oct 2026 12:27:20 GMT</pubDate>
+    <dc:creator>Onur Kütük</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>oauth</category>
+    <category>web security</category>
+  </item>
+  <item>
+    <title>Cohort HTB Writeup: Nmap, SSRF ve Yetki Yükseltme</title>
+    <link>https://gallipoli.xyz/blog/cohort-htb-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/cohort-htb-writeup/</guid>
+    <description>Cohort HTB makinesinin çözüm süreci; Nmap taraması, SSRF zafiyeti ile iç ağa sızma ve paket yöneticisi üzerinden root olma adımları.</description>
+    <pubDate>Mon, 05 Oct 2026 21:46:12 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Siber Güvenlik</category>
+    <category>HTB</category>
+    <category>SSRF</category>
+    <category>Writeup</category>
+  </item>
+  <item>
+    <title>EDR Alarm Vermediğinde Keylogger&#39;ı Bellek Dökümünde Aramak</title>
+    <link>https://gallipoli.xyz/blog/edr-atlatan-keylogger-bellek-analizi/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/edr-atlatan-keylogger-bellek-analizi/</guid>
+    <description>EDR alarm üretmediğinde bir keylogger bellek dökümünde nasıl bulunur? İnternete kapalı bir Windows 11 VM&#39;de Volatility 3 ile pstree, netstat, malfind ve string analizi yaparak dört kanıtı aynı PID&#39;de birleştiren bir laboratuvar çalışması.</description>
+    <pubDate>Sun, 04 Oct 2026 17:36:19 GMT</pubDate>
+    <dc:creator>Bağdagül Çağlar</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Siber Güvenlik</category>
+    <category>Memory Forensics</category>
+    <category>Volatility</category>
+    <category>EDR</category>
+    <category>Keylogger</category>
+  </item>
+  <item>
+    <title>Mcp Vulnerabilities</title>
+    <link>https://gallipoli.xyz/blog/mcp-vulnerabilities/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/mcp-vulnerabilities/</guid>
+    <description>A look at two real-world MCP vulnerabilities: the unauthenticated /mcp_message endpoint in Nginx-UI (CVE-2026-33032) and OS command injection in mcp-remote (CVE-2025-6514).</description>
+    <pubDate>Thu, 08 Oct 2026 15:55:39 GMT</pubDate>
+    <dc:creator>aymaan-balbale</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>MCP</category>
+    <category>LLM Security</category>
+    <category>AI Security</category>
+    <category>CVE</category>
+    <category>Command Injection</category>
+    <category>AppSec</category>
+  </item>
+  <item>
+    <title>Prompt İnjection</title>
+    <link>https://gallipoli.xyz/blog/prompt-injection/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/prompt-injection/</guid>
+    <description>A look at three real-world prompt injection cases: the Bing Chat &quot;Sydney&quot; prompt leak, academic peer review manipulation, and SMB RAG poisoning via PDF.</description>
+    <pubDate>Thu, 08 Oct 2026 15:55:39 GMT</pubDate>
+    <dc:creator>aymaan-balbale</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Prompt Injection</category>
+    <category>LLM Security</category>
+    <category>AI Security</category>
+    <category>RAG</category>
+    <category>RAG Poisoning</category>
+    <category>AppSec</category>
+  </item>
+  <item>
+    <title>Bir SQLi Saldırısını Access Log&#39;da Nasıl Okursunuz?</title>
+    <link>https://gallipoli.xyz/blog/bir-sqli-saldirisini-access-logda-nasil-okursunuz/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/bir-sqli-saldirisini-access-logda-nasil-okursunuz/</guid>
+    <description>Bir SQL injection saldırısı access log&#39;a nasıl yansır? DVWA üzerinde adım adım SQLi denemeleri, log analizi, URL decode tuzakları ve Wireshark ile kör noktaların nasıl doldurulduğunu anlatan bir yazı.</description>
+    <pubDate>Fri, 18 Sep 2026 15:13:23 GMT</pubDate>
+    <dc:creator>Onur Kütük</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Siber Güvenlik</category>
+    <category>SQLi</category>
+    <category>Web Security</category>
+    <category>Log Analysis</category>
+  </item>
+  <item>
+    <title>Reactor: Sıfır Tıklamalı Bir RCE&#39;den Root Shell&#39;e</title>
+    <link>https://gallipoli.xyz/blog/htb-reactor-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/htb-reactor-writeup/</guid>
+    <description>HTB Reactor makinesini CVE-2025-55182 ve Node.js debug portu ile root etme süreci.</description>
+    <pubDate>Fri, 18 Sep 2026 15:05:28 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>HTB</category>
+    <category>CTF</category>
+    <category>RCE</category>
+    <category>Node.js</category>
+    <category>Linux</category>
+  </item>
+  <item>
+    <title>SSRF: Sunucuyu Kendi Silahına Çevirmek</title>
+    <link>https://gallipoli.xyz/blog/ssrf-sunucuyu-silahlandirmak/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/ssrf-sunucuyu-silahlandirmak/</guid>
+    <description>Server-Side Request Forgery (SSRF) nedir, nasıl çalışır ve nasıl önlenir — örneklerle.</description>
+    <pubDate>Fri, 18 Sep 2026 15:00:30 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>SSRF</category>
+    <category>Web Security</category>
+    <category>OWASP</category>
+    <category>Cloud Security</category>
+  </item>
+  <item>
+    <title>SS7 Açığı Nedir? Telefonlarımız Bizi Nasıl Ele Veriyor?</title>
+    <link>https://gallipoli.xyz/blog/ss7-acigi/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/ss7-acigi/</guid>
+    <description>Bu yazıda ss7 açığını ve hackerlerin bu açığı istismar ederek nasıl telefonlarımızı dinlediğini öğreneceğiz.</description>
+    <pubDate>Fri, 18 Sep 2026 14:53:43 GMT</pubDate>
+    <dc:creator>Abdulkadir Kayacan</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>ss7</category>
+    <category>ss7-attack</category>
+    <category>vulnerability</category>
+  </item>
+  <item>
+    <title>SSRF Bulutta Neden Bu Kadar Tehlikeli?</title>
+    <link>https://gallipoli.xyz/blog/cloud-ssrf-metadata-risks/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/cloud-ssrf-metadata-risks/</guid>
+    <description>Bulut ortamlarında SSRF zafiyetlerinin anatomisi, IMDS servisleri, credential sızdırma senaryoları ve savunma yöntemleri.</description>
+    <pubDate>Tue, 15 Sep 2026 07:04:41 GMT</pubDate>
+    <dc:creator>Meryem Şahin</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Siber Güvenlik</category>
+    <category>Cloud Security</category>
+    <category>SSRF</category>
+    <category>AWS</category>
+  </item>
+  <item>
+    <title>QR Kodun Arkasında Ne Var? Quishing Saldırıları Nasıl Çalışır?</title>
+    <link>https://gallipoli.xyz/blog/qr-kodlar-ve-quishing/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/qr-kodlar-ve-quishing/</guid>
+    <description>QR kodların görünmeyen bağlantıları nasıl taşıdığını, quishing saldırılarının neden ikna edici olduğunu ve taramadan önce yapılabilecek basit kontrolleri anlatan başlangıç rehberi.</description>
+    <pubDate>Tue, 15 Sep 2026 06:56:57 GMT</pubDate>
+    <dc:creator>Toprak Yavuz</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>phishing</category>
+    <category>quishing</category>
+    <category>social-engineering</category>
+    <category>beginner</category>
+  </item>
+  <item>
+    <title>LLM Nasıl Çalışır?</title>
+    <link>https://gallipoli.xyz/blog/llm-nasil-calisir/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/llm-nasil-calisir/</guid>
+    <description>Büyük Dil Modellerinin (LLM) çalışma mantığı, mimarisi ve temel bileşenleri.</description>
+    <pubDate>Tue, 01 Sep 2026 10:51:49 GMT</pubDate>
+    <dc:creator>Sebahat Kuşcu</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Yapay Zeka</category>
+    <category>LLM</category>
+    <category>Machine Learning</category>
+  </item>
+  <item>
+    <title>Bulut Bilişim Güvenliği: Yapılandırma Hataları </title>
+    <link>https://gallipoli.xyz/blog/bulut-bilisim-yapilandirma-hatalari/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/bulut-bilisim-yapilandirma-hatalari/</guid>
+    <description>Bulut ortamlarındaki en kritik yapılandırma hatalarını ve bunlardan korunma yolları.</description>
+    <pubDate>Sun, 30 Aug 2026 21:21:45 GMT</pubDate>
+    <dc:creator>Hiranur Gemalmaz</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>bulut bilişim</category>
+    <category>AWS</category>
+  </item>
+  <item>
+    <title>Letter - TryHackMe Writeup</title>
+    <link>https://gallipoli.xyz/blog/letter-thm-osint-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/letter-thm-osint-writeup/</guid>
+    <description>Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.</description>
+    <pubDate>Sun, 30 Aug 2026 14:27:52 GMT</pubDate>
+    <dc:creator>Meryem şahin</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>osint</category>
+    <category>tryhackme</category>
+  </item>
+</channel>
+</rss>

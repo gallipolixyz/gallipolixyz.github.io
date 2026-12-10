@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Challange002.apk Frida ile Çözümü (Android Runtime Hooking) | Gallipoli</title>
+  <meta name="description" content="Bu yazıda Challange002.apk üzerinde jadx ile flag mekanizmasını analiz ediyor ve Frida kullanarak get_flag() fonksiyonunu runtime’da doğrudan çağırarak flag’i elde ediyoruz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Ozan İsmail Çolhak">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Challange002.apk Frida ile Çözümü (Android Runtime Hooking) | Gallipoli">
+  <meta property="og:description" content="Bu yazıda Challange002.apk üzerinde jadx ile flag mekanizmasını analiz ediyor ve Frida kullanarak get_flag() fonksiyonunu runtime’da doğrudan çağırarak flag’i elde ediyoruz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/challange002/1.png">
+  <meta property="og:image:alt" content="Challange002.apk Frida ile Çözümü (Android Runtime Hooking)">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/challange2/">
+  <meta property="article:published_time" content="2026-01-01T20:54:46Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Challange002.apk Frida ile Çözümü (Android Runtime Hooking) | Gallipoli">
+  <meta name="twitter:description" content="Bu yazıda Challange002.apk üzerinde jadx ile flag mekanizmasını analiz ediyor ve Frida kullanarak get_flag() fonksiyonunu runtime’da doğrudan çağırarak flag’i elde ediyoruz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/challange002/1.png">
+  <meta name="twitter:image:alt" content="Challange002.apk Frida ile Çözümü (Android Runtime Hooking)">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/challange2/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/challange2/#webpage","name":"Challange002.apk Frida ile Çözümü (Android Runtime Hooking)","description":"Bu yazıda Challange002.apk üzerinde jadx ile flag mekanizmasını analiz ediyor ve Frida kullanarak get_flag() fonksiyonunu runtime’da doğrudan çağırarak flag’i elde ediyoruz.","url":"https://gallipoli.xyz/blog/challange2/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/challange2/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/challange2/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/challange2/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Challange002.apk Frida ile Çözümü (Android Runtime Hooking)","item":"https://gallipoli.xyz/blog/challange2/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/challange2/#article","url":"https://gallipoli.xyz/blog/challange2/","headline":"Challange002.apk Frida ile Çözümü (Android Runtime Hooking)","description":"Bu yazıda Challange002.apk üzerinde jadx ile flag mekanizmasını analiz ediyor ve Frida kullanarak get_flag() fonksiyonunu runtime’da doğrudan çağırarak flag’i elde ediyoruz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/challange002/1.png","keywords":["mobile","android","frida"],"datePublished":"2026-01-01T20:54:46Z","author":{"@type":"Person","name":"Ozan İsmail Çolhak"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/challange2/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Challange002.apk Frida ile Çözümü (Android Runtime Hooking)</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="challange002apk-frida-ile-çözümü-android-ctf">Challange002.apk Frida ile Çözümü (Android Runtime Hooking)</h1><p>Ozan İsmail Çolhak · <time datetime="2026-01-01T20:54:46Z">1 Ocak 2026</time></p></header><p>Bu yazıda birincisini çözdüğümüz apknın devamı olan <strong>Challange002.apk</strong> adlı Android reverse engineering challenge&#x27;ını <strong>Frida</strong> kullanarak çözüyoruz.<br/>
+Amaç; uygulama içindeki flag mekanizmasını analiz edip, <strong>runtime&#x27;da ilgili fonksiyonu doğrudan çağırarak</strong> flag&#x27;i elde etmek.</p>
+<hr/>
+<h2 id="apk-kurulumu">APK Kurulumu</h2>
+<p>İlk olarak APK&#x27;yı emülatöre yüklüyoruz:</p>
+<blockquote>
+<p>Not: APK dosyasını yanlışlıkla <code>001.apk</code> olarak adlandırmışım arkadaşlar ama kurulum ve çözüm süreci etkilenmemektedir.</p>
+</blockquote>
+<p><img src="/blogs/img/challange002/1.png" alt="apk install" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="frida-kurulumu-x86">Frida Kurulumu (x86)</h2>
+<p>Cihaz mimarisini kontrol ediyoruz:</p>
+<pre><code class="language-bash">adb -s 192.168.56.103:5555 shell getprop ro.product.cpu.abi
+</code></pre>
+<p>Çıktı <strong>x86</strong> olduğu için GitHub üzerinden uygun frida-server&#x27;ı indiriyoruz:</p>
+<ul>
+<li><code>frida-server-17.5.1-android-x86</code>
+<img src="/blogs/img/challange002/2.png" alt="apk install" loading="lazy" decoding="async"/></li>
+</ul>
+<p>frida-server&#x27;ı çalıştırdıktan sonra kontrol ediyoruz:</p>
+<p>PID&#x27;leri görebiliyorsak frida doğru şekilde çalışıyor demektir.</p>
+<p>Gördüğünüz gibi 2788te çalışıyor</p>
+<p><img src="/blogs/img/challange002/3.png" alt="frida-ps kontrol" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="uygulama-davranışı">Uygulama Davranışı</h2>
+<p>Uygulamayı açtığımızda ekranda <strong>&quot;hook me&quot;</strong> ifadesi yer alıyor.
+Bu, uygulamanın doğrudan <strong>runtime hook</strong> ile çözülmesinin beklendiğini gösteren açık bir ipucu.</p>
+<p><img src="/blogs/img/challange002/4.png" alt="hook me ekranı" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="statik-analiz-jadx">Statik Analiz (jadx)</h2>
+<p>APK&#x27;yı <strong>jadx</strong> ile açtığımızda <code>MainActivity</code> içerisinde:</p>
+<ul>
+<li>
+<p>Açık şekilde <strong>kriptolanmış bir flag</strong></p>
+</li>
+<li>
+<p>Bu flag&#x27;i döndüren bir fonksiyon:</p>
+<pre><code class="language-java">get_flag(int a)
+</code></pre>
+</li>
+</ul>
+<p>dikkat çekiyor.</p>
+<p>Kriptolanmış flag CyberChef ile de çözülebilir;
+ancak burada <strong>asıl kritik nokta</strong>, flag&#x27;e <strong>doğrudan fonksiyon çağrısı ile erişilebilmesi</strong>.</p>
+<p><img src="/blogs/img/challange002/5.png" alt="jadx mainactivity" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="frida-ile-doğrudan-flag-çağırma">Frida ile Doğrudan Flag Çağırma</h2>
+<p>Bu noktada yapmamız gereken şey çok basit:</p>
+<ul>
+<li><code>MainActivity</code> sınıfına hook olmak</li>
+<li><code>get_flag(4919)</code> fonksiyonunu <strong>runtime&#x27;da çağırmak</strong></li>
+</ul>
+<h3 id="frida-script-ozanjs">Frida Script (<code>ozan.js</code>)</h3>
+<pre><code class="language-js">Java.perform(function () {
+    var Main = Java.use(&#x27;com.ad2001.frida0x2.MainActivity&#x27;);
+    Main.get_flag(4919);
+});
+</code></pre>
+<p><img src="/blogs/img/challange002/6.png" alt="jadx mainactivity" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="frida-ile-çalıştırma">Frida ile Çalıştırma</h2>
+<p>Uygulamanın PID&#x27;i üzerinden frida&#x27;yı attach ediyoruz:</p>
+<pre><code class="language-bash">frida -U -p 2788 -l ozan.js
+</code></pre>
+<p><img src="/blogs/img/challange002/7.png" alt="flag ekranı" loading="lazy" decoding="async"/></p>
+<p>Script çalıştırıldığında flag <strong>doğrudan emülatör ekranına</strong> düşüyor.</p>
+<p><img src="/blogs/img/challange002/8.png" alt="flag ekranı" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="sonuç">Sonuç</h2>
+<p>Bu çözümde:</p>
+<ul>
+<li>APK emülatöre kuruldu</li>
+<li>Cihaz mimarisi belirlenerek doğru frida-server kullanıldı</li>
+<li>jadx ile <code>get_flag()</code> fonksiyonu tespit edildi</li>
+<li>Frida ile fonksiyon <strong>doğrudan runtime&#x27;da çağrıldı</strong></li>
+<li>Flag herhangi bir bypass gerekmeksizin elde edildi</li>
+</ul>
+<p><strong>Challange002</strong>, özellikle şunu çok net gösteriyor:</p>
+<blockquote>
+<p>Eğer uygulama içinde kritik fonksiyonlar korunmadan bırakılmışsa,
+Frida ile birkaç satır kod yazarak doğrudan hedefe ulaşmak mümkündür. Cyberchefe bakmadan bile hızlıca fonksiyonu çektik asıl mesaj buydu bu ctfte.</p>
+</blockquote></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/native/">Android Native Katmanı: ELF ve Dinamik Linker</a></li><li><a class="underline" href="/blog/frida-labs/">Frida ile Android Uygulama Hooking — Lab 0x1: Method Hooking</a></li><li><a class="underline" href="/blog/challange1/">Challange001.apk Frida ile Çözümü (Android Hooking)</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"challange2","content":"\nBu yazıda birincisini çözdüğümüz apknın devamı olan **Challange002.apk** adlı Android reverse engineering challenge'ını **Frida** kullanarak çözüyoruz.  \nAmaç; uygulama içindeki flag mekanizmasını analiz edip, **runtime'da ilgili fonksiyonu doğrudan çağırarak** flag'i elde etmek.\n\n---\n\n## APK Kurulumu\n\nİlk olarak APK'yı emülatöre yüklüyoruz:\n\n> Not: APK dosyasını yanlışlıkla `001.apk` olarak adlandırmışım arkadaşlar ama kurulum ve çözüm süreci etkilenmemektedir.\n\n![apk install](/blogs/img/challange002/1.png)\n\n---\n\n## Frida Kurulumu (x86)\n\nCihaz mimarisini kontrol ediyoruz:\n\n```bash\nadb -s 192.168.56.103:5555 shell getprop ro.product.cpu.abi\n```\n\nÇıktı **x86** olduğu için GitHub üzerinden uygun frida-server'ı indiriyoruz:\n\n* `frida-server-17.5.1-android-x86`\n![apk install](/blogs/img/challange002/2.png)\n\n\nfrida-server'ı çalıştırdıktan sonra kontrol ediyoruz:\n\nPID'leri görebiliyorsak frida doğru şekilde çalışıyor demektir.\n\nGördüğünüz gibi 2788te çalışıyor\n\n![frida-ps kontrol](/blogs/img/challange002/3.png)\n\n---\n\n## Uygulama Davranışı\n\nUygulamayı açtığımızda ekranda **\"hook me\"** ifadesi yer alıyor.\nBu, uygulamanın doğrudan **runtime hook** ile çözülmesinin beklendiğini gösteren açık bir ipucu.\n\n![hook me ekranı](/blogs/img/challange002/4.png)\n\n---\n\n## Statik Analiz (jadx)\n\nAPK'yı **jadx** ile açtığımızda `MainActivity` içerisinde:\n\n* Açık şekilde **kriptolanmış bir flag**\n* Bu flag'i döndüren bir fonksiyon:\n\n  ```java\n  get_flag(int a)\n  ```\n\ndikkat çekiyor.\n\nKriptolanmış flag CyberChef ile de çözülebilir;\nancak burada **asıl kritik nokta**, flag'e **doğrudan fonksiyon çağrısı ile erişilebilmesi**.\n\n![jadx mainactivity](/blogs/img/challange002/5.png)\n\n---\n\n## Frida ile Doğrudan Flag Çağırma\n\nBu noktada yapmamız gereken şey çok basit:\n\n* `MainActivity` sınıfına hook olmak\n* `get_flag(4919)` fonksiyonunu **runtime'da çağırmak**\n\n### Frida Script (`ozan.js`)\n\n```js\nJava.perform(function () {\n    var Main = Java.use('com.ad2001.frida0x2.MainActivity');\n    Main.get_flag(4919);\n});\n```\n![jadx mainactivity](/blogs/img/challange002/6.png)\n\n---\n\n## Frida ile Çalıştırma\n\nUygulamanın PID'i üzerinden frida'yı attach ediyoruz:\n\n```bash\nfrida -U -p 2788 -l ozan.js\n```\n![flag ekranı](/blogs/img/challange002/7.png)\n\nScript çalıştırıldığında flag **doğrudan emülatör ekranına** düşüyor.\n\n![flag ekranı](/blogs/img/challange002/8.png)\n\n---\n\n## Sonuç\n\nBu çözümde:\n\n* APK emülatöre kuruldu\n* Cihaz mimarisi belirlenerek doğru frida-server kullanıldı\n* jadx ile `get_flag()` fonksiyonu tespit edildi\n* Frida ile fonksiyon **doğrudan runtime'da çağrıldı**\n* Flag herhangi bir bypass gerekmeksizin elde edildi\n\n**Challange002**, özellikle şunu çok net gösteriyor:\n\n> Eğer uygulama içinde kritik fonksiyonlar korunmadan bırakılmışsa,\n> Frida ile birkaç satır kod yazarak doğrudan hedefe ulaşmak mümkündür. Cyberchefe bakmadan bile hızlıca fonksiyonu çektik asıl mesaj buydu bu ctfte. \n\n\n","headingId":"challange002apk-frida-ile-çözümü-android-ctf"}</script>
+</body>
+
+</html>

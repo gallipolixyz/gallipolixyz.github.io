@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From One Mutation to a Full Service Outage: A GraphQL DoS Story | Gallipoli</title>
+  <meta name="description" content="Sometimes the most dangerous vulnerabilities do not leak any data. They do not expose sensitive information. They do not reveal internal services. But a single request can make the entire application completely unusable.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Kayra Oksuz">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="From One Mutation to a Full Service Outage: A GraphQL DoS Story | Gallipoli">
+  <meta property="og:description" content="Sometimes the most dangerous vulnerabilities do not leak any data. They do not expose sensitive information. They do not reveal internal services. But a single request can make the entire application completely unusable.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/a-graphql-dos-story/1.png">
+  <meta property="og:image:alt" content="From One Mutation to a Full Service Outage: A GraphQL DoS Story">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/a-graphql-dos-story/">
+  <meta property="article:published_time" content="2026-03-15T00:51:52Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="From One Mutation to a Full Service Outage: A GraphQL DoS Story | Gallipoli">
+  <meta name="twitter:description" content="Sometimes the most dangerous vulnerabilities do not leak any data. They do not expose sensitive information. They do not reveal internal services. But a single request can make the entire application completely unusable.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/a-graphql-dos-story/1.png">
+  <meta name="twitter:image:alt" content="From One Mutation to a Full Service Outage: A GraphQL DoS Story">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/a-graphql-dos-story/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/a-graphql-dos-story/#webpage","name":"From One Mutation to a Full Service Outage: A GraphQL DoS Story","description":"Sometimes the most dangerous vulnerabilities do not leak any data. They do not expose sensitive information. They do not reveal internal services. But a single request can make the entire application completely unusable.","url":"https://gallipoli.xyz/blog/a-graphql-dos-story/","inLanguage":"en","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/a-graphql-dos-story/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/a-graphql-dos-story/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/a-graphql-dos-story/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"From One Mutation to a Full Service Outage: A GraphQL DoS Story","item":"https://gallipoli.xyz/blog/a-graphql-dos-story/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/a-graphql-dos-story/#article","url":"https://gallipoli.xyz/blog/a-graphql-dos-story/","headline":"From One Mutation to a Full Service Outage: A GraphQL DoS Story","description":"Sometimes the most dangerous vulnerabilities do not leak any data. They do not expose sensitive information. They do not reveal internal services. But a single request can make the entire application completely unusable.","inLanguage":"en","image":"https://gallipoli.xyz/blogs/img/a-graphql-dos-story/1.png","keywords":["bug-bounty","graphql","dos"],"datePublished":"2026-03-15T00:51:52Z","author":{"@type":"Person","name":"Kayra Oksuz"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/a-graphql-dos-story/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">From One Mutation to a Full Service Outage: A GraphQL DoS Story</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="from-one-mutation-to-a-full-service-outage-a-graphql-dos-story">From One Mutation to a Full Service Outage: A GraphQL DoS Story</h1><p>Kayra Oksuz · <time datetime="2026-03-15T00:51:52Z">March 15, 2026</time></p></header><p><em>Sometimes the most dangerous vulnerabilities do not leak any data.</em></p>
+<p>They do not expose sensitive information.</p>
+<p>They do not reveal internal services.</p>
+<p>But a single request can make the entire application completely unusable.</p>
+<p>In this post, I will explain how a simple GraphQL feature turned into a full application-level Denial of Service attack.</p>
+<p><img src="/blogs/img/a-graphql-dos-story/1.png" alt="GraphQL DoS Story" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="it-started-with-a-normal-batch-feature">It Started With a Normal Batch Feature</h2>
+<p>The target application had a feature where users could create batches from a single shipment.</p>
+<p>On the backend, this was handled with a GraphQL mutation.</p>
+<p>In a simplified form, it looked like this:</p>
+<pre><code class="language-graphql">mutation CreateBatch {
+  createBatch(
+    warehouseId: &quot;WAREHOUSE_ID&quot;,
+    presetId: &quot;PRESET_ID&quot;
+  ) {
+    id
+  }
+}
+</code></pre>
+<p>Normally, the expected behavior was simple:</p>
+<ul>
+<li>One mutation call creates one batch</li>
+<li>Rate limiting works per request</li>
+<li>Abuse looks difficult</li>
+</ul>
+<p>From the outside, it looked like a safe design.</p>
+<hr/>
+<h2 id="the-turning-point-graphql-aliases">The Turning Point: GraphQL Aliases</h2>
+<p>GraphQL has a powerful but often overlooked feature called aliases.</p>
+<p>This allows the same mutation to be executed multiple times inside a single request.</p>
+<p>For example:</p>
+<pre><code class="language-graphql">mutation CreateBatch {
+  a1: createBatch(...) { id }
+  a2: createBatch(...) { id }
+  a3: createBatch(...) { id }
+}
+</code></pre>
+<p>Here, there are three different aliases, but all of them execute the same operation.</p>
+<p>And the critical detail was this:</p>
+<p>Rate limiting only counted HTTP requests.</p>
+<p>Not the number of mutations inside a request.</p>
+<p>This meant a single request could trigger hundreds of operations.</p>
+<hr/>
+<h2 id="a-simple-but-destructive-payload">A Simple but Destructive Payload</h2>
+<p>I increased the number of aliases to grow the payload.</p>
+<p>The real structure looked like this:</p>
+<pre><code class="language-graphql">mutation CreateBatch {
+  a1: createBatch(...) { id }
+  a2: createBatch(...) { id }
+  ...
+  a175: createBatch(...) { id }
+}
+</code></pre>
+<p>Inside one HTTP request:</p>
+<p>175 separate batch creation operations.</p>
+<hr/>
+<h2 id="seeing-the-impact-clearly">Seeing the Impact Clearly</h2>
+<p>As I increased the alias count, I measured the server response time.</p>
+<p>The results were clear:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Alias Count</th><th>Response Time</th></tr></thead><tbody><tr><td>1</td><td>~5.5 seconds</td></tr><tr><td>15</td><td>~13.5 seconds</td></tr><tr><td>78</td><td>~58 seconds</td></tr><tr><td>175</td><td>~117 seconds</td></tr></tbody></table></div>
+<p>As the alias count increased, the server consumed much more resources.</p>
+<p>This clearly showed that each mutation was a real and heavy operation.</p>
+<hr/>
+<h2 id="taking-the-service-down-with-parallel-requests">Taking the Service Down With Parallel Requests</h2>
+<p>Even a single heavy request was enough to stress the system.</p>
+<p>But the real impact came when sending requests in parallel.</p>
+<p>I sent 75 parallel HTTP requests.</p>
+<p>Each one contained 175 aliases.</p>
+<p>In total:</p>
+<p>13,125 batch operations were triggered at the same time.</p>
+<p>Within a short time, the application completely stopped responding.</p>
+<p>When I tried to access the site from the browser, I received:</p>
+<p>Cloudflare 524 timeout errors.</p>
+<p>I tested from different networks and devices.</p>
+<p>The result was always the same.</p>
+<p>The entire platform was offline.</p>
+<p><img src="/blogs/img/a-graphql-dos-story/2.png" alt="Cloudflare 524 Timeout" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="what-was-actually-happening-behind-the-scenes">What Was Actually Happening Behind the Scenes?</h2>
+<p>The root cause was simple:</p>
+<ul>
+<li>There was no limit on alias count</li>
+<li>Mutation cost was not calculated</li>
+<li>Rate limiting was only request-based</li>
+<li>Each operation was processed synchronously</li>
+</ul>
+<p>As a result:</p>
+<p>One request triggered hundreds of heavy operations</p>
+<p>Parallel requests filled the thread pool</p>
+<p>The application completely locked up</p>
+<p>This was not a network-level attack.</p>
+<p>It was a pure application-level DoS.</p>
+<p><img src="/blogs/img/a-graphql-dos-story/3.png" alt="Application Level DoS" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="how-was-it-fixed">How Was It Fixed?</h2>
+<p>The customer solved the issue in a clean and effective way.</p>
+<p>Each alias call is now counted as a separate operation.</p>
+<p>This means:</p>
+<ul>
+<li>Rate limiting is applied per alias</li>
+<li>Running hundreds of mutations in a single request is no longer possible</li>
+</ul>
+<p>This way, GraphQL flexibility is preserved while the application-level DoS risk is removed.</p>
+<hr/>
+<h2 id="why-is-this-bug-important">Why Is This Bug Important?</h2>
+<p>This was not:</p>
+<ul>
+<li>A small performance slowdown</li>
+<li>A temporary lag</li>
+</ul>
+<p>It resulted in the entire platform going offline.</p>
+<p>And it could be easily repeated.</p>
+<hr/>
+<h2 id="lessons-learned">Lessons Learned</h2>
+<p>This case once again showed me that:</p>
+<ul>
+<li>GraphQL is very powerful, but it can be dangerous if not properly limited.</li>
+<li>Limiting only the number of requests is not enough.</li>
+<li>You must also control how many operations are executed inside each request.</li>
+<li>Alias count, query complexity, and cost-based controls are critical.</li>
+</ul>
+<p>And most importantly:</p>
+<p>application-level DoS is often underestimated.</p>
+<p>But its impact can be more damaging than many data leaks.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">Related articles</h2><ul><li><a class="underline" href="/blog/how-i-took-down-an-entire-application/">How I Took Down an Entire Application Using google.com and Earned a $2,000 Bounty</a></li><li><a class="underline" href="/blog/remember-me-forget-mfa/">Remember Me. Forget MFA</a></li><li><a class="underline" href="/blog/five-bounties-one-bug/">Five Bounties, One Bug: Exploiting the Same SSRF via Five Unique Techniques</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">All articles</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"a-graphql-dos-story","content":"\n*Sometimes the most dangerous vulnerabilities do not leak any data.*\n\nThey do not expose sensitive information. \n\nThey do not reveal internal services. \n\nBut a single request can make the entire application completely unusable.\n\nIn this post, I will explain how a simple GraphQL feature turned into a full application-level Denial of Service attack.\n\n![GraphQL DoS Story](/blogs/img/a-graphql-dos-story/1.png)\n\n---\n\n## It Started With a Normal Batch Feature\n\nThe target application had a feature where users could create batches from a single shipment. \n\nOn the backend, this was handled with a GraphQL mutation. \n\nIn a simplified form, it looked like this:\n\n```graphql\nmutation CreateBatch {\n  createBatch(\n    warehouseId: \"WAREHOUSE_ID\",\n    presetId: \"PRESET_ID\"\n  ) {\n    id\n  }\n}\n```\n\nNormally, the expected behavior was simple:\n\n- One mutation call creates one batch\n- Rate limiting works per request\n- Abuse looks difficult\n\nFrom the outside, it looked like a safe design.\n\n---\n\n## The Turning Point: GraphQL Aliases\n\nGraphQL has a powerful but often overlooked feature called aliases. \n\nThis allows the same mutation to be executed multiple times inside a single request. \n\nFor example:\n\n```graphql\nmutation CreateBatch {\n  a1: createBatch(...) { id }\n  a2: createBatch(...) { id }\n  a3: createBatch(...) { id }\n}\n```\n\nHere, there are three different aliases, but all of them execute the same operation. \n\nAnd the critical detail was this:\n\nRate limiting only counted HTTP requests. \n\nNot the number of mutations inside a request.\n\nThis meant a single request could trigger hundreds of operations.\n\n---\n\n## A Simple but Destructive Payload\n\nI increased the number of aliases to grow the payload. \n\nThe real structure looked like this:\n\n```graphql\nmutation CreateBatch {\n  a1: createBatch(...) { id }\n  a2: createBatch(...) { id }\n  ...\n  a175: createBatch(...) { id }\n}\n```\n\nInside one HTTP request: \n\n175 separate batch creation operations.\n\n---\n\n## Seeing the Impact Clearly\n\nAs I increased the alias count, I measured the server response time. \n\nThe results were clear:\n\n| Alias Count | Response Time |\n|-------------|---------------|\n| 1           | ~5.5 seconds  |\n| 15          | ~13.5 seconds |\n| 78          | ~58 seconds   |\n| 175         | ~117 seconds  |\n\nAs the alias count increased, the server consumed much more resources. \n\nThis clearly showed that each mutation was a real and heavy operation.\n\n---\n\n## Taking the Service Down With Parallel Requests\n\nEven a single heavy request was enough to stress the system. \n\nBut the real impact came when sending requests in parallel.\n\nI sent 75 parallel HTTP requests. \n\nEach one contained 175 aliases.\n\nIn total: \n\n13,125 batch operations were triggered at the same time.\n\nWithin a short time, the application completely stopped responding. \n\nWhen I tried to access the site from the browser, I received:\n\nCloudflare 524 timeout errors. \n\nI tested from different networks and devices. \n\nThe result was always the same. \n\nThe entire platform was offline.\n\n![Cloudflare 524 Timeout](/blogs/img/a-graphql-dos-story/2.png)\n\n---\n\n## What Was Actually Happening Behind the Scenes?\n\nThe root cause was simple:\n\n- There was no limit on alias count\n- Mutation cost was not calculated\n- Rate limiting was only request-based\n- Each operation was processed synchronously\n\nAs a result:\n\nOne request triggered hundreds of heavy operations\n\nParallel requests filled the thread pool\n\nThe application completely locked up\n\nThis was not a network-level attack. \n\nIt was a pure application-level DoS.\n\n![Application Level DoS](/blogs/img/a-graphql-dos-story/3.png)\n\n---\n\n## How Was It Fixed?\n\nThe customer solved the issue in a clean and effective way. \n\nEach alias call is now counted as a separate operation. \n\nThis means:\n\n- Rate limiting is applied per alias\n- Running hundreds of mutations in a single request is no longer possible\n\nThis way, GraphQL flexibility is preserved while the application-level DoS risk is removed.\n\n---\n\n## Why Is This Bug Important?\n\nThis was not:\n\n- A small performance slowdown\n- A temporary lag\n\nIt resulted in the entire platform going offline. \n\nAnd it could be easily repeated.\n\n---\n\n## Lessons Learned\n\nThis case once again showed me that:\n\n- GraphQL is very powerful, but it can be dangerous if not properly limited.\n- Limiting only the number of requests is not enough.\n- You must also control how many operations are executed inside each request.\n- Alias count, query complexity, and cost-based controls are critical.\n\nAnd most importantly: \n\napplication-level DoS is often underestimated. \n\nBut its impact can be more damaging than many data leaks.","headingId":"from-one-mutation-to-a-full-service-outage-a-graphql-dos-story"}</script>
+</body>
+
+</html>

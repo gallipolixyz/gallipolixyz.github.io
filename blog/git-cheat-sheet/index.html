@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları | Gallipoli</title>
+  <meta name="description" content="Bu yazıda Git komutlarını ezberlemek yerine, hangi durumda hangi Git komutunu kullanmanız gerektiğini anlamaya çalışacağız.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları | Gallipoli">
+  <meta property="og:description" content="Bu yazıda Git komutlarını ezberlemek yerine, hangi durumda hangi Git komutunu kullanmanız gerektiğini anlamaya çalışacağız.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/git-cheat-sheet/git.png">
+  <meta property="og:image:alt" content="Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/git-cheat-sheet/">
+  <meta property="article:published_time" content="2026-08-13T10:32:52Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları | Gallipoli">
+  <meta name="twitter:description" content="Bu yazıda Git komutlarını ezberlemek yerine, hangi durumda hangi Git komutunu kullanmanız gerektiğini anlamaya çalışacağız.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/git-cheat-sheet/git.png">
+  <meta name="twitter:image:alt" content="Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/git-cheat-sheet/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/git-cheat-sheet/#webpage","name":"Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları","description":"Bu yazıda Git komutlarını ezberlemek yerine, hangi durumda hangi Git komutunu kullanmanız gerektiğini anlamaya çalışacağız.","url":"https://gallipoli.xyz/blog/git-cheat-sheet/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/git-cheat-sheet/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/git-cheat-sheet/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/git-cheat-sheet/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları","item":"https://gallipoli.xyz/blog/git-cheat-sheet/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/git-cheat-sheet/#article","url":"https://gallipoli.xyz/blog/git-cheat-sheet/","headline":"Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları","description":"Bu yazıda Git komutlarını ezberlemek yerine, hangi durumda hangi Git komutunu kullanmanız gerektiğini anlamaya çalışacağız.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/git-cheat-sheet/git.png","keywords":["git","github","software-development"],"datePublished":"2026-08-13T10:32:52Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/git-cheat-sheet/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="git-cheat-sheet-günlük-geliştirmede-i̇htiyacınız-olan-git-komutları">Git Cheat Sheet: Günlük Geliştirmede İhtiyacınız Olan Git Komutları</h1><p>Güven Emre Keskin · <time datetime="2026-08-13T10:32:52Z">13 Ağustos 2026</time></p></header><p><img src="/blogs/img/git-cheat-sheet/git.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Git kullanmaya yeni başlayanların en sık karşılaştığı problemlerden biri, Git komutlarının sayısının zamanla göz korkutucu hale gelmesidir. <code>git add</code>, <code>git commit</code>, <code>git push</code> gibi temel komutlar kısa sürede öğrenilse de branch yönetimi, değişiklikleri geri alma, commit geçmişini inceleme veya farklı branch&#x27;leri birleştirme gibi konular devreye girdiğinde hangi komutun ne işe yaradığını hatırlamak zorlaşabilir.</p>
+<p>Tam da bu noktada <strong>Git Cheat Sheet</strong>, geliştiriciler için oldukça kullanışlı bir başvuru kaynağı haline geliyor.</p>
+<p>Git&#x27;in resmî web sitesinde bulunan Cheat Sheet; repository oluşturmadan commit almaya, branch yönetiminden <code>rebase</code> işlemlerine, remote repository ile çalışmaktan Git yapılandırmasına kadar günlük Git kullanımında ihtiyaç duyulan pek çok komutu tek bir sayfada topluyor.</p>
+<blockquote>
+<p>Git Cheat Sheet&#x27;e <a>git-scm.com/cheat-sheet</a> adresinden ulaşabilirsiniz.</p>
+</blockquote>
+<p>Bu yazıda Git komutlarını ezberlemek yerine, <strong>hangi durumda hangi Git komutunu kullanmanız gerektiğini</strong> anlamaya çalışacağız.</p>
+<hr/>
+<h2 id="git-cheat-sheet-neden-kullanışlı">Git Cheat Sheet Neden Kullanışlı?</h2>
+<p>Git oldukça geniş bir komut setine sahip. Resmî Git dokümantasyonu; repository oluşturma, snapshot alma, branch ve merge işlemleri, remote repository&#x27;lerle çalışma ve değişiklikleri inceleme gibi birçok farklı komut kategorisi sunuyor.</p>
+<p>Ancak günlük yazılım geliştirme sürecinde bu komutların tamamını sürekli kullanmayız.</p>
+<p>Çoğu geliştiricinin günlük iş akışı kabaca şöyle ilerler:</p>
+<pre><code class="language-text">Projeyi al
+   ↓
+Değişiklik yap
+   ↓
+git status
+   ↓
+git add
+   ↓
+git commit
+   ↓
+git push
+</code></pre>
+<p>Bazen buna branch işlemleri eklenir:</p>
+<pre><code class="language-text">main
+ │
+ ├── feature/login
+ ├── feature/payment
+ └── bugfix/header
+</code></pre>
+<p>İşler biraz daha karmaşık hale geldiğinde ise <code>merge</code>, <code>rebase</code>, <code>stash</code>, <code>reset</code>, <code>restore</code> veya <code>cherry-pick</code> gibi komutlara ihtiyaç duyabiliriz.</p>
+<p>Git Cheat Sheet&#x27;in en büyük avantajı, bütün bu komutları tek bir yerde hızlıca bulabilmemizi sağlamaktır.</p>
+<hr/>
+<h2 id="1-yeni-bir-git-repository-oluşturmak">1. Yeni Bir Git Repository Oluşturmak</h2>
+<p><img src="/blogs/img/git-cheat-sheet/repository.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Sıfırdan bir proje oluşturuyorsanız ilk kullanacağınız komutlardan biri:</p>
+<pre><code class="language-bash">git init
+</code></pre>
+<p>Bu komut bulunduğunuz klasörü bir Git repository&#x27;sine dönüştürür.</p>
+<p>Örneğin:</p>
+<pre><code class="language-bash">mkdir my-project
+cd my-project
+git init
+</code></pre>
+<p>Bundan sonra Git, proje içerisindeki değişiklikleri takip etmeye başlayabilir.</p>
+<p>Eğer zaten Git repository&#x27;si olan bir projeyi bilgisayarınıza almak istiyorsanız:</p>
+<pre><code class="language-bash">git clone &lt;url&gt;
+</code></pre>
+<p>Örneğin:</p>
+<pre><code class="language-bash">git clone [https://github.com/example/project.git](https://github.com/example/project.git)
+</code></pre>
+<p>Buradaki temel fark oldukça basit:</p>
+<ul>
+<li><code>git init</code> → mevcut klasörde yeni repository oluşturur.</li>
+<li><code>git clone</code> → mevcut bir repository&#x27;nin kopyasını indirir.</li>
+</ul>
+<hr/>
+<h2 id="2-değişiklikleri-görmek-git-status">2. Değişiklikleri Görmek: <code>git status</code></h2>
+<p>Git kullanırken en sık başvurmanız gereken komutlardan biri:</p>
+<pre><code class="language-bash">git status
+</code></pre>
+<p>Bu komut çalışma alanınızın mevcut durumunu gösterir.</p>
+<p>Örneğin yeni bir dosya oluşturduğunuzda:</p>
+<pre><code class="language-bash">touch index.html
+git status
+</code></pre>
+<p>Git size <code>index.html</code> dosyasının henüz takip edilmediğini gösterebilir.</p>
+<p>Bu nedenle <code>git status</code> komutunu Git&#x27;in <strong>durum göstergesi</strong> gibi düşünebilirsiniz.</p>
+<p>Bir işlem yapmadan önce:</p>
+<pre><code class="language-bash">git status
+</code></pre>
+<p>çalıştırmak çoğu zaman iyi bir alışkanlıktır.</p>
+<p>Git Cheat Sheet de <code>git status</code> komutunu commit hazırlığı bölümünde konumlandırıyor.</p>
+<hr/>
+<h2 id="3-değişiklikleri-stage-etmek-git-add">3. Değişiklikleri Stage Etmek: <code>git add</code></h2>
+<p>Bir dosyada değişiklik yaptığınızda Git&#x27;e bu değişikliği bir sonraki commit&#x27;e dahil etmek istediğinizi söylemek için <code>git add</code> kullanabilirsiniz.</p>
+<pre><code class="language-bash">git add index.html
+</code></pre>
+<p>Birden fazla dosyayı eklemek için:</p>
+<pre><code class="language-bash">git add .
+</code></pre>
+<p>Burada önemli bir kavram var: <strong>staging area</strong>.</p>
+<p>Git&#x27;te dosyanın değiştirilmiş olması ile commit&#x27;e hazır olması aynı şey değildir.</p>
+<p>Basitçe şöyle düşünebiliriz:</p>
+<pre><code class="language-text">Working Directory
+       ↓
+    git add
+       ↓
+Staging Area
+       ↓
+   git commit
+       ↓
+Repository
+</code></pre>
+<p>Daha kontrollü bir staging işlemi yapmak istediğinizde ise:</p>
+<pre><code class="language-bash">git add -p
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Bu komut, bir dosyanın yalnızca belirli bölümlerini stage etmenize olanak tanır. Git Cheat Sheet&#x27;te bu kullanım özellikle belirtiliyor.</p>
+<hr/>
+<h2 id="4-commit-atmak">4. Commit Atmak</h2>
+<p><img src="/blogs/img/git-cheat-sheet/commit.jpg" alt="" loading="lazy" decoding="async"/></p>
+<p>Stage ettiğiniz değişiklikleri repository geçmişine kaydetmek için:</p>
+<pre><code class="language-bash">git commit -m &quot;Login sayfası eklendi&quot;
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Örneğin:</p>
+<pre><code class="language-bash">git add .
+git commit -m &quot;Add login page&quot;
+</code></pre>
+<p>Buradaki commit mesajının anlaşılır olması önemlidir.</p>
+<p>Şöyle bir mesaj:</p>
+<pre><code class="language-text">update
+</code></pre>
+<p>yerine:</p>
+<pre><code class="language-text">Add login validation
+</code></pre>
+<p>gibi yapılan işi anlatan bir mesaj tercih etmek proje geçmişini çok daha okunabilir hale getirir.</p>
+<p>Git Cheat Sheet&#x27;te ayrıca:</p>
+<pre><code class="language-bash">git commit
+</code></pre>
+<p>ve</p>
+<pre><code class="language-bash">git commit -am &quot;message&quot;
+</code></pre>
+<p>gibi farklı commit kullanımları da yer alıyor.</p>
+<hr/>
+<h2 id="5-branch-oluşturmak">5. Branch Oluşturmak</h2>
+<p>Modern yazılım geliştirme süreçlerinde branch kullanımı neredeyse standart hale gelmiştir.</p>
+<p>Örneğin <code>main</code> branch&#x27;ine doğrudan kod yazmak yerine yeni bir özellik için:</p>
+<pre><code class="language-bash">git switch -c feature/login
+</code></pre>
+<p>komutunu kullanabilirsiniz.</p>
+<p>Bu komut yeni bir branch oluşturur ve aynı zamanda o branch&#x27;e geçiş yapar.</p>
+<p>Mevcut branch&#x27;leri görmek için:</p>
+<pre><code class="language-bash">git branch
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Branch değiştirmek için:</p>
+<pre><code class="language-bash">git switch main
+</code></pre>
+<p>Yeni Git kullanımında <code>git switch</code>, branch işlemleri için daha anlaşılır bir seçenek sunar. Git Cheat Sheet&#x27;te <code>git switch</code> ile birlikte eski <code>git checkout</code> kullanımı da gösteriliyor.</p>
+<hr/>
+<h2 id="6-değişiklikleri-karşılaştırmak-git-diff">6. Değişiklikleri Karşılaştırmak: <code>git diff</code></h2>
+<p>&quot;Tam olarak neyi değiştirdim?&quot; sorusunun cevabı için:</p>
+<pre><code class="language-bash">git diff
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Stage edilmiş değişiklikleri görmek için:</p>
+<pre><code class="language-bash">git diff --staged
+</code></pre>
+<p>Tüm stage edilmiş ve edilmemiş değişiklikleri HEAD&#x27;e göre görmek için:</p>
+<pre><code class="language-bash">git diff HEAD
+</code></pre>
+<p>oldukça kullanışlıdır.</p>
+<p>Özellikle commit atmadan önce:</p>
+<pre><code class="language-bash">git diff
+</code></pre>
+<p>çalıştırmak, yanlışlıkla commit etmek istemediğiniz değişiklikleri fark etmenize yardımcı olabilir.</p>
+<hr/>
+<h2 id="7-commit-geçmişini-i̇ncelemek">7. Commit Geçmişini İncelemek</h2>
+<p>Git&#x27;in en güçlü özelliklerinden biri, projenin geçmişini inceleyebilmemizdir.</p>
+<p>Temel olarak:</p>
+<pre><code class="language-bash">git log
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Daha kısa bir görünüm için:</p>
+<pre><code class="language-bash">git log --oneline
+</code></pre>
+<p>Branch yapısını grafik şeklinde görmek için:</p>
+<pre><code class="language-bash">git log --graph
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">* 91a2f31 Add payment validation
+* 72bc123 Add login page
+* 54aa912 Initial commit
+</code></pre>
+<p>gibi bir çıktı elde edebilirsiniz.</p>
+<p>Belirli bir dosyanın geçmişini incelemek için:</p>
+<pre><code class="language-bash">git log &lt;file&gt;
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Dosyanın geçmişinde yapılan rename işlemlerini de takip etmek istiyorsanız:</p>
+<pre><code class="language-bash">git log --follow &lt;file&gt;
+</code></pre>
+<p>oldukça kullanışlıdır. Bu komutlar Git Cheat Sheet&#x27;in &quot;Code Archaeology&quot; bölümünde yer alıyor.</p>
+<hr/>
+<h2 id="8-head-nedir">8. <code>HEAD</code> Nedir?</h2>
+<p>Git kullanırken sık sık <code>HEAD</code> ifadesiyle karşılaşacaksınız.</p>
+<p>Basitçe <code>HEAD</code>, üzerinde bulunduğunuz mevcut commit&#x27;i ifade eder.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">A --- B --- C
+          ↑
+         HEAD
+</code></pre>
+<p>Bir önceki commit&#x27;e referans vermek için:</p>
+<pre><code class="language-bash">HEAD^
+</code></pre>
+<p>veya:</p>
+<pre><code class="language-bash">HEAD~1
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Üç commit önceye gitmek için:</p>
+<pre><code class="language-bash">HEAD~3
+</code></pre>
+<p>kullanılabilir.</p>
+<p>Git Cheat Sheet&#x27;te commit referansları arasında branch, tag, commit ID, remote branch ve <code>HEAD~3</code> gibi göreli referanslar da açıklanıyor.</p>
+<hr/>
+<h2 id="9-yanlış-değişiklikleri-geri-almak">9. Yanlış Değişiklikleri Geri Almak</h2>
+<p><img src="/blogs/img/git-cheat-sheet/restore.jpg" alt="" loading="lazy" decoding="async"/></p>
+<p>Git kullanırken en çok ihtiyaç duyulan konulardan biri de değişiklikleri geri almaktır.</p>
+<p>Henüz commit etmediğiniz bir dosyadaki değişikliği geri almak için:</p>
+<pre><code class="language-bash">git restore &lt;file&gt;
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Örneğin:</p>
+<pre><code class="language-bash">git restore index.html
+</code></pre>
+<p>Ancak burada dikkatli olmak gerekir. Bu işlem yaptığınız yerel değişiklikleri kaybetmenize neden olabilir.</p>
+<p>Daha tehlikeli komutlardan biri ise:</p>
+<pre><code class="language-bash">git reset --hard
+</code></pre>
+<p>komutudur.</p>
+<p>Bu nedenle Git&#x27;te &quot;geri alma&quot; komutlarını kullanmadan önce hangi değişikliklerin silineceğini anlamak önemlidir.</p>
+<hr/>
+<h2 id="10-git-stash-değişiklikleri-geçici-olarak-kenara-koymak">10. <code>git stash</code>: Değişiklikleri Geçici Olarak Kenara Koymak</h2>
+<p>Bazen üzerinde çalıştığınız kod henüz commit edilecek durumda değildir fakat başka bir branch&#x27;e geçmeniz gerekir.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">feature/login
+</code></pre>
+<p>üzerinde çalışıyorsunuz.</p>
+<p>Tam o sırada production&#x27;da kritik bir hata olduğunu fark ettiniz ve:</p>
+<pre><code class="language-text">main
+</code></pre>
+<p>branch&#x27;ine geçmeniz gerekiyor.</p>
+<p>Değişikliklerinizi commit etmek istemiyorsanız:</p>
+<pre><code class="language-bash">git stash
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Daha sonra değişikliklerinizi geri almak için:</p>
+<pre><code class="language-bash">git stash pop
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Bunu, çalışma masanızdaki dosyaları geçici olarak bir çekmeceye koymak gibi düşünebilirsiniz.</p>
+<hr/>
+<h2 id="11-merge-ve-rebase">11. <code>merge</code> ve <code>rebase</code></h2>
+<p>Git öğrenirken en çok kafa karıştıran konulardan biri <code>merge</code> ve <code>rebase</code> arasındaki farktır.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">main
+ A---B---C
+      \
+       D---E
+       feature
+</code></pre>
+<p>Feature branch&#x27;ini <code>main</code> ile birleştirmek için:</p>
+<pre><code class="language-bash">git switch main
+git merge feature
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Alternatif olarak feature branch&#x27;inde:</p>
+<pre><code class="language-bash">git switch feature
+git rebase main
+</code></pre>
+<p>yapabilirsiniz.</p>
+<p>Basit bir ifadeyle:</p>
+<ul>
+<li><strong>merge</strong> → branch&#x27;lerin geçmişini birleştirir.</li>
+<li><strong>rebase</strong> → branch&#x27;in commit&#x27;lerini başka bir temel üzerine yeniden konumlandırır.</li>
+</ul>
+<p>Git Cheat Sheet, <code>merge</code>, <code>rebase</code>, squash merge ve <code>cherry-pick</code> işlemlerini ayrı bir bölümde gösteriyor.</p>
+<p>Özellikle ekip çalışmasında rebase kullanırken ortak branch&#x27;lerin geçmişini değiştirebileceği için ne yaptığınızı bilmeniz önemlidir.</p>
+<hr/>
+<h2 id="12-cherry-pick-tek-bir-commiti-taşımak">12. <code>cherry-pick</code>: Tek Bir Commit&#x27;i Taşımak</h2>
+<p>Bazen bir branch&#x27;teki bütün değişiklikleri değil, yalnızca tek bir commit&#x27;i başka bir branch&#x27;e almak isteyebilirsiniz.</p>
+<p>Bunun için:</p>
+<pre><code class="language-bash">git cherry-pick &lt;commit&gt;
+</code></pre>
+<p>kullanılır.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">feature
+ A---B---C
+
+main
+ A---D
+</code></pre>
+<p><code>C</code> commit&#x27;indeki değişikliği <code>main</code> branch&#x27;ine taşımak istediğinizi düşünelim.</p>
+<p>Bu durumda:</p>
+<pre><code class="language-bash">git switch main
+git cherry-pick C
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Bu özellik özellikle belirli bir bug fix&#x27;i başka bir branch&#x27;e taşımak gerektiğinde oldukça işe yarar.</p>
+<hr/>
+<h2 id="13-remote-repository-ile-çalışmak">13. Remote Repository ile Çalışmak</h2>
+<p>Git yalnızca bilgisayarınızdaki repository&#x27;den ibaret değildir. Takım çalışmasında GitHub, GitLab veya benzeri servislerde bulunan remote repository&#x27;lerle de çalışırız.</p>
+<p>Bir remote eklemek için:</p>
+<pre><code class="language-bash">git remote add origin &lt;url&gt;
+</code></pre>
+<p>Sonrasında değişikliklerinizi göndermek için:</p>
+<pre><code class="language-bash">git push origin main
+</code></pre>
+<p>veya tracking branch tanımlandıysa:</p>
+<pre><code class="language-bash">git push
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Yeni oluşturduğunuz bir branch&#x27;i ilk kez göndermek için:</p>
+<pre><code class="language-bash">git push -u origin feature/login
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<hr/>
+<h2 id="14-git-fetch-ve-git-pull-arasındaki-fark">14. <code>git fetch</code> ve <code>git pull</code> Arasındaki Fark</h2>
+<p>Bu iki komut sık sık birbirine karıştırılır.</p>
+<pre><code class="language-bash">git fetch
+</code></pre>
+<p>remote repository&#x27;deki değişiklikleri alır ancak mevcut local branch&#x27;inizi doğrudan değiştirmez.</p>
+<pre><code class="language-bash">git pull
+</code></pre>
+<p>ise remote&#x27;daki değişiklikleri alıp mevcut branch&#x27;inizle birleştirme veya rebase etme sürecini de gerçekleştirir.</p>
+<p>Örneğin:</p>
+<pre><code class="language-bash">git fetch origin main
+</code></pre>
+<p>ve:</p>
+<pre><code class="language-bash">git pull --rebase
+</code></pre>
+<p>Git Cheat Sheet&#x27;te bu iki yaklaşım ayrı ayrı gösteriliyor.</p>
+<hr/>
+<h2 id="15-commiti-değiştirmek-git-commit---amend">15. Commit&#x27;i Değiştirmek: <code>git commit --amend</code></h2>
+<p>Bir commit attınız fakat küçük bir dosyayı eklemeyi unuttunuz.</p>
+<p>Yeni bir commit oluşturmak yerine son commit&#x27;i değiştirmek için:</p>
+<pre><code class="language-bash">git add forgotten-file.js
+git commit --amend
+</code></pre>
+<p>kullanabilirsiniz.</p>
+<p>Commit mesajını da değiştirmek istiyorsanız:</p>
+<pre><code class="language-bash">git commit --amend -m &quot;Add missing validation&quot;
+</code></pre>
+<p>gibi bir kullanım tercih edebilirsiniz.</p>
+<p>Ancak daha önce remote&#x27;a push edilmiş commit&#x27;lerde <code>amend</code> kullanırken dikkatli olmak gerekir.</p>
+<hr/>
+<h2 id="16-git-reflog-gitte-kaybolan-commitleri-bulmak">16. <code>git reflog</code>: &quot;Git&#x27;te Kaybolan&quot; Commit&#x27;leri Bulmak</h2>
+<p>Git&#x27;te yanlış bir <code>reset</code>, <code>rebase</code> veya başka bir history işlemi yaptığınızda işler bir anda korkutucu görünebilir.</p>
+<p>İşte bu noktada:</p>
+<pre><code class="language-bash">git reflog
+</code></pre>
+<p>çok değerli bir araçtır.</p>
+<p><code>reflog</code>, HEAD&#x27;in ve branch referanslarının geçmişte nerelerde bulunduğunu görmenize yardımcı olur.</p>
+<p>Örneğin yanlışlıkla bir rebase yaptıysanız reflog üzerinden eski commit&#x27;i bulup:</p>
+<pre><code class="language-bash">git reset --hard &lt;commit&gt;
+</code></pre>
+<p>ile geri dönmek mümkün olabilir.</p>
+<p>Git Cheat Sheet de başarısız bir rebase sonrasında <code>reflog</code> kullanarak doğru commit&#x27;in bulunabileceğini gösteriyor.</p>
+<hr/>
+<h2 id="günlük-kullanım-i̇çin-mini-git-cheat-sheet">Günlük Kullanım İçin Mini Git Cheat Sheet</h2>
+<p>Bütün bu komutları bir arada görmek isterseniz, günlük geliştirme sürecinde en çok ihtiyaç duyacağınız komutları şöyle özetleyebiliriz:</p>
+<pre><code class="language-bash"># Repository oluştur
+git init
+
+# Repository klonla
+git clone &lt;url&gt;
+
+# Durumu kontrol et
+git status
+
+# Dosya ekle
+git add &lt;file&gt;
+
+# Tüm değişiklikleri ekle
+git add .
+
+# Commit oluştur
+git commit -m &quot;message&quot;
+
+# Branch&#x27;leri listele
+git branch
+
+# Yeni branch oluştur ve geç
+git switch -c feature/example
+
+# Branch değiştir
+git switch main
+
+# Değişiklikleri karşılaştır
+git diff
+
+# Stage edilmiş değişiklikleri karşılaştır
+git diff --staged
+
+# Commit geçmişini gör
+git log --oneline
+
+# Değişikliği geçici olarak sakla
+git stash
+
+# Stash&#x27;i geri getir
+git stash pop
+
+# Branch&#x27;leri birleştir
+git merge &lt;branch&gt;
+
+# Branch&#x27;i rebase et
+git rebase &lt;branch&gt;
+
+# Remote ekle
+git remote add origin &lt;url&gt;
+
+# Değişiklikleri gönder
+git push
+
+# Remote değişiklikleri getir
+git fetch
+
+# Değişiklikleri getir ve entegre et
+git pull
+
+# Son commit&#x27;i düzenle
+git commit --amend
+
+# Commit geçmişindeki referansları incele
+git reflog
+</code></pre>
+<hr/>
+<h2 id="sonuç-gitte-her-komutu-ezberlemek-gerekmiyor">Sonuç: Git&#x27;te Her Komutu Ezberlemek Gerekmiyor</h2>
+<p>Git öğrenirken yapılan en büyük hatalardan biri, onlarca komutu ezberlemeye çalışmaktır.</p>
+<p>Aslında önemli olan komutları ezberlemekten çok, <strong>Git&#x27;in çalışma mantığını anlamaktır</strong>.</p>
+<p>Şu akışı kavradığınızda Git&#x27;in büyük bir kısmı çok daha kolay hale gelir:</p>
+<pre><code class="language-text">Working Directory
+       ↓
+    git add
+       ↓
+Staging Area
+       ↓
+   git commit
+       ↓
+ Local Repository
+       ↓
+    git push
+       ↓
+Remote Repository
+</code></pre>
+<p>Bunun üzerine branch mantığını, <code>merge</code> ve <code>rebase</code> farkını, <code>stash</code> kullanımını ve Git geçmişini incelemeyi eklediğinizde günlük yazılım geliştirme süreçlerinin büyük bölümünü rahatlıkla yönetebilirsiniz.</p>
+<p>Git&#x27;in resmî <strong>Cheat Sheet</strong> sayfası da tam olarak bu noktada hızlı bir referans olarak kullanılabilir. Sayfada repository oluşturma, staging ve commit işlemleri, branch yönetimi, diff, history, merge/rebase, remote işlemleri ve Git konfigürasyonu gibi başlıklar tek bir yerde toplanıyor.</p>
+<p>Daha kapsamlı öğrenmek isteyenler için Git&#x27;in resmî <strong>Learn</strong> sayfasında ayrıca <em>Pro Git</em> kitabı, başlangıç videoları ve diğer öğrenme kaynakları da bulunuyor.</p>
+<p>Kısacası Git Cheat Sheet&#x27;i bir &quot;Git komutlarını ezberleme listesi&quot; olarak değil, <strong>çalışırken ihtiyaç duyduğunuz komutu hızlıca bulabileceğiniz bir referans</strong> olarak düşünmek çok daha doğru.</p>
+<blockquote>
+<p><strong>Git Cheat Sheet:</strong> <a href="https://git-scm.com/cheat-sheet">https://git-scm.com/cheat-sheet</a></p>
+</blockquote>
+<p>Git kullanırken her şeyi hatırlamanız gerekmiyor. Önemli olan, ihtiyaç duyduğunuzda doğru komuta ulaşabilmek.</p></article><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"git-cheat-sheet","content":"\n![](/blogs/img/git-cheat-sheet/git.png)\n\nGit kullanmaya yeni başlayanların en sık karşılaştığı problemlerden biri, Git komutlarının sayısının zamanla göz korkutucu hale gelmesidir. `git add`, `git commit`, `git push` gibi temel komutlar kısa sürede öğrenilse de branch yönetimi, değişiklikleri geri alma, commit geçmişini inceleme veya farklı branch'leri birleştirme gibi konular devreye girdiğinde hangi komutun ne işe yaradığını hatırlamak zorlaşabilir.\n\nTam da bu noktada **Git Cheat Sheet**, geliştiriciler için oldukça kullanışlı bir başvuru kaynağı haline geliyor.\n\nGit'in resmî web sitesinde bulunan Cheat Sheet; repository oluşturmadan commit almaya, branch yönetiminden `rebase` işlemlerine, remote repository ile çalışmaktan Git yapılandırmasına kadar günlük Git kullanımında ihtiyaç duyulan pek çok komutu tek bir sayfada topluyor.\n\n> Git Cheat Sheet'e [git-scm.com/cheat-sheet]([https://git-scm.com/cheat-sheet]%28https://git-scm.com/cheat-sheet%29) adresinden ulaşabilirsiniz.\n\nBu yazıda Git komutlarını ezberlemek yerine, **hangi durumda hangi Git komutunu kullanmanız gerektiğini** anlamaya çalışacağız.\n\n---\n\n## Git Cheat Sheet Neden Kullanışlı?\n\nGit oldukça geniş bir komut setine sahip. Resmî Git dokümantasyonu; repository oluşturma, snapshot alma, branch ve merge işlemleri, remote repository'lerle çalışma ve değişiklikleri inceleme gibi birçok farklı komut kategorisi sunuyor.\n\nAncak günlük yazılım geliştirme sürecinde bu komutların tamamını sürekli kullanmayız.\n\nÇoğu geliştiricinin günlük iş akışı kabaca şöyle ilerler:\n\n```text\nProjeyi al\n   ↓\nDeğişiklik yap\n   ↓\ngit status\n   ↓\ngit add\n   ↓\ngit commit\n   ↓\ngit push\n```\n\nBazen buna branch işlemleri eklenir:\n\n```text\nmain\n │\n ├── feature/login\n ├── feature/payment\n └── bugfix/header\n```\n\nİşler biraz daha karmaşık hale geldiğinde ise `merge`, `rebase`, `stash`, `reset`, `restore` veya `cherry-pick` gibi komutlara ihtiyaç duyabiliriz.\n\nGit Cheat Sheet'in en büyük avantajı, bütün bu komutları tek bir yerde hızlıca bulabilmemizi sağlamaktır.\n\n---\n\n# 1. Yeni Bir Git Repository Oluşturmak\n\n![](/blogs/img/git-cheat-sheet/repository.png)\n\nSıfırdan bir proje oluşturuyorsanız ilk kullanacağınız komutlardan biri:\n\n```bash\ngit init\n```\n\nBu komut bulunduğunuz klasörü bir Git repository'sine dönüştürür.\n\nÖrneğin:\n\n```bash\nmkdir my-project\ncd my-project\ngit init\n```\n\nBundan sonra Git, proje içerisindeki değişiklikleri takip etmeye başlayabilir.\n\nEğer zaten Git repository'si olan bir projeyi bilgisayarınıza almak istiyorsanız:\n\n```bash\ngit clone \u003curl>\n```\n\nÖrneğin:\n\n```bash\ngit clone [https://github.com/example/project.git](https://github.com/example/project.git)\n```\n\nBuradaki temel fark oldukça basit:\n\n* `git init` → mevcut klasörde yeni repository oluşturur.\n* `git clone` → mevcut bir repository'nin kopyasını indirir.\n\n---\n\n# 2. Değişiklikleri Görmek: `git status`\n\nGit kullanırken en sık başvurmanız gereken komutlardan biri:\n\n```bash\ngit status\n```\n\nBu komut çalışma alanınızın mevcut durumunu gösterir.\n\nÖrneğin yeni bir dosya oluşturduğunuzda:\n\n```bash\ntouch index.html\ngit status\n```\n\nGit size `index.html` dosyasının henüz takip edilmediğini gösterebilir.\n\nBu nedenle `git status` komutunu Git'in **durum göstergesi** gibi düşünebilirsiniz.\n\nBir işlem yapmadan önce:\n\n```bash\ngit status\n```\n\nçalıştırmak çoğu zaman iyi bir alışkanlıktır.\n\nGit Cheat Sheet de `git status` komutunu commit hazırlığı bölümünde konumlandırıyor.\n\n---\n\n# 3. Değişiklikleri Stage Etmek: `git add`\n\nBir dosyada değişiklik yaptığınızda Git'e bu değişikliği bir sonraki commit'e dahil etmek istediğinizi söylemek için `git add` kullanabilirsiniz.\n\n```bash\ngit add index.html\n```\n\nBirden fazla dosyayı eklemek için:\n\n```bash\ngit add .\n```\n\nBurada önemli bir kavram var: **staging area**.\n\nGit'te dosyanın değiştirilmiş olması ile commit'e hazır olması aynı şey değildir.\n\nBasitçe şöyle düşünebiliriz:\n\n```text\nWorking Directory\n       ↓\n    git add\n       ↓\nStaging Area\n       ↓\n   git commit\n       ↓\nRepository\n```\n\nDaha kontrollü bir staging işlemi yapmak istediğinizde ise:\n\n```bash\ngit add -p\n```\n\nkullanabilirsiniz.\n\nBu komut, bir dosyanın yalnızca belirli bölümlerini stage etmenize olanak tanır. Git Cheat Sheet'te bu kullanım özellikle belirtiliyor.\n\n---\n\n# 4. Commit Atmak\n\n![](/blogs/img/git-cheat-sheet/commit.jpg)\n\nStage ettiğiniz değişiklikleri repository geçmişine kaydetmek için:\n\n```bash\ngit commit -m \"Login sayfası eklendi\"\n```\n\nkullanabilirsiniz.\n\nÖrneğin:\n\n```bash\ngit add .\ngit commit -m \"Add login page\"\n```\n\nBuradaki commit mesajının anlaşılır olması önemlidir.\n\nŞöyle bir mesaj:\n\n```text\nupdate\n```\n\nyerine:\n\n```text\nAdd login validation\n```\n\ngibi yapılan işi anlatan bir mesaj tercih etmek proje geçmişini çok daha okunabilir hale getirir.\n\nGit Cheat Sheet'te ayrıca:\n\n```bash\ngit commit\n```\n\nve\n\n```bash\ngit commit -am \"message\"\n```\n\ngibi farklı commit kullanımları da yer alıyor.\n\n---\n\n# 5. Branch Oluşturmak\n\nModern yazılım geliştirme süreçlerinde branch kullanımı neredeyse standart hale gelmiştir.\n\nÖrneğin `main` branch'ine doğrudan kod yazmak yerine yeni bir özellik için:\n\n```bash\ngit switch -c feature/login\n```\n\nkomutunu kullanabilirsiniz.\n\nBu komut yeni bir branch oluşturur ve aynı zamanda o branch'e geçiş yapar.\n\nMevcut branch'leri görmek için:\n\n```bash\ngit branch\n```\n\nkullanabilirsiniz.\n\nBranch değiştirmek için:\n\n```bash\ngit switch main\n```\n\nYeni Git kullanımında `git switch`, branch işlemleri için daha anlaşılır bir seçenek sunar. Git Cheat Sheet'te `git switch` ile birlikte eski `git checkout` kullanımı da gösteriliyor.\n\n---\n\n# 6. Değişiklikleri Karşılaştırmak: `git diff`\n\n\"Tam olarak neyi değiştirdim?\" sorusunun cevabı için:\n\n```bash\ngit diff\n```\n\nkullanabilirsiniz.\n\nStage edilmiş değişiklikleri görmek için:\n\n```bash\ngit diff --staged\n```\n\nTüm stage edilmiş ve edilmemiş değişiklikleri HEAD'e göre görmek için:\n\n```bash\ngit diff HEAD\n```\n\noldukça kullanışlıdır.\n\nÖzellikle commit atmadan önce:\n\n```bash\ngit diff\n```\n\nçalıştırmak, yanlışlıkla commit etmek istemediğiniz değişiklikleri fark etmenize yardımcı olabilir.\n\n---\n\n# 7. Commit Geçmişini İncelemek\n\nGit'in en güçlü özelliklerinden biri, projenin geçmişini inceleyebilmemizdir.\n\nTemel olarak:\n\n```bash\ngit log\n```\n\nkullanabilirsiniz.\n\nDaha kısa bir görünüm için:\n\n```bash\ngit log --oneline\n```\n\nBranch yapısını grafik şeklinde görmek için:\n\n```bash\ngit log --graph\n```\n\nkullanabilirsiniz.\n\nÖrneğin:\n\n```text\n* 91a2f31 Add payment validation\n* 72bc123 Add login page\n* 54aa912 Initial commit\n```\n\ngibi bir çıktı elde edebilirsiniz.\n\nBelirli bir dosyanın geçmişini incelemek için:\n\n```bash\ngit log \u003cfile>\n```\n\nkullanabilirsiniz.\n\nDosyanın geçmişinde yapılan rename işlemlerini de takip etmek istiyorsanız:\n\n```bash\ngit log --follow \u003cfile>\n```\n\noldukça kullanışlıdır. Bu komutlar Git Cheat Sheet'in \"Code Archaeology\" bölümünde yer alıyor.\n\n---\n\n# 8. `HEAD` Nedir?\n\nGit kullanırken sık sık `HEAD` ifadesiyle karşılaşacaksınız.\n\nBasitçe `HEAD`, üzerinde bulunduğunuz mevcut commit'i ifade eder.\n\nÖrneğin:\n\n```text\nA --- B --- C\n          ↑\n         HEAD\n```\n\nBir önceki commit'e referans vermek için:\n\n```bash\nHEAD^\n```\n\nveya:\n\n```bash\nHEAD~1\n```\n\nkullanabilirsiniz.\n\nÜç commit önceye gitmek için:\n\n```bash\nHEAD~3\n```\n\nkullanılabilir.\n\nGit Cheat Sheet'te commit referansları arasında branch, tag, commit ID, remote branch ve `HEAD~3` gibi göreli referanslar da açıklanıyor.\n\n---\n\n# 9. Yanlış Değişiklikleri Geri Almak\n\n![](/blogs/img/git-cheat-sheet/restore.jpg)\n\nGit kullanırken en çok ihtiyaç duyulan konulardan biri de değişiklikleri geri almaktır.\n\nHenüz commit etmediğiniz bir dosyadaki değişikliği geri almak için:\n\n```bash\ngit restore \u003cfile>\n```\n\nkullanabilirsiniz.\n\nÖrneğin:\n\n```bash\ngit restore index.html\n```\n\nAncak burada dikkatli olmak gerekir. Bu işlem yaptığınız yerel değişiklikleri kaybetmenize neden olabilir.\n\nDaha tehlikeli komutlardan biri ise:\n\n```bash\ngit reset --hard\n```\n\nkomutudur.\n\nBu nedenle Git'te \"geri alma\" komutlarını kullanmadan önce hangi değişikliklerin silineceğini anlamak önemlidir.\n\n---\n\n# 10. `git stash`: Değişiklikleri Geçici Olarak Kenara Koymak\n\nBazen üzerinde çalıştığınız kod henüz commit edilecek durumda değildir fakat başka bir branch'e geçmeniz gerekir.\n\nÖrneğin:\n\n```text\nfeature/login\n```\n\nüzerinde çalışıyorsunuz.\n\nTam o sırada production'da kritik bir hata olduğunu fark ettiniz ve:\n\n```text\nmain\n```\n\nbranch'ine geçmeniz gerekiyor.\n\nDeğişikliklerinizi commit etmek istemiyorsanız:\n\n```bash\ngit stash\n```\n\nkullanabilirsiniz.\n\nDaha sonra değişikliklerinizi geri almak için:\n\n```bash\ngit stash pop\n```\n\nkullanabilirsiniz.\n\nBunu, çalışma masanızdaki dosyaları geçici olarak bir çekmeceye koymak gibi düşünebilirsiniz.\n\n---\n\n# 11. `merge` ve `rebase`\n\nGit öğrenirken en çok kafa karıştıran konulardan biri `merge` ve `rebase` arasındaki farktır.\n\nÖrneğin:\n\n```text\nmain\n A---B---C\n      \\\n       D---E\n       feature\n```\n\nFeature branch'ini `main` ile birleştirmek için:\n\n```bash\ngit switch main\ngit merge feature\n```\n\nkullanabilirsiniz.\n\nAlternatif olarak feature branch'inde:\n\n```bash\ngit switch feature\ngit rebase main\n```\n\nyapabilirsiniz.\n\nBasit bir ifadeyle:\n\n* **merge** → branch'lerin geçmişini birleştirir.\n* **rebase** → branch'in commit'lerini başka bir temel üzerine yeniden konumlandırır.\n\nGit Cheat Sheet, `merge`, `rebase`, squash merge ve `cherry-pick` işlemlerini ayrı bir bölümde gösteriyor.\n\nÖzellikle ekip çalışmasında rebase kullanırken ortak branch'lerin geçmişini değiştirebileceği için ne yaptığınızı bilmeniz önemlidir.\n\n---\n\n# 12. `cherry-pick`: Tek Bir Commit'i Taşımak\n\nBazen bir branch'teki bütün değişiklikleri değil, yalnızca tek bir commit'i başka bir branch'e almak isteyebilirsiniz.\n\nBunun için:\n\n```bash\ngit cherry-pick \u003ccommit>\n```\n\nkullanılır.\n\nÖrneğin:\n\n```text\nfeature\n A---B---C\n\nmain\n A---D\n```\n\n`C` commit'indeki değişikliği `main` branch'ine taşımak istediğinizi düşünelim.\n\nBu durumda:\n\n```bash\ngit switch main\ngit cherry-pick C\n```\n\nkullanabilirsiniz.\n\nBu özellik özellikle belirli bir bug fix'i başka bir branch'e taşımak gerektiğinde oldukça işe yarar.\n\n---\n\n# 13. Remote Repository ile Çalışmak\n\nGit yalnızca bilgisayarınızdaki repository'den ibaret değildir. Takım çalışmasında GitHub, GitLab veya benzeri servislerde bulunan remote repository'lerle de çalışırız.\n\nBir remote eklemek için:\n\n```bash\ngit remote add origin \u003curl>\n```\n\nSonrasında değişikliklerinizi göndermek için:\n\n```bash\ngit push origin main\n```\n\nveya tracking branch tanımlandıysa:\n\n```bash\ngit push\n```\n\nkullanabilirsiniz.\n\nYeni oluşturduğunuz bir branch'i ilk kez göndermek için:\n\n```bash\ngit push -u origin feature/login\n```\n\nkullanabilirsiniz.\n\n---\n\n# 14. `git fetch` ve `git pull` Arasındaki Fark\n\nBu iki komut sık sık birbirine karıştırılır.\n\n```bash\ngit fetch\n```\n\nremote repository'deki değişiklikleri alır ancak mevcut local branch'inizi doğrudan değiştirmez.\n\n```bash\ngit pull\n```\n\nise remote'daki değişiklikleri alıp mevcut branch'inizle birleştirme veya rebase etme sürecini de gerçekleştirir.\n\nÖrneğin:\n\n```bash\ngit fetch origin main\n```\n\nve:\n\n```bash\ngit pull --rebase\n```\n\nGit Cheat Sheet'te bu iki yaklaşım ayrı ayrı gösteriliyor.\n\n---\n\n# 15. Commit'i Değiştirmek: `git commit --amend`\n\nBir commit attınız fakat küçük bir dosyayı eklemeyi unuttunuz.\n\nYeni bir commit oluşturmak yerine son commit'i değiştirmek için:\n\n```bash\ngit add forgotten-file.js\ngit commit --amend\n```\n\nkullanabilirsiniz.\n\nCommit mesajını da değiştirmek istiyorsanız:\n\n```bash\ngit commit --amend -m \"Add missing validation\"\n```\n\ngibi bir kullanım tercih edebilirsiniz.\n\nAncak daha önce remote'a push edilmiş commit'lerde `amend` kullanırken dikkatli olmak gerekir.\n\n---\n\n# 16. `git reflog`: \"Git'te Kaybolan\" Commit'leri Bulmak\n\nGit'te yanlış bir `reset`, `rebase` veya başka bir history işlemi yaptığınızda işler bir anda korkutucu görünebilir.\n\nİşte bu noktada:\n\n```bash\ngit reflog\n```\n\nçok değerli bir araçtır.\n\n`reflog`, HEAD'in ve branch referanslarının geçmişte nerelerde bulunduğunu görmenize yardımcı olur.\n\nÖrneğin yanlışlıkla bir rebase yaptıysanız reflog üzerinden eski commit'i bulup:\n\n```bash\ngit reset --hard \u003ccommit>\n```\n\nile geri dönmek mümkün olabilir.\n\nGit Cheat Sheet de başarısız bir rebase sonrasında `reflog` kullanarak doğru commit'in bulunabileceğini gösteriyor.\n\n---\n\n# Günlük Kullanım İçin Mini Git Cheat Sheet\n\nBütün bu komutları bir arada görmek isterseniz, günlük geliştirme sürecinde en çok ihtiyaç duyacağınız komutları şöyle özetleyebiliriz:\n\n```bash\n# Repository oluştur\ngit init\n\n# Repository klonla\ngit clone \u003curl>\n\n# Durumu kontrol et\ngit status\n\n# Dosya ekle\ngit add \u003cfile>\n\n# Tüm değişiklikleri ekle\ngit add .\n\n# Commit oluştur\ngit commit -m \"message\"\n\n# Branch'leri listele\ngit branch\n\n# Yeni branch oluştur ve geç\ngit switch -c feature/example\n\n# Branch değiştir\ngit switch main\n\n# Değişiklikleri karşılaştır\ngit diff\n\n# Stage edilmiş değişiklikleri karşılaştır\ngit diff --staged\n\n# Commit geçmişini gör\ngit log --oneline\n\n# Değişikliği geçici olarak sakla\ngit stash\n\n# Stash'i geri getir\ngit stash pop\n\n# Branch'leri birleştir\ngit merge \u003cbranch>\n\n# Branch'i rebase et\ngit rebase \u003cbranch>\n\n# Remote ekle\ngit remote add origin \u003curl>\n\n# Değişiklikleri gönder\ngit push\n\n# Remote değişiklikleri getir\ngit fetch\n\n# Değişiklikleri getir ve entegre et\ngit pull\n\n# Son commit'i düzenle\ngit commit --amend\n\n# Commit geçmişindeki referansları incele\ngit reflog\n```\n\n---\n\n# Sonuç: Git'te Her Komutu Ezberlemek Gerekmiyor\n\nGit öğrenirken yapılan en büyük hatalardan biri, onlarca komutu ezberlemeye çalışmaktır.\n\nAslında önemli olan komutları ezberlemekten çok, **Git'in çalışma mantığını anlamaktır**.\n\nŞu akışı kavradığınızda Git'in büyük bir kısmı çok daha kolay hale gelir:\n\n```text\nWorking Directory\n       ↓\n    git add\n       ↓\nStaging Area\n       ↓\n   git commit\n       ↓\n Local Repository\n       ↓\n    git push\n       ↓\nRemote Repository\n```\n\nBunun üzerine branch mantığını, `merge` ve `rebase` farkını, `stash` kullanımını ve Git geçmişini incelemeyi eklediğinizde günlük yazılım geliştirme süreçlerinin büyük bölümünü rahatlıkla yönetebilirsiniz.\n\nGit'in resmî **Cheat Sheet** sayfası da tam olarak bu noktada hızlı bir referans olarak kullanılabilir. Sayfada repository oluşturma, staging ve commit işlemleri, branch yönetimi, diff, history, merge/rebase, remote işlemleri ve Git konfigürasyonu gibi başlıklar tek bir yerde toplanıyor.\n\nDaha kapsamlı öğrenmek isteyenler için Git'in resmî **Learn** sayfasında ayrıca *Pro Git* kitabı, başlangıç videoları ve diğer öğrenme kaynakları da bulunuyor.\n\nKısacası Git Cheat Sheet'i bir \"Git komutlarını ezberleme listesi\" olarak değil, **çalışırken ihtiyaç duyduğunuz komutu hızlıca bulabileceğiniz bir referans** olarak düşünmek çok daha doğru.\n\n> **Git Cheat Sheet:** [https://git-scm.com/cheat-sheet](https://git-scm.com/cheat-sheet)\n\nGit kullanırken her şeyi hatırlamanız gerekmiyor. Önemli olan, ihtiyaç duyduğunuzda doğru komuta ulaşabilmek.\n","headingId":"git-cheat-sheet-günlük-geliştirmede-i̇htiyacınız-olan-git-komutları"}</script>
+</body>
+
+</html>

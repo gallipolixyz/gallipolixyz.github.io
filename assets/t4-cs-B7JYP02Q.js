@@ -1,0 +1,1 @@
+import t from"./csharp-DUIq4jzs.js";import a from"./t4-templating-_56eDk6a.js";import"./clike-JGEkH1D1.js";function e(e){e.register(t),e.register(a),e.languages.t4=e.languages["t4-cs"]=e.languages["t4-templating"].createT4("csharp")}e.displayName="t4-cs",e.aliases=["t4"];export{e as default};

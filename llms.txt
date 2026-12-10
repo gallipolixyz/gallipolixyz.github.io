@@ -1,0 +1,25 @@
+# Gallipoli
+
+> Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.
+
+## Community and resources
+
+- [About Gallipoli](https://gallipoli.xyz/about/): English community profile and mission.
+- [Gallipoli Siber Güvenlik Topluluğu](https://gallipoli.xyz/tr/): Türkçe topluluk profili ve katılım bilgileri.
+- [Browse the blog](https://gallipoli.xyz/blog/): The blog has Turkish and English articles on web security, security operations, digital forensics and other cybersecurity topics.
+- [Browse events and recordings](https://gallipoli.xyz/events/): The event archive lists dates, presenters, topics and YouTube recordings when available.
+- [Explore learning tracks and career support](https://gallipoli.xyz/programs/): Gallipoli lists learning tracks for beginners and experienced practitioners. You can apply to the Career Matching Program by email.
+- [Join on Telegram](https://t.me/gallipolixyz): Join the community on Telegram or write to contact@gallipoli.xyz about participation, event proposals or collaboration.
+- [Team and mentors](https://gallipoli.xyz/teams/): The people behind the community.
+- [Contact and official profiles](https://gallipoli.xyz/contact/): Community email and links to the official Gallipoli profiles.
+
+## Starter articles
+
+- [Git and GitHub](https://gallipoli.xyz/blog/version-control-git-github/): [en] A beginner-friendly walkthrough of version control with Git and GitHub.
+- [Mavi Takım Başlangıç Rehberi](https://gallipoli.xyz/blog/blue-team-beginners-guide/): [tr] Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.
+- [Modern Web Nasıl Çalışır?](https://gallipoli.xyz/blog/modern-web-nasil-calisir/): [tr] İstemci-sunucu mimarisi,DNS ve HTTP istek süreçlerinin detaylı incelenmesi.
+
+## Optional
+
+- [XML sitemap](https://gallipoli.xyz/sitemap.xml): All canonical public pages.
+- [RSS feed](https://gallipoli.xyz/feed.xml): Latest blog entries.

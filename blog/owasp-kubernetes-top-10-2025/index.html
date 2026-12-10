@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes Top 10 Zafiyetleri | Gallipoli</title>
+  <meta name="description" content="Hem kubernetes güvenliğini öğrenebileceğiniz hem de size el defteri olabilecek bir rehber.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Hiranur Gemalmaz">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Kubernetes Top 10 Zafiyetleri | Gallipoli">
+  <meta property="og:description" content="Hem kubernetes güvenliğini öğrenebileceğiniz hem de size el defteri olabilecek bir rehber.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/kubernetestop10/kubernetes1.png">
+  <meta property="og:image:alt" content="Kubernetes Top 10 Zafiyetleri">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/">
+  <meta property="article:published_time" content="2026-08-10T11:11:19Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Kubernetes Top 10 Zafiyetleri | Gallipoli">
+  <meta name="twitter:description" content="Hem kubernetes güvenliğini öğrenebileceğiniz hem de size el defteri olabilecek bir rehber.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/kubernetestop10/kubernetes1.png">
+  <meta name="twitter:image:alt" content="Kubernetes Top 10 Zafiyetleri">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/#webpage","name":"Kubernetes Top 10 Zafiyetleri","description":"Hem kubernetes güvenliğini öğrenebileceğiniz hem de size el defteri olabilecek bir rehber.","url":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Kubernetes Top 10 Zafiyetleri","item":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/#article","url":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/","headline":"Kubernetes Top 10 Zafiyetleri","description":"Hem kubernetes güvenliğini öğrenebileceğiniz hem de size el defteri olabilecek bir rehber.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/kubernetestop10/kubernetes1.png","keywords":["kubernetes","cloud","devsecops"],"datePublished":"2026-08-10T11:11:19Z","author":{"@type":"Person","name":"Hiranur Gemalmaz"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/owasp-kubernetes-top-10-2025/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Kubernetes Top 10 Zafiyetleri</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="owasp-kubernetes-top-10-2025">Kubernetes Top 10 Zafiyetleri</h1><p>Hiranur Gemalmaz · <time datetime="2026-08-10T11:11:19Z">10 Ağustos 2026</time></p></header><p><img src="/blogs/img/kubernetestop10/kubernetes1.png" alt="Kubernetes Security Overview" loading="lazy" decoding="async"/></p>
+<blockquote>
+<p><strong>Kubernetes Cluster’larını Güvenli Hale Getirmek</strong></p>
+</blockquote>
+<p>Bu yazıyı klasik bir “Kubernetes Security checklist”i gibi değil, kendi öğrenme sürecimde dönüp tekrar bakabileceğim bir <strong>Kubernetes güvenlik el defteri</strong> gibi düşünerek hazırladım. Aynı zamanda konuya yeni başlayan birinin de “bu ayar neden var?” sorusunun cevabını bulabilmesini istiyorum.</p>
+<p>Bu yüzden Kubernetes güvenliğini yalnızca teorik riskler üzerinden değil, <strong>zayıf yapılandırma → saldırı yüzeyi → saldırı etkisi → güvenli yapılandırma → tekrar test</strong> yaklaşımıyla ele alacağım.</p>
+<h2 id="-i̇çindekiler">📚 İçindekiler</h2>
+<ul>
+<li><a href="#owasp-kubernetes-top-10-2025">Giriş</a></li>
+<li><a href="#1-%C3%B6nce-kuberneteste-izolasyonun-ne-anlama-geldi%C4%9Fini-anlayal%C4%B1m">1. Kubernetes&#x27;te İzolasyon</a></li>
+<li><a href="#2-k01--insecure-workload-configurations">2. K01 – Insecure Workload Configurations</a></li>
+<li><a href="#3-k01-i%C3%A7in-%C3%B6rnek-secure-deployment">3. K01 için Secure Deployment</a></li>
+<li><a href="#4-ayn%C4%B1-uygulama-farkl%C4%B1-blast-radius">4. Blast Radius</a></li>
+<li><a href="#5-k02--overly-permissive-authorization-configurations">5. K02 – Overly Permissive Authorization Configurations</a></li>
+<li><a href="#6-k03--secrets-management-failures">6. K03 – Secrets Management Failures</a></li>
+<li><a href="#7-k04--lack-of-cluster-level-policy-enforcement">7. K04 – Lack Of Cluster Level Policy Enforcement</a></li>
+<li><a href="#8-k05--missing-network-segmentation-controls">8. K05 – Missing Network Segmentation Controls</a></li>
+<li><a href="#9-ingress-ve-egress-neden-%C3%B6nemli">9. Ingress ve Egress</a></li>
+<li><a href="#10-k06--overly-exposed-kubernetes-components">10. K06 – Overly Exposed Kubernetes Components</a></li>
+<li><a href="#11-k07--misconfigured-and-vulnerable-cluster-components">11. K07 – Misconfigured And Vulnerable Cluster Components</a></li>
+<li><a href="#12-k08--cluster-to-cloud-lateral-movement">12. K08 – Cluster To Cloud Lateral Movement</a></li>
+<li><a href="#13-k09--broken-authentication-mechanisms">13. K09 – Broken Authentication Mechanisms</a></li>
+<li><a href="#14-k10--inadequate-logging-and-monitoring">14. K10 – Inadequate Logging And Monitoring</a></li>
+<li><a href="#15-b%C3%BCt%C3%BCn-top-10u-tek-bir-sald%C4%B1r%C4%B1-zincirinde-d%C3%BC%C5%9F%C3%BCnmek">15. Top 10&#x27;u Tek Bir Saldırı Zincirinde Düşünmek</a></li>
+<li><a href="#16-g%C3%BCvenli-bir-deployment-i%C3%A7in-minimum-baseline">16. Güvenli Deployment Baseline</a></li>
+<li><a href="#17-bu-yaz%C4%B1y%C4%B1-ger%C3%A7ek-bir-laba-d%C3%B6n%C3%BC%C5%9Ft%C3%BCrmek">17. Gerçek Bir Lab&#x27;a Dönüştürmek</a></li>
+<li><a href="#18-k01--k02--k05-birlikte-neden-daha-g%C3%BC%C3%A7l%C3%BC">18. K01 + K02 + K05</a></li>
+<li><a href="#19-kubernetes-security-checklist">19. Kubernetes Security Checklist</a></li>
+<li><a href="#sonu%C3%A7">Sonuç</a></li>
+<li><a href="#kaynak%C3%A7a">Kaynakça</a></li>
+</ul>
+<h3 id="️-okuma-rehberi">🗺️ Okuma rehberi</h3>
+<ul>
+<li><strong>Yeni başlıyorsanız:</strong> Önce izolasyon ve K01&#x27;i okuyun.</li>
+<li><strong>Kubernetes biliyorsanız:</strong> K02–K05 bölümleriyle RBAC, secrets ve network katmanına geçebilirsiniz.</li>
+<li><strong>Blue Team / DevSecOps tarafındaysanız:</strong> K04, K07 ve K10 bölümleri özellikle faydalı olacaktır.</li>
+<li><strong>Lab kuracaksanız:</strong> 17. bölümdeki repository yapısını doğrudan başlangıç noktası olarak kullanabilirsiniz.</li>
+</ul>
+<hr/>
+<p>Kubernetes kullanmaya başladığınızda ilk fark ettiğiniz şeylerden biri, bir uygulamayı çalıştırmanın ne kadar kolay olduğudur. Birkaç YAML dosyası, <code>kubectl apply</code> ve uygulama cluster üzerinde çalışmaya başlar.</p>
+<p>Asıl problem ise bundan sonra başlıyor.</p>
+<p>Çünkü Kubernetes&#x27;in sunduğu esneklik, güvenlik tarafında doğru yapılandırılmadığında oldukça geniş bir saldırı yüzeyi oluşturabiliyor. Bir container&#x27;ın root olarak çalışması, gereksiz Linux capability&#x27;lerinin açık bırakılması, bir ServiceAccount&#x27;a ihtiyaç duyduğundan çok daha fazla yetki verilmesi veya Pod&#x27;ların birbirleriyle sınırsız konuşabilmesi; tek başına küçük bir yapılandırma problemi gibi görünse de bir saldırganın eline geçtiğinde zincirleme bir saldırıya dönüşebilir.</p>
+<p>OWASP, Kubernetes ortamlarında bu problemleri daha sistematik ele almak amacıyla 2025 yılında Kubernetes Top 10 listesini güncelledi.</p>
+<p>2025 listesi şu şekilde:</p>
+<ol>
+<li><strong>K01 – Insecure Workload Configurations</strong></li>
+<li><strong>K02 – Overly Permissive Authorization Configurations</strong></li>
+<li><strong>K03 – Secrets Management Failures</strong></li>
+<li><strong>K04 – Lack Of Cluster Level Policy Enforcement</strong></li>
+<li><strong>K05 – Missing Network Segmentation Controls</strong></li>
+<li><strong>K06 – Overly Exposed Kubernetes Components</strong></li>
+<li><strong>K07 – Misconfigured And Vulnerable Cluster Components</strong></li>
+<li><strong>K08 – Cluster To Cloud Lateral Movement</strong></li>
+<li><strong>K09 – Broken Authentication Mechanisms</strong></li>
+<li><strong>K10 – Inadequate Logging And Monitoring</strong></li>
+</ol>
+<p>Bu yazıda amacım bu maddeleri sadece teorik olarak anlatmak değil. Aynı zamanda bunların Kubernetes üzerinde nasıl ortaya çıktığını ve küçük bir lab ortamında nasıl gözlemleyebileceğimizi göstermek.</p>
+<blockquote>
+<p><strong>Not:</strong> Aşağıdaki örnekler eğitim amaçlıdır. Bilinçli olarak zayıf yapılandırmalar yalnızca lokal Minikube gibi izole ortamlarda denenmelidir.</p>
+</blockquote>
+<h2 id="1-önce-kuberneteste-izolasyonun-ne-anlama-geldiğini-anlayalım">1. Önce Kubernetes&#x27;te izolasyonun ne anlama geldiğini anlayalım</h2>
+<blockquote>
+<p>💡 <strong>Kısa fikir:</strong> Container&#x27;ın içinde olmak, otomatik olarak host&#x27;tan tamamen izole olmak demek değildir.</p>
+</blockquote>
+<p><img src="/blogs/img/kubernetestop10/kubernetes2.png" alt="Container vs Host Isolation" loading="lazy" decoding="async"/></p>
+<p>Kubernetes&#x27;te bir Pod&#x27;un container içinde çalışması, onun otomatik olarak tamamen güvenli olduğu anlamına gelmez.</p>
+<p>Örneğin aşağıdaki gibi bir workload düşünelim:</p>
+<pre><code class="language-yaml">containers:
+  - name: webapp
+    image: vulnerable-app:latest
+</code></pre>
+<p>Bu Pod&#x27;un:</p>
+<ul>
+<li>hangi kullanıcıyla çalıştığı,</li>
+<li>hangi Linux capability&#x27;lerine sahip olduğu,</li>
+<li>dosya sistemine yazıp yazamadığı,</li>
+<li>host namespace&#x27;lerine erişip erişemediği,</li>
+<li>ServiceAccount token kullanıp kullanmadığı,</li>
+<li>CPU ve RAM&#x27;i ne kadar tüketebileceği,</li>
+<li>hangi Pod&#x27;larla iletişim kurabileceği</li>
+</ul>
+<p>ayrıca belirlenmelidir.</p>
+<p>OWASP&#x27;ın K01 için özellikle dikkat çektiği alanlardan bazıları root kullanıcı, privileged container, Linux capabilities, ServiceAccount token&#x27;ları, Seccomp ve resource limit&#x27;leridir.</p>
+<p>Burada önemli bir prensip var:</p>
+<blockquote>
+<p><strong>Container güvenliği, uygulamanın güvenli olduğu anlamına gelmez; uygulama ele geçirilse bile saldırganın hareket alanını sınırlamak gerekir.</strong></p>
+</blockquote>
+<p>Bu yaklaşım Kubernetes güvenliğinin temelini oluşturuyor.</p>
+<h2 id="2-k01--insecure-workload-configurations">2. K01 – Insecure Workload Configurations</h2>
+<blockquote>
+<p>🔴 <strong>Insecure → 🟢 Secure</strong><br/>
+Bu bölümde aynı uygulamanın yalnızca Kubernetes güvenlik ayarlarını değiştirerek blast radius&#x27;unu nasıl küçültebildiğine bakıyoruz.</p>
+</blockquote>
+<p><img src="/blogs/img/kubernetestop10/kubernetes3.png" alt="K01 Insecure vs Secure Workload" loading="lazy" decoding="async"/></p>
+<p>K01&#x27;i anlamanın en kolay yolu aynı uygulamayı iki farklı Pod konfigürasyonuyla çalıştırmak.</p>
+<p>Birinci Pod:</p>
+<p>🔴 root
+🔴 privileged
+🔴 writable filesystem
+🔴 gereksiz capabilities
+🔴 hostPath
+🔴 resource limit yok</p>
+<p>İkinci Pod:</p>
+<p>🟢 non-root
+🟢 <code>privileged: false</code>
+🟢 read-only filesystem
+🟢 capabilities yok
+🟢 hostPath yok
+🟢 CPU/RAM limitleri var</p>
+<p>Uygulamanın kendisi aynı.</p>
+<p>Değişen tek şey Kubernetes konfigürasyonu.</p>
+<h2 id="21-root-olarak-çalıştırmak-neden-problem">2.1 Root olarak çalıştırmak neden problem?</h2>
+<p>Örneğin insecure Pod:</p>
+<pre><code class="language-yaml">securityContext:
+  runAsUser: 0
+</code></pre>
+<p>UID <code>0</code>, Linux&#x27;ta root kullanıcısıdır.</p>
+<p>Güvenli tarafta ise kullanıcıyı açıkça belirlemek daha doğru:</p>
+<pre><code class="language-yaml">securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+</code></pre>
+<p>Burada özellikle UID değerini manifest içerisinde açıkça belirtmek faydalı.</p>
+<p>Böylece:</p>
+<pre><code class="language-text">UID 0    → root
+UID 1000 → uygulama kullanıcısı
+</code></pre>
+<p>gibi bir ayrım doğrudan manifestten görülebiliyor.</p>
+<p>OWASP da workload&#x27;ların mümkün olduğunca root yerine belirli bir UID/GID ile çalıştırılmasını öneriyor.</p>
+<h2 id="22-pod-benim-bilgisayarımdaki-dosyalara-erişemesin">2.2 “Pod benim bilgisayarımdaki dosyalara erişemesin”</h2>
+<p>Kubernetes güvenliğinde önemli bir hedef de budur.</p>
+<p>Örneğin şu yapı çok riskli olabilir:</p>
+<pre><code class="language-yaml">volumes:
+  - name: host-files
+    hostPath:
+      path: /
+</code></pre>
+<p>ve container:</p>
+<pre><code class="language-yaml">volumeMounts:
+  - name: host-files
+    mountPath: /host
+</code></pre>
+<p>Bu durumda container içerisinde <code>/host</code> üzerinden node&#x27;un dosya sistemine erişim sağlanmış olur.</p>
+<p>Eğitim lab&#x27;ında bu yapılandırma saldırının etkisini göstermek için kullanılabilir; ancak gerçek bir workload için mümkün olduğunca <code>hostPath</code> kullanılmamalıdır.</p>
+<p>Güvenli Pod&#x27;da ise:</p>
+<pre><code class="language-yaml">volumes: []
+</code></pre>
+<p>ve herhangi bir host filesystem mount&#x27;ı bulunmamalıdır.</p>
+<p>Burada önemli bir ayrım var:</p>
+<blockquote>
+<p><strong>“Container&#x27;da hostPath yok” demek, container&#x27;ın her durumda host&#x27;a erişemeyeceği anlamına gelmez.</strong></p>
+</blockquote>
+<p>Bu yüzden güvenli workload&#x27;ta yalnızca hostPath&#x27;i kaldırmak yeterli değildir. <code>privileged</code>, <code>hostNetwork</code>, <code>hostPID</code>, <code>hostIPC</code> gibi host namespace erişimlerini de gereksiz yere açmamak gerekir.</p>
+<h2 id="3-k01-için-örnek-secure-deployment">3. K01 için örnek Secure Deployment</h2>
+<p>Basit bir güvenli workload şu şekilde başlayabilir:</p>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secure-webapp
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: secure-webapp
+
+  template:
+    metadata:
+      labels:
+        app: secure-webapp
+
+    spec:
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: webapp
+          image: example/webapp:1.0
+
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+
+            capabilities:
+              drop:
+                - ALL
+
+          resources:
+            requests:
+              cpu: &quot;100m&quot;
+              memory: &quot;128Mi&quot;
+
+            limits:
+              cpu: &quot;500m&quot;
+              memory: &quot;256Mi&quot;
+</code></pre>
+<p>Burada birkaç savunma katmanı aynı anda devreye giriyor.</p>
+<h3 id="runasnonroot"><code>runAsNonRoot</code></h3>
+<p>Container&#x27;ın root olarak başlamasını engellemeye yardımcı olur.</p>
+<h3 id="runasuser-1000"><code>runAsUser: 1000</code></h3>
+<p>Çalışan process&#x27;in UID&#x27;sini açıkça belirler.</p>
+<h3 id="runasgroup-1000"><code>runAsGroup: 1000</code></h3>
+<p>Process&#x27;in grup kimliğini de belirgin hale getirir.</p>
+<h3 id="allowprivilegeescalation-false"><code>allowPrivilegeEscalation: false</code></h3>
+<p>Process&#x27;in parent process&#x27;inden daha fazla privilege kazanmasını engellemek için Linux <code>no_new_privs</code> mekanizmasını devreye sokar.</p>
+<h3 id="readonlyrootfilesystem-true"><code>readOnlyRootFilesystem: true</code></h3>
+<p>Container&#x27;ın root filesystem&#x27;ine yazmayı engeller.</p>
+<p>Bu özellikle saldırganın container içine araç bırakması, shell yüklemesi veya persistence oluşturması gibi senaryolarda önemli bir bariyerdir.</p>
+<h3 id="capabilitiesdrop-all"><code>capabilities.drop: ALL</code></h3>
+<p>Container&#x27;a gereksiz Linux capabilities verilmesini engeller.</p>
+<h3 id="seccompprofile"><code>seccompProfile</code></h3>
+<p>Container&#x27;ın gerçekleştirebileceği system call&#x27;ları runtime seviyesinde sınırlandırmak için <code>RuntimeDefault</code> kullanılabilir.</p>
+<h3 id="resourceslimits"><code>resources.limits</code></h3>
+<p>Bir container&#x27;ın node üzerindeki CPU ve RAM kaynaklarını sınırsız tüketmesini engellemeye yardımcı olur.</p>
+<p>OWASP da resource limit&#x27;lerinin eksikliğini K01 kapsamında önemli bir risk olarak ele alıyor.</p>
+<h2 id="4-aynı-uygulama-farklı-blast-radius">4. Aynı uygulama, farklı blast radius</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes4.png" alt="Blast Radius Comparison" loading="lazy" decoding="async"/></p>
+<p>K01&#x27;in asıl anlatmak istediği nokta burada ortaya çıkıyor.</p>
+<p>Uygulamanın içerisinde command injection gibi bir açık olduğunu düşünelim.</p>
+<p>Saldırgan:</p>
+<pre><code class="language-text">; id
+</code></pre>
+<p>gibi bir payload çalıştırabiliyor.</p>
+<p>İki Pod&#x27;da da uygulama açığı mevcut.</p>
+<p>Ama sonuç aynı olmayabilir.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Kontrol</th><th>Insecure Pod</th><th>Secure Pod</th></tr></thead><tbody><tr><td>Kullanıcı</td><td>root / UID 0</td><td>UID 1000</td></tr><tr><td>Privileged</td><td>Açık</td><td>Kapalı</td></tr><tr><td>Capability</td><td>Varsayılanlar</td><td>ALL drop</td></tr><tr><td>Root FS</td><td>Writable</td><td>Read-only</td></tr><tr><td>HostPath</td><td>Var</td><td>Yok</td></tr><tr><td>Seccomp</td><td>Belirsiz</td><td>RuntimeDefault</td></tr><tr><td>Resource limit</td><td>Yok</td><td>Var</td></tr><tr><td>SA token</td><td>Açık olabilir</td><td>Kapalı</td></tr></tbody></table></div>
+<p>Burada amaç “secure Pod&#x27;a saldırı yapılamaz” demek değil.</p>
+<p>Amaç şudur:</p>
+<blockquote>
+<p><strong>Uygulama açığı kaçınılmaz olarak gerçekleşse bile saldırganın elde ettiği yetkiyi ve hareket alanını minimumda tutmak.</strong></p>
+</blockquote>
+<p>Bu, Kubernetes güvenliğinde <strong>defense in depth</strong> yaklaşımının doğrudan karşılığıdır.</p>
+<h2 id="5-k02--overly-permissive-authorization-configurations">5. K02 – Overly Permissive Authorization Configurations</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes5.png" alt="Kubernetes RBAC Flow" loading="lazy" decoding="async"/></p>
+<p>K01&#x27;de container&#x27;ın Linux seviyesindeki yetkilerini ele aldık.</p>
+<p>K02&#x27;de ise başka bir katmana geçiyoruz:</p>
+<p><strong>Kubernetes API yetkileri.</strong></p>
+<p>Kubernetes&#x27;te bir Pod&#x27;un ServiceAccount&#x27;ı üzerinden API&#x27;ye erişim sağlanabilir.</p>
+<p>Problem, bu ServiceAccount&#x27;a gereğinden fazla yetki verilmesiyle başlıyor.</p>
+<p>Örneğin:</p>
+<pre><code class="language-yaml">roleRef:
+  name: cluster-admin
+</code></pre>
+<p>Bu, lab ortamında saldırının etkisini göstermek için oldukça iyi bir örnektir.</p>
+<p>Çünkü <code>cluster-admin</code>, cluster kaynaklarına çok geniş erişim sağlar. OWASP da <code>cluster-admin</code>, secrets üzerinde <code>list/watch</code>, <code>impersonate</code>, <code>bind</code> ve <code>escalate</code> gibi yetkilerin özellikle dikkatle ele alınması gerektiğini belirtiyor.</p>
+<h2 id="51-kötü-senaryo">5.1 Kötü senaryo</h2>
+<p>Pod ele geçirildi:</p>
+<pre><code class="language-text">Application RCE
+      ↓
+Pod shell
+      ↓
+ServiceAccount token
+      ↓
+Kubernetes API
+      ↓
+Secret / Pod / Deployment erişimi
+      ↓
+Cluster compromise
+</code></pre>
+<p>Bu yüzden bir uygulamanın Kubernetes API&#x27;ye gerçekten ihtiyacı var mı sorusunu sormak gerekir.</p>
+<p>İhtiyacı yoksa:</p>
+<pre><code class="language-yaml">automountServiceAccountToken: false
+</code></pre>
+<p>çok değerli bir güvenlik katmanıdır.</p>
+<p>İhtiyacı varsa ise özel bir ServiceAccount ve yalnızca gerekli kaynaklara izin veren Role kullanılmalıdır.</p>
+<p>Örneğin:</p>
+<pre><code class="language-yaml">apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: webapp-reader
+rules:
+  - apiGroups: [&quot;&quot;]
+    resources:
+      - configmaps
+    verbs:
+      - get
+</code></pre>
+<p>Burada:</p>
+<pre><code class="language-text">*
+</code></pre>
+<p>kullanmak yerine gereken kaynak ve gereken action açıkça tanımlanıyor.</p>
+<p>OWASP&#x27;ın K02 için temel yaklaşımı da <strong>least privilege</strong>.</p>
+<h2 id="6-k03--secrets-management-failures">6. K03 – Secrets Management Failures</h2>
+<p>Kubernetes&#x27;te Secret kullanmak, secret&#x27;ı otomatik olarak güvenli hale getirmez.</p>
+<p>Örneğin şu yapılandırma kötü bir yaklaşım:</p>
+<pre><code class="language-yaml">env:
+  - name: DB_PASSWORD
+    value: &quot;SuperSecret123&quot;
+</code></pre>
+<p>Daha da kötüsü:</p>
+<pre><code class="language-dockerfile">ENV AWS_SECRET_ACCESS_KEY=...
+</code></pre>
+<p>veya:</p>
+<pre><code class="language-python">PASSWORD = &quot;SuperSecret123&quot;
+</code></pre>
+<p>gibi değerlerin Git repository&#x27;sine girmesidir.</p>
+<p>OWASP K03 kapsamında container image&#x27;larının, ConfigMap&#x27;lerin ve uzun ömürlü credential&#x27;ların secret sızıntısı açısından değerlendirilmesini öneriyor.</p>
+<h2 id="61-kubernetes-secret-kullanalım">6.1 Kubernetes Secret kullanalım</h2>
+<p>Örneğin:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Secret
+metadata:
+  name: db-secret
+type: Opaque
+stringData:
+  DB_PASSWORD: change-me
+</code></pre>
+<p>Deployment:</p>
+<pre><code class="language-yaml">env:
+  - name: DB_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: db-secret
+        key: DB_PASSWORD
+</code></pre>
+<p>Ancak burada da bir yanlış anlaşılma var.</p>
+<p>Kubernetes Secret kullanmak:</p>
+<blockquote>
+<p>“Secret artık tamamen güvenli.”</p>
+</blockquote>
+<p>anlamına gelmez.</p>
+<p>Secret&#x27;lara erişimi RBAC ile sınırlandırmak, gerektiğinde etcd encryption-at-rest kullanmak ve üretim ortamlarında harici secret manager / workload identity gibi yöntemleri değerlendirmek gerekir.</p>
+<p>Örneğin daha olgun bir mimaride:</p>
+<pre><code class="language-text">Pod
+ │
+ ├── Kubernetes ServiceAccount
+ │
+ └── Workload Identity
+          │
+          ↓
+     Cloud Secret Manager
+</code></pre>
+<p>yaklaşımı, uzun ömürlü statik credential&#x27;ların kullanımını azaltabilir.</p>
+<h2 id="7-k04--lack-of-cluster-level-policy-enforcement">7. K04 – Lack Of Cluster Level Policy Enforcement</h2>
+<p>Burada problem artık tek bir YAML dosyası değil.</p>
+<p>Bir cluster&#x27;da 50 ekip ve binlerce deployment olduğunu düşünelim.</p>
+<p>Bir geliştirici:</p>
+<pre><code class="language-yaml">privileged: true
+</code></pre>
+<p>yazabilir.</p>
+<p>Başka bir ekip:</p>
+<pre><code class="language-yaml">runAsUser: 0
+</code></pre>
+<p>kullanabilir.</p>
+<p>Bir diğeri:</p>
+<pre><code class="language-yaml">image: random-registry/example:latest
+</code></pre>
+<p>deploy edebilir.</p>
+<p>Her şeyi manuel code review ile kontrol etmek kısa vadede mümkün görünse de ölçek büyüdükçe sürdürülebilir değildir.</p>
+<p>K04&#x27;ün temel problemi burada ortaya çıkıyor:</p>
+<blockquote>
+<p><strong>Güvenlik kuralları sadece dokümantasyonda bulunmamalı, cluster tarafından da uygulanabilmeli.</strong></p>
+</blockquote>
+<p>OWASP bu noktada özellikle Admission Controller, Pod Security Admission ve Validating Admission Policy gibi mekanizmaları öne çıkarıyor.</p>
+<h2 id="71-pod-security-admission">7.1 Pod Security Admission</h2>
+<p>Örneğin namespace seviyesinde:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Namespace
+metadata:
+  name: secure-app
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+</code></pre>
+<p>Böylece namespace&#x27;e deploy edilen workload&#x27;ların belirlenen Pod Security Standard seviyesine uyması zorunlu hale getirilebilir.</p>
+<p>Daha ileri senaryolarda:</p>
+<ul>
+<li>Kyverno</li>
+<li>OPA Gatekeeper</li>
+<li>Kubewarden</li>
+<li>Validating Admission Policy</li>
+</ul>
+<p>gibi mekanizmalarla şirketin kendi güvenlik kuralları enforce edilebilir.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">Her deployment:
+
+✓ non-root olmalı
+✓ privileged olmamalı
+✓ approved registry kullanmalı
+✓ resource limit içermeli
+✓ latest tag kullanmamalı
+</code></pre>
+<p>gibi kurallar merkezi hale getirilebilir.</p>
+<h2 id="8-k05--missing-network-segmentation-controls">8. K05 – Missing Network Segmentation Controls</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes6.png" alt="Kubernetes Network Segmentation" loading="lazy" decoding="async"/></p>
+<p>Kubernetes&#x27;te varsayılan network davranışı oldukça açıktır.</p>
+<p>NetworkPolicy uygulanmayan bir namespace&#x27;te Pod&#x27;lar arasında trafik kısıtlanmış değildir. Kubernetes dokümantasyonuna göre policy bulunmadığında ingress ve egress trafiği varsayılan olarak izinlidir.</p>
+<p>Bu durum saldırgan açısından önemli.</p>
+<p>Bir web uygulamasında SSRF olduğunu düşünelim:</p>
+<pre><code class="language-text">Attacker
+   ↓
+Web Application
+   ↓
+SSRF
+   ↓
+Internal Service
+   ↓
+Database
+</code></pre>
+<p>Network segmentation yoksa uygulama içerisindeki SSRF, cluster içerisindeki başka servisleri keşfetmek için kullanılabilir.</p>
+<h2 id="9-ingress-ve-egress-neden-önemli">9. Ingress ve Egress neden önemli?</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes7.png" alt="Ingress vs Egress" loading="lazy" decoding="async"/></p>
+<p>NetworkPolicy&#x27;de iki yönü ayrı düşünmek gerekiyor.</p>
+<h3 id="ingress">Ingress</h3>
+<p>Bir Pod&#x27;a <strong>kimler bağlanabilir?</strong></p>
+<pre><code class="language-text">frontend → backend
+</code></pre>
+<h3 id="egress">Egress</h3>
+<p>Bir Pod <strong>nereye bağlanabilir?</strong></p>
+<pre><code class="language-text">backend → database
+backend → external internet
+backend → metadata service
+</code></pre>
+<p>Sadece ingress kontrol etmek yeterli değildir.</p>
+<p>Örneğin saldırgan webapp&#x27;i ele geçirdiyse:</p>
+<pre><code class="language-text">Ingress policy:
+&quot;Kim webapp&#x27;e girebilir?&quot;
+</code></pre>
+<p>sorusunu cevaplar.</p>
+<p>Ama saldırgan zaten webapp&#x27;in içerisindeyse artık daha önemli soru:</p>
+<pre><code class="language-text">Egress policy:
+&quot;Webapp buradan nereye çıkabilir?&quot;
+</code></pre>
+<p>olur.</p>
+<p>Bu nedenle production ortamlarında mümkün olduğunca <strong>default-deny + explicit allow</strong> yaklaşımı kullanılmalıdır. OWASP K05 de network policy&#x27;lerin default-deny yaklaşımıyla başlamasını öneriyor.</p>
+<h2 id="91-default-deny">9.1 Default deny</h2>
+<p>Örneğin:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {}
+
+  policyTypes:
+    - Ingress
+    - Egress
+</code></pre>
+<p>Bu manifest namespace&#x27;teki Pod&#x27;lar için hem gelen hem giden trafiği izole etmeye başlar.</p>
+<p>Sonrasında gerekli trafik tek tek açılır.</p>
+<p>Örneğin yalnızca frontend&#x27;in backend&#x27;e erişmesini istiyorsak:</p>
+<pre><code class="language-yaml">ingress:
+  - from:
+      - podSelector:
+          matchLabels:
+            app: frontend
+    ports:
+      - protocol: TCP
+        port: 8080
+</code></pre>
+<p>Egress için de benzer şekilde:</p>
+<pre><code class="language-yaml">egress:
+  - to:
+      - podSelector:
+          matchLabels:
+            app: database
+    ports:
+      - protocol: TCP
+        port: 5432
+</code></pre>
+<p>Bu model:</p>
+<pre><code class="language-text">Her şey açık
+     ↓
+Her şey kapalı
+     ↓
+Sadece gereken iletişim açık
+</code></pre>
+<p>mantığıyla çalışır.</p>
+<h2 id="92-dnsi-unutmayın">9.2 DNS&#x27;i unutmayın</h2>
+<p>Default-deny egress uygulandığında çok sık karşılaşılan bir problem DNS&#x27;in çalışmamasıdır.</p>
+<p>Çünkü Pod artık CoreDNS&#x27;e de erişemeyebilir.</p>
+<p>Sonuç:</p>
+<pre><code class="language-bash">curl http://database
+</code></pre>
+<p>çalışmaz.</p>
+<p>Bu nedenle egress policy tasarlanırken DNS için gerekli UDP/TCP 53 trafiğinin CoreDNS&#x27;e izin verilmesi gerekir. Kubernetes dokümantasyonu da default-deny egress&#x27;in DNS çözümlemesini engelleyebileceğine özellikle dikkat çekiyor.</p>
+<h2 id="10-k06--overly-exposed-kubernetes-components">10. K06 – Overly Exposed Kubernetes Components</h2>
+<p>Kubernetes API server, kubelet ve etcd gibi bileşenler normal bir web uygulaması gibi internete açılmamalıdır.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">Internet
+   │
+   ├── Kubernetes API
+   ├── Kubelet
+   └── etcd
+</code></pre>
+<p>gibi bir mimari ciddi risk yaratır.</p>
+<p>OWASP K06 kapsamında Kubernetes API&#x27;lerinin doğrudan internete açık olmasının hem bilgi sızıntısı hem de ele geçirilmiş credential&#x27;ların kötüye kullanılması açısından risk oluşturduğu belirtiliyor.</p>
+<p>Özellikle:</p>
+<pre><code class="language-text">Public API
++
+Stolen credential
++
+Weak RBAC
+=
+Cluster compromise
+</code></pre>
+<p>gibi bir zincir oluşabilir.</p>
+<p>Bu nedenle:</p>
+<ul>
+<li>API Server erişimi güvenilir network&#x27;lerle sınırlandırılmalı,</li>
+<li>Kubelet portları internete açılmamalı,</li>
+<li>etcd public erişime kapalı tutulmalı,</li>
+<li>yönetim endpoint&#x27;leri private network/VPN üzerinden erişilebilir olmalı.</li>
+</ul>
+<h2 id="11-k07--misconfigured-and-vulnerable-cluster-components">11. K07 – Misconfigured And Vulnerable Cluster Components</h2>
+<p>Kubernetes yalnızca Pod&#x27;lardan oluşmuyor.</p>
+<p>Arka planda:</p>
+<pre><code class="language-text">kube-apiserver
+kubelet
+etcd
+scheduler
+controller-manager
+container runtime
+CNI
+CSI
+Ingress Controller
+Operators
+</code></pre>
+<p>gibi birçok bileşen var.</p>
+<p>Bunlardan herhangi birinin yanlış yapılandırılması veya güncel olmayan bir sürüm kullanması cluster güvenliğini etkileyebilir.</p>
+<p>OWASP K07 de özellikle cluster bileşenlerinin güvenli yapılandırılması, node hardening ve patch management konularına dikkat çekiyor.</p>
+<p>Bu nedenle sadece:</p>
+<pre><code class="language-bash">kubectl apply -f secure-deployment.yaml
+</code></pre>
+<p>demek yeterli değil.</p>
+<p>Aynı zamanda:</p>
+<pre><code class="language-text">Kubernetes version
+CNI
+Ingress Controller
+Container Runtime
+CSI plugins
+Operators
+Helm charts
+Node OS
+</code></pre>
+<p>gibi katmanların da düzenli olarak kontrol edilmesi gerekiyor.</p>
+<p>Burada Trivy gibi araçlar manifest ve image taraması için kullanılabilir:</p>
+<pre><code class="language-bash">trivy config k8s/
+</code></pre>
+<p>ve container image&#x27;ları için:</p>
+<pre><code class="language-bash">trivy image example/webapp:1.0
+</code></pre>
+<p>gibi kontroller CI/CD sürecine eklenebilir.</p>
+<h2 id="12-k08--cluster-to-cloud-lateral-movement">12. K08 – Cluster To Cloud Lateral Movement</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes8.png" alt="Cluster to Cloud Lateral Movement" loading="lazy" decoding="async"/></p>
+<p>Kubernetes cloud üzerinde çalışıyorsa saldırı yüzeyi cluster ile bitmiyor.</p>
+<p>Örneğin AWS üzerinde:</p>
+<pre><code class="language-text">Attacker
+   ↓
+Compromised Pod
+   ↓
+Node IAM Role
+   ↓
+AWS API
+   ↓
+S3 / RDS / EC2 / Secrets
+</code></pre>
+<p>şeklinde bir zincir oluşabilir.</p>
+<p>Buradaki kritik problem, Pod&#x27;un aslında sadece Kubernetes&#x27;e erişmesi gerekirken node&#x27;un sahip olduğu cloud yetkilerini miras alabilmesidir.</p>
+<p>OWASP K08 bu riski doğrudan cluster-to-cloud lateral movement olarak ele alıyor.</p>
+<p>En doğru yaklaşımlardan biri workload&#x27;a özel cloud identity kullanmaktır.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">Pod
+ │
+ └── ServiceAccount
+          │
+          ↓
+    Workload Identity
+          │
+          ↓
+      Cloud IAM
+</code></pre>
+<p>Böylece:</p>
+<pre><code class="language-text">Node = S3&#x27;e erişebilir
+</code></pre>
+<p>yerine:</p>
+<pre><code class="language-text">Webapp Pod = yalnızca gerekli S3 bucket&#x27;a erişebilir
+</code></pre>
+<p>gibi daha granüler bir model oluşturulur.</p>
+<p>Ayrıca metadata service erişimi de sınırlandırılmalıdır.</p>
+<p>Örneğin AWS EC2 metadata adresi:</p>
+<pre><code class="language-text">169.254.169.254
+</code></pre>
+<p>için NetworkPolicy ile erişim engellenebilir.</p>
+<p>Statik cloud credential&#x27;larını Pod içine koymak yerine kısa ömürlü ve workload&#x27;a özel kimlik mekanizmaları tercih edilmelidir.</p>
+<h2 id="13-k09--broken-authentication-mechanisms">13. K09 – Broken Authentication Mechanisms</h2>
+<p>RBAC bize:</p>
+<blockquote>
+<p>“Kim ne yapabilir?”</p>
+</blockquote>
+<p>sorusunun cevabını verir.</p>
+<p>Authentication ise:</p>
+<blockquote>
+<p>“Bu kişi gerçekten kim?”</p>
+</blockquote>
+<p>sorusunu cevaplar.</p>
+<p>Kubernetes API&#x27;ye erişim için:</p>
+<ul>
+<li>certificates,</li>
+<li>tokens,</li>
+<li>OIDC,</li>
+<li>JWT</li>
+</ul>
+<p>gibi mekanizmalar kullanılabilir.</p>
+<p>Ancak yanlış yapılandırılmış authentication mekanizması cluster&#x27;ın ilk savunma hattını zayıflatır.</p>
+<p>Örneğin uzun ömürlü credential:</p>
+<pre><code class="language-text">Credential
+   ↓
+Leak
+   ↓
+Attacker
+   ↓
+API Server
+   ↓
+Credential expire olmuyor
+</code></pre>
+<p>gibi bir problem oluşturabilir.</p>
+<p>OWASP K09 kapsamında mümkün olduğunca güçlü identity provider&#x27;lar, MFA, kısa ömürlü token&#x27;lar ve production ortamlarında uygun OIDC/JWT tabanlı authentication yaklaşımları öneriliyor.</p>
+<p>Ayrıca Pod&#x27;un Kubernetes API&#x27;ye ihtiyacı yoksa:</p>
+<pre><code class="language-yaml">automountServiceAccountToken: false
+</code></pre>
+<p>kullanmak önemli bir hardening adımıdır.</p>
+<h2 id="14-k10--inadequate-logging-and-monitoring">14. K10 – Inadequate Logging And Monitoring</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes9.png" alt="Kubernetes Security Monitoring" loading="lazy" decoding="async"/></p>
+<p>Son madde biraz farklı.</p>
+<p>Çünkü önceki maddelerde:</p>
+<pre><code class="language-text">Saldırıyı nasıl engellerim?
+</code></pre>
+<p>diye soruyorduk.</p>
+<p>K10 ise:</p>
+<blockquote>
+<p><strong>Saldırı olduğunda bunu nasıl fark ederim?</strong></p>
+</blockquote>
+<p>sorusunu soruyor.</p>
+<p>Kubernetes dinamik bir ortam olduğu için bu özellikle önemli.</p>
+<p>Bir Pod bugün:</p>
+<pre><code class="language-text">node-1
+</code></pre>
+<p>üzerinde olabilir.</p>
+<p>Yarın:</p>
+<pre><code class="language-text">node-3
+</code></pre>
+<p>üzerine taşınabilir.</p>
+<p>Bir deployment:</p>
+<pre><code class="language-text">webapp-5d8f7
+</code></pre>
+<p>iken yeni rollout sonrasında tamamen farklı Pod isimleriyle çalışabilir.</p>
+<p>Bu nedenle logların yalnızca container filesystem&#x27;inde tutulması yeterli değildir.</p>
+<h2 id="141-hangi-logları-takip-etmeliyiz">14.1 Hangi logları takip etmeliyiz?</h2>
+<p>En azından:</p>
+<pre><code class="language-text">Application Logs
+        ↓
+Container Logs
+        ↓
+Node Logs
+        ↓
+Kubernetes Audit Logs
+        ↓
+Security Monitoring
+        ↓
+Alerting / SIEM
+</code></pre>
+<p>katmanlarını düşünmek gerekir.</p>
+<p>Özellikle Kubernetes Audit Logs çok önemlidir.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">Secret oluşturuldu
+ServiceAccount oluşturuldu
+ClusterRoleBinding değiştirildi
+Pod exec edildi
+Deployment değiştirildi
+</code></pre>
+<p>gibi olaylar güvenlik açısından ciddi sinyaller olabilir.</p>
+<p>OWASP K10, Kubernetes API audit logging&#x27;in yanı sıra node ve workload loglarının da merkezi şekilde toplanmasını ve log kaybına karşı dayanıklı bir mimari kurulmasını öneriyor.</p>
+<h2 id="15-bütün-top-10u-tek-bir-saldırı-zincirinde-düşünmek">15. Bütün Top 10&#x27;u tek bir saldırı zincirinde düşünmek</h2>
+<blockquote>
+<p>🧩 <strong>Top 10&#x27;u tek tek ezberlemek yerine zincir olarak düşünün.</strong><br/>
+Bir kontrol başarısız olduğunda saldırganın bir sonraki katmana geçmesini hangi kontrol engelliyor?</p>
+</blockquote>
+<p><img src="/blogs/img/kubernetestop10/kubernetes11.png" alt="Kubernetes Attack Chain" loading="lazy" decoding="async"/></p>
+<p>Bu maddeleri birbirinden tamamen bağımsız düşünmek yerine bir saldırı zinciri olarak görmek daha doğru.</p>
+<p>Örneğin:</p>
+<pre><code class="language-text">              INTERNET
+                  │
+                  ▼
+        K06 - Exposed API
+                  │
+                  ▼
+        K09 - Authentication
+                  │
+                  ▼
+        K02 - Excessive RBAC
+                  │
+                  ▼
+        K01 - Insecure Workload
+                  │
+                  ▼
+        K05 - Flat Network
+                  │
+                  ▼
+       Internal Service / DB
+                  │
+                  ▼
+        K03 - Exposed Secrets
+                  │
+                  ▼
+        K08 - Cloud IAM Abuse
+                  │
+                  ▼
+          Cloud Resources
+</code></pre>
+<p>Ve bütün bu süreç:</p>
+<pre><code class="language-text">K10 - Logging &amp; Monitoring
+</code></pre>
+<p>tarafından görülmeli.</p>
+<p>K04 ise bütün bu yapılandırmaların cluster genelinde gerçekten uygulanmasını sağlamaya çalışıyor.</p>
+<p>Bu yüzden Kubernetes güvenliği tek bir YAML dosyasına indirgenemez.</p>
+<h2 id="16-güvenli-bir-deployment-için-minimum-baseline">16. Güvenli bir Deployment için minimum baseline</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes12.png" alt="Kubernetes Secure Deployment Baseline" loading="lazy" decoding="async"/></p>
+<p>K01 tarafında hazırladığımız örneği biraz daha genel hale getirirsek, production workload&#x27;larında başlangıç noktası olarak şu kontrolleri düşünebiliriz:</p>
+<pre><code class="language-yaml">spec:
+  automountServiceAccountToken: false
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+
+    seccompProfile:
+      type: RuntimeDefault
+
+  containers:
+    - name: app
+
+      securityContext:
+        privileged: false
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+
+        capabilities:
+          drop:
+            - ALL
+
+      resources:
+        requests:
+          cpu: &quot;100m&quot;
+          memory: &quot;128Mi&quot;
+
+        limits:
+          cpu: &quot;500m&quot;
+          memory: &quot;256Mi&quot;
+</code></pre>
+<p>Buna ek olarak:</p>
+<pre><code class="language-text">❌ hostPath kullanma
+❌ hostNetwork kullanma
+❌ hostPID kullanma
+❌ hostIPC kullanma
+❌ privileged kullanma
+❌ gereksiz capabilities bırakma
+❌ root olarak çalıştırma
+❌ gereksiz ServiceAccount token mount etme
+❌ limitsiz workload çalıştırma
+</code></pre>
+<p>ve:</p>
+<pre><code class="language-text">✅ NetworkPolicy
+✅ RBAC least privilege
+✅ Pod Security Admission
+✅ image scanning
+✅ secret management
+✅ audit logging
+✅ monitoring
+</code></pre>
+<p>gibi kontroller eklenebilir.</p>
+<h2 id="17-bu-yazıyı-gerçek-bir-laba-dönüştürmek">17. Bu yazıyı gerçek bir lab&#x27;a dönüştürmek</h2>
+<p>Bu konuyu sadece teoride bırakmak yerine küçük bir repository şeklinde çalışmak çok daha öğretici olur.</p>
+<p>Örneğin proje yapısı:</p>
+<pre><code class="language-text">k8s-top10-security-lab/
+│
+├── README.md
+├── attacks.md
+│
+├── app/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── k01-workload/
+│   ├── insecure.yaml
+│   └── secure.yaml
+│
+├── k02-rbac/
+│   ├── bad.yaml
+│   └── good.yaml
+│
+├── k03-secrets/
+│   ├── insecure.yaml
+│   └── secure.yaml
+│
+├── k04-policy/
+│   └── policy.yaml
+│
+├── k05-network/
+│   ├── default-deny.yaml
+│   ├── ingress.yaml
+│   └── egress.yaml
+│
+├── k06-exposure/
+│   └── hardened-api.yaml
+│
+├── k07-components/
+│   └── checks.md
+│
+├── k08-cloud/
+│   └── metadata-policy.yaml
+│
+├── k09-auth/
+│   └── authentication.md
+│
+└── k10-monitoring/
+    └── audit-policy.yaml
+</code></pre>
+<p>Her bölümün aynı mantıkta ilerlemesi okunabilirliği ciddi şekilde artırır:</p>
+<pre><code class="language-text">1. Vulnerable configuration
+2. Deploy
+3. Observe
+4. Attack / verify
+5. Apply security control
+6. Repeat
+7. Explain the difference
+</code></pre>
+<p>Örneğin K01:</p>
+<pre><code class="language-text">insecure.yaml
+     ↓
+kubectl apply
+     ↓
+UID 0 / writable FS / privilege
+     ↓
+Test
+     ↓
+secure.yaml
+     ↓
+UID 1000 / read-only / no capabilities
+     ↓
+Test again
+</code></pre>
+<p>K03:</p>
+<pre><code class="language-text">cluster-admin
+     ↓
+API access
+     ↓
+Secret okunabiliyor
+     ↓
+least privilege RBAC
+     ↓
+403 Forbidden
+</code></pre>
+<p>K05:</p>
+<pre><code class="language-text">NetworkPolicy yok
+     ↓
+webapp → database
+     ↓
+SSRF başarılı
+     ↓
+default deny
+     ↓
+explicit allow
+     ↓
+SSRF → database erişimi engellendi
+</code></pre>
+<p>Bu yaklaşım, konuyu “OWASP maddelerini ezberlemekten” çıkarıp gerçekten anlamaya dönüştürüyor.</p>
+<h2 id="18-k01--k02--k05-birlikte-neden-daha-güçlü">18. K01 + K02 + K05 birlikte neden daha güçlü?</h2>
+<p>Aslında Kubernetes güvenliğinde tek bir kontrol hiçbir zaman yeterli değil.</p>
+<p>Örneğin uygulamada RCE olduğunu düşünelim.</p>
+<h3 id="sadece-k01-uygulanıyorsa">Sadece K01 uygulanıyorsa</h3>
+<p>Saldırgan:</p>
+<pre><code class="language-text">RCE
+ ↓
+non-root shell
+</code></pre>
+<p>elde edebilir.</p>
+<p>Ama RBAC aşırı genişse:</p>
+<pre><code class="language-text">non-root shell
+ ↓
+ServiceAccount token
+ ↓
+Kubernetes API
+ ↓
+Secret / Pod / Deployment
+</code></pre>
+<p>şeklinde ilerleyebilir.</p>
+<p>NetworkPolicy de yoksa:</p>
+<pre><code class="language-text">Compromised Pod
+ ↓
+Internal Network
+ ↓
+Database
+ ↓
+Redis
+ ↓
+Internal API
+</code></pre>
+<p>gibi lateral movement başlayabilir.</p>
+<p>Bu yüzden:</p>
+<pre><code class="language-text">K01 → Container&#x27;ı sınırla
+K02 → API yetkisini sınırla
+K05 → Network&#x27;ü sınırla
+K03 → Secret&#x27;ı sınırla
+K04 → Kuralları merkezi enforce et
+K10 → Olanları izle
+</code></pre>
+<p>şeklinde katmanlı bir güvenlik modeli oluşturmak daha doğru.</p>
+<h2 id="19-kubernetes-security-checklist">19. Kubernetes Security Checklist</h2>
+<blockquote>
+<p>✅ <strong>Bunu sonradan tekrar kullanabilirsiniz:</strong> Aşağıdaki listeyi bir deployment&#x27;ı production&#x27;a almadan önce hızlı kontrol listesi olarak kullanın.</p>
+</blockquote>
+<p>Bir workload&#x27;u production&#x27;a almadan önce en azından şu sorular sorulabilir:</p>
+<h3 id="workload">Workload</h3>
+<pre><code class="language-text">[ ] Container root olarak çalışıyor mu?
+[ ] runAsNonRoot kullanılıyor mu?
+[ ] runAsUser açıkça belirlenmiş mi?
+[ ] privileged kapalı mı?
+[ ] allowPrivilegeEscalation false mu?
+[ ] capabilities drop ALL mı?
+[ ] readOnlyRootFilesystem aktif mi?
+[ ] Seccomp RuntimeDefault kullanılıyor mu?
+[ ] hostPath gerekli mi?
+[ ] hostNetwork / hostPID / hostIPC gerekli mi?
+[ ] CPU ve memory limitleri var mı?
+</code></pre>
+<h3 id="kubernetes-api--rbac">Kubernetes API / RBAC</h3>
+<pre><code class="language-text">[ ] ServiceAccount gerçekten gerekli mi?
+[ ] automountServiceAccountToken kapatılabilir mi?
+[ ] cluster-admin kullanılıyor mu?
+[ ] Wildcard (*) permissions var mı?
+[ ] Secret list/watch yetkisi gerçekten gerekli mi?
+[ ] Role yerine gereksiz ClusterRole kullanılmış mı?
+</code></pre>
+<h3 id="network">Network</h3>
+<pre><code class="language-text">[ ] Namespace&#x27;te NetworkPolicy var mı?
+[ ] Default deny uygulanıyor mu?
+[ ] Ingress kuralları açıkça tanımlı mı?
+[ ] Egress kuralları açıkça tanımlı mı?
+[ ] DNS erişimi düşünülmüş mü?
+[ ] Database sadece gerekli Pod&#x27;lardan erişilebilir mi?
+[ ] Cloud metadata endpoint&#x27;i engellenmiş mi?
+</code></pre>
+<h3 id="secrets">Secrets</h3>
+<pre><code class="language-text">[ ] Secret Git&#x27;e girmiş mi?
+[ ] Secret image içine gömülmüş mü?
+[ ] ConfigMap içerisinde credential var mı?
+[ ] Secret erişimleri RBAC ile sınırlandırılmış mı?
+[ ] Secret rotation yapılıyor mu?
+[ ] Mümkünse workload identity kullanılıyor mu?
+</code></pre>
+<h3 id="cluster">Cluster</h3>
+<pre><code class="language-text">[ ] API Server public erişime açık mı?
+[ ] Kubelet internete açık mı?
+[ ] etcd erişimi sınırlandırılmış mı?
+[ ] Kubernetes güncel mi?
+[ ] Node OS güncel mi?
+[ ] CNI güncel mi?
+[ ] Ingress Controller güncel mi?
+[ ] Admission policy mevcut mu?
+</code></pre>
+<h3 id="monitoring">Monitoring</h3>
+<pre><code class="language-text">[ ] Kubernetes audit logging açık mı?
+[ ] Container logları merkezi toplanıyor mu?
+[ ] Node logları izleniyor mu?
+[ ] Şüpheli kubectl exec aktiviteleri izleniyor mu?
+[ ] RBAC değişiklikleri izleniyor mu?
+[ ] Secret erişimleri izleniyor mu?
+[ ] Alerting mekanizması var mı?
+</code></pre>
+<h2 id="sonuç">Sonuç</h2>
+<p><img src="/blogs/img/kubernetestop10/kubernetes10.png" alt="Defense in Depth in Kubernetes" loading="lazy" decoding="async"/></p>
+<p>OWASP Kubernetes Top 10&#x27;un 2025 versiyonuna baktığımızda maddelerin aslında tek bir ortak noktaya bağlandığını görebiliriz:</p>
+<p><strong>Bir saldırganın ilk erişimden sonra ne kadar ileri gidebileceğini sınırlandırmak.</strong></p>
+<p>Bir uygulamada güvenlik açığı olabilir.</p>
+<p>Bu gerçekçi bir varsayım.</p>
+<p>Asıl soru:</p>
+<blockquote>
+<p><strong>Uygulama ele geçirildiğinde saldırganın eline ne kadar yetki geçiyor?</strong></p>
+</blockquote>
+<p>Eğer container root olarak çalışıyorsa, filesystem writable ise, hostPath mount edilmişse ve gereksiz capabilities açıksa K01 problemi büyüyor.</p>
+<p>ServiceAccount <code>cluster-admin</code> ise saldırgan Kubernetes API&#x27;ye doğru ilerleyebiliyor.</p>
+<p>NetworkPolicy yoksa başka Pod&#x27;ları keşfedebiliyor.</p>
+<p>Secret yönetimi zayıfsa credential&#x27;lara ulaşabiliyor.</p>
+<p>Cloud IAM yanlış tasarlanmışsa Kubernetes&#x27;ten cloud hesabına sıçrayabiliyor.</p>
+<p>Ve bütün bunlar loglanmıyorsa olaydan sonra ne olduğunu anlamak bile zorlaşıyor.</p>
+<p>Bu yüzden Kubernetes güvenliğini:</p>
+<pre><code class="language-text">                APPLICATION
+                     │
+              ┌──────▼──────┐
+              │     K01     │
+              │  Workload   │
+              └──────┬──────┘
+                     │
+          ┌──────────▼──────────┐
+          │        K02         │
+          │    RBAC / IAM      │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │        K05         │
+          │ Network Segments   │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │        K03         │
+          │      Secrets       │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │        K08         │
+          │   Cloud Identity   │
+          └──────────┬──────────┘
+                     │
+          ┌──────────▼──────────┐
+          │        K10         │
+          │ Logging / Alerting │
+          └────────────────────┘
+</code></pre>
+<p>şeklinde katmanlı düşünmek daha doğru.</p>
+<p>En önemlisi ise şu:</p>
+<p><strong>Secure Kubernetes, “hiçbir saldırı gerçekleşmez” demek değildir. Secure Kubernetes, bir saldırı gerçekleştiğinde saldırganın hareket alanının mümkün olduğunca küçük kalmasıdır.</strong></p>
+<h2 id="kaynakça">Kaynakça</h2>
+<ul>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/?utm_source=chatgpt.com">OWASP Kubernetes Top 10 – 2025</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K01-Insecure-Workload-Configurations?utm_source=chatgpt.com">OWASP K01 – Insecure Workload Configurations</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K02-Overly-Permissive-Authorization-Configurations?utm_source=chatgpt.com">OWASP K02 – Overly Permissive Authorization Configurations</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K03-Secrets-Management-Failures.html?utm_source=chatgpt.com">OWASP K03 – Secrets Management Failures</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K04-Lack-Of-Cluster-Level-Policy-Enforcement?utm_source=chatgpt.com">OWASP K04 – Lack Of Cluster Level Policy Enforcement</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K05-Missing-Network-Segmentation-Controls?utm_source=chatgpt.com">OWASP K05 – Missing Network Segmentation Controls</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K06-Overly-Exposed-Kubernetes-Components?utm_source=chatgpt.com">OWASP K06 – Overly Exposed Kubernetes Components</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K07-Misconfigured-And-Vulnerable-Cluster-Components.html?utm_source=chatgpt.com">OWASP K07 – Misconfigured And Vulnerable Cluster Components</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K08-Cluster-To-Cloud-Lateral-Movement?utm_source=chatgpt.com">OWASP K08 – Cluster-To-Cloud Lateral Movement</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K09-Broken-Authentication-Mechanisms?utm_source=chatgpt.com">OWASP K09 – Broken Authentication Mechanisms</a></li>
+<li><a href="https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K10-Inadequate-Logging-And-Monitoring.html?utm_source=chatgpt.com">OWASP K10 – Inadequate Logging And Monitoring</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/?utm_source=chatgpt.com">Kubernetes – Security Context</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/?utm_source=chatgpt.com">Kubernetes – Network Policies</a></li>
+<li><a href="https://github.com/KadirArslan/RaConf-2026-Kubernetes-Security-Training?utm_source=chatgpt.com">RaConf 2026 Kubernetes Security Training – örnek lab/repository</a></li>
+</ul></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/devops/">DevOps</a></li><li><a class="underline" href="/blog/aws-iam-privilege-escalation-and-cross-account-vulnerability-chains/">AWS Ortamlarında IAM Yetki Yükseltme ve Çapraz Hesap Zafiyet Zincirleri</a></li><li><a class="underline" href="/blog/aws-iam-cloud-security-misconfigurations/">Bulut Güvenliği: AWS IAM Temelleri ve Sık Yapılan Yapılandırma Hataları</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"owasp-kubernetes-top-10-2025","content":"\n![Kubernetes Security Overview](/blogs/img/kubernetestop10/kubernetes1.png)\n\n> **Kubernetes Cluster’larını Güvenli Hale Getirmek**\n\nBu yazıyı klasik bir “Kubernetes Security checklist”i gibi değil, kendi öğrenme sürecimde dönüp tekrar bakabileceğim bir **Kubernetes güvenlik el defteri** gibi düşünerek hazırladım. Aynı zamanda konuya yeni başlayan birinin de “bu ayar neden var?” sorusunun cevabını bulabilmesini istiyorum.\n\nBu yüzden Kubernetes güvenliğini yalnızca teorik riskler üzerinden değil, **zayıf yapılandırma → saldırı yüzeyi → saldırı etkisi → güvenli yapılandırma → tekrar test** yaklaşımıyla ele alacağım.\n\n## 📚 İçindekiler\n\n- [Giriş](#owasp-kubernetes-top-10-2025)\n- [1. Kubernetes'te İzolasyon](#1-önce-kuberneteste-izolasyonun-ne-anlama-geldiğini-anlayalım)\n- [2. K01 – Insecure Workload Configurations](#2-k01--insecure-workload-configurations)\n- [3. K01 için Secure Deployment](#3-k01-için-örnek-secure-deployment)\n- [4. Blast Radius](#4-aynı-uygulama-farklı-blast-radius)\n- [5. K02 – Overly Permissive Authorization Configurations](#5-k02--overly-permissive-authorization-configurations)\n- [6. K03 – Secrets Management Failures](#6-k03--secrets-management-failures)\n- [7. K04 – Lack Of Cluster Level Policy Enforcement](#7-k04--lack-of-cluster-level-policy-enforcement)\n- [8. K05 – Missing Network Segmentation Controls](#8-k05--missing-network-segmentation-controls)\n- [9. Ingress ve Egress](#9-ingress-ve-egress-neden-önemli)\n- [10. K06 – Overly Exposed Kubernetes Components](#10-k06--overly-exposed-kubernetes-components)\n- [11. K07 – Misconfigured And Vulnerable Cluster Components](#11-k07--misconfigured-and-vulnerable-cluster-components)\n- [12. K08 – Cluster To Cloud Lateral Movement](#12-k08--cluster-to-cloud-lateral-movement)\n- [13. K09 – Broken Authentication Mechanisms](#13-k09--broken-authentication-mechanisms)\n- [14. K10 – Inadequate Logging And Monitoring](#14-k10--inadequate-logging-and-monitoring)\n- [15. Top 10'u Tek Bir Saldırı Zincirinde Düşünmek](#15-bütün-top-10u-tek-bir-saldırı-zincirinde-düşünmek)\n- [16. Güvenli Deployment Baseline](#16-güvenli-bir-deployment-için-minimum-baseline)\n- [17. Gerçek Bir Lab'a Dönüştürmek](#17-bu-yazıyı-gerçek-bir-laba-dönüştürmek)\n- [18. K01 + K02 + K05](#18-k01--k02--k05-birlikte-neden-daha-güçlü)\n- [19. Kubernetes Security Checklist](#19-kubernetes-security-checklist)\n- [Sonuç](#sonuç)\n- [Kaynakça](#kaynakça)\n\n### 🗺️ Okuma rehberi\n\n- **Yeni başlıyorsanız:** Önce izolasyon ve K01'i okuyun.\n- **Kubernetes biliyorsanız:** K02–K05 bölümleriyle RBAC, secrets ve network katmanına geçebilirsiniz.\n- **Blue Team / DevSecOps tarafındaysanız:** K04, K07 ve K10 bölümleri özellikle faydalı olacaktır.\n- **Lab kuracaksanız:** 17. bölümdeki repository yapısını doğrudan başlangıç noktası olarak kullanabilirsiniz.\n\n---\n\nKubernetes kullanmaya başladığınızda ilk fark ettiğiniz şeylerden biri, bir uygulamayı çalıştırmanın ne kadar kolay olduğudur. Birkaç YAML dosyası, `kubectl apply` ve uygulama cluster üzerinde çalışmaya başlar.\n\nAsıl problem ise bundan sonra başlıyor.\n\nÇünkü Kubernetes'in sunduğu esneklik, güvenlik tarafında doğru yapılandırılmadığında oldukça geniş bir saldırı yüzeyi oluşturabiliyor. Bir container'ın root olarak çalışması, gereksiz Linux capability'lerinin açık bırakılması, bir ServiceAccount'a ihtiyaç duyduğundan çok daha fazla yetki verilmesi veya Pod'ların birbirleriyle sınırsız konuşabilmesi; tek başına küçük bir yapılandırma problemi gibi görünse de bir saldırganın eline geçtiğinde zincirleme bir saldırıya dönüşebilir.\n\nOWASP, Kubernetes ortamlarında bu problemleri daha sistematik ele almak amacıyla 2025 yılında Kubernetes Top 10 listesini güncelledi.\n\n2025 listesi şu şekilde:\n\n1. **K01 – Insecure Workload Configurations**\n2. **K02 – Overly Permissive Authorization Configurations**\n3. **K03 – Secrets Management Failures**\n4. **K04 – Lack Of Cluster Level Policy Enforcement**\n5. **K05 – Missing Network Segmentation Controls**\n6. **K06 – Overly Exposed Kubernetes Components**\n7. **K07 – Misconfigured And Vulnerable Cluster Components**\n8. **K08 – Cluster To Cloud Lateral Movement**\n9. **K09 – Broken Authentication Mechanisms**\n10. **K10 – Inadequate Logging And Monitoring**\n\nBu yazıda amacım bu maddeleri sadece teorik olarak anlatmak değil. Aynı zamanda bunların Kubernetes üzerinde nasıl ortaya çıktığını ve küçük bir lab ortamında nasıl gözlemleyebileceğimizi göstermek.\n\n> **Not:** Aşağıdaki örnekler eğitim amaçlıdır. Bilinçli olarak zayıf yapılandırmalar yalnızca lokal Minikube gibi izole ortamlarda denenmelidir.\n\n# 1. Önce Kubernetes'te izolasyonun ne anlama geldiğini anlayalım\n\n> 💡 **Kısa fikir:** Container'ın içinde olmak, otomatik olarak host'tan tamamen izole olmak demek değildir.\n\n![Container vs Host Isolation](/blogs/img/kubernetestop10/kubernetes2.png)\n\nKubernetes'te bir Pod'un container içinde çalışması, onun otomatik olarak tamamen güvenli olduğu anlamına gelmez.\n\nÖrneğin aşağıdaki gibi bir workload düşünelim:\n\n```yaml\ncontainers:\n  - name: webapp\n    image: vulnerable-app:latest\n```\n\nBu Pod'un:\n\n* hangi kullanıcıyla çalıştığı,\n* hangi Linux capability'lerine sahip olduğu,\n* dosya sistemine yazıp yazamadığı,\n* host namespace'lerine erişip erişemediği,\n* ServiceAccount token kullanıp kullanmadığı,\n* CPU ve RAM'i ne kadar tüketebileceği,\n* hangi Pod'larla iletişim kurabileceği\n\nayrıca belirlenmelidir.\n\nOWASP'ın K01 için özellikle dikkat çektiği alanlardan bazıları root kullanıcı, privileged container, Linux capabilities, ServiceAccount token'ları, Seccomp ve resource limit'leridir.\n\nBurada önemli bir prensip var:\n\n> **Container güvenliği, uygulamanın güvenli olduğu anlamına gelmez; uygulama ele geçirilse bile saldırganın hareket alanını sınırlamak gerekir.**\n\nBu yaklaşım Kubernetes güvenliğinin temelini oluşturuyor.\n\n# 2. K01 – Insecure Workload Configurations\n\n> 🔴 **Insecure → 🟢 Secure**  \n> Bu bölümde aynı uygulamanın yalnızca Kubernetes güvenlik ayarlarını değiştirerek blast radius'unu nasıl küçültebildiğine bakıyoruz.\n\n![K01 Insecure vs Secure Workload](/blogs/img/kubernetestop10/kubernetes3.png)\n\nK01'i anlamanın en kolay yolu aynı uygulamayı iki farklı Pod konfigürasyonuyla çalıştırmak.\n\nBirinci Pod:\n\n🔴 root\n🔴 privileged\n🔴 writable filesystem\n🔴 gereksiz capabilities\n🔴 hostPath\n🔴 resource limit yok\n\nİkinci Pod:\n\n🟢 non-root\n🟢 `privileged: false`\n🟢 read-only filesystem\n🟢 capabilities yok\n🟢 hostPath yok\n🟢 CPU/RAM limitleri var\n\nUygulamanın kendisi aynı.\n\nDeğişen tek şey Kubernetes konfigürasyonu.\n\n## 2.1 Root olarak çalıştırmak neden problem?\n\nÖrneğin insecure Pod:\n\n```yaml\nsecurityContext:\n  runAsUser: 0\n```\n\nUID `0`, Linux'ta root kullanıcısıdır.\n\nGüvenli tarafta ise kullanıcıyı açıkça belirlemek daha doğru:\n\n```yaml\nsecurityContext:\n  runAsNonRoot: true\n  runAsUser: 1000\n  runAsGroup: 1000\n```\n\nBurada özellikle UID değerini manifest içerisinde açıkça belirtmek faydalı.\n\nBöylece:\n\n```text\nUID 0    → root\nUID 1000 → uygulama kullanıcısı\n```\n\ngibi bir ayrım doğrudan manifestten görülebiliyor.\n\nOWASP da workload'ların mümkün olduğunca root yerine belirli bir UID/GID ile çalıştırılmasını öneriyor.\n\n## 2.2 “Pod benim bilgisayarımdaki dosyalara erişemesin”\n\nKubernetes güvenliğinde önemli bir hedef de budur.\n\nÖrneğin şu yapı çok riskli olabilir:\n\n```yaml\nvolumes:\n  - name: host-files\n    hostPath:\n      path: /\n```\n\nve container:\n\n```yaml\nvolumeMounts:\n  - name: host-files\n    mountPath: /host\n```\n\nBu durumda container içerisinde `/host` üzerinden node'un dosya sistemine erişim sağlanmış olur.\n\nEğitim lab'ında bu yapılandırma saldırının etkisini göstermek için kullanılabilir; ancak gerçek bir workload için mümkün olduğunca `hostPath` kullanılmamalıdır.\n\nGüvenli Pod'da ise:\n\n```yaml\nvolumes: []\n```\n\nve herhangi bir host filesystem mount'ı bulunmamalıdır.\n\nBurada önemli bir ayrım var:\n\n> **“Container'da hostPath yok” demek, container'ın her durumda host'a erişemeyeceği anlamına gelmez.**\n\nBu yüzden güvenli workload'ta yalnızca hostPath'i kaldırmak yeterli değildir. `privileged`, `hostNetwork`, `hostPID`, `hostIPC` gibi host namespace erişimlerini de gereksiz yere açmamak gerekir.\n\n# 3. K01 için örnek Secure Deployment\n\nBasit bir güvenli workload şu şekilde başlayabilir:\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: secure-webapp\nspec:\n  replicas: 1\n\n  selector:\n    matchLabels:\n      app: secure-webapp\n\n  template:\n    metadata:\n      labels:\n        app: secure-webapp\n\n    spec:\n      automountServiceAccountToken: false\n\n      securityContext:\n        runAsNonRoot: true\n        runAsUser: 1000\n        runAsGroup: 1000\n        seccompProfile:\n          type: RuntimeDefault\n\n      containers:\n        - name: webapp\n          image: example/webapp:1.0\n\n          securityContext:\n            privileged: false\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true\n\n            capabilities:\n              drop:\n                - ALL\n\n          resources:\n            requests:\n              cpu: \"100m\"\n              memory: \"128Mi\"\n\n            limits:\n              cpu: \"500m\"\n              memory: \"256Mi\"\n```\n\nBurada birkaç savunma katmanı aynı anda devreye giriyor.\n\n### `runAsNonRoot`\n\nContainer'ın root olarak başlamasını engellemeye yardımcı olur.\n\n### `runAsUser: 1000`\n\nÇalışan process'in UID'sini açıkça belirler.\n\n### `runAsGroup: 1000`\n\nProcess'in grup kimliğini de belirgin hale getirir.\n\n### `allowPrivilegeEscalation: false`\n\nProcess'in parent process'inden daha fazla privilege kazanmasını engellemek için Linux `no_new_privs` mekanizmasını devreye sokar.\n\n### `readOnlyRootFilesystem: true`\n\nContainer'ın root filesystem'ine yazmayı engeller.\n\nBu özellikle saldırganın container içine araç bırakması, shell yüklemesi veya persistence oluşturması gibi senaryolarda önemli bir bariyerdir.\n\n### `capabilities.drop: ALL`\n\nContainer'a gereksiz Linux capabilities verilmesini engeller.\n\n### `seccompProfile`\n\nContainer'ın gerçekleştirebileceği system call'ları runtime seviyesinde sınırlandırmak için `RuntimeDefault` kullanılabilir.\n\n### `resources.limits`\n\nBir container'ın node üzerindeki CPU ve RAM kaynaklarını sınırsız tüketmesini engellemeye yardımcı olur.\n\nOWASP da resource limit'lerinin eksikliğini K01 kapsamında önemli bir risk olarak ele alıyor.\n\n# 4. Aynı uygulama, farklı blast radius\n\n![Blast Radius Comparison](/blogs/img/kubernetestop10/kubernetes4.png)\n\nK01'in asıl anlatmak istediği nokta burada ortaya çıkıyor.\n\nUygulamanın içerisinde command injection gibi bir açık olduğunu düşünelim.\n\nSaldırgan:\n\n```text\n; id\n```\n\ngibi bir payload çalıştırabiliyor.\n\nİki Pod'da da uygulama açığı mevcut.\n\nAma sonuç aynı olmayabilir.\n\n| Kontrol        | Insecure Pod  | Secure Pod     |\n| -------------- | ------------- | -------------- |\n| Kullanıcı      | root / UID 0  | UID 1000       |\n| Privileged     | Açık          | Kapalı         |\n| Capability     | Varsayılanlar | ALL drop       |\n| Root FS        | Writable      | Read-only      |\n| HostPath       | Var           | Yok            |\n| Seccomp        | Belirsiz      | RuntimeDefault |\n| Resource limit | Yok           | Var            |\n| SA token       | Açık olabilir | Kapalı         |\n\nBurada amaç “secure Pod'a saldırı yapılamaz” demek değil.\n\nAmaç şudur:\n\n> **Uygulama açığı kaçınılmaz olarak gerçekleşse bile saldırganın elde ettiği yetkiyi ve hareket alanını minimumda tutmak.**\n\nBu, Kubernetes güvenliğinde **defense in depth** yaklaşımının doğrudan karşılığıdır.\n\n# 5. K02 – Overly Permissive Authorization Configurations\n\n![Kubernetes RBAC Flow](/blogs/img/kubernetestop10/kubernetes5.png)\n\nK01'de container'ın Linux seviyesindeki yetkilerini ele aldık.\n\nK02'de ise başka bir katmana geçiyoruz:\n\n**Kubernetes API yetkileri.**\n\nKubernetes'te bir Pod'un ServiceAccount'ı üzerinden API'ye erişim sağlanabilir.\n\nProblem, bu ServiceAccount'a gereğinden fazla yetki verilmesiyle başlıyor.\n\nÖrneğin:\n\n```yaml\nroleRef:\n  name: cluster-admin\n```\n\nBu, lab ortamında saldırının etkisini göstermek için oldukça iyi bir örnektir.\n\nÇünkü `cluster-admin`, cluster kaynaklarına çok geniş erişim sağlar. OWASP da `cluster-admin`, secrets üzerinde `list/watch`, `impersonate`, `bind` ve `escalate` gibi yetkilerin özellikle dikkatle ele alınması gerektiğini belirtiyor.\n\n## 5.1 Kötü senaryo\n\nPod ele geçirildi:\n\n```text\nApplication RCE\n      ↓\nPod shell\n      ↓\nServiceAccount token\n      ↓\nKubernetes API\n      ↓\nSecret / Pod / Deployment erişimi\n      ↓\nCluster compromise\n```\n\nBu yüzden bir uygulamanın Kubernetes API'ye gerçekten ihtiyacı var mı sorusunu sormak gerekir.\n\nİhtiyacı yoksa:\n\n```yaml\nautomountServiceAccountToken: false\n```\n\nçok değerli bir güvenlik katmanıdır.\n\nİhtiyacı varsa ise özel bir ServiceAccount ve yalnızca gerekli kaynaklara izin veren Role kullanılmalıdır.\n\nÖrneğin:\n\n```yaml\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: webapp-reader\nrules:\n  - apiGroups: [\"\"]\n    resources:\n      - configmaps\n    verbs:\n      - get\n```\n\nBurada:\n\n```text\n*\n```\n\nkullanmak yerine gereken kaynak ve gereken action açıkça tanımlanıyor.\n\nOWASP'ın K02 için temel yaklaşımı da **least privilege**.\n\n# 6. K03 – Secrets Management Failures\n\nKubernetes'te Secret kullanmak, secret'ı otomatik olarak güvenli hale getirmez.\n\nÖrneğin şu yapılandırma kötü bir yaklaşım:\n\n```yaml\nenv:\n  - name: DB_PASSWORD\n    value: \"SuperSecret123\"\n```\n\nDaha da kötüsü:\n\n```dockerfile\nENV AWS_SECRET_ACCESS_KEY=...\n```\n\nveya:\n\n```python\nPASSWORD = \"SuperSecret123\"\n```\n\ngibi değerlerin Git repository'sine girmesidir.\n\nOWASP K03 kapsamında container image'larının, ConfigMap'lerin ve uzun ömürlü credential'ların secret sızıntısı açısından değerlendirilmesini öneriyor.\n\n## 6.1 Kubernetes Secret kullanalım\n\nÖrneğin:\n\n```yaml\napiVersion: v1\nkind: Secret\nmetadata:\n  name: db-secret\ntype: Opaque\nstringData:\n  DB_PASSWORD: change-me\n```\n\nDeployment:\n\n```yaml\nenv:\n  - name: DB_PASSWORD\n    valueFrom:\n      secretKeyRef:\n        name: db-secret\n        key: DB_PASSWORD\n```\n\nAncak burada da bir yanlış anlaşılma var.\n\nKubernetes Secret kullanmak:\n\n> “Secret artık tamamen güvenli.”\n\nanlamına gelmez.\n\nSecret'lara erişimi RBAC ile sınırlandırmak, gerektiğinde etcd encryption-at-rest kullanmak ve üretim ortamlarında harici secret manager / workload identity gibi yöntemleri değerlendirmek gerekir.\n\nÖrneğin daha olgun bir mimaride:\n\n```text\nPod\n │\n ├── Kubernetes ServiceAccount\n │\n └── Workload Identity\n          │\n          ↓\n     Cloud Secret Manager\n```\n\nyaklaşımı, uzun ömürlü statik credential'ların kullanımını azaltabilir.\n\n# 7. K04 – Lack Of Cluster Level Policy Enforcement\n\nBurada problem artık tek bir YAML dosyası değil.\n\nBir cluster'da 50 ekip ve binlerce deployment olduğunu düşünelim.\n\nBir geliştirici:\n\n```yaml\nprivileged: true\n```\n\nyazabilir.\n\nBaşka bir ekip:\n\n```yaml\nrunAsUser: 0\n```\n\nkullanabilir.\n\nBir diğeri:\n\n```yaml\nimage: random-registry/example:latest\n```\n\ndeploy edebilir.\n\nHer şeyi manuel code review ile kontrol etmek kısa vadede mümkün görünse de ölçek büyüdükçe sürdürülebilir değildir.\n\nK04'ün temel problemi burada ortaya çıkıyor:\n\n> **Güvenlik kuralları sadece dokümantasyonda bulunmamalı, cluster tarafından da uygulanabilmeli.**\n\nOWASP bu noktada özellikle Admission Controller, Pod Security Admission ve Validating Admission Policy gibi mekanizmaları öne çıkarıyor.\n\n## 7.1 Pod Security Admission\n\nÖrneğin namespace seviyesinde:\n\n```yaml\napiVersion: v1\nkind: Namespace\nmetadata:\n  name: secure-app\n  labels:\n    pod-security.kubernetes.io/enforce: restricted\n    pod-security.kubernetes.io/audit: restricted\n    pod-security.kubernetes.io/warn: restricted\n```\n\nBöylece namespace'e deploy edilen workload'ların belirlenen Pod Security Standard seviyesine uyması zorunlu hale getirilebilir.\n\nDaha ileri senaryolarda:\n\n* Kyverno\n* OPA Gatekeeper\n* Kubewarden\n* Validating Admission Policy\n\ngibi mekanizmalarla şirketin kendi güvenlik kuralları enforce edilebilir.\n\nÖrneğin:\n\n```text\nHer deployment:\n\n✓ non-root olmalı\n✓ privileged olmamalı\n✓ approved registry kullanmalı\n✓ resource limit içermeli\n✓ latest tag kullanmamalı\n```\n\ngibi kurallar merkezi hale getirilebilir.\n\n# 8. K05 – Missing Network Segmentation Controls\n\n![Kubernetes Network Segmentation](/blogs/img/kubernetestop10/kubernetes6.png)\n\nKubernetes'te varsayılan network davranışı oldukça açıktır.\n\nNetworkPolicy uygulanmayan bir namespace'te Pod'lar arasında trafik kısıtlanmış değildir. Kubernetes dokümantasyonuna göre policy bulunmadığında ingress ve egress trafiği varsayılan olarak izinlidir.\n\nBu durum saldırgan açısından önemli.\n\nBir web uygulamasında SSRF olduğunu düşünelim:\n\n```text\nAttacker\n   ↓\nWeb Application\n   ↓\nSSRF\n   ↓\nInternal Service\n   ↓\nDatabase\n```\n\nNetwork segmentation yoksa uygulama içerisindeki SSRF, cluster içerisindeki başka servisleri keşfetmek için kullanılabilir.\n\n# 9. Ingress ve Egress neden önemli?\n\n![Ingress vs Egress](/blogs/img/kubernetestop10/kubernetes7.png)\n\nNetworkPolicy'de iki yönü ayrı düşünmek gerekiyor.\n\n### Ingress\n\nBir Pod'a **kimler bağlanabilir?**\n\n```text\nfrontend → backend\n```\n\n### Egress\n\nBir Pod **nereye bağlanabilir?**\n\n```text\nbackend → database\nbackend → external internet\nbackend → metadata service\n```\n\nSadece ingress kontrol etmek yeterli değildir.\n\nÖrneğin saldırgan webapp'i ele geçirdiyse:\n\n```text\nIngress policy:\n\"Kim webapp'e girebilir?\"\n```\n\nsorusunu cevaplar.\n\nAma saldırgan zaten webapp'in içerisindeyse artık daha önemli soru:\n\n```text\nEgress policy:\n\"Webapp buradan nereye çıkabilir?\"\n```\n\nolur.\n\nBu nedenle production ortamlarında mümkün olduğunca **default-deny + explicit allow** yaklaşımı kullanılmalıdır. OWASP K05 de network policy'lerin default-deny yaklaşımıyla başlamasını öneriyor.\n\n## 9.1 Default deny\n\nÖrneğin:\n\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-all\nspec:\n  podSelector: {}\n\n  policyTypes:\n    - Ingress\n    - Egress\n```\n\nBu manifest namespace'teki Pod'lar için hem gelen hem giden trafiği izole etmeye başlar.\n\nSonrasında gerekli trafik tek tek açılır.\n\nÖrneğin yalnızca frontend'in backend'e erişmesini istiyorsak:\n\n```yaml\ningress:\n  - from:\n      - podSelector:\n          matchLabels:\n            app: frontend\n    ports:\n      - protocol: TCP\n        port: 8080\n```\n\nEgress için de benzer şekilde:\n\n```yaml\negress:\n  - to:\n      - podSelector:\n          matchLabels:\n            app: database\n    ports:\n      - protocol: TCP\n        port: 5432\n```\n\nBu model:\n\n```text\nHer şey açık\n     ↓\nHer şey kapalı\n     ↓\nSadece gereken iletişim açık\n```\n\nmantığıyla çalışır.\n\n## 9.2 DNS'i unutmayın\n\nDefault-deny egress uygulandığında çok sık karşılaşılan bir problem DNS'in çalışmamasıdır.\n\nÇünkü Pod artık CoreDNS'e de erişemeyebilir.\n\nSonuç:\n\n```bash\ncurl http://database\n```\n\nçalışmaz.\n\nBu nedenle egress policy tasarlanırken DNS için gerekli UDP/TCP 53 trafiğinin CoreDNS'e izin verilmesi gerekir. Kubernetes dokümantasyonu da default-deny egress'in DNS çözümlemesini engelleyebileceğine özellikle dikkat çekiyor.\n\n# 10. K06 – Overly Exposed Kubernetes Components\n\nKubernetes API server, kubelet ve etcd gibi bileşenler normal bir web uygulaması gibi internete açılmamalıdır.\n\nÖrneğin:\n\n```text\nInternet\n   │\n   ├── Kubernetes API\n   ├── Kubelet\n   └── etcd\n```\n\ngibi bir mimari ciddi risk yaratır.\n\nOWASP K06 kapsamında Kubernetes API'lerinin doğrudan internete açık olmasının hem bilgi sızıntısı hem de ele geçirilmiş credential'ların kötüye kullanılması açısından risk oluşturduğu belirtiliyor.\n\nÖzellikle:\n\n```text\nPublic API\n+\nStolen credential\n+\nWeak RBAC\n=\nCluster compromise\n```\n\ngibi bir zincir oluşabilir.\n\nBu nedenle:\n\n* API Server erişimi güvenilir network'lerle sınırlandırılmalı,\n* Kubelet portları internete açılmamalı,\n* etcd public erişime kapalı tutulmalı,\n* yönetim endpoint'leri private network/VPN üzerinden erişilebilir olmalı.\n\n# 11. K07 – Misconfigured And Vulnerable Cluster Components\n\nKubernetes yalnızca Pod'lardan oluşmuyor.\n\nArka planda:\n\n```text\nkube-apiserver\nkubelet\netcd\nscheduler\ncontroller-manager\ncontainer runtime\nCNI\nCSI\nIngress Controller\nOperators\n```\n\ngibi birçok bileşen var.\n\nBunlardan herhangi birinin yanlış yapılandırılması veya güncel olmayan bir sürüm kullanması cluster güvenliğini etkileyebilir.\n\nOWASP K07 de özellikle cluster bileşenlerinin güvenli yapılandırılması, node hardening ve patch management konularına dikkat çekiyor.\n\nBu nedenle sadece:\n\n```bash\nkubectl apply -f secure-deployment.yaml\n```\n\ndemek yeterli değil.\n\nAynı zamanda:\n\n```text\nKubernetes version\nCNI\nIngress Controller\nContainer Runtime\nCSI plugins\nOperators\nHelm charts\nNode OS\n```\n\ngibi katmanların da düzenli olarak kontrol edilmesi gerekiyor.\n\nBurada Trivy gibi araçlar manifest ve image taraması için kullanılabilir:\n\n```bash\ntrivy config k8s/\n```\n\nve container image'ları için:\n\n```bash\ntrivy image example/webapp:1.0\n```\n\ngibi kontroller CI/CD sürecine eklenebilir.\n\n# 12. K08 – Cluster To Cloud Lateral Movement\n\n![Cluster to Cloud Lateral Movement](/blogs/img/kubernetestop10/kubernetes8.png)\n\nKubernetes cloud üzerinde çalışıyorsa saldırı yüzeyi cluster ile bitmiyor.\n\nÖrneğin AWS üzerinde:\n\n```text\nAttacker\n   ↓\nCompromised Pod\n   ↓\nNode IAM Role\n   ↓\nAWS API\n   ↓\nS3 / RDS / EC2 / Secrets\n```\n\nşeklinde bir zincir oluşabilir.\n\nBuradaki kritik problem, Pod'un aslında sadece Kubernetes'e erişmesi gerekirken node'un sahip olduğu cloud yetkilerini miras alabilmesidir.\n\nOWASP K08 bu riski doğrudan cluster-to-cloud lateral movement olarak ele alıyor.\n\nEn doğru yaklaşımlardan biri workload'a özel cloud identity kullanmaktır.\n\nÖrneğin:\n\n```text\nPod\n │\n └── ServiceAccount\n          │\n          ↓\n    Workload Identity\n          │\n          ↓\n      Cloud IAM\n```\n\nBöylece:\n\n```text\nNode = S3'e erişebilir\n```\n\nyerine:\n\n```text\nWebapp Pod = yalnızca gerekli S3 bucket'a erişebilir\n```\n\ngibi daha granüler bir model oluşturulur.\n\nAyrıca metadata service erişimi de sınırlandırılmalıdır.\n\nÖrneğin AWS EC2 metadata adresi:\n\n```text\n169.254.169.254\n```\n\niçin NetworkPolicy ile erişim engellenebilir.\n\nStatik cloud credential'larını Pod içine koymak yerine kısa ömürlü ve workload'a özel kimlik mekanizmaları tercih edilmelidir.\n\n# 13. K09 – Broken Authentication Mechanisms\n\nRBAC bize:\n\n> “Kim ne yapabilir?”\n\nsorusunun cevabını verir.\n\nAuthentication ise:\n\n> “Bu kişi gerçekten kim?”\n\nsorusunu cevaplar.\n\nKubernetes API'ye erişim için:\n\n* certificates,\n* tokens,\n* OIDC,\n* JWT\n\ngibi mekanizmalar kullanılabilir.\n\nAncak yanlış yapılandırılmış authentication mekanizması cluster'ın ilk savunma hattını zayıflatır.\n\nÖrneğin uzun ömürlü credential:\n\n```text\nCredential\n   ↓\nLeak\n   ↓\nAttacker\n   ↓\nAPI Server\n   ↓\nCredential expire olmuyor\n```\n\ngibi bir problem oluşturabilir.\n\nOWASP K09 kapsamında mümkün olduğunca güçlü identity provider'lar, MFA, kısa ömürlü token'lar ve production ortamlarında uygun OIDC/JWT tabanlı authentication yaklaşımları öneriliyor.\n\nAyrıca Pod'un Kubernetes API'ye ihtiyacı yoksa:\n\n```yaml\nautomountServiceAccountToken: false\n```\n\nkullanmak önemli bir hardening adımıdır.\n\n# 14. K10 – Inadequate Logging And Monitoring\n\n![Kubernetes Security Monitoring](/blogs/img/kubernetestop10/kubernetes9.png)\n\nSon madde biraz farklı.\n\nÇünkü önceki maddelerde:\n\n```text\nSaldırıyı nasıl engellerim?\n```\n\ndiye soruyorduk.\n\nK10 ise:\n\n> **Saldırı olduğunda bunu nasıl fark ederim?**\n\nsorusunu soruyor.\n\nKubernetes dinamik bir ortam olduğu için bu özellikle önemli.\n\nBir Pod bugün:\n\n```text\nnode-1\n```\n\nüzerinde olabilir.\n\nYarın:\n\n```text\nnode-3\n```\n\nüzerine taşınabilir.\n\nBir deployment:\n\n```text\nwebapp-5d8f7\n```\n\niken yeni rollout sonrasında tamamen farklı Pod isimleriyle çalışabilir.\n\nBu nedenle logların yalnızca container filesystem'inde tutulması yeterli değildir.\n\n## 14.1 Hangi logları takip etmeliyiz?\n\nEn azından:\n\n```text\nApplication Logs\n        ↓\nContainer Logs\n        ↓\nNode Logs\n        ↓\nKubernetes Audit Logs\n        ↓\nSecurity Monitoring\n        ↓\nAlerting / SIEM\n```\n\nkatmanlarını düşünmek gerekir.\n\nÖzellikle Kubernetes Audit Logs çok önemlidir.\n\nÖrneğin:\n\n```text\nSecret oluşturuldu\nServiceAccount oluşturuldu\nClusterRoleBinding değiştirildi\nPod exec edildi\nDeployment değiştirildi\n```\n\ngibi olaylar güvenlik açısından ciddi sinyaller olabilir.\n\nOWASP K10, Kubernetes API audit logging'in yanı sıra node ve workload loglarının da merkezi şekilde toplanmasını ve log kaybına karşı dayanıklı bir mimari kurulmasını öneriyor.\n\n# 15. Bütün Top 10'u tek bir saldırı zincirinde düşünmek\n\n> 🧩 **Top 10'u tek tek ezberlemek yerine zincir olarak düşünün.**  \n> Bir kontrol başarısız olduğunda saldırganın bir sonraki katmana geçmesini hangi kontrol engelliyor?\n\n![Kubernetes Attack Chain](/blogs/img/kubernetestop10/kubernetes11.png)\n\nBu maddeleri birbirinden tamamen bağımsız düşünmek yerine bir saldırı zinciri olarak görmek daha doğru.\n\nÖrneğin:\n\n```text\n              INTERNET\n                  │\n                  ▼\n        K06 - Exposed API\n                  │\n                  ▼\n        K09 - Authentication\n                  │\n                  ▼\n        K02 - Excessive RBAC\n                  │\n                  ▼\n        K01 - Insecure Workload\n                  │\n                  ▼\n        K05 - Flat Network\n                  │\n                  ▼\n       Internal Service / DB\n                  │\n                  ▼\n        K03 - Exposed Secrets\n                  │\n                  ▼\n        K08 - Cloud IAM Abuse\n                  │\n                  ▼\n          Cloud Resources\n```\n\nVe bütün bu süreç:\n\n```text\nK10 - Logging & Monitoring\n```\n\ntarafından görülmeli.\n\nK04 ise bütün bu yapılandırmaların cluster genelinde gerçekten uygulanmasını sağlamaya çalışıyor.\n\nBu yüzden Kubernetes güvenliği tek bir YAML dosyasına indirgenemez.\n\n# 16. Güvenli bir Deployment için minimum baseline\n\n![Kubernetes Secure Deployment Baseline](/blogs/img/kubernetestop10/kubernetes12.png)\n\nK01 tarafında hazırladığımız örneği biraz daha genel hale getirirsek, production workload'larında başlangıç noktası olarak şu kontrolleri düşünebiliriz:\n\n```yaml\nspec:\n  automountServiceAccountToken: false\n\n  securityContext:\n    runAsNonRoot: true\n    runAsUser: 1000\n    runAsGroup: 1000\n\n    seccompProfile:\n      type: RuntimeDefault\n\n  containers:\n    - name: app\n\n      securityContext:\n        privileged: false\n        allowPrivilegeEscalation: false\n        readOnlyRootFilesystem: true\n\n        capabilities:\n          drop:\n            - ALL\n\n      resources:\n        requests:\n          cpu: \"100m\"\n          memory: \"128Mi\"\n\n        limits:\n          cpu: \"500m\"\n          memory: \"256Mi\"\n```\n\nBuna ek olarak:\n\n```text\n❌ hostPath kullanma\n❌ hostNetwork kullanma\n❌ hostPID kullanma\n❌ hostIPC kullanma\n❌ privileged kullanma\n❌ gereksiz capabilities bırakma\n❌ root olarak çalıştırma\n❌ gereksiz ServiceAccount token mount etme\n❌ limitsiz workload çalıştırma\n```\n\nve:\n\n```text\n✅ NetworkPolicy\n✅ RBAC least privilege\n✅ Pod Security Admission\n✅ image scanning\n✅ secret management\n✅ audit logging\n✅ monitoring\n```\n\ngibi kontroller eklenebilir.\n\n# 17. Bu yazıyı gerçek bir lab'a dönüştürmek\n\nBu konuyu sadece teoride bırakmak yerine küçük bir repository şeklinde çalışmak çok daha öğretici olur.\n\nÖrneğin proje yapısı:\n\n```text\nk8s-top10-security-lab/\n│\n├── README.md\n├── attacks.md\n│\n├── app/\n│   ├── app.py\n│   ├── requirements.txt\n│   └── Dockerfile\n│\n├── k01-workload/\n│   ├── insecure.yaml\n│   └── secure.yaml\n│\n├── k02-rbac/\n│   ├── bad.yaml\n│   └── good.yaml\n│\n├── k03-secrets/\n│   ├── insecure.yaml\n│   └── secure.yaml\n│\n├── k04-policy/\n│   └── policy.yaml\n│\n├── k05-network/\n│   ├── default-deny.yaml\n│   ├── ingress.yaml\n│   └── egress.yaml\n│\n├── k06-exposure/\n│   └── hardened-api.yaml\n│\n├── k07-components/\n│   └── checks.md\n│\n├── k08-cloud/\n│   └── metadata-policy.yaml\n│\n├── k09-auth/\n│   └── authentication.md\n│\n└── k10-monitoring/\n    └── audit-policy.yaml\n```\n\nHer bölümün aynı mantıkta ilerlemesi okunabilirliği ciddi şekilde artırır:\n\n```text\n1. Vulnerable configuration\n2. Deploy\n3. Observe\n4. Attack / verify\n5. Apply security control\n6. Repeat\n7. Explain the difference\n```\n\nÖrneğin K01:\n\n```text\ninsecure.yaml\n     ↓\nkubectl apply\n     ↓\nUID 0 / writable FS / privilege\n     ↓\nTest\n     ↓\nsecure.yaml\n     ↓\nUID 1000 / read-only / no capabilities\n     ↓\nTest again\n```\n\nK03:\n\n```text\ncluster-admin\n     ↓\nAPI access\n     ↓\nSecret okunabiliyor\n     ↓\nleast privilege RBAC\n     ↓\n403 Forbidden\n```\n\nK05:\n\n```text\nNetworkPolicy yok\n     ↓\nwebapp → database\n     ↓\nSSRF başarılı\n     ↓\ndefault deny\n     ↓\nexplicit allow\n     ↓\nSSRF → database erişimi engellendi\n```\n\nBu yaklaşım, konuyu “OWASP maddelerini ezberlemekten” çıkarıp gerçekten anlamaya dönüştürüyor.\n\n# 18. K01 + K02 + K05 birlikte neden daha güçlü?\n\nAslında Kubernetes güvenliğinde tek bir kontrol hiçbir zaman yeterli değil.\n\nÖrneğin uygulamada RCE olduğunu düşünelim.\n\n### Sadece K01 uygulanıyorsa\n\nSaldırgan:\n\n```text\nRCE\n ↓\nnon-root shell\n```\n\nelde edebilir.\n\nAma RBAC aşırı genişse:\n\n```text\nnon-root shell\n ↓\nServiceAccount token\n ↓\nKubernetes API\n ↓\nSecret / Pod / Deployment\n```\n\nşeklinde ilerleyebilir.\n\nNetworkPolicy de yoksa:\n\n```text\nCompromised Pod\n ↓\nInternal Network\n ↓\nDatabase\n ↓\nRedis\n ↓\nInternal API\n```\n\ngibi lateral movement başlayabilir.\n\nBu yüzden:\n\n```text\nK01 → Container'ı sınırla\nK02 → API yetkisini sınırla\nK05 → Network'ü sınırla\nK03 → Secret'ı sınırla\nK04 → Kuralları merkezi enforce et\nK10 → Olanları izle\n```\n\nşeklinde katmanlı bir güvenlik modeli oluşturmak daha doğru.\n\n# 19. Kubernetes Security Checklist\n\n> ✅ **Bunu sonradan tekrar kullanabilirsiniz:** Aşağıdaki listeyi bir deployment'ı production'a almadan önce hızlı kontrol listesi olarak kullanın.\n\nBir workload'u production'a almadan önce en azından şu sorular sorulabilir:\n\n### Workload\n\n```text\n[ ] Container root olarak çalışıyor mu?\n[ ] runAsNonRoot kullanılıyor mu?\n[ ] runAsUser açıkça belirlenmiş mi?\n[ ] privileged kapalı mı?\n[ ] allowPrivilegeEscalation false mu?\n[ ] capabilities drop ALL mı?\n[ ] readOnlyRootFilesystem aktif mi?\n[ ] Seccomp RuntimeDefault kullanılıyor mu?\n[ ] hostPath gerekli mi?\n[ ] hostNetwork / hostPID / hostIPC gerekli mi?\n[ ] CPU ve memory limitleri var mı?\n```\n\n### Kubernetes API / RBAC\n\n```text\n[ ] ServiceAccount gerçekten gerekli mi?\n[ ] automountServiceAccountToken kapatılabilir mi?\n[ ] cluster-admin kullanılıyor mu?\n[ ] Wildcard (*) permissions var mı?\n[ ] Secret list/watch yetkisi gerçekten gerekli mi?\n[ ] Role yerine gereksiz ClusterRole kullanılmış mı?\n```\n\n### Network\n\n```text\n[ ] Namespace'te NetworkPolicy var mı?\n[ ] Default deny uygulanıyor mu?\n[ ] Ingress kuralları açıkça tanımlı mı?\n[ ] Egress kuralları açıkça tanımlı mı?\n[ ] DNS erişimi düşünülmüş mü?\n[ ] Database sadece gerekli Pod'lardan erişilebilir mi?\n[ ] Cloud metadata endpoint'i engellenmiş mi?\n```\n\n### Secrets\n\n```text\n[ ] Secret Git'e girmiş mi?\n[ ] Secret image içine gömülmüş mü?\n[ ] ConfigMap içerisinde credential var mı?\n[ ] Secret erişimleri RBAC ile sınırlandırılmış mı?\n[ ] Secret rotation yapılıyor mu?\n[ ] Mümkünse workload identity kullanılıyor mu?\n```\n\n### Cluster\n\n```text\n[ ] API Server public erişime açık mı?\n[ ] Kubelet internete açık mı?\n[ ] etcd erişimi sınırlandırılmış mı?\n[ ] Kubernetes güncel mi?\n[ ] Node OS güncel mi?\n[ ] CNI güncel mi?\n[ ] Ingress Controller güncel mi?\n[ ] Admission policy mevcut mu?\n```\n\n### Monitoring\n\n```text\n[ ] Kubernetes audit logging açık mı?\n[ ] Container logları merkezi toplanıyor mu?\n[ ] Node logları izleniyor mu?\n[ ] Şüpheli kubectl exec aktiviteleri izleniyor mu?\n[ ] RBAC değişiklikleri izleniyor mu?\n[ ] Secret erişimleri izleniyor mu?\n[ ] Alerting mekanizması var mı?\n```\n\n# Sonuç\n\n![Defense in Depth in Kubernetes](/blogs/img/kubernetestop10/kubernetes10.png)\n\nOWASP Kubernetes Top 10'un 2025 versiyonuna baktığımızda maddelerin aslında tek bir ortak noktaya bağlandığını görebiliriz:\n\n**Bir saldırganın ilk erişimden sonra ne kadar ileri gidebileceğini sınırlandırmak.**\n\nBir uygulamada güvenlik açığı olabilir.\n\nBu gerçekçi bir varsayım.\n\nAsıl soru:\n\n> **Uygulama ele geçirildiğinde saldırganın eline ne kadar yetki geçiyor?**\n\nEğer container root olarak çalışıyorsa, filesystem writable ise, hostPath mount edilmişse ve gereksiz capabilities açıksa K01 problemi büyüyor.\n\nServiceAccount `cluster-admin` ise saldırgan Kubernetes API'ye doğru ilerleyebiliyor.\n\nNetworkPolicy yoksa başka Pod'ları keşfedebiliyor.\n\nSecret yönetimi zayıfsa credential'lara ulaşabiliyor.\n\nCloud IAM yanlış tasarlanmışsa Kubernetes'ten cloud hesabına sıçrayabiliyor.\n\nVe bütün bunlar loglanmıyorsa olaydan sonra ne olduğunu anlamak bile zorlaşıyor.\n\nBu yüzden Kubernetes güvenliğini:\n\n```text\n                APPLICATION\n                     │\n              ┌──────▼──────┐\n              │     K01     │\n              │  Workload   │\n              └──────┬──────┘\n                     │\n          ┌──────────▼──────────┐\n          │        K02         │\n          │    RBAC / IAM      │\n          └──────────┬──────────┘\n                     │\n          ┌──────────▼──────────┐\n          │        K05         │\n          │ Network Segments   │\n          └──────────┬──────────┘\n                     │\n          ┌──────────▼──────────┐\n          │        K03         │\n          │      Secrets       │\n          └──────────┬──────────┘\n                     │\n          ┌──────────▼──────────┐\n          │        K08         │\n          │   Cloud Identity   │\n          └──────────┬──────────┘\n                     │\n          ┌──────────▼──────────┐\n          │        K10         │\n          │ Logging / Alerting │\n          └────────────────────┘\n```\n\nşeklinde katmanlı düşünmek daha doğru.\n\nEn önemlisi ise şu:\n\n**Secure Kubernetes, “hiçbir saldırı gerçekleşmez” demek değildir. Secure Kubernetes, bir saldırı gerçekleştiğinde saldırganın hareket alanının mümkün olduğunca küçük kalmasıdır.**\n\n## Kaynakça\n\n* [OWASP Kubernetes Top 10 – 2025](https://owasp.org/www-project-kubernetes-top-ten/?utm_source=chatgpt.com)\n* [OWASP K01 – Insecure Workload Configurations](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K01-Insecure-Workload-Configurations?utm_source=chatgpt.com)\n* [OWASP K02 – Overly Permissive Authorization Configurations](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K02-Overly-Permissive-Authorization-Configurations?utm_source=chatgpt.com)\n* [OWASP K03 – Secrets Management Failures](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K03-Secrets-Management-Failures.html?utm_source=chatgpt.com)\n* [OWASP K04 – Lack Of Cluster Level Policy Enforcement](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K04-Lack-Of-Cluster-Level-Policy-Enforcement?utm_source=chatgpt.com)\n* [OWASP K05 – Missing Network Segmentation Controls](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K05-Missing-Network-Segmentation-Controls?utm_source=chatgpt.com)\n* [OWASP K06 – Overly Exposed Kubernetes Components](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K06-Overly-Exposed-Kubernetes-Components?utm_source=chatgpt.com)\n* [OWASP K07 – Misconfigured And Vulnerable Cluster Components](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K07-Misconfigured-And-Vulnerable-Cluster-Components.html?utm_source=chatgpt.com)\n* [OWASP K08 – Cluster-To-Cloud Lateral Movement](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K08-Cluster-To-Cloud-Lateral-Movement?utm_source=chatgpt.com)\n* [OWASP K09 – Broken Authentication Mechanisms](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K09-Broken-Authentication-Mechanisms?utm_source=chatgpt.com)\n* [OWASP K10 – Inadequate Logging And Monitoring](https://owasp.org/www-project-kubernetes-top-ten/2025/en/src/K10-Inadequate-Logging-And-Monitoring.html?utm_source=chatgpt.com)\n* [Kubernetes – Security Context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/?utm_source=chatgpt.com)\n* [Kubernetes – Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/?utm_source=chatgpt.com)\n* [RaConf 2026 Kubernetes Security Training – örnek lab/repository](https://github.com/KadirArslan/RaConf-2026-Kubernetes-Security-Training?utm_source=chatgpt.com)","headingId":"owasp-kubernetes-top-10-2025"}</script>
+</body>
+
+</html>

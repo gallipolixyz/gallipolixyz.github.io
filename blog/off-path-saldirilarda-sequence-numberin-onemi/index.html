@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Off-Path Saldırılarda Sequence Number Neden Kritik? | Gallipoli</title>
+  <meta name="description" content="TCP sequence number’larının off-path saldırılardaki rolünü, kör paket sahteciliğini ve savunma yöntemlerini giriş seviyesinde açıklayan bir rehber.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Toprak Yavuz">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Off-Path Saldırılarda Sequence Number Neden Kritik? | Gallipoli">
+  <meta property="og:description" content="TCP sequence number’larının off-path saldırılardaki rolünü, kör paket sahteciliğini ve savunma yöntemlerini giriş seviyesinde açıklayan bir rehber.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/off-path-saldirilarda-sequence-numberin-onemi/off-path-tcp-sequence-diagram.png">
+  <meta property="og:image:alt" content="Off-Path Saldırılarda Sequence Number Neden Kritik?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/">
+  <meta property="article:published_time" content="2026-08-30T14:21:50Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Off-Path Saldırılarda Sequence Number Neden Kritik? | Gallipoli">
+  <meta name="twitter:description" content="TCP sequence number’larının off-path saldırılardaki rolünü, kör paket sahteciliğini ve savunma yöntemlerini giriş seviyesinde açıklayan bir rehber.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/off-path-saldirilarda-sequence-numberin-onemi/off-path-tcp-sequence-diagram.png">
+  <meta name="twitter:image:alt" content="Off-Path Saldırılarda Sequence Number Neden Kritik?">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/#webpage","name":"Off-Path Saldırılarda Sequence Number Neden Kritik?","description":"TCP sequence number’larının off-path saldırılardaki rolünü, kör paket sahteciliğini ve savunma yöntemlerini giriş seviyesinde açıklayan bir rehber.","url":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Off-Path Saldırılarda Sequence Number Neden Kritik?","item":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/#article","url":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/","headline":"Off-Path Saldırılarda Sequence Number Neden Kritik?","description":"TCP sequence number’larının off-path saldırılardaki rolünü, kör paket sahteciliğini ve savunma yöntemlerini giriş seviyesinde açıklayan bir rehber.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/off-path-saldirilarda-sequence-numberin-onemi/off-path-tcp-sequence-diagram.png","keywords":["tcp","network-security","sequence-number","off-path"],"datePublished":"2026-08-30T14:21:50Z","author":{"@type":"Person","name":"Toprak Yavuz"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/off-path-saldirilarda-sequence-numberin-onemi/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Off-Path Saldırılarda Sequence Number Neden Kritik?</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="off-path-saldırılarda-sequence-number-neden-kritik">Off-Path Saldırılarda Sequence Number Neden Kritik?</h1><p>Toprak Yavuz · <time datetime="2026-08-30T14:21:50Z">30 Ağustos 2026</time></p></header><p>Bir TCP paketinde kaynak IP, hedef IP ve portlar doğruysa paket otomatik olarak kabul edilir mi?
+Hayır. TCP&#x27;nin güvenilir görünmesinin nedenlerinden biri, her bağlantının yalnızca adreslerden
+ibaret olmamasıdır. Bağlantı boyunca gönderilen baytların nerede olduğunu da takip eder. Bu
+takibin merkezinde <strong>sequence number</strong> bulunur.</p>
+<p><img src="/blogs/img/off-path-saldirilarda-sequence-numberin-onemi/off-path-tcp-sequence-diagram.png" alt="TCP üçlü el sıkışması ve off-path saldırganın bağlantıyı görememesi" loading="lazy" decoding="async"/></p>
+<p>Bu ayrıntı özellikle <em>off-path</em> (kör) saldırılarda önem kazanır. Saldırgan hedef ile istemci
+arasındaki trafiği göremiyorsa; doğru IP ve port değerlerini bilse bile, alıcının o anda
+beklediği TCP durumunu tahmin etmek zorundadır. Sequence number&#x27;ın öngörülemez olması, bu
+tahmini pratikte çok zorlaştırır.</p>
+<h2 id="tcp-sadece-kimden-geldi-diye-bakmaz">TCP sadece &quot;kimden geldi?&quot; diye bakmaz</h2>
+<p>TCP bağlantısı çoğu zaman şu dört değerle anlatılır:</p>
+<pre><code class="language-text">kaynak IP : kaynak port → hedef IP : hedef port
+</code></pre>
+<p>Bu dört değer bağlantıyı tanımlar; fakat tek başına paketin geçerli olduğunu kanıtlamaz.
+TCP, güvenilir ve sıralı bir bayt akışı sunmak için gönderilen her bayta sıra numarası verir.
+Alıcı, gelen segmentin sıra numarasını kendi beklediği aralıkla karşılaştırır. Uygun değilse
+segment yararlı veri olarak işlenmez.</p>
+<p>Basitleştirilmiş bir örnek düşünelim. Bir alıcı sıradaki bayt için <code>5000</code> değerini bekliyor
+olsun. <code>5000</code> ile başlayan ve pencere içinde kalan bir segment anlamlı olabilir; çok eski ya da
+çok ilerideki bir değer ise bağlantının mevcut durumu ile uyuşmaz. ACK numarası da karşı tarafın
+hangi bayta kadar ulaştığını ifade ederek bu iki yönlü muhasebenin parçası olur.</p>
+<p>Bu mekanizma sadece performans için yoktur. Kayıp, yinelenmiş ve sırası değişmiş paketlerin
+doğru ele alınmasını sağlar. TCP&#x27;nin tanımında sıra numaraları; sıralamayı korumak ve tekrarları
+ayıklamak için kullanılır. Aynı özellik, bağlantı durumunu bilmeyen birinin geçerli segment
+üretmesini zorlaştıran bir bariyere dönüşür.</p>
+<h2 id="on-path-ve-off-path-farkı">On-path ve off-path farkı</h2>
+<p>Bir saldırıyı anlamak için önce saldırganın ne görebildiğini ayırmak gerekir.</p>
+<ul>
+<li><strong>On-path saldırgan</strong>, trafiğin üzerinden geçtiği yerde bulunur veya trafiği gözlemleyebilir.
+Geçerli sequence ve ACK değerlerini paketlerden okuyabilir. Bu yüzden problem tahmin değil,
+trafiğe erişim ve zamanlamadır.</li>
+<li><strong>Off-path saldırgan</strong>, iki uç arasındaki paketleri göremez. Hedefe paket gönderebilir ama
+kurbanın son aldığı paketi, bağlantının hangi aşamada olduğunu ve güncel sıra değerini
+doğrudan bilemez.</li>
+</ul>
+<p>İkinci durumda IP adresi ve portu taklit etmek yeterli değildir. Saldırganın, hedef TCP
+yığınının kabul edeceği bir sequence-number penceresine denk gelmesi gerekir. 32 bitlik sıra
+numarası uzayı, rastgele denemeyi kötü bir bahis hâline getirir. Kabul penceresi büyüdükçe tek
+bir kör tahminin şansı artar; yine de doğru değeri görmek yerine tahmin etmek, saldırının
+temel kısıtıdır.</p>
+<p>Burada önemli bir nüans var: Sequence number bir kimlik doğrulama mekanizması değildir. TCP
+tasarlanırken hedef, paket teslimini güvenilir kılmaktı. Ancak öngörülemez başlangıç sıra
+numaraları, kör sahteciliğe karşı anlamlı ek direnç sağlar. Bu nedenle modern öneriler başlangıç
+sıra numaralarının tahmin edilemez üretilmesini özellikle vurgular.</p>
+<h2 id="üçlü-el-sıkışma-bu-resimde-nereye-oturuyor">Üçlü el sıkışma bu resimde nereye oturuyor?</h2>
+<p>TCP bağlantısı kurulurken üçlü el sıkışma gerçekleşir:</p>
+<pre><code class="language-text">İstemci → Sunucu: SYN, seq = x
+Sunucu  → İstemci: SYN-ACK, seq = y, ack = x + 1
+İstemci → Sunucu: ACK, ack = y + 1
+</code></pre>
+<p>Buradaki <code>x</code> ve <code>y</code>, iki tarafın başlangıç sequence number&#x27;larıdır. Her iki taraf da bundan
+sonra karşı tarafın akışında hangi baytı beklediğini bilir. Trafiği gören biri bu değerleri
+okuyabilir; görmeyen biri için ise bağlantı durumunun önemli bir kısmı karanlıktır.</p>
+<p>Tarihsel olarak TCP sequence number&#x27;larının tahmin edilebilir olması ciddi bir problemdi.
+1990&#x27;lardaki Kevin Mitnick vakası, IP sahteciliği ile TCP sıra numarası tahmininin güvenlik
+tarihindeki en bilinen örneklerinden biridir. Buradaki ders &quot;TCP kırıldı&quot; değildir. Ders,
+protokoldeki küçük ve tahmin edilebilir durum değerlerinin; güven ilişkileri veya zayıf ağ
+varsayımlarıyla birleşince büyük etki yaratabilmesidir.</p>
+<p>DNS&#x27;teki Kaminsky sınıfı saldırılar da aynı düşünceyi başka bir protokole taşır: Saldırganın
+doğru anda doğru tahmin edilemez değeri tutturması gerekir. DNS&#x27;te bu genellikle transaction
+ID ve kaynak port kombinasyonuydu; TCP&#x27;de bağlantının sıra durumu kritik değerlerden biridir.
+Protokoller farklıdır, ama savunma sezgisi aynıdır: Tahmin edilmesi gereken alanın entropisini
+artırmak saldırganın işini zorlaştırır.</p>
+<h2 id="sequence-number-neden-tek-başına-yeterli-değil">Sequence number neden tek başına yeterli değil?</h2>
+<p>Bir paketin kabulü TCP state machine&#x27;e bağlıdır. Bağlantının durumu, bayraklar (<code>SYN</code>, <code>ACK</code>,
+<code>RST</code>, <code>FIN</code>), sequence number, ACK number ve alıcının penceresi birlikte değerlendirilir.
+Dolayısıyla &quot;doğru sequence number = her şey mümkün&quot; gibi bir sonuç doğru değildir.</p>
+<p>Öte yandan sırayı doğru tahmin etmek, bazı kör paket sahteciliği senaryolarında en zor
+parçalardan biri olabilir. Özellikle bağlantıyı bozmayı hedefleyen sahte <code>RST</code> paketleri veya
+akışa veri yerleştirme girişimleri, alıcının kabul koşullarına çarpar. Bu koşullar işletim
+sistemi ve RFC güncellemeleriyle daha sıkı hâle getirilmiştir.</p>
+<p>RFC 5961, TCP&#x27;nin kör <em>in-window</em> saldırılara karşı dayanıklılığını artırmak için ek davranışlar
+tanımlar. Örneğin şüpheli reset segmentlerini doğrudan kabul etmek yerine bağlantının diğer
+ucundan doğrulama istemeyi önerir. Bu, bir doğru tahminin etkisini her durumda sıfırlamaz;
+ancak tek paketlik kör denemelerin bağlantıyı kolayca koparmasını zorlaştırır.</p>
+<h2 id="savunma-tarafında-ne-yapılır">Savunma tarafında ne yapılır?</h2>
+<p>Sequence number güvenliği tek başına yapılandırılan bir özellik değildir; işletim sistemi TCP
+yığını, ağ mimarisi ve uygulama katmanı birlikte rol oynar.</p>
+<ol>
+<li><strong>Güncel TCP yığını kullan.</strong> Modern işletim sistemleri başlangıç sıra numaralarını
+öngörülemez üretme ve anormal reset davranışlarını sıkılaştırma konusunda eski
+uygulamalardan daha iyi durumdadır. Eski veya destek dışı ağ cihazları bu nedenle ayrıca
+risk değerlendirmesine girmelidir.</li>
+<li><strong>Şifreleme ve uç doğrulama kullan.</strong> TLS, TCP akışına anlamlı uygulama verisi enjekte
+edilmesini çok daha zorlaştırır; saldırgan geçerli bir TCP segmentine denk gelse bile
+uygulama katmanındaki bütünlük kontrolünü aşması gerekir. Bu, TCP reset kaynaklı hizmet
+engelleme etkisini tamamen çözmez ama veri gizliliği ve bütünlüğü için kritiktir.</li>
+<li><strong>Saldırı yüzeyini küçült.</strong> Gereksiz açık servisler, düz metin yönetim protokolleri ve
+geniş ağ erişimi hem gözlem hem de sahtecilik fırsatlarını artırır. Segmentasyon, güvenlik
+duvarı kuralları ve yönetim düzlemini ayırmak burada temel kontrollerdir.</li>
+<li><strong>Anomaliyi izle.</strong> Beklenmeyen TCP reset artışları, kısa ömürlü bağlantı patlamaları veya
+normal profilin dışındaki oturum kesintileri incelenmelidir. Tek başına bir RST saldırı
+kanıtı değildir; ağ görünürlüğü, sunucu logları ve uygulama hataları birlikte okunmalıdır.</li>
+</ol>
+<h2 id="sonuç">Sonuç</h2>
+<p>Off-path saldırganın en büyük problemi, hedef bağlantının içine bakamamasıdır. TCP sequence
+number&#x27;ları bu görünmezliği saldırgan aleyhine kullanır: Doğru IP ve port bilgisi, geçerli bir
+TCP segmenti üretmeye yetmez; segmentin bağlantının o anki durumuyla da uyuşması gerekir.</p>
+<p>Bu yüzden sequence number&#x27;ı yalnızca CCNA&#x27;da ezberlenen bir header alanı gibi görmemek lazım.
+TCP&#x27;nin güvenilirlik mekanizmasının parçasıdır; aynı zamanda kör paket sahteciliğine karşı
+savunmanın da önemli bir katmanıdır. Modern TCP davranışı, TLS, ağ segmentasyonu ve izleme
+birlikte kullanıldığında bu tür saldırıların hem olasılığı hem de etkisi ciddi biçimde azalır.</p>
+<h2 id="kaynaklar">Kaynaklar</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293 — Transmission Control Protocol</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6528">RFC 6528 — Defending against Sequence Number Attacks</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5961">RFC 5961 — Improving TCP&#x27;s Robustness to Blind In-Window Attacks</a></li>
+</ul></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/fortinet-ngfw-fortios/">Fortinet Odaklı Kurumsal Ağ Güvenliği: Next-Generation Firewall Mimarisi ve FortiOS Teknolojileri</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"off-path-saldirilarda-sequence-numberin-onemi","content":"\nBir TCP paketinde kaynak IP, hedef IP ve portlar doğruysa paket otomatik olarak kabul edilir mi?\nHayır. TCP'nin güvenilir görünmesinin nedenlerinden biri, her bağlantının yalnızca adreslerden\nibaret olmamasıdır. Bağlantı boyunca gönderilen baytların nerede olduğunu da takip eder. Bu\ntakibin merkezinde **sequence number** bulunur.\n\n![TCP üçlü el sıkışması ve off-path saldırganın bağlantıyı görememesi](/blogs/img/off-path-saldirilarda-sequence-numberin-onemi/off-path-tcp-sequence-diagram.png)\n\nBu ayrıntı özellikle *off-path* (kör) saldırılarda önem kazanır. Saldırgan hedef ile istemci\narasındaki trafiği göremiyorsa; doğru IP ve port değerlerini bilse bile, alıcının o anda\nbeklediği TCP durumunu tahmin etmek zorundadır. Sequence number'ın öngörülemez olması, bu\ntahmini pratikte çok zorlaştırır.\n\n## TCP sadece \"kimden geldi?\" diye bakmaz\n\nTCP bağlantısı çoğu zaman şu dört değerle anlatılır:\n\n```text\nkaynak IP : kaynak port → hedef IP : hedef port\n```\n\nBu dört değer bağlantıyı tanımlar; fakat tek başına paketin geçerli olduğunu kanıtlamaz.\nTCP, güvenilir ve sıralı bir bayt akışı sunmak için gönderilen her bayta sıra numarası verir.\nAlıcı, gelen segmentin sıra numarasını kendi beklediği aralıkla karşılaştırır. Uygun değilse\nsegment yararlı veri olarak işlenmez.\n\nBasitleştirilmiş bir örnek düşünelim. Bir alıcı sıradaki bayt için `5000` değerini bekliyor\nolsun. `5000` ile başlayan ve pencere içinde kalan bir segment anlamlı olabilir; çok eski ya da\nçok ilerideki bir değer ise bağlantının mevcut durumu ile uyuşmaz. ACK numarası da karşı tarafın\nhangi bayta kadar ulaştığını ifade ederek bu iki yönlü muhasebenin parçası olur.\n\nBu mekanizma sadece performans için yoktur. Kayıp, yinelenmiş ve sırası değişmiş paketlerin\ndoğru ele alınmasını sağlar. TCP'nin tanımında sıra numaraları; sıralamayı korumak ve tekrarları\nayıklamak için kullanılır. Aynı özellik, bağlantı durumunu bilmeyen birinin geçerli segment\nüretmesini zorlaştıran bir bariyere dönüşür.\n\n## On-path ve off-path farkı\n\nBir saldırıyı anlamak için önce saldırganın ne görebildiğini ayırmak gerekir.\n\n- **On-path saldırgan**, trafiğin üzerinden geçtiği yerde bulunur veya trafiği gözlemleyebilir.\n  Geçerli sequence ve ACK değerlerini paketlerden okuyabilir. Bu yüzden problem tahmin değil,\n  trafiğe erişim ve zamanlamadır.\n- **Off-path saldırgan**, iki uç arasındaki paketleri göremez. Hedefe paket gönderebilir ama\n  kurbanın son aldığı paketi, bağlantının hangi aşamada olduğunu ve güncel sıra değerini\n  doğrudan bilemez.\n\nİkinci durumda IP adresi ve portu taklit etmek yeterli değildir. Saldırganın, hedef TCP\nyığınının kabul edeceği bir sequence-number penceresine denk gelmesi gerekir. 32 bitlik sıra\nnumarası uzayı, rastgele denemeyi kötü bir bahis hâline getirir. Kabul penceresi büyüdükçe tek\nbir kör tahminin şansı artar; yine de doğru değeri görmek yerine tahmin etmek, saldırının\ntemel kısıtıdır.\n\nBurada önemli bir nüans var: Sequence number bir kimlik doğrulama mekanizması değildir. TCP\ntasarlanırken hedef, paket teslimini güvenilir kılmaktı. Ancak öngörülemez başlangıç sıra\nnumaraları, kör sahteciliğe karşı anlamlı ek direnç sağlar. Bu nedenle modern öneriler başlangıç\nsıra numaralarının tahmin edilemez üretilmesini özellikle vurgular.\n\n## Üçlü el sıkışma bu resimde nereye oturuyor?\n\nTCP bağlantısı kurulurken üçlü el sıkışma gerçekleşir:\n\n```text\nİstemci → Sunucu: SYN, seq = x\nSunucu  → İstemci: SYN-ACK, seq = y, ack = x + 1\nİstemci → Sunucu: ACK, ack = y + 1\n```\n\nBuradaki `x` ve `y`, iki tarafın başlangıç sequence number'larıdır. Her iki taraf da bundan\nsonra karşı tarafın akışında hangi baytı beklediğini bilir. Trafiği gören biri bu değerleri\nokuyabilir; görmeyen biri için ise bağlantı durumunun önemli bir kısmı karanlıktır.\n\nTarihsel olarak TCP sequence number'larının tahmin edilebilir olması ciddi bir problemdi.\n1990'lardaki Kevin Mitnick vakası, IP sahteciliği ile TCP sıra numarası tahmininin güvenlik\ntarihindeki en bilinen örneklerinden biridir. Buradaki ders \"TCP kırıldı\" değildir. Ders,\nprotokoldeki küçük ve tahmin edilebilir durum değerlerinin; güven ilişkileri veya zayıf ağ\nvarsayımlarıyla birleşince büyük etki yaratabilmesidir.\n\nDNS'teki Kaminsky sınıfı saldırılar da aynı düşünceyi başka bir protokole taşır: Saldırganın\ndoğru anda doğru tahmin edilemez değeri tutturması gerekir. DNS'te bu genellikle transaction\nID ve kaynak port kombinasyonuydu; TCP'de bağlantının sıra durumu kritik değerlerden biridir.\nProtokoller farklıdır, ama savunma sezgisi aynıdır: Tahmin edilmesi gereken alanın entropisini\nartırmak saldırganın işini zorlaştırır.\n\n## Sequence number neden tek başına yeterli değil?\n\nBir paketin kabulü TCP state machine'e bağlıdır. Bağlantının durumu, bayraklar (`SYN`, `ACK`,\n`RST`, `FIN`), sequence number, ACK number ve alıcının penceresi birlikte değerlendirilir.\nDolayısıyla \"doğru sequence number = her şey mümkün\" gibi bir sonuç doğru değildir.\n\nÖte yandan sırayı doğru tahmin etmek, bazı kör paket sahteciliği senaryolarında en zor\nparçalardan biri olabilir. Özellikle bağlantıyı bozmayı hedefleyen sahte `RST` paketleri veya\nakışa veri yerleştirme girişimleri, alıcının kabul koşullarına çarpar. Bu koşullar işletim\nsistemi ve RFC güncellemeleriyle daha sıkı hâle getirilmiştir.\n\nRFC 5961, TCP'nin kör *in-window* saldırılara karşı dayanıklılığını artırmak için ek davranışlar\ntanımlar. Örneğin şüpheli reset segmentlerini doğrudan kabul etmek yerine bağlantının diğer\nucundan doğrulama istemeyi önerir. Bu, bir doğru tahminin etkisini her durumda sıfırlamaz;\nancak tek paketlik kör denemelerin bağlantıyı kolayca koparmasını zorlaştırır.\n\n## Savunma tarafında ne yapılır?\n\nSequence number güvenliği tek başına yapılandırılan bir özellik değildir; işletim sistemi TCP\nyığını, ağ mimarisi ve uygulama katmanı birlikte rol oynar.\n\n1. **Güncel TCP yığını kullan.** Modern işletim sistemleri başlangıç sıra numaralarını\n   öngörülemez üretme ve anormal reset davranışlarını sıkılaştırma konusunda eski\n   uygulamalardan daha iyi durumdadır. Eski veya destek dışı ağ cihazları bu nedenle ayrıca\n   risk değerlendirmesine girmelidir.\n2. **Şifreleme ve uç doğrulama kullan.** TLS, TCP akışına anlamlı uygulama verisi enjekte\n   edilmesini çok daha zorlaştırır; saldırgan geçerli bir TCP segmentine denk gelse bile\n   uygulama katmanındaki bütünlük kontrolünü aşması gerekir. Bu, TCP reset kaynaklı hizmet\n   engelleme etkisini tamamen çözmez ama veri gizliliği ve bütünlüğü için kritiktir.\n3. **Saldırı yüzeyini küçült.** Gereksiz açık servisler, düz metin yönetim protokolleri ve\n   geniş ağ erişimi hem gözlem hem de sahtecilik fırsatlarını artırır. Segmentasyon, güvenlik\n   duvarı kuralları ve yönetim düzlemini ayırmak burada temel kontrollerdir.\n4. **Anomaliyi izle.** Beklenmeyen TCP reset artışları, kısa ömürlü bağlantı patlamaları veya\n   normal profilin dışındaki oturum kesintileri incelenmelidir. Tek başına bir RST saldırı\n   kanıtı değildir; ağ görünürlüğü, sunucu logları ve uygulama hataları birlikte okunmalıdır.\n\n\n## Sonuç\n\nOff-path saldırganın en büyük problemi, hedef bağlantının içine bakamamasıdır. TCP sequence\nnumber'ları bu görünmezliği saldırgan aleyhine kullanır: Doğru IP ve port bilgisi, geçerli bir\nTCP segmenti üretmeye yetmez; segmentin bağlantının o anki durumuyla da uyuşması gerekir.\n\nBu yüzden sequence number'ı yalnızca CCNA'da ezberlenen bir header alanı gibi görmemek lazım.\nTCP'nin güvenilirlik mekanizmasının parçasıdır; aynı zamanda kör paket sahteciliğine karşı\nsavunmanın da önemli bir katmanıdır. Modern TCP davranışı, TLS, ağ segmentasyonu ve izleme\nbirlikte kullanıldığında bu tür saldırıların hem olasılığı hem de etkisi ciddi biçimde azalır.\n\n## Kaynaklar\n\n- [RFC 9293 — Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)\n- [RFC 6528 — Defending against Sequence Number Attacks](https://www.rfc-editor.org/rfc/rfc6528)\n- [RFC 5961 — Improving TCP's Robustness to Blind In-Window Attacks](https://www.rfc-editor.org/rfc/rfc5961)\n","headingId":"off-path-saldırılarda-sequence-number-neden-kritik"}</script>
+</body>
+
+</html>

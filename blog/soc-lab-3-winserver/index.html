@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Lab Rehberi Bölüm 3: Windows Server | Gallipoli</title>
+  <meta name="description" content="Bu bölümde, laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022 kuruyoruz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="SOC Lab Rehberi Bölüm 3: Windows Server | Gallipoli">
+  <meta property="og:description" content="Bu bölümde, laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022 kuruyoruz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/soc-lab-3-winserver/winserver.webp">
+  <meta property="og:image:alt" content="SOC Lab Rehberi Bölüm 3: Windows Server">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/soc-lab-3-winserver/">
+  <meta property="article:published_time" content="2026-05-02T12:18:44Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="SOC Lab Rehberi Bölüm 3: Windows Server | Gallipoli">
+  <meta name="twitter:description" content="Bu bölümde, laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022 kuruyoruz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/soc-lab-3-winserver/winserver.webp">
+  <meta name="twitter:image:alt" content="SOC Lab Rehberi Bölüm 3: Windows Server">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/soc-lab-3-winserver/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/soc-lab-3-winserver/#webpage","name":"SOC Lab Rehberi Bölüm 3: Windows Server","description":"Bu bölümde, laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022 kuruyoruz.","url":"https://gallipoli.xyz/blog/soc-lab-3-winserver/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/soc-lab-3-winserver/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/soc-lab-3-winserver/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/soc-lab-3-winserver/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"SOC Lab Rehberi Bölüm 3: Windows Server","item":"https://gallipoli.xyz/blog/soc-lab-3-winserver/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/soc-lab-3-winserver/#article","url":"https://gallipoli.xyz/blog/soc-lab-3-winserver/","headline":"SOC Lab Rehberi Bölüm 3: Windows Server","description":"Bu bölümde, laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022 kuruyoruz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/soc-lab-3-winserver/winserver.webp","keywords":["soc","windows","lab"],"datePublished":"2026-05-02T12:18:44Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/soc-lab-3-winserver/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">SOC Lab Rehberi Bölüm 3: Windows Server</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="soc-lab-rehberi-bölüm-3-windows-server">SOC Lab Rehberi Bölüm 3: Windows Server</h1><p>Güven Emre Keskin · <time datetime="2026-05-02T12:18:44Z">2 Mayıs 2026</time></p></header><p>Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak olan laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022&#x27;yi kuruyoruz. Windows 11 makinemizin de dahil olacağı bu yapı, bize gerçekçi bir kurumsal ağ ortamında saldırı analizi ve güvenlik denetimi yapma imkanı sağlayacak.</p>
+<h2 id="neden-windows-server-kuruyoruz">Neden Windows Server kuruyoruz?</h2>
+<ol>
+<li>
+<p>Merkezi Yönetim: Active Directory ile kullanıcıları ve cihazları tek bir noktadan yönetmek için.</p>
+</li>
+<li>
+<p>Gerçekçi Senaryolar: Siber saldırıların ana hedefi olan Domain yapısını simüle etmek için.</p>
+</li>
+<li>
+<p>Log Kaynağı: Kurumsal güvenlik olaylarını (Event Logs) detaylıca inceleyebileceğimiz zengin bir veri kaynağı oluşturmak için.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="1-windows-server-2022-iso-dosyasını-i̇ndirme">1) Windows Server 2022 ISO Dosyasını İndirme</h2>
+<p>Laboratuvarımıza başlamadan önce, Microsoft&#x27;un sunduğu 180 günlük ücretsiz deneme sürümünü (Evaluation) kullanarak yola çıkıyoruz. Bu sürüm, tüm kurumsal özellikleri test etmemize olanak tanıdığı için SOC laboratuvarı için biçilmiş kaftandır.</p>
+<h3 id="nasıl-i̇ndirilir">Nasıl İndirilir?</h3>
+<ol>
+<li>
+<p>Microsoft Evaluation Center’a Giriş: İlk olarak Microsoft’un resmi indirme sitesine gidiyoruz.</p>
+</li>
+<li>
+<p>Sürüm Seçimi: Windows Server 2022 başlığı altındaki &quot;Download the ISO&quot; seçeneğini işaretliyoruz.</p>
+</li>
+<li>
+<p>Kayıt Formu: Microsoft, indirme işlemine başlamadan önce ad, soyad ve e-posta gibi temel bilgileri içeren kısa bir form doldurmanızı isteyecektir. Bilgileri doldurup &quot;Download now&quot; butonuna basıyoruz.</p>
+</li>
+<li>
+<p>Dil ve Mimari: Karşımıza çıkan ekranda dil olarak genellikle en geniş kaynak havuzuna sahip olan English ve mimari olarak 64-bit edition seçeneğini seçerek .iso uzantılı dosyamızı indirmeye başlıyoruz.</p>
+</li>
+</ol>
+<p>Not: İndirdiğiniz dosyanın boyutu yaklaşık 5 GB civarında olacaktır. İndirme işlemi tamamlandığında, bu dosyayı güvenli bir klasöre (Örn: C:\ISO_Depo) taşımanızı öneririm; çünkü sanal makine kurulumunda bu yolu göstereceğiz.</p>
+<hr/>
+<h2 id="2-sanal-makine-oluşturma">2) Sanal Makine Oluşturma</h2>
+<p>Sanallaştırma platformumuzda Windows Server 2022 için yeni bir yuva oluşturarak başlıyoruz. Bu aşamada en önemli nokta, sistemin hem performanslı hem de kararlı çalışması için doğru parametreleri seçmektir.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/win_sv_1.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-detayları">Yapılandırma Detayları:</h3>
+<ol>
+<li>
+<p>VM Name: Karmaşayı önlemek adına makinemize windows_server ismini veriyoruz.</p>
+</li>
+<li>
+<p>ISO Image: Microsoft&#x27;un resmi sitesinden indirdiğimiz Windows Server 2022 Standard Evaluation (Desktop Experience) dosyasını sisteme tanıtıyoruz. Burada &quot;Desktop Experience&quot; seçimi kritiktir; çünkü siber güvenlik analizlerimizde grafik arayüzüne ihtiyaç duyacağız.</p>
+</li>
+<li>
+<p>OS Version: VirtualBox’ın optimizasyonları doğru yapabilmesi için versiyonun otomatik olarak Windows Server 2022 (64-bit) seçildiğinden emin oluyoruz.</p>
+</li>
+<li>
+<p>Önemli İpucu: Görselde alt tarafta yer alan &quot;Proceed with Unattended Installation&quot; seçeneğini boş bırakıyoruz. Kurulumun her adımını (dil, klavye, bölge ve şifreleme ayarları) manuel olarak kontrol etmek, laboratuvarın siber güvenlik gereksinimlerini (örneğin özel bir şifreleme veya disk bölümleme) kendimiz belirlemek adına daha güvenli bir yaklaşımdır.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="3-donanım-kaynaklarının-belirlenmesi">3) Donanım Kaynaklarının Belirlenmesi</h2>
+<p>Bir sunucu işletim sistemi, standart bir kullanıcı bilgisayarına göre daha fazla kaynağa ihtiyaç duyar. Özellikle Active Directory, DNS ve ilerleyen aşamalarda ekleyeceğimiz diğer rolleri düşündüğümüzde, makinemizi &quot;darboğaz&quot; yaşatmayacak şekilde yapılandırmalıyız.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/win_sv_2.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="donanım-tercihlerimiz">Donanım Tercihlerimiz:</h3>
+<ol>
+<li>
+<p>Base Memory (RAM): Sunucumuza 4096 MB (4 GB) RAM ayırıyoruz. Windows Server 2022 için minimum gereksinim daha düşük olsa da, akıcı bir arayüz deneyimi ve aynı anda birden fazla servisin çalışabilmesi için 4 GB ideal bir başlangıç noktasıdır.</p>
+</li>
+<li>
+<p>Processors (CPU): İşlemci gücü olarak 2 CPU tanımlıyoruz. Sunucu üzerindeki işlemlerin (kullanıcı yönetimi, log işleme vb.) daha hızlı sonuçlanması için çift çekirdekli bir yapı kurmak mantıklıdır.</p>
+</li>
+<li>
+<p>EFI Desteği: Altta yer alan &quot;Use EFI&quot; kutucuğunu boş bırakıyoruz. pfSense ile uyumluluk ve standart lab kurulumu için BIOS tabanlı önyükleme yöntemiyle devam edeceğiz.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="4-sanal-disk-oluşturma">4) Sanal Disk Oluşturma</h2>
+<p>Sunucumuzun işletim sistemi dosyaları ve ileride birikecek log verileri için yeterli ve esnek bir depolama alanı ayırmamız gerekiyor.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/win_sv_3.png" alt="" loading="lazy" decoding="async"/></p>
+<ol>
+<li>
+<p>Disk Boyutu: Windows Server 2022 için 50 GB&#x27;lık bir alan tanımlıyoruz. Bu miktar, hem işletim sistemi hem de temel güvenlik araçları için yeterli bir alandır.</p>
+</li>
+<li>
+<p>Disk Türü: VirtualBox&#x27;ın standart formatı olan VDI (VirtualBox Disk Image) seçeneğiyle devam ediyoruz. &quot;Pre-allocate Full Size&quot; seçeneğini işaretlemeyerek diskin sadece içindeki veri kadar yer kaplamasını (dinamik genişleme) sağlıyoruz.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="5-ağ-kartının-yapılandırılması">5) Ağ Kartının Yapılandırılması</h2>
+<p>Windows Server&#x27;ın sadece pfSense üzerinden dış dünyaya erişebilmesi ve diğer laboratuvar makineleriyle güvenli bir şekilde konuşabilmesi için ağ kartını doğru yapılandırmalıyız. Bu adım, laboratuvarın sızma testleri veya zararlı yazılım analizleri sırasında ana makinenize zarar gelmesini önleyen bir güvenlik duvarı görevi görür.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/win_sv_4.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-detayları-1">Yapılandırma Detayları:</h3>
+<ol>
+<li>
+<p>Attached to (Bağlantı Türü): Makinemizi Internal Network (Dahili Ağ) moduna alıyoruz. Bu seçim, sunucunun ana makinenizin internetini doğrudan kullanmasını engeller ve trafiği sadece sanal ağ içine hapseder.</p>
+</li>
+<li>
+<p>Name (Ağ Adı): Dahili ağımıza daha önce pfSense kurulumunda belirlediğimiz SOC-LAN ismini veriyoruz. Böylece Windows Server, pfSense&#x27;in LAN bacağına sanal bir kablo ile bağlanmış olur.</p>
+</li>
+<li>
+<p>Adapter Type: Uyumluluk için varsayılan Intel PRO/1000 MT Desktop seçeneğini koruyoruz.</p>
+</li>
+<li>
+<p>Promiscuous Mode: Bu ayarı Deny (Reddet) olarak bırakıyoruz. Bu, güvenlik odaklı bir laboratuvar için varsayılan ve doğru olan yaklaşımdır.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="6-i̇şletim-sistemi-kurulumu">6) İşletim Sistemi Kurulumu</h2>
+<p>Windows Server 2022 kurulum sihirbazı bizi karşıladı. Burada yapacağımız seçimler, ileride sunucuyla nasıl etkileşime gireceğimizi belirleyecek.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/winsv1.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="adım-adım-kurulum">Adım Adım Kurulum:</h3>
+<ol>
+<li>
+<p>Dil ve Bölge Ayarları (Görsel 1): İlk ekranda kurulum dilini, zaman formatını ve klavye düzenini seçiyoruz. Laboratuvar ortamında teknik kaynaklara daha kolay ulaşmak adına genellikle English (United States) tercih edilse de, klavye düzeninizi kendi kullandığınız dile göre ayarlamayı unutmayın.</p>
+</li>
+<li>
+<p>Versiyon Seçimi - En Kritik Nokta (Görsel 2): Karşımıza dört farklı seçenek çıkıyor. Bizim tercihimiz Windows Server 2022 Standard Evaluation (Desktop Experience) olmalı.</p>
+</li>
+</ol>
+<ul>
+<li>Neden Desktop Experience? Eğer sadece &quot;Standard Evaluation&quot; seçerseniz, Windows sadece komut satırı (CLI) üzerinden açılır. Görsel bir arayüz ve fare kullanımı için mutlaka parantez içindeki &quot;Desktop Experience&quot; ibaresini seçmelisiniz.</li>
+</ul>
+<ol start="4">
+<li>Lisans Koşulları (Görsel 3): Klasik ama zorunlu bir adım. Microsoft&#x27;un sunduğu 180 günlük değerlendirme sürümü kullanım koşullarını kabul ederek &quot;I accept the Microsoft Software License Terms&quot; kutucuğunu işaretliyoruz ve &quot;Next&quot; diyerek devam ediyoruz.</li>
+</ol>
+<hr/>
+<p>Sanal donanımımızı tanımladıktan sonra işletim sisteminin dosyalarını nereye ve nasıl yazacağını belirliyoruz.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/winsv2.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="adım-adım-i̇lerleme">Adım Adım İlerleme:</h3>
+<ol>
+<li>
+<p>Kurulum Türü Seçimi (Görsel 1): Temiz bir başlangıç için her zaman &quot;Custom: Install Microsoft Server Operating System only (advanced)&quot; seçeneğiyle ilerliyoruz. Bu seçenek, diski dilediğimiz gibi bölümlendirmemize ve eski kalıntılardan arınmış bir sistem kurmamıza olanak tanır.</p>
+</li>
+<li>
+<p>Disk Bölümleme (Görsel 2): Karşımıza VirtualBox ayarlarında belirlediğimiz 50.0 GB&#x27;lık ayrılmamış alan çıkıyor. Burada ekstra bir bölümlendirme yapmamıza gerek yok; &quot;Next&quot; butonuna basarak Windows&#x27;un gerekli sistem bölümlerini otomatik oluşturmasını sağlıyoruz.</p>
+</li>
+<li>
+<p>Yönetici (Administrator) Parolası (Görsel 3): Kurulum dosyaları kopyalanıp sistem yeniden başladıktan sonra bizi en önemli güvenlik adımı karşılıyor.</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Karmaşıklık Gereksinimi: Windows Server, basit şifreleri (örneğin 123456) güvenlik politikası gereği kabul etmez.</p>
+</li>
+<li>
+<p>Öneri: Büyük harf, küçük harf, rakam ve sembol içeren güçlü bir parola belirlemelisiniz. Parolanız karmaşıklık kriterlerini karşılamazsa görseldeki gibi sarı bir uyarı mesajı alırsınız; bu durumda daha güçlü bir kombinasyon denemeniz gerekir.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="7-sunucu-yapılandırması-kimlik-ve-ağ-ayarları">7) Sunucu Yapılandırması: Kimlik ve Ağ Ayarları</h2>
+<p>Windows Server kurulumu tamamlandığında sistem otomatik olarak karmaşık bir bilgisayar adı ve DHCP&#x27;den gelen dinamik bir IP adresiyle açılır. Bir etki alanı denetleyicisi (Domain Controller) kurmadan önce bu ayarları düzenli hale getirmeliyiz.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/win_sv_11.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılması-gerekenler">Yapılması Gerekenler:</h3>
+<h3 id="1-bilgisayar-adını-değiştirme">1) Bilgisayar Adını Değiştirme:</h3>
+<p>Görselde görünen WIN-AVVHTHEAHLA gibi rastgele oluşturulmuş ismi, daha anlaşılır ve kurumsal bir isimle (örneğin DC-01 veya SOC-SERVER) değiştirmeliyiz. Bu, log analizleri sırasında hangi makinenin hangi işlemi yaptığını kolayca ayırt etmemizi sağlar.</p>
+<p><img src="/blogs/img/soc-lab-3-winserver/winsv4.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="2-ip-adresi-sabitleme">2) IP Adresi Sabitleme:</h3>
+<p>IP Adresi Sabitleme: Sunucumuz şu anda IP adresini pfSense üzerindeki DHCP sunucusundan alıyor. Bir sunucunun, özellikle de bir Domain Controller&#x27;ın IP adresi asla değişmemelidir. Bu seçeneğe tıklayarak ağ ayarları üzerinden sunucumuza statik bir IP adresi tanımlayacağız.</p>
+<h4 id="neden-önemli">Neden Önemli?</h4>
+<ul>
+<li>Active Directory kurulduğunda bu makine ağdaki diğer cihazlara rehberlik edecektir. Rehberin yerinin (IP adresinin) veya adının sürekli değişmesi, laboratuvarımızdaki tüm trafiğin ve güvenlik servislerinin aksamasına neden olur.</li>
+</ul>
+<p>Bu adımları tamamladıktan sonra sunucumuzu bir kez yeniden başlatacağız ve ardından o beklediğimiz ana, Active Directory Domain Services rolünü yükleme aşamasına geçeceğiz.</p>
+<hr/></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/soc-lab-2-windows11/">SOC Lab Rehberi Bölüm 2: Windows 11</a></li><li><a class="underline" href="/blog/usb-bellek-windows-dijital-izler/">USB Bellek Çıkarıldıktan Sonra Windows’ta Kalan İzler</a></li><li><a class="underline" href="/blog/windows-loglari-ransomware-taramasi/">Windows Güvenlik Logları ile Ransomware Taraması</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"soc-lab-3-winserver","content":"\nBu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak olan laboratuvarın merkezi yönetim otoritesini, yani Windows Server 2022'yi kuruyoruz. Windows 11 makinemizin de dahil olacağı bu yapı, bize gerçekçi bir kurumsal ağ ortamında saldırı analizi ve güvenlik denetimi yapma imkanı sağlayacak.\n\n### Neden Windows Server kuruyoruz?\n\n1) Merkezi Yönetim: Active Directory ile kullanıcıları ve cihazları tek bir noktadan yönetmek için.\n\n2) Gerçekçi Senaryolar: Siber saldırıların ana hedefi olan Domain yapısını simüle etmek için.\n\n3) Log Kaynağı: Kurumsal güvenlik olaylarını (Event Logs) detaylıca inceleyebileceğimiz zengin bir veri kaynağı oluşturmak için.\n\n---\n\n## 1) Windows Server 2022 ISO Dosyasını İndirme\n\nLaboratuvarımıza başlamadan önce, Microsoft'un sunduğu 180 günlük ücretsiz deneme sürümünü (Evaluation) kullanarak yola çıkıyoruz. Bu sürüm, tüm kurumsal özellikleri test etmemize olanak tanıdığı için SOC laboratuvarı için biçilmiş kaftandır.\n\n### Nasıl İndirilir?\n\n1) Microsoft Evaluation Center’a Giriş: İlk olarak Microsoft’un resmi indirme sitesine gidiyoruz.\n\n2) Sürüm Seçimi: Windows Server 2022 başlığı altındaki \"Download the ISO\" seçeneğini işaretliyoruz.\n\n3) Kayıt Formu: Microsoft, indirme işlemine başlamadan önce ad, soyad ve e-posta gibi temel bilgileri içeren kısa bir form doldurmanızı isteyecektir. Bilgileri doldurup \"Download now\" butonuna basıyoruz.\n\n4) Dil ve Mimari: Karşımıza çıkan ekranda dil olarak genellikle en geniş kaynak havuzuna sahip olan English ve mimari olarak 64-bit edition seçeneğini seçerek .iso uzantılı dosyamızı indirmeye başlıyoruz.\n\nNot: İndirdiğiniz dosyanın boyutu yaklaşık 5 GB civarında olacaktır. İndirme işlemi tamamlandığında, bu dosyayı güvenli bir klasöre (Örn: C:\\ISO_Depo) taşımanızı öneririm; çünkü sanal makine kurulumunda bu yolu göstereceğiz.\n\n---\n\n## 2) Sanal Makine Oluşturma\n\nSanallaştırma platformumuzda Windows Server 2022 için yeni bir yuva oluşturarak başlıyoruz. Bu aşamada en önemli nokta, sistemin hem performanslı hem de kararlı çalışması için doğru parametreleri seçmektir.\n\n![](/blogs/img/soc-lab-3-winserver/win_sv_1.png)\n\n### Yapılandırma Detayları:\n\n1) VM Name: Karmaşayı önlemek adına makinemize windows_server ismini veriyoruz.\n\n2) ISO Image: Microsoft'un resmi sitesinden indirdiğimiz Windows Server 2022 Standard Evaluation (Desktop Experience) dosyasını sisteme tanıtıyoruz. Burada \"Desktop Experience\" seçimi kritiktir; çünkü siber güvenlik analizlerimizde grafik arayüzüne ihtiyaç duyacağız.\n\n3) OS Version: VirtualBox’ın optimizasyonları doğru yapabilmesi için versiyonun otomatik olarak Windows Server 2022 (64-bit) seçildiğinden emin oluyoruz.\n\n4) Önemli İpucu: Görselde alt tarafta yer alan \"Proceed with Unattended Installation\" seçeneğini boş bırakıyoruz. Kurulumun her adımını (dil, klavye, bölge ve şifreleme ayarları) manuel olarak kontrol etmek, laboratuvarın siber güvenlik gereksinimlerini (örneğin özel bir şifreleme veya disk bölümleme) kendimiz belirlemek adına daha güvenli bir yaklaşımdır.\n\n---\n\n## 3) Donanım Kaynaklarının Belirlenmesi\n\nBir sunucu işletim sistemi, standart bir kullanıcı bilgisayarına göre daha fazla kaynağa ihtiyaç duyar. Özellikle Active Directory, DNS ve ilerleyen aşamalarda ekleyeceğimiz diğer rolleri düşündüğümüzde, makinemizi \"darboğaz\" yaşatmayacak şekilde yapılandırmalıyız.\n\n![](/blogs/img/soc-lab-3-winserver/win_sv_2.png)\n\n### Donanım Tercihlerimiz:\n\n1) Base Memory (RAM): Sunucumuza 4096 MB (4 GB) RAM ayırıyoruz. Windows Server 2022 için minimum gereksinim daha düşük olsa da, akıcı bir arayüz deneyimi ve aynı anda birden fazla servisin çalışabilmesi için 4 GB ideal bir başlangıç noktasıdır.\n\n2) Processors (CPU): İşlemci gücü olarak 2 CPU tanımlıyoruz. Sunucu üzerindeki işlemlerin (kullanıcı yönetimi, log işleme vb.) daha hızlı sonuçlanması için çift çekirdekli bir yapı kurmak mantıklıdır.\n\n3) EFI Desteği: Altta yer alan \"Use EFI\" kutucuğunu boş bırakıyoruz. pfSense ile uyumluluk ve standart lab kurulumu için BIOS tabanlı önyükleme yöntemiyle devam edeceğiz.\n\n---\n\n## 4) Sanal Disk Oluşturma\n\nSunucumuzun işletim sistemi dosyaları ve ileride birikecek log verileri için yeterli ve esnek bir depolama alanı ayırmamız gerekiyor.\n\n![](/blogs/img/soc-lab-3-winserver/win_sv_3.png)\n\n1) Disk Boyutu: Windows Server 2022 için 50 GB'lık bir alan tanımlıyoruz. Bu miktar, hem işletim sistemi hem de temel güvenlik araçları için yeterli bir alandır.\n\n2) Disk Türü: VirtualBox'ın standart formatı olan VDI (VirtualBox Disk Image) seçeneğiyle devam ediyoruz. \"Pre-allocate Full Size\" seçeneğini işaretlemeyerek diskin sadece içindeki veri kadar yer kaplamasını (dinamik genişleme) sağlıyoruz.\n\n---\n\n## 5) Ağ Kartının Yapılandırılması\n\nWindows Server'ın sadece pfSense üzerinden dış dünyaya erişebilmesi ve diğer laboratuvar makineleriyle güvenli bir şekilde konuşabilmesi için ağ kartını doğru yapılandırmalıyız. Bu adım, laboratuvarın sızma testleri veya zararlı yazılım analizleri sırasında ana makinenize zarar gelmesini önleyen bir güvenlik duvarı görevi görür.\n\n![](/blogs/img/soc-lab-3-winserver/win_sv_4.png)\n\n### Yapılandırma Detayları:\n\n1) Attached to (Bağlantı Türü): Makinemizi Internal Network (Dahili Ağ) moduna alıyoruz. Bu seçim, sunucunun ana makinenizin internetini doğrudan kullanmasını engeller ve trafiği sadece sanal ağ içine hapseder.\n\n2) Name (Ağ Adı): Dahili ağımıza daha önce pfSense kurulumunda belirlediğimiz SOC-LAN ismini veriyoruz. Böylece Windows Server, pfSense'in LAN bacağına sanal bir kablo ile bağlanmış olur.\n\n3) Adapter Type: Uyumluluk için varsayılan Intel PRO/1000 MT Desktop seçeneğini koruyoruz.\n\n4) Promiscuous Mode: Bu ayarı Deny (Reddet) olarak bırakıyoruz. Bu, güvenlik odaklı bir laboratuvar için varsayılan ve doğru olan yaklaşımdır.\n\n---\n\n## 6) İşletim Sistemi Kurulumu\n\nWindows Server 2022 kurulum sihirbazı bizi karşıladı. Burada yapacağımız seçimler, ileride sunucuyla nasıl etkileşime gireceğimizi belirleyecek.\n\n![](/blogs/img/soc-lab-3-winserver/winsv1.png)\n\n### Adım Adım Kurulum:\n\n1) Dil ve Bölge Ayarları (Görsel 1): İlk ekranda kurulum dilini, zaman formatını ve klavye düzenini seçiyoruz. Laboratuvar ortamında teknik kaynaklara daha kolay ulaşmak adına genellikle English (United States) tercih edilse de, klavye düzeninizi kendi kullandığınız dile göre ayarlamayı unutmayın.\n\n2) Versiyon Seçimi - En Kritik Nokta (Görsel 2): Karşımıza dört farklı seçenek çıkıyor. Bizim tercihimiz Windows Server 2022 Standard Evaluation (Desktop Experience) olmalı.\n\n* Neden Desktop Experience? Eğer sadece \"Standard Evaluation\" seçerseniz, Windows sadece komut satırı (CLI) üzerinden açılır. Görsel bir arayüz ve fare kullanımı için mutlaka parantez içindeki \"Desktop Experience\" ibaresini seçmelisiniz.\n\n4) Lisans Koşulları (Görsel 3): Klasik ama zorunlu bir adım. Microsoft'un sunduğu 180 günlük değerlendirme sürümü kullanım koşullarını kabul ederek \"I accept the Microsoft Software License Terms\" kutucuğunu işaretliyoruz ve \"Next\" diyerek devam ediyoruz.\n\n---\n\nSanal donanımımızı tanımladıktan sonra işletim sisteminin dosyalarını nereye ve nasıl yazacağını belirliyoruz.\n\n![](/blogs/img/soc-lab-3-winserver/winsv2.png)\n\n### Adım Adım İlerleme:\n\n1) Kurulum Türü Seçimi (Görsel 1): Temiz bir başlangıç için her zaman \"Custom: Install Microsoft Server Operating System only (advanced)\" seçeneğiyle ilerliyoruz. Bu seçenek, diski dilediğimiz gibi bölümlendirmemize ve eski kalıntılardan arınmış bir sistem kurmamıza olanak tanır.\n\n2) Disk Bölümleme (Görsel 2): Karşımıza VirtualBox ayarlarında belirlediğimiz 50.0 GB'lık ayrılmamış alan çıkıyor. Burada ekstra bir bölümlendirme yapmamıza gerek yok; \"Next\" butonuna basarak Windows'un gerekli sistem bölümlerini otomatik oluşturmasını sağlıyoruz.\n\n3) Yönetici (Administrator) Parolası (Görsel 3): Kurulum dosyaları kopyalanıp sistem yeniden başladıktan sonra bizi en önemli güvenlik adımı karşılıyor.\n\n* Karmaşıklık Gereksinimi: Windows Server, basit şifreleri (örneğin 123456) güvenlik politikası gereği kabul etmez.\n\n* Öneri: Büyük harf, küçük harf, rakam ve sembol içeren güçlü bir parola belirlemelisiniz. Parolanız karmaşıklık kriterlerini karşılamazsa görseldeki gibi sarı bir uyarı mesajı alırsınız; bu durumda daha güçlü bir kombinasyon denemeniz gerekir.\n\n---\n\n## 7) Sunucu Yapılandırması: Kimlik ve Ağ Ayarları\n\nWindows Server kurulumu tamamlandığında sistem otomatik olarak karmaşık bir bilgisayar adı ve DHCP'den gelen dinamik bir IP adresiyle açılır. Bir etki alanı denetleyicisi (Domain Controller) kurmadan önce bu ayarları düzenli hale getirmeliyiz.\n\n![](/blogs/img/soc-lab-3-winserver/win_sv_11.png)\n\n### Yapılması Gerekenler:\n\n### 1) Bilgisayar Adını Değiştirme:\n\nGörselde görünen WIN-AVVHTHEAHLA gibi rastgele oluşturulmuş ismi, daha anlaşılır ve kurumsal bir isimle (örneğin DC-01 veya SOC-SERVER) değiştirmeliyiz. Bu, log analizleri sırasında hangi makinenin hangi işlemi yaptığını kolayca ayırt etmemizi sağlar.\n\n![](/blogs/img/soc-lab-3-winserver/winsv4.png)\n\n### 2) IP Adresi Sabitleme:\n\nIP Adresi Sabitleme: Sunucumuz şu anda IP adresini pfSense üzerindeki DHCP sunucusundan alıyor. Bir sunucunun, özellikle de bir Domain Controller'ın IP adresi asla değişmemelidir. Bu seçeneğe tıklayarak ağ ayarları üzerinden sunucumuza statik bir IP adresi tanımlayacağız.\n\n#### Neden Önemli?\n* Active Directory kurulduğunda bu makine ağdaki diğer cihazlara rehberlik edecektir. Rehberin yerinin (IP adresinin) veya adının sürekli değişmesi, laboratuvarımızdaki tüm trafiğin ve güvenlik servislerinin aksamasına neden olur.\n\nBu adımları tamamladıktan sonra sunucumuzu bir kez yeniden başlatacağız ve ardından o beklediğimiz ana, Active Directory Domain Services rolünü yükleme aşamasına geçeceğiz.\n\n---\n","headingId":"soc-lab-rehberi-bölüm-3-windows-server"}</script>
+</body>
+
+</html>

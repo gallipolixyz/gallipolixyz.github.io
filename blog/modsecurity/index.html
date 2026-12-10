@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modsecurity Nedir? | Gallipoli</title>
+  <meta name="description" content="Web uygulamalarınızı OWASP Top 10 ve Katman 7 saldırılarına karşı koruyan açık kaynaklı güvenlik duvarı ModSecurity&#39;nin ne olduğunu ve nasıl çalıştığını keşfedin.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Modsecurity Nedir? | Gallipoli">
+  <meta property="og:description" content="Web uygulamalarınızı OWASP Top 10 ve Katman 7 saldırılarına karşı koruyan açık kaynaklı güvenlik duvarı ModSecurity&#39;nin ne olduğunu ve nasıl çalıştığını keşfedin.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/modsecurity/modsec1.jpg">
+  <meta property="og:image:alt" content="Modsecurity Nedir?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/modsecurity/">
+  <meta property="article:published_time" content="2026-07-21T07:37:47Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Modsecurity Nedir? | Gallipoli">
+  <meta name="twitter:description" content="Web uygulamalarınızı OWASP Top 10 ve Katman 7 saldırılarına karşı koruyan açık kaynaklı güvenlik duvarı ModSecurity&#39;nin ne olduğunu ve nasıl çalıştığını keşfedin.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/modsecurity/modsec1.jpg">
+  <meta name="twitter:image:alt" content="Modsecurity Nedir?">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/modsecurity/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/modsecurity/#webpage","name":"Modsecurity Nedir?","description":"Web uygulamalarınızı OWASP Top 10 ve Katman 7 saldırılarına karşı koruyan açık kaynaklı güvenlik duvarı ModSecurity'nin ne olduğunu ve nasıl çalıştığını keşfedin.","url":"https://gallipoli.xyz/blog/modsecurity/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/modsecurity/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/modsecurity/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/modsecurity/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Modsecurity Nedir?","item":"https://gallipoli.xyz/blog/modsecurity/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/modsecurity/#article","url":"https://gallipoli.xyz/blog/modsecurity/","headline":"Modsecurity Nedir?","description":"Web uygulamalarınızı OWASP Top 10 ve Katman 7 saldırılarına karşı koruyan açık kaynaklı güvenlik duvarı ModSecurity'nin ne olduğunu ve nasıl çalıştığını keşfedin.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/modsecurity/modsec1.jpg","keywords":["web","waf","owasp"],"datePublished":"2026-07-21T07:37:47Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/modsecurity/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Modsecurity Nedir?</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="modsecurity-nedir">Modsecurity Nedir?</h1><p>Güven Emre Keskin · <time datetime="2026-07-21T07:37:47Z">21 Temmuz 2026</time></p></header><p><img src="/blogs/img/modsecurity/modsec1.jpg" alt="" loading="lazy" decoding="async"/></p>
+<h2 id="modsecurity-nedir-1">ModSecurity Nedir?</h2>
+<p><strong>ModSecurity</strong>, web sunucularına entegre edilerek çalışan, açık kaynak kodlu ve modüler bir <strong>Web Uygulama Güvenlik Duvarıdır (WAF - Web Application Firewall)</strong>.</p>
+<p>Geleneksel ağ güvenlik duvarları yalnızca IP adreslerini ve port hareketlerini (Katman 3/4) denetlerken; ModSecurity, OSI modelinin 7. katmanında (Uygulama Katmanı) görev yapar. HTTP/HTTPS trafiğinin içeriğini derinlemesine inceleyerek kötü niyetli istekleri web sunucusuna veya arkasındaki uygulamaya ulaşmadan engeller.</p>
+<p>Apache, Nginx ve IIS gibi yaygın kullanılan web sunucularıyla tam entegre çalışabilmektedir.</p>
+<hr/>
+<h2 id="modsecurity-nasıl-çalışır">ModSecurity Nasıl Çalışır?</h2>
+<p><img src="/blogs/img/modsecurity/modsec2.jpg" alt="" loading="lazy" decoding="async"/></p>
+<p>ModSecurity, web sunucusu ile istemci (kullanıcı) arasına bir güvenlik filtresi olarak konumlanır. Çalışma mekanizması temel olarak şu adımlardan oluşur:</p>
+<ol>
+<li><strong>İstek İnceleme (Request Inspection):</strong> İstemciden gelen HTTP isteği (Headers, Cookies, POST/GET parametreleri vb.) sunucuya ulaştığında ModSecurity tarafından yakalanır ve içeriği ayrıştırılır.</li>
+<li><strong>Kural Eşleştirme (Rule Matching):</strong> İncelemeye alınan veriler, tanımlanmış güvenlik kurallarıyla (Rule Engine) karşılaştırılır.</li>
+<li><strong>Eylem Alma (Action Execution):</strong> Eğer istek tanımlı güvenlik kurallarını ihlal ediyorsa (örneğin zararlı bir SQL enjeksiyon dizilimi içeriyorsa), ModSecurity yapılandırmaya göre isteği engeller (<code>403 Forbidden</code>), bağlantıyı keser veya günlüğe (log) kaydeder.</li>
+</ol>
+<hr/>
+<h2 id="modsecurity-ne-tür-saldırıları-engeller">ModSecurity Ne Tür Saldırıları Engeller?</h2>
+<p><img src="/blogs/img/modsecurity/modsec3.jpg" alt="" loading="lazy" decoding="async"/></p>
+<p>ModSecurity, özellikle <strong>OWASP Top 10</strong> listesinde yer alan kritik web zafiyetlerine karşı etkin koruma sağlar:</p>
+<ul>
+<li><strong>SQL Injection (SQLi):</strong> Veritabanı sorgularına müdahale eden zararlı payload&#x27;ları tespit eder ve engeller.</li>
+<li><strong>Cross-Site Scripting (XSS):</strong> Kullanıcı oturumlarını veya verilerini hedef alan zararlı JavaScript kodlarının yürütülmesini önler.</li>
+<li><strong>Command Injection:</strong> Sunucu üzerinde sistem komutu çalıştırmaya yönelik istekleri yakalar.</li>
+<li><strong>Path Traversal / LFI (Local File Inclusion):</strong> Sunucu dizinlerinde yetkisiz dosya okuma veya gezinti girişimlerini engeller.</li>
+<li><strong>Bot ve Brute Force Saldırıları:</strong> Otomatik tarama araçlarının ve kaba kuvvet saldırılarının tespit edilip sınırlandırılmasında rol oynar.</li>
+</ul>
+<hr/>
+<h2 id="owasp-core-rule-set-crs-entegrasyonu">OWASP Core Rule Set (CRS) Entegrasyonu</h2>
+<p><img src="/blogs/img/modsecurity/modsec4.png" alt="" loading="lazy" decoding="async"/></p>
+<p>ModSecurity, yapısı gereği bir kural motorudur. İşlevsel olabilmesi için hangi isteklerin zararlı olduğunu belirten <strong>kural kümesine (ruleset)</strong> ihtiyaç duyar.</p>
+<p>Bu noktada devreye <strong>OWASP Core Rule Set (CRS)</strong> girer. OWASP CRS, küresel güvenlik topluluğu tarafından sürdürülen, bilinen web zafiyetlerine karşı hazırlanmış kapsamlı bir kural koleksiyonudur. ModSecurity kurulumu yapıldığında CRS entegre edilerek sistem ilk andan itibaren yaygın tehditlere karşı korumalı hale getirilir.</p>
+<hr/>
+<h2 id="avantajlar-ve-sınırlılıklar">Avantajlar ve Sınırlılıklar</h2>
+<h3 id="avantajları">Avantajları</h3>
+<ul>
+<li><strong>Açık Kaynak Kodlu ve Ücretsiz:</strong> Herhangi bir lisans maliyeti olmadan kurulup özelleştirilebilir.</li>
+<li><strong>Detaylı Loglama (Forensics):</strong> Engellenen ve şüpheli görülen tüm HTTP isteklerini ayrıntılı biçimde kaydeder; adli bilişim ve olay müdahalesi (DFIR) süreçlerine büyük katkı sağlar.</li>
+<li><strong>Kişiselleştirilebilir Kurallar:</strong> Kurum veya uygulamaya özel spesifik güvenlik kuralları yazılmasına imkan tanır.</li>
+</ul>
+<h3 id="dikkat-edilmesi-gerekenler">Dikkat Edilmesi Gerekenler</h3>
+<ul>
+<li><strong>Yanlış Pozitifler (False Positive):</strong> Yanlış yapılandırılmış veya aşırı katı kural setleri, meşru kullanıcı isteklerinin engellenmesine yol açabilir. Bu nedenle kural kümesinin uygulamanın davranışlarına göre &quot;tune&quot; edilmesi gerekir.</li>
+<li><strong>Performans Etkisi:</strong> Tüm HTTP/HTTPS trafiğini paket içeriğine kadar incelediği için yüksek trafikli sistemlerde CPU ve bellek kullanımını artırabilir.</li>
+</ul>
+<hr/>
+<h2 id="sonuç">Sonuç</h2>
+<p>ModSecurity, web projelerinizi uygulama katmanındaki zafiyetlere karşı koruyan son derece esnek ve güçlü bir Web Uygulama Güvenlik Duvarıdır. Sistem yöneticileri ve siber güvenlik uzmanları için sunucu tarafı güvenliğini artırmada temel yapı taşlarından biri olmaya devam etmektedir.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/agentic-security-owasp-top-10-2026/">Agentic Security’ye Giriş ve OWASP Top 10 Agentic AI 2026</a></li><li><a class="underline" href="/blog/toolsuzsizma/">Her Zaman Tool Kullanmak Zorunda Değilsin</a></li><li><a class="underline" href="/blog/csrf-ve-ssrf-farklari/">Web Güvenliğinde İsim Benzerliği Kurbanları: CSRF ve SSRF Arasındaki Farklar</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"modsecurity","content":"![](/blogs/img/modsecurity/modsec1.jpg)\n\n## ModSecurity Nedir?\n\n**ModSecurity**, web sunucularına entegre edilerek çalışan, açık kaynak kodlu ve modüler bir **Web Uygulama Güvenlik Duvarıdır (WAF - Web Application Firewall)**. \n\nGeleneksel ağ güvenlik duvarları yalnızca IP adreslerini ve port hareketlerini (Katman 3/4) denetlerken; ModSecurity, OSI modelinin 7. katmanında (Uygulama Katmanı) görev yapar. HTTP/HTTPS trafiğinin içeriğini derinlemesine inceleyerek kötü niyetli istekleri web sunucusuna veya arkasındaki uygulamaya ulaşmadan engeller.\n\nApache, Nginx ve IIS gibi yaygın kullanılan web sunucularıyla tam entegre çalışabilmektedir.\n\n---\n\n## ModSecurity Nasıl Çalışır?\n\n![](/blogs/img/modsecurity/modsec2.jpg)\n\n\nModSecurity, web sunucusu ile istemci (kullanıcı) arasına bir güvenlik filtresi olarak konumlanır. Çalışma mekanizması temel olarak şu adımlardan oluşur:\n\n1. **İstek İnceleme (Request Inspection):** İstemciden gelen HTTP isteği (Headers, Cookies, POST/GET parametreleri vb.) sunucuya ulaştığında ModSecurity tarafından yakalanır ve içeriği ayrıştırılır.\n2. **Kural Eşleştirme (Rule Matching):** İncelemeye alınan veriler, tanımlanmış güvenlik kurallarıyla (Rule Engine) karşılaştırılır.\n3. **Eylem Alma (Action Execution):** Eğer istek tanımlı güvenlik kurallarını ihlal ediyorsa (örneğin zararlı bir SQL enjeksiyon dizilimi içeriyorsa), ModSecurity yapılandırmaya göre isteği engeller (`403 Forbidden`), bağlantıyı keser veya günlüğe (log) kaydeder.\n\n\n---\n\n## ModSecurity Ne Tür Saldırıları Engeller?\n\n![](/blogs/img/modsecurity/modsec3.jpg)\n\nModSecurity, özellikle **OWASP Top 10** listesinde yer alan kritik web zafiyetlerine karşı etkin koruma sağlar:\n\n* **SQL Injection (SQLi):** Veritabanı sorgularına müdahale eden zararlı payload'ları tespit eder ve engeller.\n* **Cross-Site Scripting (XSS):** Kullanıcı oturumlarını veya verilerini hedef alan zararlı JavaScript kodlarının yürütülmesini önler.\n* **Command Injection:** Sunucu üzerinde sistem komutu çalıştırmaya yönelik istekleri yakalar.\n* **Path Traversal / LFI (Local File Inclusion):** Sunucu dizinlerinde yetkisiz dosya okuma veya gezinti girişimlerini engeller.\n* **Bot ve Brute Force Saldırıları:** Otomatik tarama araçlarının ve kaba kuvvet saldırılarının tespit edilip sınırlandırılmasında rol oynar.\n\n\n---\n\n## OWASP Core Rule Set (CRS) Entegrasyonu\n\n![](/blogs/img/modsecurity/modsec4.png)\n\nModSecurity, yapısı gereği bir kural motorudur. İşlevsel olabilmesi için hangi isteklerin zararlı olduğunu belirten **kural kümesine (ruleset)** ihtiyaç duyar. \n\nBu noktada devreye **OWASP Core Rule Set (CRS)** girer. OWASP CRS, küresel güvenlik topluluğu tarafından sürdürülen, bilinen web zafiyetlerine karşı hazırlanmış kapsamlı bir kural koleksiyonudur. ModSecurity kurulumu yapıldığında CRS entegre edilerek sistem ilk andan itibaren yaygın tehditlere karşı korumalı hale getirilir.\n\n\n---\n\n## Avantajlar ve Sınırlılıklar\n\n### Avantajları\n* **Açık Kaynak Kodlu ve Ücretsiz:** Herhangi bir lisans maliyeti olmadan kurulup özelleştirilebilir.\n* **Detaylı Loglama (Forensics):** Engellenen ve şüpheli görülen tüm HTTP isteklerini ayrıntılı biçimde kaydeder; adli bilişim ve olay müdahalesi (DFIR) süreçlerine büyük katkı sağlar.\n* **Kişiselleştirilebilir Kurallar:** Kurum veya uygulamaya özel spesifik güvenlik kuralları yazılmasına imkan tanır.\n\n### Dikkat Edilmesi Gerekenler\n* **Yanlış Pozitifler (False Positive):** Yanlış yapılandırılmış veya aşırı katı kural setleri, meşru kullanıcı isteklerinin engellenmesine yol açabilir. Bu nedenle kural kümesinin uygulamanın davranışlarına göre \"tune\" edilmesi gerekir.\n* **Performans Etkisi:** Tüm HTTP/HTTPS trafiğini paket içeriğine kadar incelediği için yüksek trafikli sistemlerde CPU ve bellek kullanımını artırabilir.\n\n---\n\n## Sonuç\n\nModSecurity, web projelerinizi uygulama katmanındaki zafiyetlere karşı koruyan son derece esnek ve güçlü bir Web Uygulama Güvenlik Duvarıdır. Sistem yöneticileri ve siber güvenlik uzmanları için sunucu tarafı güvenliğini artırmada temel yapı taşlarından biri olmaya devam etmektedir.","headingId":"modsecurity-nedir"}</script>
+</body>
+
+</html>

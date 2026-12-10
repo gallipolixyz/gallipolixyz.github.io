@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e | Gallipoli</title>
+  <meta name="description" content="Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Yusuf Sercan İşci">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e | Gallipoli">
+  <meta property="og:description" content="Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png">
+  <meta property="og:image:alt" content="Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/">
+  <meta property="article:published_time" content="2026-12-03T13:32:52Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e | Gallipoli">
+  <meta name="twitter:description" content="Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png">
+  <meta name="twitter:image:alt" content="Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/#webpage","name":"Google Dorking: Googlebot'tan İndekslemeye, Arama Operatörlerinden OSINT'e","description":"Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.","url":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Google Dorking: Googlebot'tan İndekslemeye, Arama Operatörlerinden OSINT'e","item":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/#article","url":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/","headline":"Google Dorking: Googlebot'tan İndekslemeye, Arama Operatörlerinden OSINT'e","description":"Googlebot, crawling, indexing, robots.txt, sitemap.xml ve Google Dorking operatörlerinin OSINT araştırmalarındaki rolünü teknik örneklerle inceleyen kapsamlı rehber.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png","keywords":["Google Dorking","OSINT","Arama Motorları","Googlebot"],"datePublished":"2026-12-03T13:32:52Z","author":{"@type":"Person","name":"Yusuf Sercan İşci"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="google-dorking-googlebottan-i̇ndekslemeye-arama-operatörlerinden-osinte">Google Dorking: Googlebot&#39;tan İndekslemeye, Arama Operatörlerinden OSINT&#39;e</h1><p>Yusuf Sercan İşci · <time datetime="2026-12-03T13:32:52Z">3 Aralık 2026</time></p></header><p>Bir arama motorunda <code>site:owasp.org filetype:pdf &quot;access control&quot;</code> yazdığımızda tam olarak ne olur? Google, OWASP sitesini o anda baştan sona mı tarar, yoksa önceden topladığı ve işlediği kayıtlar arasında mı arama yapar? Bir dokümanın arama sonuçlarında görünmesi, o dokümanın istemeden açığa çıktığı anlamına gelir mi?</p>
+<p><strong>Google Dorking</strong>, arama operatörleriyle sonuçları belirli alan adları, ifadeler, sayfa başlıkları, URL parçaları ve dosya türleri açısından daraltmaya dayanan bir araştırma tekniğidir. Fakat bir sorgunun teknik olarak çalışması, çıkan sonucun doğru veya bir güvenlik açığı olduğu anlamına gelmez. Arama sonuçlarının nasıl oluştuğunu ve hangi sınırlara sahip olduğunu da bilmek gerekir.</p>
+<p>Bu yazıda önce arama motorlarının çalışma mantığını, Googlebot&#x27;un HTTP üzerinden nasıl içerik keşfettiğini ve crawling–indexing ayrımını ele alacağız. Ardından <code>robots.txt</code>, sitemap, arama operatörleri, Google Hacking Database (GHDB), bilgi ifşası ve savunma uygulamaları üzerinden <strong>bir arama sonucunu güvenilir teknik bulguya dönüştürmenin sınırlarını</strong> inceleyeceğiz.</p>
+<p><img src="/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png" alt="Google Dorking: Google logosu üzerinde gözlük görseli" loading="lazy" decoding="async"/></p>
+<blockquote>
+<p><strong>Kapsam ve etik sınır:</strong> Buradaki sorgular kamuya açık teknik kaynakları veya örnek alan adlarını temel alır. Arama motorunda bir URL&#x27;nin görünmesi; özel dosyaları indirme, yetkisiz erişim denemesi ya da zafiyet testi yapma izni vermez. Doğrudan hedef sisteme gönderilen istekler ve güvenlik testleri yalnızca sahip olunan veya açıkça yetki verilmiş sistemlerde yapılmalıdır.</p>
+</blockquote>
+<h2 id="i̇çindekiler">İçindekiler</h2>
+<ul>
+<li><strong><a href="#i-arama-motorlar%C4%B1n%C4%B1n-temelleri-ve-googlebot">I. Arama motorlarının temelleri ve Googlebot</a></strong>
+<ul>
+<li><a href="#1-web-taray%C4%B1c%C4%B1s%C4%B1-arama-motoru-ve-crawler-fark%C4%B1">1. Web Tarayıcısı, Arama Motoru ve Crawler Farkı</a></li>
+<li><a href="#2-googlebot-nedir">2. Googlebot Nedir?</a></li>
+<li><a href="#3-crawling-indexing-ve-serving-nedir">3. Crawling, Indexing ve Serving Nedir?</a></li>
+<li><a href="#4-bir-urlnin-durumu-nas%C4%B1l-de%C4%9Ferlendirilir">4. Bir URL&#x27;nin durumu nasıl değerlendirilir?</a></li>
+</ul>
+</li>
+<li><strong><a href="#ii-seo-pagespeed-insights-ve-ke%C5%9Ffedilebilirlik">II. SEO, PageSpeed Insights ve keşfedilebilirlik</a></strong>
+<ul>
+<li><a href="#5-seo-ve-google-dorking-aras%C4%B1ndaki-fark">5. SEO ve Google Dorking arasındaki fark</a></li>
+<li><a href="#6-pagespeed-insights-neden-bir-g%C3%BCvenlik-veya-osint-arac%C4%B1-de%C4%9Fildir">6. PageSpeed Insights neden bir güvenlik veya OSINT aracı değildir?</a></li>
+</ul>
+</li>
+<li><strong><a href="#iii-robotstxt-tarama-kurallar%C4%B1n%C4%B1n-teknik-anatomisi">III. <code>robots.txt</code>: Tarama kurallarının teknik anatomisi</a></strong>
+<ul>
+<li><a href="#7-robotstxt-nedir">7. <code>robots.txt</code> Nedir?</a></li>
+<li><a href="#8-disallow-ve-alt-yol-mant%C4%B1%C4%9F%C4%B1">8. <code>Disallow</code> ve Alt Yol Mantığı</a></li>
+<li><a href="#9-robotstxt-bir-g%C3%BCvenlik-duvar%C4%B1-de%C4%9Fildir">9. <code>robots.txt</code> Bir Güvenlik Duvarı Değildir</a></li>
+</ul>
+</li>
+<li><strong><a href="#iv-sitemapxml-url-ke%C5%9Ffi-ve-xml-yap%C4%B1s%C4%B1">IV. <code>sitemap.xml</code>: URL keşfi ve XML yapısı</a></strong>
+<ul>
+<li><a href="#10-sitemap-nedir">10. Sitemap Nedir?</a></li>
+<li><a href="#11-xml-yap%C4%B1s%C4%B1-ve-etiketler">11. XML Yapısı ve Etiketler</a></li>
+<li><a href="#12-robotstxt-ve-sitemapin-birlikte-kullan%C4%B1m%C4%B1">12. <code>robots.txt</code> ve Sitemap&#x27;in Birlikte Kullanımı</a></li>
+</ul>
+</li>
+<li><strong><a href="#v-google-dorking-ile-hedefli-osint">V. Google Dorking ile hedefli OSINT</a></strong>
+<ul>
+<li><a href="#13-google-dorking-nedir-ve-osintte-neden-kullan%C4%B1l%C4%B1r">13. Google Dorking Nedir ve OSINT&#x27;te Neden Kullanılır?</a></li>
+<li><a href="#14-google-dork-sorgusu-nas%C4%B1l-okunur">14. Google Dork Sorgusu Nasıl Okunur?</a></li>
+</ul>
+</li>
+<li><strong><a href="#vi-google-arama-operat%C3%B6rleri-kapsaml%C4%B1-rehber">VI. Google arama operatörleri: Kapsamlı rehber</a></strong>
+<ul>
+<li><a href="#15-temel-operat%C3%B6rler--h%C4%B1zl%C4%B1-tablo">15. Temel Operatörler — Hızlı Tablo</a></li>
+<li><a href="#16-site--belirli-sitede-arama">16. <code>site:</code> — Belirli Sitede Arama</a></li>
+<li><a href="#17-filetype-ve-ext--dosya-t%C3%BCr%C3%BC">17. <code>filetype:</code> ve <code>ext:</code> — Dosya Türü</a></li>
+<li><a href="#18---tam-i%CC%87fade-arama">18. <code>&quot;...&quot;</code> — Tam İfade Arama</a></li>
+<li><a href="#19---ve-or--hari%C3%A7-tutma-ve-alternatif-arama">19. <code>-</code> ve <code>OR</code> — Hariç Tutma ve Alternatif Arama</a></li>
+<li><a href="#20-intitle-inurl-intext--alan-odakl%C4%B1-arama">20. <code>intitle:</code>, <code>inurl:</code>, <code>intext:</code> — Alan Odaklı Arama</a></li>
+<li><a href="#21-before-ve-after--tarih-k%C4%B1s%C4%B1tlama">21. <code>before:</code> ve <code>after:</code> — Tarih Kısıtlama</a></li>
+<li><a href="#22-di%C4%9Ferleri-ve-tarihsel-operat%C3%B6rler">22. Diğerleri ve Tarihsel Operatörler</a></li>
+</ul>
+</li>
+<li><strong><a href="#vii-bile%C5%9Fik-sorgular-ve-kaynak-do%C4%9Frulama">VII. Bileşik sorgular ve kaynak doğrulama</a></strong>
+<ul>
+<li><a href="#23-ara%C5%9Ft%C4%B1rma-sorusundan-sorguya">23. Araştırma sorusundan sorguya</a></li>
+<li><a href="#24-arama-sorgular%C4%B1n%C4%B1n-uygulamal%C4%B1-analizi">24. Arama sorgularının uygulamalı analizi</a></li>
+<li><a href="#%C3%B6rnek-olay-bir-pdf-sonucunu-bilgi-s%C4%B1z%C4%B1nt%C4%B1s%C4%B1-sanmak">Örnek olay: Bir PDF sonucunu bilgi sızıntısı sanmak</a></li>
+<li><a href="#25-arama-sonu%C3%A7lar%C4%B1ndan-hangi-%C3%A7%C4%B1kar%C4%B1mlar-yap%C4%B1labilir">25. Arama sonuçlarından hangi çıkarımlar yapılabilir?</a></li>
+</ul>
+</li>
+<li><strong><a href="#viii-ghdb-dizin-listeleme-ve-bilgi-if%C5%9Fas%C4%B1">VIII. GHDB, dizin listeleme ve bilgi ifşası</a></strong>
+<ul>
+<li><a href="#26-google-hacking-database-ghdb-nedir">26. Google Hacking Database (GHDB) Nedir?</a></li>
+<li><a href="#27-directory-listing-dizin-listeleme-nedir">27. Directory Listing (Dizin Listeleme) Nedir?</a></li>
+<li><a href="#28-bilgi-if%C5%9Fas%C4%B1-riskinin-de%C4%9Ferlendirilmesi">28. Bilgi ifşası riskinin değerlendirilmesi</a></li>
+</ul>
+</li>
+<li><strong><a href="#ix-etik-osint-i%C5%9F-ak%C4%B1%C5%9F%C4%B1-ve-savunma">IX. Etik OSINT iş akışı ve savunma</a></strong>
+<ul>
+<li><a href="#29-osint-ara%C5%9Ft%C4%B1rmas%C4%B1nda-izlenecek-yol">29. OSINT araştırmasında izlenecek yol</a></li>
+<li><a href="#30-s%C4%B1k-yap%C4%B1lan-yorumlama-hatalar%C4%B1">30. Sık yapılan yorumlama hataları</a></li>
+<li><a href="#31-site-y%C3%B6neticileri-i%C3%A7in-savunma-kontrol-listesi">31. Site yöneticileri için savunma kontrol listesi</a></li>
+</ul>
+</li>
+<li><strong><a href="#x-sonu%C3%A7-ve-kaynaklar">X. Sonuç ve kaynaklar</a></strong>
+<ul>
+<li><a href="#32-sonu%C3%A7-arama-sorgusu-de%C4%9Fil-kan%C4%B1t-zinciri">32. Sonuç: Arama sorgusu değil, kanıt zinciri</a></li>
+<li><a href="#33-kaynaklar-ve-g%C3%BCncellik">33. Kaynaklar ve güncellik</a></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="i-arama-motorlarının-temelleri-ve-googlebot">I. Arama motorlarının temelleri ve Googlebot</h2>
+<h3 id="1-web-tarayıcısı-arama-motoru-ve-crawler-farkı">1. Web Tarayıcısı, Arama Motoru ve Crawler Farkı</h3>
+<p><strong>Web tarayıcısı (browser)</strong>, adresini bildiğimiz bir web sayfasını kullanıcıya görüntüleyen programdır: Firefox, Chrome gibi. <strong>Arama motoru (search engine)</strong>, web hakkında derlenmiş bilgileri kullanarak sorgulara yanıt veren sistemdir: Google, Bing gibi. <strong>Crawler (web örümceği / tarayıcı botu)</strong> ise URL&#x27;leri otomatik ziyaret edip içerik ve bağlantı keşfeden yazılımdır.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Terim</th><th>Örnek</th><th>Sorumluluğu</th></tr></thead><tbody><tr><td>Browser</td><td>Firefox</td><td>Web sayfasını görüntülemek ve kullanıcıyla etkileşmek</td></tr><tr><td>Search engine</td><td>Google Search</td><td>Sorguya uygun arama sonuçlarını göstermek</td></tr><tr><td>Crawler</td><td>Googlebot</td><td>URL&#x27;leri otomatik keşfetmek ve taramak</td></tr><tr><td>Index</td><td>Google&#x27;ın arama indeksi</td><td>İşlenen içerik ve URL bilgilerinin aranabilir dizini</td></tr><tr><td>SERP</td><td>Search Engine Results Page</td><td>Arama sonuçlarının görüntülendiği sayfa</td></tr></tbody></table></div>
+<p><strong>Kısaca:</strong> <em>Crawler bilgi toplar; indeks bu bilgilerin düzenlendiği kataloğa benzer; arama sistemi katalogdan uygun sonuçları bulur.</em></p>
+<p>Google&#x27;a <code>linux güvenliği</code> yazıldığında Googlebot&#x27;un o anda bütün interneti yeniden gezerek sonuç getirdiğini düşünmek yanlıştır. Google, önceden oluşturulmuş indeksi ve arama/sıralama sistemlerini kullanır. Crawler&#x27;lar ise yeni sayfaları keşfetmek veya bilinen sayfaları güncellemek amacıyla ayrı bir süreçte çalışmaya devam edebilir.</p>
+<h3 id="2-googlebot-nedir">2. Googlebot Nedir?</h3>
+<p><strong>Googlebot</strong>, Google&#x27;ın web sayfalarını almak ve taramak için kullandığı crawler&#x27;larından biridir. Bütün crawler&#x27;lar Googlebot değildir; Bingbot gibi farklı arama sistemlerine ait botlar da vardır. Ayrıca Google&#x27;ın farklı içerik ve hizmet amaçlarıyla kullandığı çeşitli crawler&#x27;ları bulunur.</p>
+<p>Googlebot&#x27;un basitleştirilmiş iş akışı:</p>
+<ol>
+<li>Tarama kuyruğundan bir URL seçilir.</li>
+<li>URL&#x27;nin taranmasına ilişkin kurallar değerlendirilir (ör. uygun <code>robots.txt</code> kuralları).</li>
+<li>Web sunucusuna HTTP(S) isteği gönderilir.</li>
+<li>Durum kodu, yönlendirme ve yanıt gövdesi işlenir.</li>
+<li>Sayfa bağlantıları, metin, HTML öğeleri ve uygun olduğunda işlenmiş JavaScript gibi içerikler değerlendirilir.</li>
+<li>Bilgiler sonraki işleme ve indeksleme aşamalarına aktarılabilir.</li>
+</ol>
+<h4 id="21-http-ile-ilişkisi">2.1. HTTP ile ilişkisi</h4>
+<p>Bir crawler da web sunucularıyla HTTP(S) üzerinden konuşabilir:</p>
+<pre><code class="language-http">GET /blog/linux/ HTTP/1.1
+Host: example.com
+User-Agent: Googlebot
+</code></pre>
+<p>Bu, kavramı anlatan <strong>basitleştirilmiş bir HTTP örneğidir</strong>; gerçek Googlebot istekleri bundan daha fazla başlık içerebilir. Sunucu örneğin şu yanıtı verebilir:</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;title&gt;Linux Güvenliği&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Linux Güvenliği&lt;/h1&gt;&lt;a href=&quot;/blog/ag/&quot;&gt;Ağ makalesi&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+<p>Bot bu sayfada <code>/blog/ag/</code> bağlantısını keşfedebilir. Bu URL&#x27;nin de taranması <strong>olasıdır</strong>, ancak garanti değildir.</p>
+<h4 id="22-crawler-yeni-sayfaları-nasıl-bulur">2.2. Crawler yeni sayfaları nasıl bulur?</h4>
+<ul>
+<li>Bilinen sayfaların içindeki <code>&lt;a href=&quot;...&quot;&gt;</code> bağlantıları.</li>
+<li>Site haritası dosyaları (sitemaps).</li>
+<li>Daha önce keşfedilmiş adreslerin yeniden taranması.</li>
+<li>Arama motorunun kullandığı diğer URL keşif mekanizmaları.</li>
+</ul>
+<pre><code class="language-text">https://example.com/
+        |
+        +---- /blog/
+        |        +---- /blog/linux/
+        |        +---- /blog/ag-guvenligi/
+        +---- /about/
+</code></pre>
+<p>Bir bağlantının HTML içinde bulunması, hedef sayfanın erişilebilir, taranmış veya indekslenmiş olduğu anlamına gelmez.</p>
+<h4 id="23-crawler-ile-curl-arasındaki-ayrım">2.3. Crawler ile <code>curl</code> arasındaki ayrım</h4>
+<pre><code class="language-bash">curl -i https://example.com/
+</code></pre>
+<p><code>curl</code>, verilen URL&#x27;ye HTTP isteği gönderip yanıtını görüntülemeye yarar. <code>-i</code>, yanıtın HTTP başlıklarını da gösterir. Ancak bu komut tek başına bağlantıları keşfedip takip eden, içerikleri indeksleyen bir arama motoru oluşturmaz. Otomatik bir crawler geliştirirken HTTP istemcilerinden yararlanılabilir, fakat <strong>curl ≠ Googlebot</strong>.</p>
+<blockquote>
+<p><strong>HTTP istemcisi notu</strong>
+<code>curl -I URL</code> çoğu durumda yalnızca HTTP başlıklarını istemek için HEAD yöntemi kullanır. <code>curl -i URL</code> ise normal GET isteğiyle <strong>başlıkları ve gövdeyi</strong> birlikte gösterebilir. Bazı sunucular HEAD ve GET&#x27;e farklı davranabilir.</p>
+</blockquote>
+<h3 id="3-crawling-indexing-ve-serving-nedir">3. Crawling, Indexing ve Serving Nedir?</h3>
+<p><img src="/blogs/img/google-dorking-arama-motorlariyla-osint/01-crawling-indexing.png" alt="Crawling ve Indexing aşamalarını açıklayan akış şeması" loading="lazy" decoding="async"/></p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Aşama</th><th>Ne yapar?</th><th>Temel soru</th></tr></thead><tbody><tr><td><strong>Crawling</strong></td><td>Sayfayı keşfedip içeriğine erişmeye çalışır</td><td>Hangi URL&#x27;ler var, sayfa ne döndürüyor?</td></tr><tr><td><strong>Indexing</strong></td><td>Taranmış içeriği analiz eder, uygun bulduklarını arama indeksine ekler</td><td>Bu içerik ne hakkında, nasıl kaydedilmeli?</td></tr><tr><td><strong>Serving / Ranking</strong></td><td>Kullanıcı sorgusuna uygun sonuçları seçip sıralar</td><td>Bu arama için hangi sonuçlar daha ilişkili?</td></tr></tbody></table></div>
+<pre><code class="language-text">WEB SİTESİ
+   |  (yeni URL veya bilinen bağlantı)
+   v
+CRAWLER / GOOGLEBOT
+   |  (HTTP isteği, yanıt, içerik ve bağlantılar)
+   v
+CRAWLING
+   |
+   v
+İÇERİK İŞLEME / INDEXING
+   |  (uygun bulunursa)
+   v
+ARAMA İNDEKSİ
+   |
+   | Kullanıcı: &quot;linux güvenliği&quot;
+   v
+ARAMA ve SIRALAMA SİSTEMİ
+   |
+   v
+ARAMA SONUÇLARI (SERP)
+</code></pre>
+<h4 id="31-kütüphane-benzetmesi">3.1. Kütüphane benzetmesi</h4>
+<ul>
+<li><strong>Crawler</strong>: Yeni kitapları inceleyen görevli.</li>
+<li><strong>Crawling</strong>: Kitapları dolaşıp içeriğine bakma süreci.</li>
+<li><strong>Indexing</strong>: Kitabın adını, konusunu ve konumunu kataloğa alma.</li>
+<li><strong>Searching</strong>: Kullanıcının katalogda belirli kitabı araması.</li>
+</ul>
+<p>Bu yalnızca öğretici bir benzetmedir; arama motorları sadece bir anahtar kelime listesi tutmaz. Sayfa içeriği, başlıklar, bağlantılar, görseller ve başka sinyallerle çalışır.</p>
+<h4 id="32-keşif-tarama-indeksleme-ve-sonuçlarda-gösterim">3.2. Keşif, tarama, indeksleme ve sonuçlarda gösterim</h4>
+<ul>
+<li><strong>Discovered (keşfedilmiş):</strong> Google bir URL&#x27;nin varlığını biliyor olabilir.</li>
+<li><strong>Crawled (taranmış):</strong> Googlebot URL&#x27;den içerik almaya çalışmıştır.</li>
+<li><strong>Indexed (indekslenmiş):</strong> İçerik Google&#x27;ın arama indeksine eklenmiştir.</li>
+<li><strong>Ranked / Served:</strong> İçerik belirli bir sorguda sonuç olarak sunulabilir.</li>
+</ul>
+<p>Bunlar birbirinin eş anlamlısı değildir. Örneğin bir sayfa taranmış ama indekslenmemiş olabilir. İndekslenmiş bir sayfa da her aramada görünmez.</p>
+<h4 id="33-neden-bir-web-sitesi-googleda-görünmeyebilir">3.3. Neden bir web sitesi Google&#x27;da görünmeyebilir?</h4>
+<ul>
+<li>Site çok yeni olduğu için henüz keşfedilmemiştir.</li>
+<li>Bot, <code>robots.txt</code> veya erişim kısıtı nedeniyle içeriği alamamıştır.</li>
+<li>Sunucu hata veya yönlendirme döndürüyordur.</li>
+<li>Sayfada <code>noindex</code> yönergesi vardır.</li>
+<li>İçerik başka bir sayfayla büyük ölçüde benzerdir veya farklı kanonik URL seçilmiştir.</li>
+<li>Google indekslemeye uygun bulmamıştır.</li>
+<li>Sayfa indeksli olsa bile aranan ifade için görünür sırada değildir.</li>
+</ul>
+<p><strong>Kritik çıkarım:</strong> <em>Google aramasında görünmüyor</em> demek <em>internetten erişilemez veya güvenlidir</em> demek değildir. Doğrudan URL&#x27;yi bilen bir kişi web sunucusunun izin verdiği ölçüde sayfaya erişebilir.</p>
+<h3 id="4-bir-urlnin-durumu-nasıl-değerlendirilir">4. Bir URL&#x27;nin durumu nasıl değerlendirilir?</h3>
+<p>HTTP yanıtı ile arama motorundaki görünürlük farklı veri katmanlarından gelir. Örneğin Google sonucu görünen bir doküman daha sonra sunucudan kaldırılmış olabilir; arama sonucu yokken doğrudan URL çalışıyor olabilir. Bu nedenle <strong>arama indeksi, canlı HTTP yanıtı ve yetkilendirme politikası</strong> ayrı ayrı değerlendirilir.</p>
+<p>Birkaç farklı kanıt düzeyi vardır:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Gözlem</th><th>Söylenebilecek şey</th><th>Söylenemeyecek şey</th></tr></thead><tbody><tr><td>Google&#x27;da sonuç var</td><td>Arama motoru bu sonuca ait bilgi gösteriyor</td><td>Kaynak hâlâ çalışıyor veya zafiyet kesin var</td></tr><tr><td>Google&#x27;da sonuç yok</td><td>Bu sorguda sonuç bulamadım</td><td>URL kesinlikle yok</td></tr><tr><td>HTTP <code>200</code></td><td>Sunucu isteğe başarılı yanıt verdi</td><td>İçerik herkese açık olmalı veya güvenlidir</td></tr><tr><td>HTTP <code>301</code> / <code>302</code></td><td>Yönlendirme var</td><td>Nihai hedefte içerik aynı biçimde bulunur</td></tr><tr><td>HTTP <code>403</code></td><td>Bu istek için erişim reddedildi</td><td>Başka hiçbir yetkili erişim yöntemi yok</td></tr><tr><td>HTTP <code>404</code></td><td>Bu istekte kaynak bulunamadı</td><td>Benzer isimli başka kaynak yok</td></tr></tbody></table></div>
+<p>Kendi sitelerimizde Google Search Console&#x27;un <strong>URL Inspection (URL Denetleme)</strong> özelliği, Google&#x27;ın belirli bir URL için bildiği indeksleme ve tarama durumunu yorumlamaya yardımcı olur. Bu özelliği kullanmak için ilgili alan adında doğrulanmış yetki gerekir.</p>
+<hr/>
+<h2 id="ii-seo-pagespeed-insights-ve-keşfedilebilirlik">II. SEO, PageSpeed Insights ve keşfedilebilirlik</h2>
+<h3 id="5-seo-ve-google-dorking-arasındaki-fark">5. SEO ve Google Dorking arasındaki fark</h3>
+<p><strong>SEO (Search Engine Optimization)</strong>, sayfaların arama motorları tarafından keşfedilmesini, anlaşılmasını ve ilgili sorgular için bulunabilirliğini iyileştirmeye yönelik çalışmalardır. Okunabilir URL&#x27;ler, açıklayıcı başlıklar, anlamlı bağlantılar, mobil uyumluluk ve yararlı içerik bu çalışmaların parçalarıdır.</p>
+<p>Google Dorking ise siteyi daha görünür kılmayı değil, <strong>arama motorunun mevcut sonuçları içerisinde belli bir araştırma sorusuna uygun kayıtları bulmayı</strong> amaçlar. Bu nedenle aynı arama altyapısı iki farklı bakış açısından değerlendirilir:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>SEO</th><th>Google Dorking</th></tr></thead><tbody><tr><td>Site sahibi veya içerik üreticisi bakış açısı</td><td>Araştırmacı ve OSINT analisti bakış açısı</td></tr><tr><td>Keşfedilebilirlik, içerik ve kullanıcı deneyimi üzerinde çalışır</td><td>İndekslenmiş sonuçları operatörlerle daraltır</td></tr><tr><td>Arama görünürlüğünü artırmayı hedefleyebilir</td><td>Bulunan sonuçları teknik bağlamıyla doğrulamayı gerektirir</td></tr></tbody></table></div>
+<p>SEO çalışması ilk sırada görünmeyi garanti etmediği gibi, bir sayfanın Google&#x27;da görünmemesi de sayfanın erişime kapalı olduğunu göstermez.</p>
+<h3 id="6-pagespeed-insights-neden-bir-güvenlik-veya-osint-aracı-değildir">6. PageSpeed Insights neden bir güvenlik veya OSINT aracı değildir?</h3>
+<p><a href="https://pagespeed.web.dev/">PageSpeed Insights</a>, web sayfalarının performansını ve kullanıcı deneyimiyle ilgili bazı teknik ölçütlerini inceleyen Google hizmetidir. Lighthouse&#x27;un laboratuvar testlerini ve uygun durumlarda gerçek kullanıcı verilerini gösterebilir. LCP, INP ve CLS gibi ölçümler yükleme, etkileşim ve görsel kararlılıkla ilgilidir.</p>
+<p>Bu ölçümler SEO&#x27;nun teknik tarafıyla ilişkilidir; <strong>Google Dorking sorgusu üretmez, hassas dosya bulmaz ve bir sistemin SQL injection veya erişim kontrolü açığı taşımadığını kanıtlamaz.</strong> Dolayısıyla PageSpeed raporunu güvenlik testi veya arama indeksi envanteriyle karıştırmamak gerekir.</p>
+<hr/>
+<h2 id="iii-robotstxt-tarama-kurallarının-teknik-anatomisi">III. <code>robots.txt</code>: Tarama kurallarının teknik anatomisi</h2>
+<h3 id="7-robotstxt-nedir">7. <code>robots.txt</code> Nedir?</h3>
+<p><strong><code>robots.txt</code></strong>, web sitesi sahiplerinin uyumlu crawler&#x27;lara hangi URL yollarını tarayıp taramamaları gerektiğini bildirdiği, belirli sözdizimine sahip bir metin dosyasıdır. Bir site için yaygın konumu:</p>
+<pre><code class="language-text">https://example.com/robots.txt
+</code></pre>
+<p>Bu dosya web sunucusunun kökünde yayımlanır. Kurallar URL&#x27;nin ilgili host, protokol ve port kapsamına göre değerlendirilir; aynı kurumun farklı alt alan adları farklı kurallara sahip olabilir.</p>
+<h4 id="71-temel-direktifler">7.1. Temel direktifler</h4>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Direktif</th><th>Görevi</th></tr></thead><tbody><tr><td><code>User-agent:</code></td><td>Kuralların hangi crawler grubuna yönelik olduğunu tanımlar</td></tr><tr><td><code>Allow:</code></td><td>Belirli bir yolun taranmasına izin verir</td></tr><tr><td><code>Disallow:</code></td><td>Belirli bir yolun taranmamasını ister</td></tr><tr><td><code>Sitemap:</code></td><td>Sitemap dosyasının URL&#x27;sini bildirir</td></tr></tbody></table></div>
+<p>Örnek:</p>
+<pre><code class="language-text">User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+</code></pre>
+<ul>
+<li><code>User-agent: *</code>: Genel bot grubunu belirtir. Bunun bütün crawler&#x27;ların kesinlikle bu yönergelere uyacağını söylemediğini unutma.</li>
+<li><code>Allow: /</code>: Kökten itibaren taramaya izin veren kuraldır.</li>
+<li><code>Sitemap:</code>: Site haritasının adresini bildirir.</li>
+</ul>
+<p><strong>İzin verilmesi</strong>, sayfanın kesin taranacağı veya indeksleneceği anlamına gelmez.</p>
+<h3 id="8-disallow-ve-alt-yol-mantığı">8. <code>Disallow</code> ve Alt Yol Mantığı</h3>
+<pre><code class="language-text">User-agent: *
+Disallow: /private/
+Disallow: /old-admin/
+</code></pre>
+<p>Uyumlu crawler&#x27;lardan bu iki URL yolu altındaki içerikleri taramamaları istenir.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>URL yolu</th><th>Bu kuralla eşleşme</th></tr></thead><tbody><tr><td><code>/blog/</code></td><td>Hayır</td></tr><tr><td><code>/private/</code></td><td>Evet</td></tr><tr><td><code>/private/report/</code></td><td>Evet</td></tr><tr><td><code>/old-admin/</code></td><td>Evet</td></tr></tbody></table></div>
+<p>Örneğin <code>Disallow: /not-a-secret/but-this-is/</code> ifadesi yalnızca <code>/not-a-secret/</code> üst dizinini bütünüyle engellemez; alt yolun eşleşmesi önemlidir.</p>
+<h4 id="81-bot-grupları">8.1. Bot grupları</h4>
+<pre><code class="language-text">User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Disallow: /
+</code></pre>
+<p>Bu örnekte Googlebot&#x27;a tarama izni verilirken Bingbot&#x27;a kök yolundan itibaren taramaması söyleniyor. Gerçek davranış botun yönergeleri yorumlama ve uygulama biçimine bağlıdır. <strong>Kurallara uymayan otomasyonlar bu dosyayı yok sayabilir.</strong></p>
+<h4 id="82--ve--karakterleri">8.2. <code>*</code> ve <code>$</code> karakterleri</h4>
+<p>Google&#x27;ın robots.txt yorumlamasında:</p>
+<ul>
+<li><code>*</code>: Sıfır veya daha fazla karakterle eşleşebilen jokerdir.</li>
+<li><code>$</code>: Yolun sonuyla eşleştirme amacıyla kullanılabilir.</li>
+</ul>
+<pre><code class="language-text">User-agent: *
+Disallow: /*.ini$
+</code></pre>
+<p>Bu kuralın eşleşme mantığı:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Yol</th><th>Eşleşir mi?</th></tr></thead><tbody><tr><td><code>/config.ini</code></td><td>Evet</td></tr><tr><td><code>/configs/app.ini</code></td><td>Evet</td></tr><tr><td><code>/image.png</code></td><td>Hayır</td></tr><tr><td><code>/config.ini.backup</code></td><td>Hayır</td></tr></tbody></table></div>
+<p>Diğer crawler&#x27;ların özel karakterleri birebir aynı yorumladığını varsayma. Birden fazla çelişkili kural varsa Google&#x27;ın <strong>en özgül eşleşen kuralı</strong> değerlendirdiği ayrıntılı davranışları vardır; tahmine göre değil dokümantasyona göre kontrol et.</p>
+<h3 id="9-robotstxt-bir-güvenlik-duvarı-değildir">9. <code>robots.txt</code> Bir Güvenlik Duvarı Değildir</h3>
+<p><strong>En kritik güvenlik ilkesi:</strong> <code>Disallow</code> gerçek erişim kontrolü değildir.</p>
+<pre><code class="language-text">User-agent: *
+Disallow: /private-documents/
+</code></pre>
+<p>Bu kural:</p>
+<ul>
+<li>Kullanıcıya giriş ekranı göstermez.</li>
+<li>Dosyanın izinlerini değiştirmez.</li>
+<li>HTTP isteğini sunucu düzeyinde engellemez.</li>
+<li>Gizli içerik için kimlik doğrulama sağlamaz.</li>
+<li>URL&#x27;nin hiçbir zaman arama sonuçlarında görünmeyeceğini garanti etmez.</li>
+</ul>
+<p>URL&#x27;yi bilen kişi, web sunucusu erişime izin veriyorsa doğrudan giderek sayfayı görüntüleyebilir. Ayrıca <code>robots.txt</code> dosyasının kendisi erişilebilir olduğundan, burada sayılan yolların isimleri ifşa edilebilir. Yolların yazılması <strong>varlıklarını veya zafiyet içerdiklerini kanıtlamaz</strong>.</p>
+<h4 id="91-robotstxt-ile-noindex-farkı">9.1. <code>robots.txt</code> ile <code>noindex</code> farkı</h4>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>İhtiyaç</th><th>Doğru kavram</th></tr></thead><tbody><tr><td>Crawler&#x27;ın belirli yolu taramamasını istemek</td><td><code>Disallow:</code></td></tr><tr><td>Arama indeksinde görünmemesi talimatı vermek</td><td><code>noindex</code> (uygun meta etiketi veya HTTP başlığı)</td></tr><tr><td>Kullanıcıların dosyaya erişimini engellemek</td><td>Kimlik doğrulama ve sunucu tarafında yetkilendirme</td></tr><tr><td>Bir sırrı korumak</td><td>Gizli veriyi kamuya açık web kökünün dışında tutmak; erişim kontrolü</td></tr></tbody></table></div>
+<p><code>noindex</code> için HTML örneği:</p>
+<pre><code class="language-html">&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+</code></pre>
+<p>HTTP yanıt başlığı üzerinden örnek:</p>
+<pre><code class="language-http">X-Robots-Tag: noindex
+</code></pre>
+<p><strong>Önemli çelişki:</strong> Bir sayfayı <code>robots.txt</code> ile taramaya kapatırsan Google, sayfa içindeki <code>noindex</code> talimatını okuyamayabilir. İndeksten çıkarma ve erişim güvenliği ayrı planlanmalıdır. <code>noindex</code> de doğrudan erişimi engellemez.</p>
+<hr/>
+<h2 id="iv-sitemapxml-url-keşfi-ve-xml-yapısı">IV. <code>sitemap.xml</code>: URL keşfi ve XML yapısı</h2>
+<h3 id="10-sitemap-nedir">10. Sitemap Nedir?</h3>
+<p><strong>Sitemap (site haritası)</strong>, site sahibi tarafından önemli görülen URL&#x27;leri arama motorlarının keşfetmesini kolaylaştırmak için sunulan dosya veya dosyalar kümesidir. Fiziksel şehir haritası benzetmesi işlevini anlamaya yardımcı olabilir; XML sitemap, kullanıcı arayüzündeki görsel navigasyon diyagramıyla aynı şey değildir.</p>
+<p>Yaygın konum:</p>
+<pre><code class="language-text">https://example.com/sitemap.xml
+</code></pre>
+<p>Bu adres <strong>zorunlu değildir</strong>. Dosya farklı isimde veya konumda olabilir; birden fazla sitemap veya sitemap index bulunabilir. <code>robots.txt</code> içindeki <code>Sitemap:</code> satırı konumu bildirebilir.</p>
+<p>Örnek web sitesi hiyerarşisi:</p>
+<pre><code class="language-text">example.com
+  ├── /
+  ├── /products/
+  │    └── /products/books/
+  ├── /about/
+  └── /blog/
+       ├── /blog/linux/
+       └── /blog/network/
+</code></pre>
+<p>Bir XML sitemap bu URL&#x27;lerden bazılarını içerebilir. <strong>Sitemap&#x27;in bütün URL&#x27;leri içermesi zorunlu değildir.</strong></p>
+<h3 id="11-xml-yapısı-ve-etiketler">11. XML Yapısı ve Etiketler</h3>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-11-20&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/blog/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-11-25&lt;/lastmod&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;
+</code></pre>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>XML etiketi</th><th>Anlamı</th></tr></thead><tbody><tr><td><code>&lt;urlset&gt;</code></td><td>URL kayıtlarını içeren kök yapı</td></tr><tr><td><code>&lt;url&gt;</code></td><td>Bir adres kaydı</td></tr><tr><td><code>&lt;loc&gt;</code></td><td>Sayfanın mutlak URL konumu</td></tr><tr><td><code>&lt;lastmod&gt;</code></td><td>Sayfanın bildirilen son anlamlı değiştirilme zamanı</td></tr></tbody></table></div>
+<p><code>&lt;lastmod&gt;</code> değerinin doğru ve tutarlı olması beklenir; her indirme veya küçük tasarım değişikliğinde keyfî tarih koymak yararlı değildir.</p>
+<h4 id="111-sitemap-index">11.1. Sitemap index</h4>
+<p>Büyük siteler birden fazla sitemap dosyasını şu tür bir indeksle listeleyebilir:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;sitemapindex xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://example.com/sitemap-blog.xml&lt;/loc&gt;
+  &lt;/sitemap&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://example.com/sitemap-products.xml&lt;/loc&gt;
+  &lt;/sitemap&gt;
+&lt;/sitemapindex&gt;
+</code></pre>
+<p>Sitemap <strong>tarama ve indeksleme garantisi vermez</strong>; arama motoruna yardımcı bir keşif işaretidir. İlgili sayfa <code>noindex</code> içeriyorsa veya erişim engeli varsa sitemap&#x27;te bulunması bu koşulları ortadan kaldırmaz.</p>
+<h3 id="12-robotstxt-ve-sitemapin-birlikte-kullanımı">12. <code>robots.txt</code> ve Sitemap&#x27;in Birlikte Kullanımı</h3>
+<p><img src="/blogs/img/google-dorking-arama-motorlariyla-osint/02-robots-sitemap.png" alt="sitemap.xml ile robots.txt yapılarının karşılaştırıldığı diyagram" loading="lazy" decoding="async"/></p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Konu</th><th><code>robots.txt</code></th><th><code>sitemap.xml</code></th></tr></thead><tbody><tr><td>Temel işlev</td><td>Tarama kurallarını duyurmak</td><td>Keşfedilebilecek önemli URL&#x27;leri bildirmek</td></tr><tr><td>Dosya biçimi</td><td>Belirli sözdizimli düz metin</td><td>Genellikle XML</td></tr><tr><td>Örnek</td><td><code>Disallow: /admin/</code></td><td><code>&lt;loc&gt;https://example.com/blog/&lt;/loc&gt;</code></td></tr><tr><td>Erişim koruması</td><td>Hayır</td><td>Hayır</td></tr><tr><td>İndekslemeyi garanti eder</td><td>Hayır</td><td>Hayır</td></tr><tr><td>OSINT faydası</td><td>Site yolları hakkında ipucu</td><td>Sitenin URL yapısı hakkında ipucu</td></tr></tbody></table></div>
+<h4 id="121-tarayıcı-ve-terminalden-kontrol">12.1. Tarayıcı ve terminalden kontrol</h4>
+<p>Kendi siten ya da izinli laboratuvarda tarayıcıdan:</p>
+<pre><code class="language-text">https://example.com/robots.txt
+https://example.com/sitemap.xml
+</code></pre>
+<p>Terminalden:</p>
+<pre><code class="language-bash">curl -i https://example.com/robots.txt
+curl -i https://example.com/sitemap.xml
+</code></pre>
+<p>Yalnızca içerik için:</p>
+<pre><code class="language-bash">curl -sS https://example.com/robots.txt
+</code></pre>
+<p><code>-sS</code>, ilerleme çubuğunu bastırırken hataları göstermeyi sürdürür. Sayfa kaynağı indirmeden önce alan adının izinli kapsamda olduğundan emin ol.</p>
+<p><strong>Yanıt yorumlama:</strong> <code>200</code> dosyanın sunulduğunu; <code>404</code> istenen yolun bulunamadığını; <code>403</code> bu istek için erişimin reddedildiğini; <code>301/302</code> ise yönlendirme olduğunu gösterir. <code>/sitemap.xml</code> üzerindeki <code>404</code>, sitede başka konumda sitemap olmadığı sonucunu vermez.</p>
+<hr/>
+<h2 id="v-google-dorking-ile-hedefli-osint">V. Google Dorking ile hedefli OSINT</h2>
+<h3 id="13-google-dorking-nedir-ve-osintte-neden-kullanılır">13. Google Dorking Nedir ve OSINT&#x27;te Neden Kullanılır?</h3>
+<p><strong>Google Dorking</strong>, gelişmiş arama operatörleriyle arama motorunun görüntülediği sonuçları belirli alan adı, ifade, başlık, URL parçası veya dosya türüne göre daraltma tekniğidir.</p>
+<p>Normal arama:</p>
+<pre><code class="language-text">network security
+</code></pre>
+<p>Daha hedefli arama:</p>
+<pre><code class="language-text">site:owasp.org &quot;access control&quot;
+</code></pre>
+<p>Daha da hedefli:</p>
+<pre><code class="language-text">site:owasp.org filetype:pdf &quot;access control&quot;
+</code></pre>
+<p>Burada <strong>arama yaptığımız an Googlebot&#x27;u yeniden çalıştırmış olmayız</strong>; Google Search&#x27;in arama sistemi üzerinde belirli koşullar kullanırız.</p>
+<h4 id="131-osint-ile-ilişkisi">13.1. OSINT ile ilişkisi</h4>
+<p><strong>OSINT (Open Source Intelligence / Açık Kaynak İstihbaratı)</strong>, kamuya açık ve hukuka uygun kaynaklardan veri toplayıp değerlendirerek anlamlı bilgi üretmeyi kapsar. Google Dorking bu yaklaşımın araçlarından biridir. DNS, WHOIS, Shodan, sertifika şeffaflık kayıtları, belgeler, kaynak kod depoları, sosyal medya ve haber arşivleri OSINT araştırmasında kullanılabilecek diğer kaynaklardır.</p>
+<p><strong>Pasif araştırma</strong> ile <strong>doğrudan sistem testini</strong> ayır:</p>
+<ul>
+<li>Arama motorundaki sonuç başlıklarını ve açıklamalarını incelemek pasif kaynak araştırmasına örnektir.</li>
+<li>Bir hedefin kendi URL&#x27;sini açmak artık o sunucuya doğrudan HTTP isteğidir.</li>
+<li>Giriş denemesi, dizin brute-force, dosya indirme veya zafiyet testi ayrı yetki gerektirir.</li>
+</ul>
+<h3 id="14-google-dork-sorgusu-nasıl-okunur">14. Google Dork Sorgusu Nasıl Okunur?</h3>
+<pre><code class="language-text">site:example.com filetype:pdf &quot;security policy&quot;
+</code></pre>
+<p><strong>Parçalama:</strong></p>
+<ol>
+<li><code>site:example.com</code> — Sonuçları ilgili alan adı kapsamına daraltmayı amaçlar.</li>
+<li><code>filetype:pdf</code> — PDF olarak tanınan sonuçları hedefler.</li>
+<li><code>&quot;security policy&quot;</code> — Bu tam ifadeyi aramaya çalışır.</li>
+</ol>
+<p><strong>Birden fazla koşul eklemek sonucu daraltabilir, ancak arama motorunun davranışı deterministik bir veritabanı filtresi değildir.</strong> Alakasız sonuçlar, farklı sıralamalar veya eksik sonuçlar görülebilir.</p>
+<h4 id="141-yazım-kuralları">14.1. Yazım kuralları</h4>
+<pre><code class="language-text">Doğru:  site:example.com
+Yanlış: site: example.com
+
+Doğru:  filetype:pdf
+Yanlış: filetype: pdf
+</code></pre>
+<p>Operatör ile değer arasına boşluk ekleme. Birden çok kelimelik sabit ifade arıyorsan tırnak işareti kullan.</p>
+<hr/>
+<h2 id="vi-google-arama-operatörleri-kapsamlı-rehber">VI. Google arama operatörleri: Kapsamlı rehber</h2>
+<h3 id="15-temel-operatörler--hızlı-tablo">15. Temel Operatörler — Hızlı Tablo</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Operatör</th><th>Ne yapmak için?</th><th>Güvenli örnek</th></tr></thead><tbody><tr><td><code>site:</code></td><td>Alan adı veya site kapsamına odaklanmak</td><td><code>site:owasp.org security</code></td></tr><tr><td><code>filetype:</code></td><td>Dosya türünü sınırlandırmak</td><td><code>site:owasp.org filetype:pdf</code></td></tr><tr><td><code>&quot;...&quot;</code></td><td>Tam ifadeyi aramak</td><td><code>&quot;network security&quot;</code></td></tr><tr><td><code>-</code></td><td>Bir terimi/sayfayı dışlamaya çalışmak</td><td><code>linux -windows</code></td></tr><tr><td><code>OR</code></td><td>Alternatif konuları bir arada aramak</td><td><code>linux OR unix</code></td></tr><tr><td><code>before:</code></td><td>Tarih öncesine göre aramak</td><td><code>nmap before:2025-01-01</code></td></tr><tr><td><code>after:</code></td><td>Tarih sonrasına göre aramak</td><td><code>nmap after:2025-01-01</code></td></tr><tr><td><code>intitle:</code></td><td>Başlıkta kelime aramak</td><td><code>intitle:tutorial</code></td></tr><tr><td><code>inurl:</code></td><td>URL içinde kelime aramak</td><td><code>inurl:documentation</code></td></tr><tr><td><code>intext:</code></td><td>Sayfa metninde kelime aramak</td><td><code>intext:&quot;privacy policy&quot;</code></td></tr><tr><td><code>allintitle:</code></td><td>Başlıkta birden çok terime odaklanmak</td><td><code>allintitle:linux tutorial</code></td></tr><tr><td><code>allinurl:</code></td><td>URL&#x27;de birden çok terim hedeflemek</td><td><code>allinurl:docs api</code></td></tr><tr><td><code>allintext:</code></td><td>Metinde birden çok terim hedeflemek</td><td><code>allintext:network security</code></td></tr><tr><td><code>ext:</code></td><td>Bazı eski/yaygın rehberlerde dosya uzantısı aramak</td><td><code>ext:pdf</code></td></tr><tr><td><code>define:</code></td><td>Tanım bulmak</td><td><code>define:phishing</code></td></tr></tbody></table></div>
+<blockquote>
+<p><strong>Operatörlerin güncel desteğine ilişkin not</strong>
+Google&#x27;ın resmi yardımında <code>site:</code>, <code>filetype:</code>, tırnak içinde tam eşleşme ve <code>-</code> gibi operatörler açıklanır. <code>intitle:</code>, <code>inurl:</code>, <code>intext:</code>, <code>all...</code> ve <code>ext:</code> gibi ifadeler yaygın eski ve topluluk rehberlerinde kullanılır; bunlar aynı kapsamda resmî garantiye sahip değildir. Sonuçları <strong>güncel Google aramasında doğrula</strong>. İleri operatörler zaman içinde değişebilir veya tutarsız sonuç verebilir.</p>
+</blockquote>
+<h3 id="16-site--belirli-sitede-arama">16. <code>site:</code> — Belirli Sitede Arama</h3>
+<pre><code class="language-text">site:tryhackme.com nmap
+</code></pre>
+<p>TryHackMe ile ilişkili Nmap konulu sonuçları arar.</p>
+<pre><code class="language-text">site:owasp.org &quot;authorization&quot;
+</code></pre>
+<p>OWASP&#x27;ın indekslenmiş sonuçları arasında yetkilendirme konusuna odaklanır.</p>
+<p><strong>Ne zaman?</strong> Bir kurumun yayınlarını veya bir eğitim sitesinin teknik yazılarını ararken.</p>
+<p><strong>Hata:</strong> <code>site:</code> sorgusu sitenin Google tarafından bilinen bütün URL&#x27;lerinin kesin listesi değildir. Sıfır sonuç çıkması, o sayfaların yokluğunu kanıtlamaz.</p>
+<h3 id="17-filetype-ve-ext--dosya-türü">17. <code>filetype:</code> ve <code>ext:</code> — Dosya Türü</h3>
+<pre><code class="language-text">filetype:pdf linux security
+site:owasp.org filetype:pdf
+</code></pre>
+<p>Bu sorgular PDF olarak tanınan sonuçlara odaklanır. Dosya türü tanıma bazen içerik ve uzantıya göre yapılabilir; yalnızca URL&#x27;nin <code>.pdf</code> ile bitmesini garanti etmez.</p>
+<p><img src="/blogs/img/google-dorking-arama-motorlariyla-osint/03-google-dorking-sorgu.png" alt="Google arama çubuğunda filetype:pdf Google Dorking sorgusu örneği" loading="lazy" decoding="async"/></p>
+<p>Diğer örnekler:</p>
+<pre><code class="language-text">site:example.com filetype:docx &quot;annual report&quot;
+site:example.com filetype:txt &quot;documentation&quot;
+</code></pre>
+<p><code>ext:pdf</code>, Google Dorking kaynaklarında yaygın bir kısayoldur; güncel ve resmî belgelenmiş yöntem olarak <strong><code>filetype:pdf</code> tercih et</strong>.</p>
+<p><strong>Önemli:</strong> Arama sonuçlarında bir dosyanın görünmesi, o dosyayı indirme veya özel içeriğini kullanma yetkisi sağlamaz.</p>
+<h3 id="18---tam-i̇fade-arama">18. <code>&quot;...&quot;</code> — Tam İfade Arama</h3>
+<pre><code class="language-text">&quot;network security fundamentals&quot;
+site:developer.mozilla.org &quot;HTTP request&quot;
+</code></pre>
+<p>Tırnak işaretleri, kelimeleri tek tek dağınık aramak yerine belirli bir ifadeyi eşleştirmek için kullanılır. Hata mesajı, başlık veya teknik terim araştırırken faydalıdır.</p>
+<p><strong>Not:</strong> Arama motoru yine dil, eşleştirme ve sonuç gösterimiyle ilgili kendi kurallarına sahiptir; mutlak veritabanı eşitliği gibi düşünme.</p>
+<h3 id="19---ve-or--hariç-tutma-ve-alternatif-arama">19. <code>-</code> ve <code>OR</code> — Hariç Tutma ve Alternatif Arama</h3>
+<pre><code class="language-text">linux -windows
+site:owasp.org authentication OR authorization
+</code></pre>
+<ul>
+<li><code>-windows</code>: Windows terimiyle eşleşen sonuçları hariç tutmaya çalışır.</li>
+<li><code>OR</code>: İki alternatif terim için sonuçları genişletmeye yarayabilir; büyük harf biçimi tercih edilir.</li>
+</ul>
+<p>Dışlama örneği:</p>
+<pre><code class="language-text">site:example.com &quot;user guide&quot; -archive
+</code></pre>
+<p>Belirli bir alan adında eski arşiv içeriğini azaltmaya yardımcı olabilir. Sonuçların gerçekten arşiv dışı olup olmadığını kontrol et.</p>
+<h3 id="20-intitle-inurl-intext--alan-odaklı-arama">20. <code>intitle:</code>, <code>inurl:</code>, <code>intext:</code> — Alan Odaklı Arama</h3>
+<p><strong><code>intitle:</code></strong> sayfa başlığındaki terime odaklanır:</p>
+<pre><code class="language-text">intitle:&quot;installation guide&quot;
+site:owasp.org intitle:cheat
+</code></pre>
+<p><strong><code>inurl:</code></strong> URL yolunda geçen terime odaklanır:</p>
+<pre><code class="language-text">site:developer.mozilla.org inurl:docs
+</code></pre>
+<p><strong><code>intext:</code></strong> sayfa metnindeki terime odaklanır:</p>
+<pre><code class="language-text">site:owasp.org intext:&quot;access control&quot;
+</code></pre>
+<p>Bunların kullanımı değişebilir; <strong>operatörle bulduğun sonuçları başlık, URL ve gerçek sayfa içeriği üzerinden doğrula</strong>.</p>
+<h4 id="201-allintitle-allinurl-allintext">20.1. <code>allintitle:</code>, <code>allinurl:</code>, <code>allintext:</code></h4>
+<p>Bu biçimler birden fazla kelimeyi aynı alanla ilişkilendirmeyi amaçlar:</p>
+<pre><code class="language-text">allintitle:network security basics
+allinurl:docs api
+allintext:security awareness training
+</code></pre>
+<p>Yanlış kullanım: <code>allintitle:</code> ile birden çok alan kısıtlamasını aynı satırda karıştırdığında arama motorunun niyetini farklı yorumlayabileceğini göz önünde bulundur. Daha okunabilir sorgular için çoğu zaman <code>site:</code> + tek terim + tırnak daha uygundur.</p>
+<h3 id="21-before-ve-after--tarih-kısıtlama">21. <code>before:</code> ve <code>after:</code> — Tarih Kısıtlama</h3>
+<pre><code class="language-text">site:owasp.org &quot;access control&quot; after:2025-01-01
+site:developer.mozilla.org HTTP before:2025-01-01
+</code></pre>
+<p>Tarih odaklı arama yapmaya yardımcı olabilir. <strong>Bulunan tarihlerin içerik yayımlanma tarihiyle birebir aynı olduğunu varsayma</strong>. Eski içerik yeni tarihli görünebilir; güncelleme ve yayın tarihi ayrışabilir.</p>
+<h3 id="22-diğerleri-ve-tarihsel-operatörler">22. Diğerleri ve Tarihsel Operatörler</h3>
+<h4 id="221--yıldız-işareti">22.1. <code>*</code> yıldız işareti</h4>
+<p>Tırnak içindeki bazı aramalarda belirsiz bir kelime için yer tutucu olarak kullanılabilir:</p>
+<pre><code class="language-text">&quot;how to * a network&quot;
+</code></pre>
+<p>Google&#x27;ın bu kullanımı güncel arayüzlerde farklı davranabilir. Bu işaretin <code>robots.txt</code> içindeki <code>*</code> ile aynı uygulama olduğu düşünülmemeli; biri arama sorgusu, diğeri bot kuralı eşleşmesidir.</p>
+<h4 id="222-define">22.2. <code>define:</code></h4>
+<pre><code class="language-text">define:phishing
+</code></pre>
+<p>Tanım aramada yardımcı olabilir; doğrudan kesin güvenlik bilgisi kabul etmek yerine dokümantasyonla karşılaştır.</p>
+<h4 id="223-artık-kullanılmayan-cache">22.3. Artık kullanılmayan <code>cache:</code></h4>
+<p>Eski kaynaklarda şu operatörü görebilirsin:</p>
+<pre><code class="language-text">cache:example.com
+</code></pre>
+<p><strong>Güncel bilgi:</strong> Google <code>cache:</code> arama operatörünü kullanımdan kaldırdı; Eylül 2024&#x27;te resmî operatör dokümantasyonundan çıkarıldığını açıkladı. Güncel Google Dorking rehberinde bunu çalışan bir yöntem gibi öğretme.</p>
+<h4 id="224-eski-info-link-ve-related-örnekleri">22.4. Eski <code>info:</code>, <code>link:</code> ve <code>related:</code> örnekleri</h4>
+<p>Eski rehberlerde görülebilirler. Destek ve davranışları değişmiş veya sınırlanmış olabilir. Yeni çalışma akışlarında bu operatörlere güvenme; aynı ihtiyacı karşılayacak güncel ve resmî kaynakları seç.</p>
+<hr/>
+<h2 id="vii-bileşik-sorgular-ve-kaynak-doğrulama">VII. Bileşik sorgular ve kaynak doğrulama</h2>
+<h3 id="23-araştırma-sorusundan-sorguya">23. Araştırma sorusundan sorguya</h3>
+<p>Önce araştırma sorusunu sadeleştir, sonra operatör ekle:</p>
+<ol>
+<li><strong>Ne arıyorum?</strong> (ör. güvenlik rehberi)</li>
+<li><strong>Nerede arıyorum?</strong> (ör. OWASP)</li>
+<li><strong>Hangi biçimde?</strong> (ör. PDF)</li>
+<li><strong>Özel bir ifade var mı?</strong> (ör. <code>access control</code>)</li>
+<li><strong>Sonucu nasıl doğrulayacağım?</strong> (başlık, kaynak, tarih, içerik)</li>
+</ol>
+<pre><code class="language-text">site:owasp.org filetype:pdf &quot;access control&quot;
+</code></pre>
+<p>Sorgunun her parçasına açık bir gerekçe bulunmalı. Rastgele çok sayıda filtre eklemek çoğu zaman gereksiz daralmaya yol açar.</p>
+<h3 id="24-arama-sorgularının-uygulamalı-analizi">24. Arama sorgularının uygulamalı analizi</h3>
+<h4 id="241-bir-güvenlik-standardının-resmî-dokümanını-bulmak">24.1. Bir güvenlik standardının resmî dokümanını bulmak</h4>
+<pre><code class="language-text">site:owasp.org &quot;OWASP Top 10&quot;
+</code></pre>
+<p><strong>Yorum:</strong> Resmî OWASP alanındaki ilgili belgeleri ararım. Arama sonucunun güncel sürüm olduğundan emin olmak için yayın tarihini ve ilgili proje sayfasını kontrol ederim.</p>
+<h4 id="242-pdf-kılavuzları-bulmak">24.2. PDF kılavuzları bulmak</h4>
+<pre><code class="language-text">site:developer.mozilla.org filetype:pdf
+</code></pre>
+<p><strong>Yorum:</strong> Burada sonuç çıkmaması MDN&#x27;de doküman olmadığı anlamına gelmez; belgeler HTML biçiminde yayımlanıyor olabilir.</p>
+<h4 id="243-belirli-bir-kavramın-yazıldığı-sayfaları-aramak">24.3. Belirli bir kavramın yazıldığı sayfaları aramak</h4>
+<pre><code class="language-text">site:owasp.org &quot;broken access control&quot;
+</code></pre>
+<p><strong>Yorum:</strong> Tam ifadeyi hedefler; benzer bir terimle yazılmış diğer içerikleri kaçırabilir. Gerekirse tırnaksız sorguyla karşılaştırırım.</p>
+<h4 id="244-farklı-terimlerle-araştırma">24.4. Farklı terimlerle araştırma</h4>
+<pre><code class="language-text">site:owasp.org authentication OR authorization
+</code></pre>
+<p><strong>Yorum:</strong> Aynı konu ailesindeki alternatif terimleri bir arada taramak için kullanışlıdır. İki kavramın aynı anlama gelmediğini unutmamalıyım.</p>
+<h4 id="245-belgelerin-güncelliğini-incelemek">24.5. Belgelerin güncelliğini incelemek</h4>
+<pre><code class="language-text">site:developers.google.com/search after:2025-01-01 indexing
+</code></pre>
+<p><strong>Yorum:</strong> Arama filtresinin gösterdiği tarih ile kaynak belgenin gerçek yayın/güncelleme tarihi ayrışabilir. Resmî dokümanın güncelleme geçmişini açıp doğrularım.</p>
+<h3 id="örnek-olay-bir-pdf-sonucunu-bilgi-sızıntısı-sanmak">Örnek olay: Bir PDF sonucunu bilgi sızıntısı sanmak</h3>
+<p>Diyelim ki bir kuruluşun <strong>kamuya açık dokümanlarını inceleme yetkimiz</strong> var ve aşağıdaki sorguyu hazırladık:</p>
+<pre><code class="language-text">site:example.com filetype:pdf &quot;security policy&quot;
+</code></pre>
+<p>Sonuçlarda bir PDF kaydının görünmesi, arama motorunun bu dosyayı bir sonuçla ilişkilendirdiğini gösterir. <strong>Bundan hareketle doğrudan bilgi sızıntısı yaşandığını ileri süremeyiz.</strong> PDF, herkesin indirmesi için yayımlanmış bir politika belgesi olabilir. Üstelik açıklama metni güncel olmayabilir; kaynağın yayımlandığı tarih ile arama motorunun gördüğü tarih aynı olmak zorunda değildir.</p>
+<p>Savunma amaçlı, izinli bir incelemede yaklaşımımız şu olmalıdır:</p>
+<ol>
+<li><strong>Kapsam:</strong> <code>example.com</code> gibi örnek bir alan adı veya gerçekten yönettiğimiz sistem belirlenir.</li>
+<li><strong>Hipotez:</strong> Bu kuruluşun dışarıdan görülen teknik dokümanları politikayla uyumlu mu?</li>
+<li><strong>Sorgu:</strong> Önce <code>site:</code> filtresi, gerekirse <code>filetype:</code> ve tam ifade eklenir.</li>
+<li><strong>Kanıt:</strong> Sonuç başlığı, alan adı, bağlantı ve arama tarihi kaydedilir. Gizli içerik kopyalanmaz.</li>
+<li><strong>Doğrulama:</strong> Yetki varsa yayımlama envanteri, dosya sınıflandırması, erişim kontrolü ve Search Console kayıtları incelenir.</li>
+<li><strong>Sonuç:</strong> &quot;Arama sonucunda bir PDF görüldü&quot; gözlemi ile &quot;kamuya açık olmaması gereken belge yayımlandı&quot; güvenlik bulgusu birbirinden ayrı yazılır.</li>
+</ol>
+<p>Bu örnek varsayımsaldır; gerçek bir kuruma ait test çıktısı veya doğrulanmış zafiyet değildir. Bir OSINT değerlendirmesinde sorgu kadar <strong>kanıtın sınırlarını</strong> açıklamak da önemlidir.</p>
+<h3 id="25-arama-sonuçlarından-hangi-çıkarımlar-yapılabilir">25. Arama sonuçlarından hangi çıkarımlar yapılabilir?</h3>
+<p>Bir sonuç gördüğümde şu ayrımı yaparım:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Gözlem</th><th>Mantıklı değerlendirme</th></tr></thead><tbody><tr><td>Arama sonucunda PDF çıktı</td><td>Google bu dosyayla ilişkili bir sonuç gösteriyor; gizli olduğu kanıtlanmaz</td></tr><tr><td>Sonuçta <code>Index of /...</code> yazıyor</td><td>Bir dizin listeleme sayfası olabilir; erişim durumu ve içerik ayrıca doğrulanmalı</td></tr><tr><td>Sonuç açıklamasında eski sürüm adı var</td><td>Sayfa veya snippet eski olabilir; güncelliği kontrol edilmeli</td></tr><tr><td><code>site:</code> sorgusu az sonuç döndü</td><td>İndeks eksik, filtre sınırlayıcı veya sonuçlar seçilmiş olabilir</td></tr><tr><td>Anahtar kelime metinde geçiyor</td><td>Konuyla ilişkili olabileceğine işaret eder; bağlamı okumak gerekir</td></tr></tbody></table></div>
+<p><strong>Dört kontrol:</strong> Kaynak güvenilir mi? Tarih ne? Sonuç hangi URL&#x27;ye ait? Bulgunun savunma açısından somut anlamı ne?</p>
+<hr/>
+<h2 id="viii-ghdb-dizin-listeleme-ve-bilgi-ifşası">VIII. GHDB, dizin listeleme ve bilgi ifşası</h2>
+<h3 id="26-google-hacking-database-ghdb-nedir">26. Google Hacking Database (GHDB) Nedir?</h3>
+<p><strong>Google Hacking Database</strong>, OffSec&#x27;in Exploit Database kapsamında barındırdığı, internet arama sorgularını belirli araştırma kategorilerine göre sınıflandıran bir koleksiyondur.</p>
+<p>Resmî kaynak: <a href="https://www.exploit-db.com/google-hacking-database">https://www.exploit-db.com/google-hacking-database</a></p>
+<p>Bazı tarihsel sorgular yanlış yapılandırmalar, beklenmeyen indekslenmiş içerikler veya hassas materyallere işaret edebilir. Ancak bir dork sonucunun çıkması, hedef sistemin ele geçirilebileceğini veya hukuken test edilebileceğini kanıtlamaz.</p>
+<p><strong>GHDB&#x27;den öğrenme yaklaşımı:</strong> Sorguyu kopyalayıp gerçek hedeflere yöneltmek yerine operatörlerin niçin bir araya getirildiğini analiz et; izinli örnek laboratuvar ya da kendi deneme içeriğinde aynı düşünce yöntemini uygula.</p>
+<h3 id="27-directory-listing-dizin-listeleme-nedir">27. Directory Listing (Dizin Listeleme) Nedir?</h3>
+<p>Bazı web sunucuları, bir dizin için indeks sayfası bulunmadığında dizindeki dosyaların listesini gösterecek şekilde yapılandırılmış olabilir.</p>
+<p>Örneğin tarayıcıda:</p>
+<pre><code class="language-text">Index of /downloads/
+Name              Last modified       Size
+manual.pdf        ...                 ...
+readme.txt        ...                 ...
+</code></pre>
+<p>Bu durumda kullanıcıya dosya isimleri ve başka metaveriler gösterilebilir. <strong>Dizin listeleme her zaman zafiyet değildir</strong>: herkese açık indirme arşivi için kasıtlı olabilir. Fakat yanlış yapılandırma nedeniyle özel dosyaların listelenmesi bilgi ifşası riski doğurabilir.</p>
+<h4 id="271-google-dorking-ile-gobuster-arasındaki-fark">27.1. Google Dorking ile Gobuster arasındaki fark</h4>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Yöntem</th><th>Çalışma şekli</th></tr></thead><tbody><tr><td>Google Dorking</td><td>Arama motorunda görüntülenen indeksli sonuçları araştırır</td></tr><tr><td>Gobuster</td><td>Yetkili hedef sunucuya sözcük listesindeki yollar için doğrudan HTTP istekleri gönderir</td></tr><tr><td><code>robots.txt</code></td><td>Botlara gösterilen tarama kuralı dosyasıdır</td></tr><tr><td>Sitemap</td><td>URL keşfine yardımcı listedir</td></tr></tbody></table></div>
+<p><strong>Güvenlik ayrımı:</strong> Google üzerinden görülen bir dizin adı veya <code>robots.txt</code> girdisi, o yolu izinsiz taramak için yetki değildir.</p>
+<h3 id="28-bilgi-ifşası-riskinin-değerlendirilmesi">28. Bilgi ifşası riskinin değerlendirilmesi</h3>
+<p>Burada önemli ayrım, <strong>görülebilirlik</strong> ile <strong>etki</strong> arasındadır. Bir dosyanın adının arama sonucunda görünmesi düşük önem taşıyabilir; aynı dosya sır veya kişisel veri içeriyorsa durum değişir. Riskin değerlendirilmesi için verinin sınıfı, kimlerin erişebildiği, gerçekten yayında olup olmadığı ve olası zarar birlikte ele alınmalıdır.</p>
+<p>İndekslenmiş bilgi türleri farklı risk seviyeleri taşıyabilir:</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Bilgi türü</th><th>Bağlama göre risk</th></tr></thead><tbody><tr><td>Resmî dokümantasyon</td><td>Genellikle beklenen kamuya açık içerik</td></tr><tr><td>Yayınlanmış etkinlik PDF&#x27;si</td><td>Normal içerik olabilir</td></tr><tr><td>İç prosedür başlığı</td><td>Kurum politikasına bağlı olarak dikkat gerektirebilir</td></tr><tr><td>Hassas yapılandırma veya sır</td><td>Yetkisiz yayımlanmışsa ciddi risk</td></tr><tr><td>Kişisel veri, erişim belirteci</td><td>Gizlilik ve güvenlik olayı olabilir</td></tr></tbody></table></div>
+<p><strong>Sorumlu bildirim:</strong> Bir sonuç hassas görünüyorsa içeriği toplamak veya yayımlamak yerine ilgili kurumun güvenlik iletişim kanalına URL düzeyinde ve asgari bilgiyle bildirmek uygundur. Bilginin gerçekten hassas olup olmadığı kanıt ve bağlam gerektirir.</p>
+<hr/>
+<h2 id="ix-etik-osint-iş-akışı-ve-savunma">IX. Etik OSINT iş akışı ve savunma</h2>
+<h3 id="29-osint-araştırmasında-izlenecek-yol">29. OSINT araştırmasında izlenecek yol</h3>
+<p><strong>Adım 1 — Kapsamı belirle.</strong> Araştırma konusu, izinli alan adı veya laboratuvar hedefi net olmalı.</p>
+<p><strong>Adım 2 — Normal aramayla başla.</strong> İlk sorguyu sade tut; arama motorunun önerdiği bağlamı gözlemle.</p>
+<p><strong>Adım 3 — <code>site:</code> ekle.</strong> Gerekliyse alan adıyla sınırlandır.</p>
+<p><strong>Adım 4 — Dosya türü ya da tam ifade ekle.</strong> <code>filetype:pdf</code>, <code>&quot;...&quot;</code> gibi filtrelerle araştırma sorusuna odaklan.</p>
+<p><strong>Adım 5 — Sonuçları değerlendir.</strong> Başlık, alan adı, URL, yayın tarihi, resmî kaynak ve eksik olabilecek sonuçları incele.</p>
+<p><strong>Adım 6 — Başka kaynakla doğrula.</strong> Gerekirse kurumun resmî duyurusu, güncel ürün dokümantasyonu veya kendi Google Search Console kayıtlarınla karşılaştır.</p>
+<p><strong>Adım 7 — Sadece asgari bulguyu not et.</strong> Sorgu, tarih, kapsam, gözlem ve belirsizlik; parola, token veya özel kişisel içerik değil.</p>
+<p><strong>Adım 8 — Bulguyu raporla.</strong> Güvenlik riski söz konusuysa yetkili kişiye savunmacı öneri sun.</p>
+<h3 id="30-sık-yapılan-yorumlama-hataları">30. Sık yapılan yorumlama hataları</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Hatalı düşünce</th><th>Doğrusu</th></tr></thead><tbody><tr><td><code>site:</code> crawler&#x27;ı yeniden başlatır</td><td><code>site:</code> arama sonuçlarını sınırlandırır; crawler farklı süreçtir</td></tr><tr><td>Crawling ve indexing aynı şeydir</td><td>Tarama ayrı, indeksleme ayrı süreçtir</td></tr><tr><td><code>robots.txt</code> gizli klasörleri korur</td><td>Sadece uyumlu botlara tarama kuralı bildirir</td></tr><tr><td>Sitemap&#x27;te her URL yazmalıdır</td><td>Sitemap önemli URL&#x27;lerden bir seçki içerebilir</td></tr><tr><td>Sitemap&#x27;teki her URL indekslenir</td><td>İndeksleme garantisi yoktur</td></tr><tr><td>Google sonucu varsa açık kesin var</td><td>Sonuç bilgi göstergesidir, zafiyet kanıtı değildir</td></tr><tr><td>Google sonucu yoksa URL yoktur</td><td>Arama sonuçları eksiksiz envanter değildir</td></tr><tr><td>SEO puanı yüksekse güvenli</td><td>Performans/SEO ve güvenlik farklı şeylerdir</td></tr><tr><td><code>filetype:pdf</code> tüm PDF&#x27;leri bulur</td><td>Google&#x27;ın bildiği/gösterdiği sonuçlarla sınırlıdır</td></tr><tr><td><code>cache:</code> hâlâ güncel bir operatördür</td><td>Google artık desteklemiyor</td></tr><tr><td>Google&#x27;da görülen özel belgeyi kullanabilirim</td><td>Herkese görünmesi kullanma yetkisi vermez</td></tr></tbody></table></div>
+<h3 id="31-site-yöneticileri-için-savunma-kontrol-listesi">31. Site yöneticileri için savunma kontrol listesi</h3>
+<p>Bir sitenin arama sonuçlarında hangi bilgileri açığa çıkardığını değerlendirirken şu kontroller faydalıdır:</p>
+<ul>
+<li>Herkese açık belgelerin ve erişim kapsamlarının envanterini tutmak.</li>
+<li>İçeriklerin yanlışlıkla arama sonuçlarında görünüp görünmediğini kontrol etmek.</li>
+<li>Yedekleri, yapılandırma dosyalarını, günlükleri ve gizli bilgileri kamuya açık web kökünden uzak tutmak.</li>
+<li>Özel dosyalar için sunucu tarafında kimlik doğrulama ve yetkilendirme uygulamak.</li>
+<li>Gereksiz dizin listelemeyi devre dışı bırakmak.</li>
+<li><code>robots.txt</code> dosyasını gizlilik veya erişim kontrolü mekanizması olarak kullanmamak.</li>
+<li>İndekslenmemesi gereken kamuya açık sayfalarda uygun <code>noindex</code> stratejisi uygulamak.</li>
+<li><code>noindex</code> talimatını crawler açısından erişilemez hâle getirecek tarama engellerinden kaçınmak.</li>
+<li>Sitemap dosyasında yayımlanması hedeflenen URL adreslerini listelemek.</li>
+<li>Yetkili olunan alan adlarında Search Console üzerinden indeksleme durumunu incelemek.</li>
+<li>Yanlışlıkla yayımlanan parola ve erişim belirteçlerini gecikmeden iptal edip yenilemek.</li>
+<li>Hassas içeriği kaynağında korumak veya kaldırmak; yalnızca arama sonucunu gizlemekle yetinmemek.</li>
+<li>Güvenlik olayı ve sorumlu bildirim süreçlerini önceden tanımlamak.</li>
+</ul>
+<h4 id="311-yanlışlıkla-indekslenen-hassas-içeriğe-müdahale">31.1. Yanlışlıkla indekslenen hassas içeriğe müdahale</h4>
+<ol>
+<li>Önce dosya kaynak sunucudan kaldırılır veya erişimi sunucu tarafında yetkilendirmeyle sınırlandırılır.</li>
+<li>Sır ifşa edildiyse ilgili anahtar, token veya parola iptal edilir ve yenilenir.</li>
+<li>İlgili site için doğrulanmış Search Console hesabından URL denetleme ve kaldırma seçenekleri değerlendirilir.</li>
+<li>Arama indeksinin güncellenmesi zaman alabileceğinden süreç izlenir.</li>
+<li>Aynı verinin başka kopyalarının bulunup bulunmadığı yetkili kapsamda araştırılır.</li>
+</ol>
+<p>Arama sonucundan kaldırma talebi <strong>sunucu üzerindeki gerçek erişim açığını kapatmaz</strong>.</p>
+<hr/>
+<h2 id="x-sonuç-ve-kaynaklar">X. Sonuç ve kaynaklar</h2>
+<h3 id="32-sonuç-arama-sorgusu-değil-kanıt-zinciri">32. Sonuç: Arama sorgusu değil, kanıt zinciri</h3>
+<p>Google Dorking&#x27;in temelinde yalnızca çeşitli operatörleri ezberlemek değil, <strong>arama motorunun bilgi toplama biçimini, sorgunun hangi sonuçları elemiş olabileceğini ve elde edilen gözlemin kanıt gücünü</strong> anlamak bulunur. Googlebot&#x27;un gördüğü URL ile Google indeksindeki kayıt, arama sonuçlarında gösterilen açıklama ile kaynak sunucunun gerçek yanıtı ve bir dosyanın yayımlanması ile yetkili erişim arasında fark vardır.</p>
+<p>Bu yüzden araştırma boyunca üç soruyu korumak gerekir: <strong>Tam olarak ne gördüm? Bundan hangi sonuca güvenle ulaşabilirim? Hangi noktada ek doğrulama ve açık yetki gerekir?</strong> Yalnızca kendi sistemlerimizde veya izinli laboratuvarlarda yaptığımız testlerde bu ayrımı gözetmek, daha güvenilir bir OSINT raporuna ve daha doğru bir güvenlik değerlendirmesine dönüşür.</p>
+<h3 id="33-kaynaklar-ve-güncellik">33. Kaynaklar ve güncellik</h3>
+<p>Yazıda ele alınan crawler davranışları, indeksleme kuralları ve arama operatörleri için öncelikle resmî dokümantasyon kullanılmıştır. Özellikle tarihsel operatörlerin desteği zaman içinde değişebilir.</p>
+<p><strong>Google Search Central</strong></p>
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/how-search-works">Aramanın işleyişi</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing">Crawling ve indexing</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">robots.txt giriş</a></li>
+<li><a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec">robots.txt kurallarının yorumlanması</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">Sitemap oluşturma</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag">noindex ve robots meta</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/control-what-you-share">Site içeriklerini kontrol etme</a></li>
+<li><a href="https://developers.google.com/search/updates">Search Central güncellemeleri / <code>cache:</code> kaldırılması</a></li>
+</ul>
+<p><strong>Google Search Help ve analiz araçları</strong></p>
+<ul>
+<li><a href="https://support.google.com/websearch/answer/2466433">Google aramasını operatörlerle daraltma</a></li>
+<li><a href="https://pagespeed.web.dev/">PageSpeed Insights</a></li>
+<li><a href="https://developers.google.com/speed/docs/insights/v5/about">PSI hakkında</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9012289">Search Console URL Inspection</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9689846">Search Console kaldırma araçları</a></li>
+</ul>
+<p><strong>OSINT / Siber Güvenlik</strong></p>
+<ul>
+<li><a href="https://www.exploit-db.com/google-hacking-database">Exploit Database — Google Hacking Database</a></li>
+<li><a href="https://www.exploit-db.com/faq">Exploit Database GHDB açıklaması</a></li>
+<li><a href="https://owasp.org/">OWASP</a></li>
+</ul>
+<p><strong>Son gözden geçirme:</strong> 2 Aralık 2026. Google arama operatörlerinin destek ve davranışları değişebileceğinden, kritik kullanım öncesinde güncel resmî belgelere başvurulmalıdır.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/toolsuzsizma/">Her Zaman Tool Kullanmak Zorunda Değilsin</a></li><li><a class="underline" href="/blog/letter-thm-osint-writeup/">Letter - TryHackMe Writeup</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"google-dorking-arama-motorlariyla-osint","content":"\nBir arama motorunda `site:owasp.org filetype:pdf \"access control\"` yazdığımızda tam olarak ne olur? Google, OWASP sitesini o anda baştan sona mı tarar, yoksa önceden topladığı ve işlediği kayıtlar arasında mı arama yapar? Bir dokümanın arama sonuçlarında görünmesi, o dokümanın istemeden açığa çıktığı anlamına gelir mi?\n\n**Google Dorking**, arama operatörleriyle sonuçları belirli alan adları, ifadeler, sayfa başlıkları, URL parçaları ve dosya türleri açısından daraltmaya dayanan bir araştırma tekniğidir. Fakat bir sorgunun teknik olarak çalışması, çıkan sonucun doğru veya bir güvenlik açığı olduğu anlamına gelmez. Arama sonuçlarının nasıl oluştuğunu ve hangi sınırlara sahip olduğunu da bilmek gerekir.\n\nBu yazıda önce arama motorlarının çalışma mantığını, Googlebot'un HTTP üzerinden nasıl içerik keşfettiğini ve crawling–indexing ayrımını ele alacağız. Ardından `robots.txt`, sitemap, arama operatörleri, Google Hacking Database (GHDB), bilgi ifşası ve savunma uygulamaları üzerinden **bir arama sonucunu güvenilir teknik bulguya dönüştürmenin sınırlarını** inceleyeceğiz.\n\n![Google Dorking: Google logosu üzerinde gözlük görseli](/blogs/img/google-dorking-arama-motorlariyla-osint/00-kapak.png)\n\n> **Kapsam ve etik sınır:** Buradaki sorgular kamuya açık teknik kaynakları veya örnek alan adlarını temel alır. Arama motorunda bir URL'nin görünmesi; özel dosyaları indirme, yetkisiz erişim denemesi ya da zafiyet testi yapma izni vermez. Doğrudan hedef sisteme gönderilen istekler ve güvenlik testleri yalnızca sahip olunan veya açıkça yetki verilmiş sistemlerde yapılmalıdır.\n\n## İçindekiler\n\n- **[I. Arama motorlarının temelleri ve Googlebot](#i-arama-motorlarının-temelleri-ve-googlebot)**\n  - [1. Web Tarayıcısı, Arama Motoru ve Crawler Farkı](#1-web-tarayıcısı-arama-motoru-ve-crawler-farkı)\n  - [2. Googlebot Nedir?](#2-googlebot-nedir)\n  - [3. Crawling, Indexing ve Serving Nedir?](#3-crawling-indexing-ve-serving-nedir)\n  - [4. Bir URL'nin durumu nasıl değerlendirilir?](#4-bir-urlnin-durumu-nasıl-değerlendirilir)\n- **[II. SEO, PageSpeed Insights ve keşfedilebilirlik](#ii-seo-pagespeed-insights-ve-keşfedilebilirlik)**\n  - [5. SEO ve Google Dorking arasındaki fark](#5-seo-ve-google-dorking-arasındaki-fark)\n  - [6. PageSpeed Insights neden bir güvenlik veya OSINT aracı değildir?](#6-pagespeed-insights-neden-bir-güvenlik-veya-osint-aracı-değildir)\n- **[III. `robots.txt`: Tarama kurallarının teknik anatomisi](#iii-robotstxt-tarama-kurallarının-teknik-anatomisi)**\n  - [7. `robots.txt` Nedir?](#7-robotstxt-nedir)\n  - [8. `Disallow` ve Alt Yol Mantığı](#8-disallow-ve-alt-yol-mantığı)\n  - [9. `robots.txt` Bir Güvenlik Duvarı Değildir](#9-robotstxt-bir-güvenlik-duvarı-değildir)\n- **[IV. `sitemap.xml`: URL keşfi ve XML yapısı](#iv-sitemapxml-url-keşfi-ve-xml-yapısı)**\n  - [10. Sitemap Nedir?](#10-sitemap-nedir)\n  - [11. XML Yapısı ve Etiketler](#11-xml-yapısı-ve-etiketler)\n  - [12. `robots.txt` ve Sitemap'in Birlikte Kullanımı](#12-robotstxt-ve-sitemapin-birlikte-kullanımı)\n- **[V. Google Dorking ile hedefli OSINT](#v-google-dorking-ile-hedefli-osint)**\n  - [13. Google Dorking Nedir ve OSINT'te Neden Kullanılır?](#13-google-dorking-nedir-ve-osintte-neden-kullanılır)\n  - [14. Google Dork Sorgusu Nasıl Okunur?](#14-google-dork-sorgusu-nasıl-okunur)\n- **[VI. Google arama operatörleri: Kapsamlı rehber](#vi-google-arama-operatörleri-kapsamlı-rehber)**\n  - [15. Temel Operatörler — Hızlı Tablo](#15-temel-operatörler--hızlı-tablo)\n  - [16. `site:` — Belirli Sitede Arama](#16-site--belirli-sitede-arama)\n  - [17. `filetype:` ve `ext:` — Dosya Türü](#17-filetype-ve-ext--dosya-türü)\n  - [18. `\"...\"` — Tam İfade Arama](#18---tam-i̇fade-arama)\n  - [19. `-` ve `OR` — Hariç Tutma ve Alternatif Arama](#19---ve-or--hariç-tutma-ve-alternatif-arama)\n  - [20. `intitle:`, `inurl:`, `intext:` — Alan Odaklı Arama](#20-intitle-inurl-intext--alan-odaklı-arama)\n  - [21. `before:` ve `after:` — Tarih Kısıtlama](#21-before-ve-after--tarih-kısıtlama)\n  - [22. Diğerleri ve Tarihsel Operatörler](#22-diğerleri-ve-tarihsel-operatörler)\n- **[VII. Bileşik sorgular ve kaynak doğrulama](#vii-bileşik-sorgular-ve-kaynak-doğrulama)**\n  - [23. Araştırma sorusundan sorguya](#23-araştırma-sorusundan-sorguya)\n  - [24. Arama sorgularının uygulamalı analizi](#24-arama-sorgularının-uygulamalı-analizi)\n  - [Örnek olay: Bir PDF sonucunu bilgi sızıntısı sanmak](#örnek-olay-bir-pdf-sonucunu-bilgi-sızıntısı-sanmak)\n  - [25. Arama sonuçlarından hangi çıkarımlar yapılabilir?](#25-arama-sonuçlarından-hangi-çıkarımlar-yapılabilir)\n- **[VIII. GHDB, dizin listeleme ve bilgi ifşası](#viii-ghdb-dizin-listeleme-ve-bilgi-ifşası)**\n  - [26. Google Hacking Database (GHDB) Nedir?](#26-google-hacking-database-ghdb-nedir)\n  - [27. Directory Listing (Dizin Listeleme) Nedir?](#27-directory-listing-dizin-listeleme-nedir)\n  - [28. Bilgi ifşası riskinin değerlendirilmesi](#28-bilgi-ifşası-riskinin-değerlendirilmesi)\n- **[IX. Etik OSINT iş akışı ve savunma](#ix-etik-osint-iş-akışı-ve-savunma)**\n  - [29. OSINT araştırmasında izlenecek yol](#29-osint-araştırmasında-izlenecek-yol)\n  - [30. Sık yapılan yorumlama hataları](#30-sık-yapılan-yorumlama-hataları)\n  - [31. Site yöneticileri için savunma kontrol listesi](#31-site-yöneticileri-için-savunma-kontrol-listesi)\n- **[X. Sonuç ve kaynaklar](#x-sonuç-ve-kaynaklar)**\n  - [32. Sonuç: Arama sorgusu değil, kanıt zinciri](#32-sonuç-arama-sorgusu-değil-kanıt-zinciri)\n  - [33. Kaynaklar ve güncellik](#33-kaynaklar-ve-güncellik)\n\n---\n\n## I. Arama motorlarının temelleri ve Googlebot\n\n### 1. Web Tarayıcısı, Arama Motoru ve Crawler Farkı\n\n**Web tarayıcısı (browser)**, adresini bildiğimiz bir web sayfasını kullanıcıya görüntüleyen programdır: Firefox, Chrome gibi. **Arama motoru (search engine)**, web hakkında derlenmiş bilgileri kullanarak sorgulara yanıt veren sistemdir: Google, Bing gibi. **Crawler (web örümceği / tarayıcı botu)** ise URL'leri otomatik ziyaret edip içerik ve bağlantı keşfeden yazılımdır.\n\n| Terim | Örnek | Sorumluluğu |\n|---|---|---|\n| Browser | Firefox | Web sayfasını görüntülemek ve kullanıcıyla etkileşmek |\n| Search engine | Google Search | Sorguya uygun arama sonuçlarını göstermek |\n| Crawler | Googlebot | URL'leri otomatik keşfetmek ve taramak |\n| Index | Google'ın arama indeksi | İşlenen içerik ve URL bilgilerinin aranabilir dizini |\n| SERP | Search Engine Results Page | Arama sonuçlarının görüntülendiği sayfa |\n\n**Kısaca:** *Crawler bilgi toplar; indeks bu bilgilerin düzenlendiği kataloğa benzer; arama sistemi katalogdan uygun sonuçları bulur.*\n\nGoogle'a `linux güvenliği` yazıldığında Googlebot'un o anda bütün interneti yeniden gezerek sonuç getirdiğini düşünmek yanlıştır. Google, önceden oluşturulmuş indeksi ve arama/sıralama sistemlerini kullanır. Crawler'lar ise yeni sayfaları keşfetmek veya bilinen sayfaları güncellemek amacıyla ayrı bir süreçte çalışmaya devam edebilir.\n\n### 2. Googlebot Nedir?\n\n**Googlebot**, Google'ın web sayfalarını almak ve taramak için kullandığı crawler'larından biridir. Bütün crawler'lar Googlebot değildir; Bingbot gibi farklı arama sistemlerine ait botlar da vardır. Ayrıca Google'ın farklı içerik ve hizmet amaçlarıyla kullandığı çeşitli crawler'ları bulunur.\n\nGooglebot'un basitleştirilmiş iş akışı:\n\n1. Tarama kuyruğundan bir URL seçilir.\n2. URL'nin taranmasına ilişkin kurallar değerlendirilir (ör. uygun `robots.txt` kuralları).\n3. Web sunucusuna HTTP(S) isteği gönderilir.\n4. Durum kodu, yönlendirme ve yanıt gövdesi işlenir.\n5. Sayfa bağlantıları, metin, HTML öğeleri ve uygun olduğunda işlenmiş JavaScript gibi içerikler değerlendirilir.\n6. Bilgiler sonraki işleme ve indeksleme aşamalarına aktarılabilir.\n\n#### 2.1. HTTP ile ilişkisi\n\nBir crawler da web sunucularıyla HTTP(S) üzerinden konuşabilir:\n\n```http\nGET /blog/linux/ HTTP/1.1\nHost: example.com\nUser-Agent: Googlebot\n```\n\nBu, kavramı anlatan **basitleştirilmiş bir HTTP örneğidir**; gerçek Googlebot istekleri bundan daha fazla başlık içerebilir. Sunucu örneğin şu yanıtı verebilir:\n\n```http\nHTTP/1.1 200 OK\nContent-Type: text/html\n\n\u003c!doctype html>\n\u003chtml>\u003chead>\u003ctitle>Linux Güvenliği\u003c/title>\u003c/head>\n\u003cbody>\u003ch1>Linux Güvenliği\u003c/h1>\u003ca href=\"/blog/ag/\">Ağ makalesi\u003c/a>\u003c/body>\u003c/html>\n```\n\nBot bu sayfada `/blog/ag/` bağlantısını keşfedebilir. Bu URL'nin de taranması **olasıdır**, ancak garanti değildir.\n\n#### 2.2. Crawler yeni sayfaları nasıl bulur?\n\n- Bilinen sayfaların içindeki `\u003ca href=\"...\">` bağlantıları.\n- Site haritası dosyaları (sitemaps).\n- Daha önce keşfedilmiş adreslerin yeniden taranması.\n- Arama motorunun kullandığı diğer URL keşif mekanizmaları.\n\n```text\nhttps://example.com/\n        |\n        +---- /blog/\n        |        +---- /blog/linux/\n        |        +---- /blog/ag-guvenligi/\n        +---- /about/\n```\n\nBir bağlantının HTML içinde bulunması, hedef sayfanın erişilebilir, taranmış veya indekslenmiş olduğu anlamına gelmez.\n\n#### 2.3. Crawler ile `curl` arasındaki ayrım\n\n```bash\ncurl -i https://example.com/\n```\n\n`curl`, verilen URL'ye HTTP isteği gönderip yanıtını görüntülemeye yarar. `-i`, yanıtın HTTP başlıklarını da gösterir. Ancak bu komut tek başına bağlantıları keşfedip takip eden, içerikleri indeksleyen bir arama motoru oluşturmaz. Otomatik bir crawler geliştirirken HTTP istemcilerinden yararlanılabilir, fakat **curl ≠ Googlebot**.\n\n> **HTTP istemcisi notu**\n> `curl -I URL` çoğu durumda yalnızca HTTP başlıklarını istemek için HEAD yöntemi kullanır. `curl -i URL` ise normal GET isteğiyle **başlıkları ve gövdeyi** birlikte gösterebilir. Bazı sunucular HEAD ve GET'e farklı davranabilir.\n\n### 3. Crawling, Indexing ve Serving Nedir?\n\n![Crawling ve Indexing aşamalarını açıklayan akış şeması](/blogs/img/google-dorking-arama-motorlariyla-osint/01-crawling-indexing.png)\n\n| Aşama | Ne yapar? | Temel soru |\n|---|---|---|\n| **Crawling** | Sayfayı keşfedip içeriğine erişmeye çalışır | Hangi URL'ler var, sayfa ne döndürüyor? |\n| **Indexing** | Taranmış içeriği analiz eder, uygun bulduklarını arama indeksine ekler | Bu içerik ne hakkında, nasıl kaydedilmeli? |\n| **Serving / Ranking** | Kullanıcı sorgusuna uygun sonuçları seçip sıralar | Bu arama için hangi sonuçlar daha ilişkili? |\n\n```text\nWEB SİTESİ\n   |  (yeni URL veya bilinen bağlantı)\n   v\nCRAWLER / GOOGLEBOT\n   |  (HTTP isteği, yanıt, içerik ve bağlantılar)\n   v\nCRAWLING\n   |\n   v\nİÇERİK İŞLEME / INDEXING\n   |  (uygun bulunursa)\n   v\nARAMA İNDEKSİ\n   |\n   | Kullanıcı: \"linux güvenliği\"\n   v\nARAMA ve SIRALAMA SİSTEMİ\n   |\n   v\nARAMA SONUÇLARI (SERP)\n```\n\n#### 3.1. Kütüphane benzetmesi\n\n- **Crawler**: Yeni kitapları inceleyen görevli.\n- **Crawling**: Kitapları dolaşıp içeriğine bakma süreci.\n- **Indexing**: Kitabın adını, konusunu ve konumunu kataloğa alma.\n- **Searching**: Kullanıcının katalogda belirli kitabı araması.\n\nBu yalnızca öğretici bir benzetmedir; arama motorları sadece bir anahtar kelime listesi tutmaz. Sayfa içeriği, başlıklar, bağlantılar, görseller ve başka sinyallerle çalışır.\n\n#### 3.2. Keşif, tarama, indeksleme ve sonuçlarda gösterim\n\n- **Discovered (keşfedilmiş):** Google bir URL'nin varlığını biliyor olabilir.\n- **Crawled (taranmış):** Googlebot URL'den içerik almaya çalışmıştır.\n- **Indexed (indekslenmiş):** İçerik Google'ın arama indeksine eklenmiştir.\n- **Ranked / Served:** İçerik belirli bir sorguda sonuç olarak sunulabilir.\n\nBunlar birbirinin eş anlamlısı değildir. Örneğin bir sayfa taranmış ama indekslenmemiş olabilir. İndekslenmiş bir sayfa da her aramada görünmez.\n\n#### 3.3. Neden bir web sitesi Google'da görünmeyebilir?\n\n- Site çok yeni olduğu için henüz keşfedilmemiştir.\n- Bot, `robots.txt` veya erişim kısıtı nedeniyle içeriği alamamıştır.\n- Sunucu hata veya yönlendirme döndürüyordur.\n- Sayfada `noindex` yönergesi vardır.\n- İçerik başka bir sayfayla büyük ölçüde benzerdir veya farklı kanonik URL seçilmiştir.\n- Google indekslemeye uygun bulmamıştır.\n- Sayfa indeksli olsa bile aranan ifade için görünür sırada değildir.\n\n**Kritik çıkarım:** *Google aramasında görünmüyor* demek *internetten erişilemez veya güvenlidir* demek değildir. Doğrudan URL'yi bilen bir kişi web sunucusunun izin verdiği ölçüde sayfaya erişebilir.\n\n### 4. Bir URL'nin durumu nasıl değerlendirilir?\n\nHTTP yanıtı ile arama motorundaki görünürlük farklı veri katmanlarından gelir. Örneğin Google sonucu görünen bir doküman daha sonra sunucudan kaldırılmış olabilir; arama sonucu yokken doğrudan URL çalışıyor olabilir. Bu nedenle **arama indeksi, canlı HTTP yanıtı ve yetkilendirme politikası** ayrı ayrı değerlendirilir.\n\nBirkaç farklı kanıt düzeyi vardır:\n\n| Gözlem | Söylenebilecek şey | Söylenemeyecek şey |\n|---|---|---|\n| Google'da sonuç var | Arama motoru bu sonuca ait bilgi gösteriyor | Kaynak hâlâ çalışıyor veya zafiyet kesin var |\n| Google'da sonuç yok | Bu sorguda sonuç bulamadım | URL kesinlikle yok |\n| HTTP `200` | Sunucu isteğe başarılı yanıt verdi | İçerik herkese açık olmalı veya güvenlidir |\n| HTTP `301` / `302` | Yönlendirme var | Nihai hedefte içerik aynı biçimde bulunur |\n| HTTP `403` | Bu istek için erişim reddedildi | Başka hiçbir yetkili erişim yöntemi yok |\n| HTTP `404` | Bu istekte kaynak bulunamadı | Benzer isimli başka kaynak yok |\n\nKendi sitelerimizde Google Search Console'un **URL Inspection (URL Denetleme)** özelliği, Google'ın belirli bir URL için bildiği indeksleme ve tarama durumunu yorumlamaya yardımcı olur. Bu özelliği kullanmak için ilgili alan adında doğrulanmış yetki gerekir.\n\n---\n\n## II. SEO, PageSpeed Insights ve keşfedilebilirlik\n\n### 5. SEO ve Google Dorking arasındaki fark\n\n**SEO (Search Engine Optimization)**, sayfaların arama motorları tarafından keşfedilmesini, anlaşılmasını ve ilgili sorgular için bulunabilirliğini iyileştirmeye yönelik çalışmalardır. Okunabilir URL'ler, açıklayıcı başlıklar, anlamlı bağlantılar, mobil uyumluluk ve yararlı içerik bu çalışmaların parçalarıdır.\n\nGoogle Dorking ise siteyi daha görünür kılmayı değil, **arama motorunun mevcut sonuçları içerisinde belli bir araştırma sorusuna uygun kayıtları bulmayı** amaçlar. Bu nedenle aynı arama altyapısı iki farklı bakış açısından değerlendirilir:\n\n| SEO | Google Dorking |\n|---|---|\n| Site sahibi veya içerik üreticisi bakış açısı | Araştırmacı ve OSINT analisti bakış açısı |\n| Keşfedilebilirlik, içerik ve kullanıcı deneyimi üzerinde çalışır | İndekslenmiş sonuçları operatörlerle daraltır |\n| Arama görünürlüğünü artırmayı hedefleyebilir | Bulunan sonuçları teknik bağlamıyla doğrulamayı gerektirir |\n\nSEO çalışması ilk sırada görünmeyi garanti etmediği gibi, bir sayfanın Google'da görünmemesi de sayfanın erişime kapalı olduğunu göstermez.\n\n### 6. PageSpeed Insights neden bir güvenlik veya OSINT aracı değildir?\n\n[PageSpeed Insights](https://pagespeed.web.dev/), web sayfalarının performansını ve kullanıcı deneyimiyle ilgili bazı teknik ölçütlerini inceleyen Google hizmetidir. Lighthouse'un laboratuvar testlerini ve uygun durumlarda gerçek kullanıcı verilerini gösterebilir. LCP, INP ve CLS gibi ölçümler yükleme, etkileşim ve görsel kararlılıkla ilgilidir.\n\nBu ölçümler SEO'nun teknik tarafıyla ilişkilidir; **Google Dorking sorgusu üretmez, hassas dosya bulmaz ve bir sistemin SQL injection veya erişim kontrolü açığı taşımadığını kanıtlamaz.** Dolayısıyla PageSpeed raporunu güvenlik testi veya arama indeksi envanteriyle karıştırmamak gerekir.\n\n---\n\n## III. `robots.txt`: Tarama kurallarının teknik anatomisi\n\n### 7. `robots.txt` Nedir?\n\n**`robots.txt`**, web sitesi sahiplerinin uyumlu crawler'lara hangi URL yollarını tarayıp taramamaları gerektiğini bildirdiği, belirli sözdizimine sahip bir metin dosyasıdır. Bir site için yaygın konumu:\n\n```text\nhttps://example.com/robots.txt\n```\n\nBu dosya web sunucusunun kökünde yayımlanır. Kurallar URL'nin ilgili host, protokol ve port kapsamına göre değerlendirilir; aynı kurumun farklı alt alan adları farklı kurallara sahip olabilir.\n\n#### 7.1. Temel direktifler\n\n| Direktif | Görevi |\n|---|---|\n| `User-agent:` | Kuralların hangi crawler grubuna yönelik olduğunu tanımlar |\n| `Allow:` | Belirli bir yolun taranmasına izin verir |\n| `Disallow:` | Belirli bir yolun taranmamasını ister |\n| `Sitemap:` | Sitemap dosyasının URL'sini bildirir |\n\nÖrnek:\n\n```text\nUser-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml\n```\n\n- `User-agent: *`: Genel bot grubunu belirtir. Bunun bütün crawler'ların kesinlikle bu yönergelere uyacağını söylemediğini unutma.\n- `Allow: /`: Kökten itibaren taramaya izin veren kuraldır.\n- `Sitemap:`: Site haritasının adresini bildirir.\n\n**İzin verilmesi**, sayfanın kesin taranacağı veya indeksleneceği anlamına gelmez.\n\n### 8. `Disallow` ve Alt Yol Mantığı\n\n```text\nUser-agent: *\nDisallow: /private/\nDisallow: /old-admin/\n```\n\nUyumlu crawler'lardan bu iki URL yolu altındaki içerikleri taramamaları istenir.\n\n| URL yolu | Bu kuralla eşleşme |\n|---|---|\n| `/blog/` | Hayır |\n| `/private/` | Evet |\n| `/private/report/` | Evet |\n| `/old-admin/` | Evet |\n\nÖrneğin `Disallow: /not-a-secret/but-this-is/` ifadesi yalnızca `/not-a-secret/` üst dizinini bütünüyle engellemez; alt yolun eşleşmesi önemlidir.\n\n#### 8.1. Bot grupları\n\n```text\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nDisallow: /\n```\n\nBu örnekte Googlebot'a tarama izni verilirken Bingbot'a kök yolundan itibaren taramaması söyleniyor. Gerçek davranış botun yönergeleri yorumlama ve uygulama biçimine bağlıdır. **Kurallara uymayan otomasyonlar bu dosyayı yok sayabilir.**\n\n#### 8.2. `*` ve `$` karakterleri\n\nGoogle'ın robots.txt yorumlamasında:\n\n- `*`: Sıfır veya daha fazla karakterle eşleşebilen jokerdir.\n- `$`: Yolun sonuyla eşleştirme amacıyla kullanılabilir.\n\n```text\nUser-agent: *\nDisallow: /*.ini$\n```\n\nBu kuralın eşleşme mantığı:\n\n| Yol | Eşleşir mi? |\n|---|---|\n| `/config.ini` | Evet |\n| `/configs/app.ini` | Evet |\n| `/image.png` | Hayır |\n| `/config.ini.backup` | Hayır |\n\nDiğer crawler'ların özel karakterleri birebir aynı yorumladığını varsayma. Birden fazla çelişkili kural varsa Google'ın **en özgül eşleşen kuralı** değerlendirdiği ayrıntılı davranışları vardır; tahmine göre değil dokümantasyona göre kontrol et.\n\n### 9. `robots.txt` Bir Güvenlik Duvarı Değildir\n\n**En kritik güvenlik ilkesi:** `Disallow` gerçek erişim kontrolü değildir.\n\n```text\nUser-agent: *\nDisallow: /private-documents/\n```\n\nBu kural:\n\n- Kullanıcıya giriş ekranı göstermez.\n- Dosyanın izinlerini değiştirmez.\n- HTTP isteğini sunucu düzeyinde engellemez.\n- Gizli içerik için kimlik doğrulama sağlamaz.\n- URL'nin hiçbir zaman arama sonuçlarında görünmeyeceğini garanti etmez.\n\nURL'yi bilen kişi, web sunucusu erişime izin veriyorsa doğrudan giderek sayfayı görüntüleyebilir. Ayrıca `robots.txt` dosyasının kendisi erişilebilir olduğundan, burada sayılan yolların isimleri ifşa edilebilir. Yolların yazılması **varlıklarını veya zafiyet içerdiklerini kanıtlamaz**.\n\n#### 9.1. `robots.txt` ile `noindex` farkı\n\n| İhtiyaç | Doğru kavram |\n|---|---|\n| Crawler'ın belirli yolu taramamasını istemek | `Disallow:` |\n| Arama indeksinde görünmemesi talimatı vermek | `noindex` (uygun meta etiketi veya HTTP başlığı) |\n| Kullanıcıların dosyaya erişimini engellemek | Kimlik doğrulama ve sunucu tarafında yetkilendirme |\n| Bir sırrı korumak | Gizli veriyi kamuya açık web kökünün dışında tutmak; erişim kontrolü |\n\n`noindex` için HTML örneği:\n\n```html\n\u003cmeta name=\"robots\" content=\"noindex\">\n```\n\nHTTP yanıt başlığı üzerinden örnek:\n\n```http\nX-Robots-Tag: noindex\n```\n\n**Önemli çelişki:** Bir sayfayı `robots.txt` ile taramaya kapatırsan Google, sayfa içindeki `noindex` talimatını okuyamayabilir. İndeksten çıkarma ve erişim güvenliği ayrı planlanmalıdır. `noindex` de doğrudan erişimi engellemez.\n\n---\n\n## IV. `sitemap.xml`: URL keşfi ve XML yapısı\n\n### 10. Sitemap Nedir?\n\n**Sitemap (site haritası)**, site sahibi tarafından önemli görülen URL'leri arama motorlarının keşfetmesini kolaylaştırmak için sunulan dosya veya dosyalar kümesidir. Fiziksel şehir haritası benzetmesi işlevini anlamaya yardımcı olabilir; XML sitemap, kullanıcı arayüzündeki görsel navigasyon diyagramıyla aynı şey değildir.\n\nYaygın konum:\n\n```text\nhttps://example.com/sitemap.xml\n```\n\nBu adres **zorunlu değildir**. Dosya farklı isimde veya konumda olabilir; birden fazla sitemap veya sitemap index bulunabilir. `robots.txt` içindeki `Sitemap:` satırı konumu bildirebilir.\n\nÖrnek web sitesi hiyerarşisi:\n\n```text\nexample.com\n  ├── /\n  ├── /products/\n  │    └── /products/books/\n  ├── /about/\n  └── /blog/\n       ├── /blog/linux/\n       └── /blog/network/\n```\n\nBir XML sitemap bu URL'lerden bazılarını içerebilir. **Sitemap'in bütün URL'leri içermesi zorunlu değildir.**\n\n### 11. XML Yapısı ve Etiketler\n\n```xml\n\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003curlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  \u003curl>\n    \u003cloc>https://example.com/\u003c/loc>\n    \u003clastmod>2026-11-20\u003c/lastmod>\n  \u003c/url>\n  \u003curl>\n    \u003cloc>https://example.com/blog/\u003c/loc>\n    \u003clastmod>2026-11-25\u003c/lastmod>\n  \u003c/url>\n\u003c/urlset>\n```\n\n| XML etiketi | Anlamı |\n|---|---|\n| `\u003curlset>` | URL kayıtlarını içeren kök yapı |\n| `\u003curl>` | Bir adres kaydı |\n| `\u003cloc>` | Sayfanın mutlak URL konumu |\n| `\u003clastmod>` | Sayfanın bildirilen son anlamlı değiştirilme zamanı |\n\n`\u003clastmod>` değerinin doğru ve tutarlı olması beklenir; her indirme veya küçük tasarım değişikliğinde keyfî tarih koymak yararlı değildir.\n\n#### 11.1. Sitemap index\n\nBüyük siteler birden fazla sitemap dosyasını şu tür bir indeksle listeleyebilir:\n\n```xml\n\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003csitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  \u003csitemap>\n    \u003cloc>https://example.com/sitemap-blog.xml\u003c/loc>\n  \u003c/sitemap>\n  \u003csitemap>\n    \u003cloc>https://example.com/sitemap-products.xml\u003c/loc>\n  \u003c/sitemap>\n\u003c/sitemapindex>\n```\n\nSitemap **tarama ve indeksleme garantisi vermez**; arama motoruna yardımcı bir keşif işaretidir. İlgili sayfa `noindex` içeriyorsa veya erişim engeli varsa sitemap'te bulunması bu koşulları ortadan kaldırmaz.\n\n### 12. `robots.txt` ve Sitemap'in Birlikte Kullanımı\n\n![sitemap.xml ile robots.txt yapılarının karşılaştırıldığı diyagram](/blogs/img/google-dorking-arama-motorlariyla-osint/02-robots-sitemap.png)\n\n| Konu | `robots.txt` | `sitemap.xml` |\n|---|---|---|\n| Temel işlev | Tarama kurallarını duyurmak | Keşfedilebilecek önemli URL'leri bildirmek |\n| Dosya biçimi | Belirli sözdizimli düz metin | Genellikle XML |\n| Örnek | `Disallow: /admin/` | `\u003cloc>https://example.com/blog/\u003c/loc>` |\n| Erişim koruması | Hayır | Hayır |\n| İndekslemeyi garanti eder | Hayır | Hayır |\n| OSINT faydası | Site yolları hakkında ipucu | Sitenin URL yapısı hakkında ipucu |\n\n#### 12.1. Tarayıcı ve terminalden kontrol\n\nKendi siten ya da izinli laboratuvarda tarayıcıdan:\n\n```text\nhttps://example.com/robots.txt\nhttps://example.com/sitemap.xml\n```\n\nTerminalden:\n\n```bash\ncurl -i https://example.com/robots.txt\ncurl -i https://example.com/sitemap.xml\n```\n\nYalnızca içerik için:\n\n```bash\ncurl -sS https://example.com/robots.txt\n```\n\n`-sS`, ilerleme çubuğunu bastırırken hataları göstermeyi sürdürür. Sayfa kaynağı indirmeden önce alan adının izinli kapsamda olduğundan emin ol.\n\n**Yanıt yorumlama:** `200` dosyanın sunulduğunu; `404` istenen yolun bulunamadığını; `403` bu istek için erişimin reddedildiğini; `301/302` ise yönlendirme olduğunu gösterir. `/sitemap.xml` üzerindeki `404`, sitede başka konumda sitemap olmadığı sonucunu vermez.\n\n---\n\n## V. Google Dorking ile hedefli OSINT\n\n### 13. Google Dorking Nedir ve OSINT'te Neden Kullanılır?\n\n**Google Dorking**, gelişmiş arama operatörleriyle arama motorunun görüntülediği sonuçları belirli alan adı, ifade, başlık, URL parçası veya dosya türüne göre daraltma tekniğidir.\n\nNormal arama:\n\n```text\nnetwork security\n```\n\nDaha hedefli arama:\n\n```text\nsite:owasp.org \"access control\"\n```\n\nDaha da hedefli:\n\n```text\nsite:owasp.org filetype:pdf \"access control\"\n```\n\nBurada **arama yaptığımız an Googlebot'u yeniden çalıştırmış olmayız**; Google Search'in arama sistemi üzerinde belirli koşullar kullanırız.\n\n#### 13.1. OSINT ile ilişkisi\n\n**OSINT (Open Source Intelligence / Açık Kaynak İstihbaratı)**, kamuya açık ve hukuka uygun kaynaklardan veri toplayıp değerlendirerek anlamlı bilgi üretmeyi kapsar. Google Dorking bu yaklaşımın araçlarından biridir. DNS, WHOIS, Shodan, sertifika şeffaflık kayıtları, belgeler, kaynak kod depoları, sosyal medya ve haber arşivleri OSINT araştırmasında kullanılabilecek diğer kaynaklardır.\n\n**Pasif araştırma** ile **doğrudan sistem testini** ayır:\n\n- Arama motorundaki sonuç başlıklarını ve açıklamalarını incelemek pasif kaynak araştırmasına örnektir.\n- Bir hedefin kendi URL'sini açmak artık o sunucuya doğrudan HTTP isteğidir.\n- Giriş denemesi, dizin brute-force, dosya indirme veya zafiyet testi ayrı yetki gerektirir.\n\n### 14. Google Dork Sorgusu Nasıl Okunur?\n\n```text\nsite:example.com filetype:pdf \"security policy\"\n```\n\n**Parçalama:**\n\n1. `site:example.com` — Sonuçları ilgili alan adı kapsamına daraltmayı amaçlar.\n2. `filetype:pdf` — PDF olarak tanınan sonuçları hedefler.\n3. `\"security policy\"` — Bu tam ifadeyi aramaya çalışır.\n\n**Birden fazla koşul eklemek sonucu daraltabilir, ancak arama motorunun davranışı deterministik bir veritabanı filtresi değildir.** Alakasız sonuçlar, farklı sıralamalar veya eksik sonuçlar görülebilir.\n\n#### 14.1. Yazım kuralları\n\n```text\nDoğru:  site:example.com\nYanlış: site: example.com\n\nDoğru:  filetype:pdf\nYanlış: filetype: pdf\n```\n\nOperatör ile değer arasına boşluk ekleme. Birden çok kelimelik sabit ifade arıyorsan tırnak işareti kullan.\n\n---\n\n## VI. Google arama operatörleri: Kapsamlı rehber\n\n### 15. Temel Operatörler — Hızlı Tablo\n\n| Operatör | Ne yapmak için? | Güvenli örnek |\n|---|---|---|\n| `site:` | Alan adı veya site kapsamına odaklanmak | `site:owasp.org security` |\n| `filetype:` | Dosya türünü sınırlandırmak | `site:owasp.org filetype:pdf` |\n| `\"...\"` | Tam ifadeyi aramak | `\"network security\"` |\n| `-` | Bir terimi/sayfayı dışlamaya çalışmak | `linux -windows` |\n| `OR` | Alternatif konuları bir arada aramak | `linux OR unix` |\n| `before:` | Tarih öncesine göre aramak | `nmap before:2025-01-01` |\n| `after:` | Tarih sonrasına göre aramak | `nmap after:2025-01-01` |\n| `intitle:` | Başlıkta kelime aramak | `intitle:tutorial` |\n| `inurl:` | URL içinde kelime aramak | `inurl:documentation` |\n| `intext:` | Sayfa metninde kelime aramak | `intext:\"privacy policy\"` |\n| `allintitle:` | Başlıkta birden çok terime odaklanmak | `allintitle:linux tutorial` |\n| `allinurl:` | URL'de birden çok terim hedeflemek | `allinurl:docs api` |\n| `allintext:` | Metinde birden çok terim hedeflemek | `allintext:network security` |\n| `ext:` | Bazı eski/yaygın rehberlerde dosya uzantısı aramak | `ext:pdf` |\n| `define:` | Tanım bulmak | `define:phishing` |\n\n> **Operatörlerin güncel desteğine ilişkin not**\n> Google'ın resmi yardımında `site:`, `filetype:`, tırnak içinde tam eşleşme ve `-` gibi operatörler açıklanır. `intitle:`, `inurl:`, `intext:`, `all...` ve `ext:` gibi ifadeler yaygın eski ve topluluk rehberlerinde kullanılır; bunlar aynı kapsamda resmî garantiye sahip değildir. Sonuçları **güncel Google aramasında doğrula**. İleri operatörler zaman içinde değişebilir veya tutarsız sonuç verebilir.\n\n### 16. `site:` — Belirli Sitede Arama\n\n```text\nsite:tryhackme.com nmap\n```\n\nTryHackMe ile ilişkili Nmap konulu sonuçları arar.\n\n```text\nsite:owasp.org \"authorization\"\n```\n\nOWASP'ın indekslenmiş sonuçları arasında yetkilendirme konusuna odaklanır.\n\n**Ne zaman?** Bir kurumun yayınlarını veya bir eğitim sitesinin teknik yazılarını ararken.\n\n**Hata:** `site:` sorgusu sitenin Google tarafından bilinen bütün URL'lerinin kesin listesi değildir. Sıfır sonuç çıkması, o sayfaların yokluğunu kanıtlamaz.\n\n### 17. `filetype:` ve `ext:` — Dosya Türü\n\n```text\nfiletype:pdf linux security\nsite:owasp.org filetype:pdf\n```\n\nBu sorgular PDF olarak tanınan sonuçlara odaklanır. Dosya türü tanıma bazen içerik ve uzantıya göre yapılabilir; yalnızca URL'nin `.pdf` ile bitmesini garanti etmez.\n\n![Google arama çubuğunda filetype:pdf Google Dorking sorgusu örneği](/blogs/img/google-dorking-arama-motorlariyla-osint/03-google-dorking-sorgu.png)\n\nDiğer örnekler:\n\n```text\nsite:example.com filetype:docx \"annual report\"\nsite:example.com filetype:txt \"documentation\"\n```\n\n`ext:pdf`, Google Dorking kaynaklarında yaygın bir kısayoldur; güncel ve resmî belgelenmiş yöntem olarak **`filetype:pdf` tercih et**.\n\n**Önemli:** Arama sonuçlarında bir dosyanın görünmesi, o dosyayı indirme veya özel içeriğini kullanma yetkisi sağlamaz.\n\n### 18. `\"...\"` — Tam İfade Arama\n\n```text\n\"network security fundamentals\"\nsite:developer.mozilla.org \"HTTP request\"\n```\n\nTırnak işaretleri, kelimeleri tek tek dağınık aramak yerine belirli bir ifadeyi eşleştirmek için kullanılır. Hata mesajı, başlık veya teknik terim araştırırken faydalıdır.\n\n**Not:** Arama motoru yine dil, eşleştirme ve sonuç gösterimiyle ilgili kendi kurallarına sahiptir; mutlak veritabanı eşitliği gibi düşünme.\n\n### 19. `-` ve `OR` — Hariç Tutma ve Alternatif Arama\n\n```text\nlinux -windows\nsite:owasp.org authentication OR authorization\n```\n\n- `-windows`: Windows terimiyle eşleşen sonuçları hariç tutmaya çalışır.\n- `OR`: İki alternatif terim için sonuçları genişletmeye yarayabilir; büyük harf biçimi tercih edilir.\n\nDışlama örneği:\n\n```text\nsite:example.com \"user guide\" -archive\n```\n\nBelirli bir alan adında eski arşiv içeriğini azaltmaya yardımcı olabilir. Sonuçların gerçekten arşiv dışı olup olmadığını kontrol et.\n\n### 20. `intitle:`, `inurl:`, `intext:` — Alan Odaklı Arama\n\n**`intitle:`** sayfa başlığındaki terime odaklanır:\n\n```text\nintitle:\"installation guide\"\nsite:owasp.org intitle:cheat\n```\n\n**`inurl:`** URL yolunda geçen terime odaklanır:\n\n```text\nsite:developer.mozilla.org inurl:docs\n```\n\n**`intext:`** sayfa metnindeki terime odaklanır:\n\n```text\nsite:owasp.org intext:\"access control\"\n```\n\nBunların kullanımı değişebilir; **operatörle bulduğun sonuçları başlık, URL ve gerçek sayfa içeriği üzerinden doğrula**.\n\n#### 20.1. `allintitle:`, `allinurl:`, `allintext:`\n\nBu biçimler birden fazla kelimeyi aynı alanla ilişkilendirmeyi amaçlar:\n\n```text\nallintitle:network security basics\nallinurl:docs api\nallintext:security awareness training\n```\n\nYanlış kullanım: `allintitle:` ile birden çok alan kısıtlamasını aynı satırda karıştırdığında arama motorunun niyetini farklı yorumlayabileceğini göz önünde bulundur. Daha okunabilir sorgular için çoğu zaman `site:` + tek terim + tırnak daha uygundur.\n\n### 21. `before:` ve `after:` — Tarih Kısıtlama\n\n```text\nsite:owasp.org \"access control\" after:2025-01-01\nsite:developer.mozilla.org HTTP before:2025-01-01\n```\n\nTarih odaklı arama yapmaya yardımcı olabilir. **Bulunan tarihlerin içerik yayımlanma tarihiyle birebir aynı olduğunu varsayma**. Eski içerik yeni tarihli görünebilir; güncelleme ve yayın tarihi ayrışabilir.\n\n### 22. Diğerleri ve Tarihsel Operatörler\n\n#### 22.1. `*` yıldız işareti\n\nTırnak içindeki bazı aramalarda belirsiz bir kelime için yer tutucu olarak kullanılabilir:\n\n```text\n\"how to * a network\"\n```\n\nGoogle'ın bu kullanımı güncel arayüzlerde farklı davranabilir. Bu işaretin `robots.txt` içindeki `*` ile aynı uygulama olduğu düşünülmemeli; biri arama sorgusu, diğeri bot kuralı eşleşmesidir.\n\n#### 22.2. `define:`\n\n```text\ndefine:phishing\n```\n\nTanım aramada yardımcı olabilir; doğrudan kesin güvenlik bilgisi kabul etmek yerine dokümantasyonla karşılaştır.\n\n#### 22.3. Artık kullanılmayan `cache:`\n\nEski kaynaklarda şu operatörü görebilirsin:\n\n```text\ncache:example.com\n```\n\n**Güncel bilgi:** Google `cache:` arama operatörünü kullanımdan kaldırdı; Eylül 2024'te resmî operatör dokümantasyonundan çıkarıldığını açıkladı. Güncel Google Dorking rehberinde bunu çalışan bir yöntem gibi öğretme.\n\n#### 22.4. Eski `info:`, `link:` ve `related:` örnekleri\n\nEski rehberlerde görülebilirler. Destek ve davranışları değişmiş veya sınırlanmış olabilir. Yeni çalışma akışlarında bu operatörlere güvenme; aynı ihtiyacı karşılayacak güncel ve resmî kaynakları seç.\n\n---\n\n## VII. Bileşik sorgular ve kaynak doğrulama\n\n### 23. Araştırma sorusundan sorguya\n\nÖnce araştırma sorusunu sadeleştir, sonra operatör ekle:\n\n1. **Ne arıyorum?** (ör. güvenlik rehberi)\n2. **Nerede arıyorum?** (ör. OWASP)\n3. **Hangi biçimde?** (ör. PDF)\n4. **Özel bir ifade var mı?** (ör. `access control`)\n5. **Sonucu nasıl doğrulayacağım?** (başlık, kaynak, tarih, içerik)\n\n```text\nsite:owasp.org filetype:pdf \"access control\"\n```\n\nSorgunun her parçasına açık bir gerekçe bulunmalı. Rastgele çok sayıda filtre eklemek çoğu zaman gereksiz daralmaya yol açar.\n\n### 24. Arama sorgularının uygulamalı analizi\n\n#### 24.1. Bir güvenlik standardının resmî dokümanını bulmak\n\n```text\nsite:owasp.org \"OWASP Top 10\"\n```\n\n**Yorum:** Resmî OWASP alanındaki ilgili belgeleri ararım. Arama sonucunun güncel sürüm olduğundan emin olmak için yayın tarihini ve ilgili proje sayfasını kontrol ederim.\n\n#### 24.2. PDF kılavuzları bulmak\n\n```text\nsite:developer.mozilla.org filetype:pdf\n```\n\n**Yorum:** Burada sonuç çıkmaması MDN'de doküman olmadığı anlamına gelmez; belgeler HTML biçiminde yayımlanıyor olabilir.\n\n#### 24.3. Belirli bir kavramın yazıldığı sayfaları aramak\n\n```text\nsite:owasp.org \"broken access control\"\n```\n\n**Yorum:** Tam ifadeyi hedefler; benzer bir terimle yazılmış diğer içerikleri kaçırabilir. Gerekirse tırnaksız sorguyla karşılaştırırım.\n\n#### 24.4. Farklı terimlerle araştırma\n\n```text\nsite:owasp.org authentication OR authorization\n```\n\n**Yorum:** Aynı konu ailesindeki alternatif terimleri bir arada taramak için kullanışlıdır. İki kavramın aynı anlama gelmediğini unutmamalıyım.\n\n#### 24.5. Belgelerin güncelliğini incelemek\n\n```text\nsite:developers.google.com/search after:2025-01-01 indexing\n```\n\n**Yorum:** Arama filtresinin gösterdiği tarih ile kaynak belgenin gerçek yayın/güncelleme tarihi ayrışabilir. Resmî dokümanın güncelleme geçmişini açıp doğrularım.\n\n### Örnek olay: Bir PDF sonucunu bilgi sızıntısı sanmak\n\nDiyelim ki bir kuruluşun **kamuya açık dokümanlarını inceleme yetkimiz** var ve aşağıdaki sorguyu hazırladık:\n\n```text\nsite:example.com filetype:pdf \"security policy\"\n```\n\nSonuçlarda bir PDF kaydının görünmesi, arama motorunun bu dosyayı bir sonuçla ilişkilendirdiğini gösterir. **Bundan hareketle doğrudan bilgi sızıntısı yaşandığını ileri süremeyiz.** PDF, herkesin indirmesi için yayımlanmış bir politika belgesi olabilir. Üstelik açıklama metni güncel olmayabilir; kaynağın yayımlandığı tarih ile arama motorunun gördüğü tarih aynı olmak zorunda değildir.\n\nSavunma amaçlı, izinli bir incelemede yaklaşımımız şu olmalıdır:\n\n1. **Kapsam:** `example.com` gibi örnek bir alan adı veya gerçekten yönettiğimiz sistem belirlenir.\n2. **Hipotez:** Bu kuruluşun dışarıdan görülen teknik dokümanları politikayla uyumlu mu?\n3. **Sorgu:** Önce `site:` filtresi, gerekirse `filetype:` ve tam ifade eklenir.\n4. **Kanıt:** Sonuç başlığı, alan adı, bağlantı ve arama tarihi kaydedilir. Gizli içerik kopyalanmaz.\n5. **Doğrulama:** Yetki varsa yayımlama envanteri, dosya sınıflandırması, erişim kontrolü ve Search Console kayıtları incelenir.\n6. **Sonuç:** \"Arama sonucunda bir PDF görüldü\" gözlemi ile \"kamuya açık olmaması gereken belge yayımlandı\" güvenlik bulgusu birbirinden ayrı yazılır.\n\nBu örnek varsayımsaldır; gerçek bir kuruma ait test çıktısı veya doğrulanmış zafiyet değildir. Bir OSINT değerlendirmesinde sorgu kadar **kanıtın sınırlarını** açıklamak da önemlidir.\n\n### 25. Arama sonuçlarından hangi çıkarımlar yapılabilir?\n\nBir sonuç gördüğümde şu ayrımı yaparım:\n\n| Gözlem | Mantıklı değerlendirme |\n|---|---|\n| Arama sonucunda PDF çıktı | Google bu dosyayla ilişkili bir sonuç gösteriyor; gizli olduğu kanıtlanmaz |\n| Sonuçta `Index of /...` yazıyor | Bir dizin listeleme sayfası olabilir; erişim durumu ve içerik ayrıca doğrulanmalı |\n| Sonuç açıklamasında eski sürüm adı var | Sayfa veya snippet eski olabilir; güncelliği kontrol edilmeli |\n| `site:` sorgusu az sonuç döndü | İndeks eksik, filtre sınırlayıcı veya sonuçlar seçilmiş olabilir |\n| Anahtar kelime metinde geçiyor | Konuyla ilişkili olabileceğine işaret eder; bağlamı okumak gerekir |\n\n**Dört kontrol:** Kaynak güvenilir mi? Tarih ne? Sonuç hangi URL'ye ait? Bulgunun savunma açısından somut anlamı ne?\n\n---\n\n## VIII. GHDB, dizin listeleme ve bilgi ifşası\n\n### 26. Google Hacking Database (GHDB) Nedir?\n\n**Google Hacking Database**, OffSec'in Exploit Database kapsamında barındırdığı, internet arama sorgularını belirli araştırma kategorilerine göre sınıflandıran bir koleksiyondur.\n\nResmî kaynak: https://www.exploit-db.com/google-hacking-database\n\nBazı tarihsel sorgular yanlış yapılandırmalar, beklenmeyen indekslenmiş içerikler veya hassas materyallere işaret edebilir. Ancak bir dork sonucunun çıkması, hedef sistemin ele geçirilebileceğini veya hukuken test edilebileceğini kanıtlamaz.\n\n**GHDB'den öğrenme yaklaşımı:** Sorguyu kopyalayıp gerçek hedeflere yöneltmek yerine operatörlerin niçin bir araya getirildiğini analiz et; izinli örnek laboratuvar ya da kendi deneme içeriğinde aynı düşünce yöntemini uygula.\n\n### 27. Directory Listing (Dizin Listeleme) Nedir?\n\nBazı web sunucuları, bir dizin için indeks sayfası bulunmadığında dizindeki dosyaların listesini gösterecek şekilde yapılandırılmış olabilir.\n\nÖrneğin tarayıcıda:\n\n```text\nIndex of /downloads/\nName              Last modified       Size\nmanual.pdf        ...                 ...\nreadme.txt        ...                 ...\n```\n\nBu durumda kullanıcıya dosya isimleri ve başka metaveriler gösterilebilir. **Dizin listeleme her zaman zafiyet değildir**: herkese açık indirme arşivi için kasıtlı olabilir. Fakat yanlış yapılandırma nedeniyle özel dosyaların listelenmesi bilgi ifşası riski doğurabilir.\n\n#### 27.1. Google Dorking ile Gobuster arasındaki fark\n\n| Yöntem | Çalışma şekli |\n|---|---|\n| Google Dorking | Arama motorunda görüntülenen indeksli sonuçları araştırır |\n| Gobuster | Yetkili hedef sunucuya sözcük listesindeki yollar için doğrudan HTTP istekleri gönderir |\n| `robots.txt` | Botlara gösterilen tarama kuralı dosyasıdır |\n| Sitemap | URL keşfine yardımcı listedir |\n\n**Güvenlik ayrımı:** Google üzerinden görülen bir dizin adı veya `robots.txt` girdisi, o yolu izinsiz taramak için yetki değildir.\n\n### 28. Bilgi ifşası riskinin değerlendirilmesi\n\nBurada önemli ayrım, **görülebilirlik** ile **etki** arasındadır. Bir dosyanın adının arama sonucunda görünmesi düşük önem taşıyabilir; aynı dosya sır veya kişisel veri içeriyorsa durum değişir. Riskin değerlendirilmesi için verinin sınıfı, kimlerin erişebildiği, gerçekten yayında olup olmadığı ve olası zarar birlikte ele alınmalıdır.\n\nİndekslenmiş bilgi türleri farklı risk seviyeleri taşıyabilir:\n\n| Bilgi türü | Bağlama göre risk |\n|---|---|\n| Resmî dokümantasyon | Genellikle beklenen kamuya açık içerik |\n| Yayınlanmış etkinlik PDF'si | Normal içerik olabilir |\n| İç prosedür başlığı | Kurum politikasına bağlı olarak dikkat gerektirebilir |\n| Hassas yapılandırma veya sır | Yetkisiz yayımlanmışsa ciddi risk |\n| Kişisel veri, erişim belirteci | Gizlilik ve güvenlik olayı olabilir |\n\n**Sorumlu bildirim:** Bir sonuç hassas görünüyorsa içeriği toplamak veya yayımlamak yerine ilgili kurumun güvenlik iletişim kanalına URL düzeyinde ve asgari bilgiyle bildirmek uygundur. Bilginin gerçekten hassas olup olmadığı kanıt ve bağlam gerektirir.\n\n---\n\n## IX. Etik OSINT iş akışı ve savunma\n\n### 29. OSINT araştırmasında izlenecek yol\n\n**Adım 1 — Kapsamı belirle.** Araştırma konusu, izinli alan adı veya laboratuvar hedefi net olmalı.\n\n**Adım 2 — Normal aramayla başla.** İlk sorguyu sade tut; arama motorunun önerdiği bağlamı gözlemle.\n\n**Adım 3 — `site:` ekle.** Gerekliyse alan adıyla sınırlandır.\n\n**Adım 4 — Dosya türü ya da tam ifade ekle.** `filetype:pdf`, `\"...\"` gibi filtrelerle araştırma sorusuna odaklan.\n\n**Adım 5 — Sonuçları değerlendir.** Başlık, alan adı, URL, yayın tarihi, resmî kaynak ve eksik olabilecek sonuçları incele.\n\n**Adım 6 — Başka kaynakla doğrula.** Gerekirse kurumun resmî duyurusu, güncel ürün dokümantasyonu veya kendi Google Search Console kayıtlarınla karşılaştır.\n\n**Adım 7 — Sadece asgari bulguyu not et.** Sorgu, tarih, kapsam, gözlem ve belirsizlik; parola, token veya özel kişisel içerik değil.\n\n**Adım 8 — Bulguyu raporla.** Güvenlik riski söz konusuysa yetkili kişiye savunmacı öneri sun.\n\n### 30. Sık yapılan yorumlama hataları\n\n| Hatalı düşünce | Doğrusu |\n|---|---|\n| `site:` crawler'ı yeniden başlatır | `site:` arama sonuçlarını sınırlandırır; crawler farklı süreçtir |\n| Crawling ve indexing aynı şeydir | Tarama ayrı, indeksleme ayrı süreçtir |\n| `robots.txt` gizli klasörleri korur | Sadece uyumlu botlara tarama kuralı bildirir |\n| Sitemap'te her URL yazmalıdır | Sitemap önemli URL'lerden bir seçki içerebilir |\n| Sitemap'teki her URL indekslenir | İndeksleme garantisi yoktur |\n| Google sonucu varsa açık kesin var | Sonuç bilgi göstergesidir, zafiyet kanıtı değildir |\n| Google sonucu yoksa URL yoktur | Arama sonuçları eksiksiz envanter değildir |\n| SEO puanı yüksekse güvenli | Performans/SEO ve güvenlik farklı şeylerdir |\n| `filetype:pdf` tüm PDF'leri bulur | Google'ın bildiği/gösterdiği sonuçlarla sınırlıdır |\n| `cache:` hâlâ güncel bir operatördür | Google artık desteklemiyor |\n| Google'da görülen özel belgeyi kullanabilirim | Herkese görünmesi kullanma yetkisi vermez |\n\n### 31. Site yöneticileri için savunma kontrol listesi\n\nBir sitenin arama sonuçlarında hangi bilgileri açığa çıkardığını değerlendirirken şu kontroller faydalıdır:\n\n- Herkese açık belgelerin ve erişim kapsamlarının envanterini tutmak.\n- İçeriklerin yanlışlıkla arama sonuçlarında görünüp görünmediğini kontrol etmek.\n- Yedekleri, yapılandırma dosyalarını, günlükleri ve gizli bilgileri kamuya açık web kökünden uzak tutmak.\n- Özel dosyalar için sunucu tarafında kimlik doğrulama ve yetkilendirme uygulamak.\n- Gereksiz dizin listelemeyi devre dışı bırakmak.\n- `robots.txt` dosyasını gizlilik veya erişim kontrolü mekanizması olarak kullanmamak.\n- İndekslenmemesi gereken kamuya açık sayfalarda uygun `noindex` stratejisi uygulamak.\n- `noindex` talimatını crawler açısından erişilemez hâle getirecek tarama engellerinden kaçınmak.\n- Sitemap dosyasında yayımlanması hedeflenen URL adreslerini listelemek.\n- Yetkili olunan alan adlarında Search Console üzerinden indeksleme durumunu incelemek.\n- Yanlışlıkla yayımlanan parola ve erişim belirteçlerini gecikmeden iptal edip yenilemek.\n- Hassas içeriği kaynağında korumak veya kaldırmak; yalnızca arama sonucunu gizlemekle yetinmemek.\n- Güvenlik olayı ve sorumlu bildirim süreçlerini önceden tanımlamak.\n\n#### 31.1. Yanlışlıkla indekslenen hassas içeriğe müdahale\n\n1. Önce dosya kaynak sunucudan kaldırılır veya erişimi sunucu tarafında yetkilendirmeyle sınırlandırılır.\n2. Sır ifşa edildiyse ilgili anahtar, token veya parola iptal edilir ve yenilenir.\n3. İlgili site için doğrulanmış Search Console hesabından URL denetleme ve kaldırma seçenekleri değerlendirilir.\n4. Arama indeksinin güncellenmesi zaman alabileceğinden süreç izlenir.\n5. Aynı verinin başka kopyalarının bulunup bulunmadığı yetkili kapsamda araştırılır.\n\nArama sonucundan kaldırma talebi **sunucu üzerindeki gerçek erişim açığını kapatmaz**.\n\n---\n\n## X. Sonuç ve kaynaklar\n\n### 32. Sonuç: Arama sorgusu değil, kanıt zinciri\n\nGoogle Dorking'in temelinde yalnızca çeşitli operatörleri ezberlemek değil, **arama motorunun bilgi toplama biçimini, sorgunun hangi sonuçları elemiş olabileceğini ve elde edilen gözlemin kanıt gücünü** anlamak bulunur. Googlebot'un gördüğü URL ile Google indeksindeki kayıt, arama sonuçlarında gösterilen açıklama ile kaynak sunucunun gerçek yanıtı ve bir dosyanın yayımlanması ile yetkili erişim arasında fark vardır.\n\nBu yüzden araştırma boyunca üç soruyu korumak gerekir: **Tam olarak ne gördüm? Bundan hangi sonuca güvenle ulaşabilirim? Hangi noktada ek doğrulama ve açık yetki gerekir?** Yalnızca kendi sistemlerimizde veya izinli laboratuvarlarda yaptığımız testlerde bu ayrımı gözetmek, daha güvenilir bir OSINT raporuna ve daha doğru bir güvenlik değerlendirmesine dönüşür.\n\n### 33. Kaynaklar ve güncellik\n\nYazıda ele alınan crawler davranışları, indeksleme kuralları ve arama operatörleri için öncelikle resmî dokümantasyon kullanılmıştır. Özellikle tarihsel operatörlerin desteği zaman içinde değişebilir.\n\n**Google Search Central**\n\n- [Aramanın işleyişi](https://developers.google.com/search/docs/fundamentals/how-search-works)\n- [Crawling ve indexing](https://developers.google.com/search/docs/crawling-indexing)\n- [robots.txt giriş](https://developers.google.com/search/docs/crawling-indexing/robots/intro)\n- [robots.txt kurallarının yorumlanması](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec)\n- [Sitemap oluşturma](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)\n- [noindex ve robots meta](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)\n- [Site içeriklerini kontrol etme](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share)\n- [Search Central güncellemeleri / `cache:` kaldırılması](https://developers.google.com/search/updates)\n\n**Google Search Help ve analiz araçları**\n\n- [Google aramasını operatörlerle daraltma](https://support.google.com/websearch/answer/2466433)\n- [PageSpeed Insights](https://pagespeed.web.dev/)\n- [PSI hakkında](https://developers.google.com/speed/docs/insights/v5/about)\n- [Search Console URL Inspection](https://support.google.com/webmasters/answer/9012289)\n- [Search Console kaldırma araçları](https://support.google.com/webmasters/answer/9689846)\n\n**OSINT / Siber Güvenlik**\n\n- [Exploit Database — Google Hacking Database](https://www.exploit-db.com/google-hacking-database)\n- [Exploit Database GHDB açıklaması](https://www.exploit-db.com/faq)\n- [OWASP](https://owasp.org/)\n\n**Son gözden geçirme:** 2 Aralık 2026. Google arama operatörlerinin destek ve davranışları değişebileceğinden, kritik kullanım öncesinde güncel resmî belgelere başvurulmalıdır.\n","headingId":"google-dorking-googlebottan-i̇ndekslemeye-arama-operatörlerinden-osinte"}</script>
+</body>
+
+</html>

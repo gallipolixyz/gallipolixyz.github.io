@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mavi Takım Başlangıç Rehberi | Gallipoli</title>
+  <meta name="description" content="Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Nur Sena Avcı">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Mavi Takım Başlangıç Rehberi | Gallipoli">
+  <meta property="og:description" content="Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/blueteam/blueteam.jpg">
+  <meta property="og:image:alt" content="Mavi Takım Başlangıç Rehberi">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/blue-team-beginners-guide/">
+  <meta property="article:published_time" content="2025-05-29T10:54:42Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Mavi Takım Başlangıç Rehberi | Gallipoli">
+  <meta name="twitter:description" content="Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/blueteam/blueteam.jpg">
+  <meta name="twitter:image:alt" content="Mavi Takım Başlangıç Rehberi">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/blue-team-beginners-guide/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/blue-team-beginners-guide/#webpage","name":"Mavi Takım Başlangıç Rehberi","description":"Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.","url":"https://gallipoli.xyz/blog/blue-team-beginners-guide/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/blue-team-beginners-guide/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/blue-team-beginners-guide/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/blue-team-beginners-guide/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Mavi Takım Başlangıç Rehberi","item":"https://gallipoli.xyz/blog/blue-team-beginners-guide/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/blue-team-beginners-guide/#article","url":"https://gallipoli.xyz/blog/blue-team-beginners-guide/","headline":"Mavi Takım Başlangıç Rehberi","description":"Mavi takım, siber güvenlik alanında savunma odaklı bir yaklaşımdır. Bu rehberde, mavi takımın temel ilkelerini ve nasıl etkili bir şekilde çalıştığını keşfedeceğiz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/blueteam/blueteam.jpg","keywords":["blue-team","soc","beginner"],"datePublished":"2025-05-29T10:54:42Z","author":{"@type":"Person","name":"Nur Sena Avcı"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/blue-team-beginners-guide/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Mavi Takım Başlangıç Rehberi</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="mavi-takım-başlangıç-rehberi">Mavi Takım Başlangıç Rehberi</h1><p>Nur Sena Avcı · <time datetime="2025-05-29T10:54:42Z">29 Mayıs 2025</time></p></header><p>Tehdit istihbaratı, bellek adli bilişimi ve zararlı yazılım analizine dair kişisel öğrenme notlarım.</p>
+<p><strong>İçindekiler :</strong></p>
+<ul>
+<li><strong>Siber tehdit istihbaratı</strong></li>
+<li><strong>Balküpü</strong></li>
+<li><strong>Tehdit Avcılığına Giriş</strong></li>
+<li><strong>Malware</strong></li>
+<li><strong>Memory Forensics</strong></li>
+</ul>
+<p><strong>Siber tehdit istihbaratı</strong> (Cyber Threat Intelligence - CTI), kurumların dijital varlıklarını korumak amacıyla olası tehditleri tanımlamak, analiz etmek ve bu tehditlere karşı önceden önlem almak için kullanılan bilgi ve süreçler bütünüdür. Bu yaklaşım, siber saldırılara karşı proaktif bir savunma stratejisi geliştirmeyi hedefler. CTI, özellikle finans, enerji ve sağlık gibi kritik sektörlerde faaliyet gösteren kurumlar için büyük önem taşır.</p>
+<p><strong>Temel Kavramlar</strong></p>
+<p><strong>Taktik, Teknik ve Prosedürler (TTP)</strong> Saldırganların hedeflerine ulaşmak için kullandıkları yöntemlerin sınıflandırılmasıdır.</p>
+<p><strong>Göstergeler (Indicators of Compromise - IoC)</strong><br/>
+Bir sistemin ihlal edildiğini gösteren somut veriler (örneğin, şüpheli IP adresleri, dosya hash&#x27;leri).</p>
+<p><strong>Tehdit Aktörleri</strong>:<br/>
+Siber saldırıları gerçekleştiren kişi veya gruplar.</p>
+<p><strong>Açık Kaynak İstihbaratı (OSINT)</strong>:<br/>
+Herkese açık kaynaklardan elde edilen istihbarat bilgileri.</p>
+<p><strong>MITRE ATT&amp;CK</strong> (Adversarial Tactics, Techniques, and Common Knowledge), siber saldırganların davranışlarını ve kullandıkları yöntemleri sistematik bir şekilde sınıflandıran açık kaynaklı bir bilgi tabanıdır. Bu framework, güvenlik profesyonellerinin saldırı vektörlerini anlamalarına ve savunma stratejilerini buna göre şekillendirmelerine yardımcı olur. MITRE ATT&amp;CK, özellikle tehdit modelleme ve saldırı simülasyonları gibi alanlarda yaygın olarak kullanılır.</p>
+<p><strong>Deep Web</strong>, standart arama motorları tarafından indekslenmeyen internetin bir bölümüdür. Bu alan, şifre korumalı sayfalar, özel veritabanları ve yalnızca belirli kullanıcıların erişebildiği içerikleri barındırır. Deep Web, internetin büyük bir kısmını oluşturur ve genellikle yasal ve zararsız içeriklerden oluşur.</p>
+<p><strong>VirusTotal</strong>, kullanıcıların şüpheli dosya ve URL&#x27;leri analiz etmelerine olanak tanıyan ücretsiz bir çevrimiçi hizmettir. Bu platform, 70&#x27;ten fazla antivirüs motorunu kullanarak gönderilen içeriği tarar ve potansiyel tehditleri belirler. Ayrıca, kullanıcılar tarafından yüklenen içerikler, güvenlik topluluğuyla paylaşılır, bu da kolektif bir savunma mekanizması oluşturur.</p>
+<p><strong>Balküpü</strong> (honeypot), siber güvenlik alanında saldırganları yanıltmak ve analiz etmek amacıyla kullanılan bir tuzak sistemidir. Gerçek bir sistem gibi davranan bu yapılar, saldırganların dikkatini çekerek onların yöntemlerini ve araçlarını gözlemlemeye olanak tanır. Balküpü sistemleri, saldırganların faaliyetlerini izleyerek, güvenlik açıklarını tespit etmeye ve savunma stratejilerini geliştirmeye yardımcı olur.</p>
+<p><strong>Balküpü türleri genel olarak ikiye ayrılır</strong>:</p>
+<p><strong>Düşük Etkileşimli Balküpü</strong>: Saldırganlara sınırlı etkileşim imkanı sunar ve temel saldırı yöntemlerini tespit etmeye yöneliktir.</p>
+<p><strong>Yüksek Etkileşimli Balküpü</strong>: Saldırganların daha derinlemesine etkileşimde bulunmasına izin verir, bu sayede daha karmaşık saldırı teknikleri ve davranışları analiz edilebilir.</p>
+<p><strong>Balküpü Örnek Anlatım</strong></p>
+<p>Bir şirkette güvenlik ekibi, belirli bir süredir dış kaynaklı şüpheli trafiğin ağın belirli bölümlerine yöneldiğini fark eder. Bu durumun kaynağını ve yöntemini anlamak amacıyla bir <strong>SSH honeypot</strong> (balküpü) sistemi kurarlar. Sistem, normal bir sunucu gibi davranır ve şifrelenmiş bağlantıları kabul eder.</p>
+<p><strong>Saldırganlar</strong>, bu sahte sunucuya parola denemeleriyle brute-force saldırısı yapmaya başlar. Ancak:</p>
+<p>Gerçek sunucuya ulaşamazlar.</p>
+<p>Tüm giriş denemeleri (<strong>IP adresleri</strong>, <strong>kullanıcı adları</strong>, <strong>denenen parolalar</strong>) kaydedilir.</p>
+<p>Saldırgan bağlantı kurduğunda komut satırında yazdığı her şey gözlemlenir.</p>
+<p><strong>Tehdit İstihbaratı Katkısı</strong>:<br/>
+Elde edilen <strong>IP adresleri</strong>, daha sonra <strong>IOC</strong> (Indicator of Compromise) olarak kullanılabilir.</p>
+<p>Saldırganın komutları analiz edilerek kullandığı araçlar ve hedeflediği servisler anlaşılır.</p>
+<p>Saldırganın davranışı, <strong>MITRE ATT&amp;CK</strong> çerçevesinde kategorize edilerek saldırının aşamaları modellenebilir.</p>
+<p>Bu veriler, güvenlik duvarlarının ve SIEM sistemlerinin yapılandırılmasında kullanılarak kurumun savunma hattı güçlendirilir. Ayrıca benzer saldırılara karşı proaktif önlemler geliştirilmiş olur.</p>
+<p><strong>Windows Event Log</strong> (Olay Günlüğü), Windows işletim sistemlerinde meydana gelen sistem, güvenlik ve uygulama olaylarının kaydedildiği bir günlükleme sistemidir. Bu günlükler, sistem yöneticileri ve güvenlik uzmanları tarafından sistemin durumu, performansı ve güvenliği hakkında bilgi edinmek için kullanılır. Event Log&#x27;lar, olayın meydana geldiği tarih ve saat, olayın türü, kaynağı ve önem derecesi gibi bilgileri içerir.</p>
+<p><strong>Örnek 1</strong>: Brute-Force Saldırı Tespiti (Event ID 4625 ve 4624)<br/>
+Bir kullanıcı hesabına yönelik çok sayıda başarısız oturum açma denemesi gözlemlenir. Ardından bir deneme başarılı olur.</p>
+<p>4625 (Failed Logon) olay kimlikleri sistem günlüklerinde üst üste kaydedilir. Aynı IP&#x27;den 5 dakikada 100 kez gelen bu tür girişimler bir brute-force saldırısına işaret eder.</p>
+<p>Sonrasında 4624 (Successful Logon) kaydı alınırsa, saldırganın giriş yaptığı anlaşılır.</p>
+<p><strong>Tehdit Avcılığı Analizi</strong>:</p>
+<p>Kaynak IP, hedef kullanıcı ve saat bilgileri çıkarılır.</p>
+<p>Saldırının geldiği IP adresi diğer sistemlerde de görünüyorsa, yayılma analizi yapılır.</p>
+<p>Bu IP, IOC (Indicator of Compromise) listesine eklenir ve firewall/EDR sistemlerine beslenir.</p>
+<p><strong>Örnek 2</strong>: Yetki Yükseltme Davranışı (Event ID 4672)<br/>
+Sıradan bir kullanıcı, sistemde beklenmeyen bir şekilde yönetici ayrıcalıkları kazanır.</p>
+<p>4624 ile gelen normal oturum kaydından kısa süre sonra 4672 (Special Privileges Assigned to New Logon) olayı alınır.</p>
+<p>Bu, saldırganın token stealing veya exploit kullanarak sistem hakları kazandığını gösterebilir.</p>
+<p><strong>Tehdit Avcılığı Analizi</strong>:</p>
+<p>Kullanıcının önceki davranışları ile karşılaştırma yapılır.</p>
+<p>Aynı zaman aralığında oluşan diğer Event ID&#x27;ler incelenir: 4688 (process create), 4698 (scheduled task create) gibi.</p>
+<p><strong>ELK</strong> Elasticsearch, Logstash ve Kibana bileşenlerinden oluşan açık kaynaklı bir veri analiz platformudur.</p>
+<p><strong>Elasticsearch</strong>: Büyük hacimli verileri depolamak ve aramak için kullanılan dağıtılmış bir arama ve analiz motorudur.</p>
+<p><strong>Logstash</strong>: Farklı kaynaklardan gelen verileri toplayan, işleyen ve Elasticsearch&#x27;e gönderen bir veri işleme ardışık düzenidir.</p>
+<p><strong>Kibana</strong>: Elasticsearch&#x27;te depolanan verileri görselleştirmek ve analiz etmek için kullanılan bir arayüzdür.</p>
+<p>ELK, sistem ve uygulama günlüklerini merkezi bir yerde toplayarak, gerçek zamanlı analiz ve görselleştirme imkanı sunar.</p>
+<p><strong>ELK Saldırı Tespiti ve Görselleştirme</strong></p>
+<p><strong>1. Log Toplama:</strong><br/>
+Logstash, Windows makinelerden gelen Event Log&#x27;ları toplar. Özellikle şu log türleri filtrelenir:</p>
+<p>4624: Başarılı oturum açma</p>
+<p>4625: Başarısız oturum açma</p>
+<p>4648: Farklı kullanıcıyla kimlik doğrulama girişimi</p>
+<p><strong>2. Log Analizi:</strong><br/>
+Elasticsearch, logları indeksler. Bir güvenlik analisti, Kibana üzerinde şu sorguyu çalıştırır:</p>
+<pre><code>(event.code:&quot;4625&quot; OR event.code:&quot;4624&quot;) AND winlog.event_data.LogonType:&quot;10&quot;
+</code></pre>
+<p><strong>3. Anomali Tespiti:</strong><br/>
+Kibana dashboard&#x27;larında:</p>
+<p>Aynı kullanıcıya 5 dakika içinde 100&#x27;den fazla oturum denemesi</p>
+<p>Başarılı oturumun ardından yüksek yetkili işlem çalıştırılması (4688: powershell.exe)</p>
+<p>Görselleştirme sayesinde saldırı deseni kolayca fark edilir:</p>
+<p>IP bazlı saldırı yoğunluğu haritası</p>
+<p>Zaman çizelgesinde başarısız ve başarılı oturumların sıralı görünümü</p>
+<p><strong>4. Otomasyon ve Müdahale:</strong><br/>
+Logstash filtreleri, şüpheli IP&#x27;leri işaretlemek için güncellenir.</p>
+<p>Güvenlik duvarı politikaları, bu IP&#x27;leri otomatik olarak engeller (SOAR entegresi varsa otomatik müdahale de yapılabilir).</p>
+<p><strong>Malware</strong> (kötü amaçlı yazılım), bilgisayar sistemlerine zarar vermek, veri çalmak veya yetkisiz erişim sağlamak amacıyla tasarlanmış yazılımlardır. Bu yazılımlar, kullanıcıların bilgisi dışında sistemlere sızarak çeşitli zararlı faaliyetlerde bulunabilirler.</p>
+<p><strong>Yaygın Malware Türleri</strong><br/>
+Virüsler: Kendilerini diğer dosyalara ekleyerek çoğalan ve sistemlere zarar veren yazılımlardır.</p>
+<p><strong>Truva Atları</strong> (Trojan): Faydalı bir yazılım gibi görünerek kullanıcıyı kandıran, ancak arka planda zararlı işlemler gerçekleştiren yazılımlardır.</p>
+<p><strong>Solucanlar</strong> (Worms): Ağlar üzerinden yayılan ve kendini çoğaltarak sistemleri enfekte eden yazılımlardır.</p>
+<p><strong>Fidye Yazılımları</strong> (Ransomware): Kullanıcının dosyalarını şifreleyerek erişimi engelleyen ve şifreyi çözmek için fidye talep eden yazılımlardır.</p>
+<p><strong>Casus Yazılımlar</strong> (Spyware): Kullanıcının faaliyetlerini izleyerek gizli bilgileri toplayan yazılımlardır.</p>
+<p><strong>Reklam Yazılımları</strong> (Adware): İstenmeyen reklamlar göstererek kullanıcı deneyimini bozan yazılımlardır.</p>
+<p><strong>Dosyasız Malware</strong> (Fileless Malware): Sistemde kalıcı dosyalar bırakmadan, bellekte çalışan ve tespiti zor olan yazılımlardır.</p>
+<p><strong>Malware Nasıl Yayılır?</strong><br/>
+Malware, çeşitli yollarla sistemlere bulaşabilir:</p>
+<p>E-posta ekleri ve bağlantıları</p>
+<p>Sahte yazılım güncellemeleri</p>
+<p>Enfekte USB cihazları</p>
+<p>Zararlı web siteleri ve reklamlar</p>
+<p>Sosyal mühendislik saldırıları</p>
+<p>Bu yöntemlerle kullanıcıları kandırarak sistemlere sızar ve zararlı faaliyetlerini gerçekleştirir.</p>
+<p><strong>Malware analizi</strong>, zararlı yazılımların davranışlarını ve etkilerini anlamak için yapılan bir süreçtir. Bu analiz, iki ana yöntemle gerçekleştirilir:</p>
+<p><strong>1. Statik Analiz</strong><br/>
+Statik analiz, malware&#x27;in çalıştırılmadan önce incelenmesidir. Bu yöntemle, yazılımın içeriği, yapısı ve potansiyel tehlikeleri belirlenir.</p>
+<p>-PEiD: Dosyanın paketlenip paketlenmediğini ve hangi yazılımla paketlendiğini tespit eder.</p>
+<p>-Dependency Walker: Dosyanın hangi dinamik bağlantı kitaplıklarına (DLL) ihtiyaç duyduğunu gösterir.</p>
+<p>-Strings: Dosyada bulunan metinleri çıkararak potansiyel IP adresleri, URL&#x27;ler veya komutları tespit eder.</p>
+<p><strong>Örnek</strong>: Bir .exe dosyası üzerinde &quot;Strings&quot; aracı kullanılarak, içinde &quot;<a href="http://malicious-site.com/">http://malicious-site.com</a>&quot; gibi bir URL bulunursa, bu dosyanın zararlı bir siteye bağlantı kurmaya çalıştığı anlaşılabilir.</p>
+<p><strong>2. Dinamik Analiz</strong><br/>
+Dinamik analiz, malware&#x27;in kontrollü bir ortamda çalıştırılarak davranışlarının gözlemlenmesidir. Bu yöntemle, yazılımın sistem üzerinde ne tür değişiklikler yaptığı, hangi dosyaları oluşturduğu veya hangi ağ bağlantılarını kurduğu belirlenir.</p>
+<p>Araçlar:</p>
+<p>-Process Monitor: Gerçek zamanlı olarak sistemdeki dosya, kayıt defteri ve işlem etkinliklerini izler.</p>
+<p>-Wireshark: Ağ trafiğini analiz ederek malware&#x27;in hangi IP adresleriyle iletişim kurduğunu tespit eder.</p>
+<p>-Cuckoo Sandbox: Malware&#x27;i sanal bir ortamda çalıştırarak kapsamlı bir analiz raporu sunar.</p>
+<p><strong>Örnek</strong>: Bir malware, çalıştırıldığında belirli bir IP adresine veri gönderiyorsa, &quot;Wireshark&quot; aracıyla bu trafik izlenerek zararlı etkinlikler tespit edilebilir.</p>
+<p>Sonuç Olarak :</p>
+<p>Malware&#x27;ler, siber güvenlik dünyasında ciddi tehditler oluşturur. Bu tehditlerle başa çıkmak için malware analiz tekniklerini öğrenmek ve uygulamak önemlidir. Statik ve dinamik analiz yöntemleri, zararlı yazılımların tespiti ve etkisiz hale getirilmesinde kritik rol oynar.</p>
+<p><strong>Hafıza imajı analizi</strong>, bir bilgisayarın RAM (Random Access Memory) içeriğinin incelenmesi sürecidir. Bu analiz, sistemin o anki durumunu, çalışan işlemleri, açık ağ bağlantılarını ve potansiyel kötü amaçlı yazılımları tespit etmek için kullanılır.</p>
+<p><strong>Neden Hafıza Analizi?</strong></p>
+<p><strong>Geçici Verilerin İncelenmesi</strong>: RAM, sistem kapatıldığında silinen geçici verileri barındırır. Bu veriler arasında şifreler, oturum anahtarları ve geçici dosyalar bulunabilir.</p>
+<p><strong>Kötü Amaçlı Yazılım Tespiti</strong>: Bazı zararlı yazılımlar sadece bellekte çalışır ve disk üzerinde iz bırakmaz. Hafıza analizi, bu tür yazılımların tespiti için kritiktir.</p>
+<p><strong>Olay Müdahalesi</strong>: Siber güvenlik olaylarında, hızlı ve etkili bir müdahale için hafıza analizi önemli bir rol oynar.</p>
+<p><strong>Hafıza İmajı Nasıl Alınır?</strong><br/>
+Hafıza imajı almak için çeşitli araçlar kullanılır. Bu araçlar, sistemin RAM içeriğini bir dosya olarak kaydeder. Bu işlem sırasında sistemin stabilitesini korumak ve verilerin bütünlüğünü sağlamak önemlidir.</p>
+<p><strong>Volatility</strong>, açık kaynaklı bir hafıza adli analiz aracıdır. Python ile yazılmıştır ve Windows, Linux ve macOS sistemlerinin hafıza imajlarını analiz etmek için kullanılır.</p>
+<p><strong>Yaygın Kullanılan Eklentileri</strong>:</p>
+<p>-pslist: Sistemde çalışan işlemleri listeler.</p>
+<p>-connscan: Açık ağ bağlantılarını tespit eder.</p>
+<p>-dlllist: İşlemlere yüklenmiş DLL dosyalarını gösterir.</p>
+<p>-filescan: Bellekteki dosya yapılarının izlerini arar.</p>
+<p>Aşağıda, Volatility kullanarak temel bir hafıza analizi örneği sunulmuştur.</p>
+<p><strong>Şüpheli Bir İşlemin Tespiti<br/>
+Hafıza İmajının Analizi:</strong></p>
+<pre><code>volatility -f memory.img - profile=Win7SP1x64 pslist
+</code></pre>
+<p>Bu komut, sistemde çalışan işlemleri listeler.</p>
+<p><strong>Şüpheli İşlemin İncelenmesi:</strong></p>
+<p>Listelenen işlemler arasında bilinmeyen veya alışılmadık bir işlem tespit edildiğinde, bu işlemin detayları incelenir:</p>
+<pre><code>volatility -f memory.img - profile=Win7SP1x64 dlllist -p
+</code></pre>
+<p>Bu komut, belirtilen işlem kimliğine (PID) sahip işlemin yüklü DLL dosyalarını gösterir.</p>
+<p><strong>Ağ Bağlantılarının Kontrolü:</strong></p>
+<p>İşlemin ağ bağlantıları kontrol edilir:</p>
+<pre><code>volatility -f memory.img - profile=Win7SP1x64 netscan
+</code></pre>
+<p>Bu komut, sistemdeki açık ağ bağlantılarını listeler.</p>
+<p><strong>Sonuçların Değerlendirilmesi:</strong></p>
+<p>Elde edilen bilgiler ışığında, şüpheli işlemin kötü amaçlı olup olmadığı değerlendirilir.</p>
+<p><strong>Kaynakça</strong></p>
+<p><a href="https://www.kaspersky.com.tr/resource-center/definitions/threat-intelligence">Kaspersky - Threat Intelligence</a></p>
+<p><a href="https://medium.com/%40demezmurat1/mitre-att-ck-nedi%CC%87r-nasil-kullanilir-3c6762c55a74">Mitre ATT&amp;CK Nedir? Nasıl Kullanılır?</a></p>
+<p><a href="https://www.donanimhaber.com/dark-web-nedir-nasil-girilir--166032">Dark Web Nedir? Nasıl Girilir?</a></p>
+<p><a href="https://www.webdehayat.com/honey-pot-nedir/">Honeypot Nedir?</a></p>
+<p><a href="https://cyberwebeyeos.com/sistem/windows-event-log-analizi">Windows Event Log Analizi</a></p>
+<p><a href="https://bilisimevreni.com.tr/elk-stack-nedir/">ELK Stack Nedir?</a></p>
+<p><a href="https://www.mcafee.com/tr-tr/antivirus/malware.html">Malware Nedir?</a></p>
+<p><a href="https://medium.com/@lopchannabeen138/volatility-memory-forensic-tool-662b3b572549">Volatility Memory Forensic Tool</a></p>
+<hr/>
+<p><a href="https://www.linkedin.com/in/nur-sena-avci-33154b185/">My LinkedIn</a></p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/qr-kodlar-ve-quishing/">QR Kodun Arkasında Ne Var? Quishing Saldırıları Nasıl Çalışır?</a></li><li><a class="underline" href="/blog/usb-bellek-windows-dijital-izler/">USB Bellek Çıkarıldıktan Sonra Windows’ta Kalan İzler</a></li><li><a class="underline" href="/blog/ag-trafik-analizi/">Ağ Trafik Analizi</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"blue-team-beginners-guide","content":"Tehdit istihbaratı, bellek adli bilişimi ve zararlı yazılım analizine dair kişisel öğrenme notlarım.\n\n**İçindekiler :**\n\n- **Siber tehdit istihbaratı**\n- **Balküpü**\n- **Tehdit Avcılığına Giriş**\n- **Malware**\n- **Memory Forensics**\n\n**Siber tehdit istihbaratı** (Cyber Threat Intelligence - CTI), kurumların dijital varlıklarını korumak amacıyla olası tehditleri tanımlamak, analiz etmek ve bu tehditlere karşı önceden önlem almak için kullanılan bilgi ve süreçler bütünüdür. Bu yaklaşım, siber saldırılara karşı proaktif bir savunma stratejisi geliştirmeyi hedefler. CTI, özellikle finans, enerji ve sağlık gibi kritik sektörlerde faaliyet gösteren kurumlar için büyük önem taşır.\n\n**Temel Kavramlar**\n\n**Taktik, Teknik ve Prosedürler (TTP)** Saldırganların hedeflerine ulaşmak için kullandıkları yöntemlerin sınıflandırılmasıdır.\n\n**Göstergeler (Indicators of Compromise - IoC)**  \nBir sistemin ihlal edildiğini gösteren somut veriler (örneğin, şüpheli IP adresleri, dosya hash'leri).\n\n**Tehdit Aktörleri**:  \nSiber saldırıları gerçekleştiren kişi veya gruplar.\n\n**Açık Kaynak İstihbaratı (OSINT)**:  \nHerkese açık kaynaklardan elde edilen istihbarat bilgileri.\n\n**MITRE ATT&CK** (Adversarial Tactics, Techniques, and Common Knowledge), siber saldırganların davranışlarını ve kullandıkları yöntemleri sistematik bir şekilde sınıflandıran açık kaynaklı bir bilgi tabanıdır. Bu framework, güvenlik profesyonellerinin saldırı vektörlerini anlamalarına ve savunma stratejilerini buna göre şekillendirmelerine yardımcı olur. MITRE ATT&CK, özellikle tehdit modelleme ve saldırı simülasyonları gibi alanlarda yaygın olarak kullanılır.\n\n**Deep Web**, standart arama motorları tarafından indekslenmeyen internetin bir bölümüdür. Bu alan, şifre korumalı sayfalar, özel veritabanları ve yalnızca belirli kullanıcıların erişebildiği içerikleri barındırır. Deep Web, internetin büyük bir kısmını oluşturur ve genellikle yasal ve zararsız içeriklerden oluşur.\n\n**VirusTotal**, kullanıcıların şüpheli dosya ve URL'leri analiz etmelerine olanak tanıyan ücretsiz bir çevrimiçi hizmettir. Bu platform, 70'ten fazla antivirüs motorunu kullanarak gönderilen içeriği tarar ve potansiyel tehditleri belirler. Ayrıca, kullanıcılar tarafından yüklenen içerikler, güvenlik topluluğuyla paylaşılır, bu da kolektif bir savunma mekanizması oluşturur.\n\n**Balküpü** (honeypot), siber güvenlik alanında saldırganları yanıltmak ve analiz etmek amacıyla kullanılan bir tuzak sistemidir. Gerçek bir sistem gibi davranan bu yapılar, saldırganların dikkatini çekerek onların yöntemlerini ve araçlarını gözlemlemeye olanak tanır. Balküpü sistemleri, saldırganların faaliyetlerini izleyerek, güvenlik açıklarını tespit etmeye ve savunma stratejilerini geliştirmeye yardımcı olur.\n\n**Balküpü türleri genel olarak ikiye ayrılır**:\n\n**Düşük Etkileşimli Balküpü**: Saldırganlara sınırlı etkileşim imkanı sunar ve temel saldırı yöntemlerini tespit etmeye yöneliktir.\n\n**Yüksek Etkileşimli Balküpü**: Saldırganların daha derinlemesine etkileşimde bulunmasına izin verir, bu sayede daha karmaşık saldırı teknikleri ve davranışları analiz edilebilir.\n\n**Balküpü Örnek Anlatım**\n\nBir şirkette güvenlik ekibi, belirli bir süredir dış kaynaklı şüpheli trafiğin ağın belirli bölümlerine yöneldiğini fark eder. Bu durumun kaynağını ve yöntemini anlamak amacıyla bir **SSH honeypot** (balküpü) sistemi kurarlar. Sistem, normal bir sunucu gibi davranır ve şifrelenmiş bağlantıları kabul eder.\n\n**Saldırganlar**, bu sahte sunucuya parola denemeleriyle brute-force saldırısı yapmaya başlar. Ancak:\n\nGerçek sunucuya ulaşamazlar.\n\nTüm giriş denemeleri (**IP adresleri**, **kullanıcı adları**, **denenen parolalar**) kaydedilir.\n\nSaldırgan bağlantı kurduğunda komut satırında yazdığı her şey gözlemlenir.\n\n**Tehdit İstihbaratı Katkısı**:  \nElde edilen **IP adresleri**, daha sonra **IOC** (Indicator of Compromise) olarak kullanılabilir.\n\nSaldırganın komutları analiz edilerek kullandığı araçlar ve hedeflediği servisler anlaşılır.\n\nSaldırganın davranışı, **MITRE ATT&CK** çerçevesinde kategorize edilerek saldırının aşamaları modellenebilir.\n\nBu veriler, güvenlik duvarlarının ve SIEM sistemlerinin yapılandırılmasında kullanılarak kurumun savunma hattı güçlendirilir. Ayrıca benzer saldırılara karşı proaktif önlemler geliştirilmiş olur.\n\n**Windows Event Log** (Olay Günlüğü), Windows işletim sistemlerinde meydana gelen sistem, güvenlik ve uygulama olaylarının kaydedildiği bir günlükleme sistemidir. Bu günlükler, sistem yöneticileri ve güvenlik uzmanları tarafından sistemin durumu, performansı ve güvenliği hakkında bilgi edinmek için kullanılır. Event Log'lar, olayın meydana geldiği tarih ve saat, olayın türü, kaynağı ve önem derecesi gibi bilgileri içerir.\n\n**Örnek 1**: Brute-Force Saldırı Tespiti (Event ID 4625 ve 4624)  \nBir kullanıcı hesabına yönelik çok sayıda başarısız oturum açma denemesi gözlemlenir. Ardından bir deneme başarılı olur.\n\n4625 (Failed Logon) olay kimlikleri sistem günlüklerinde üst üste kaydedilir. Aynı IP'den 5 dakikada 100 kez gelen bu tür girişimler bir brute-force saldırısına işaret eder.\n\nSonrasında 4624 (Successful Logon) kaydı alınırsa, saldırganın giriş yaptığı anlaşılır.\n\n**Tehdit Avcılığı Analizi**:\n\nKaynak IP, hedef kullanıcı ve saat bilgileri çıkarılır.\n\nSaldırının geldiği IP adresi diğer sistemlerde de görünüyorsa, yayılma analizi yapılır.\n\nBu IP, IOC (Indicator of Compromise) listesine eklenir ve firewall/EDR sistemlerine beslenir.\n\n**Örnek 2**: Yetki Yükseltme Davranışı (Event ID 4672)  \nSıradan bir kullanıcı, sistemde beklenmeyen bir şekilde yönetici ayrıcalıkları kazanır.\n\n4624 ile gelen normal oturum kaydından kısa süre sonra 4672 (Special Privileges Assigned to New Logon) olayı alınır.\n\nBu, saldırganın token stealing veya exploit kullanarak sistem hakları kazandığını gösterebilir.\n\n**Tehdit Avcılığı Analizi**:\n\nKullanıcının önceki davranışları ile karşılaştırma yapılır.\n\nAynı zaman aralığında oluşan diğer Event ID'ler incelenir: 4688 (process create), 4698 (scheduled task create) gibi.\n\n**ELK** Elasticsearch, Logstash ve Kibana bileşenlerinden oluşan açık kaynaklı bir veri analiz platformudur.\n\n**Elasticsearch**: Büyük hacimli verileri depolamak ve aramak için kullanılan dağıtılmış bir arama ve analiz motorudur.\n\n**Logstash**: Farklı kaynaklardan gelen verileri toplayan, işleyen ve Elasticsearch'e gönderen bir veri işleme ardışık düzenidir.\n\n**Kibana**: Elasticsearch'te depolanan verileri görselleştirmek ve analiz etmek için kullanılan bir arayüzdür.\n\nELK, sistem ve uygulama günlüklerini merkezi bir yerde toplayarak, gerçek zamanlı analiz ve görselleştirme imkanı sunar.\n\n**ELK Saldırı Tespiti ve Görselleştirme**\n\n**1\\. Log Toplama:**  \nLogstash, Windows makinelerden gelen Event Log'ları toplar. Özellikle şu log türleri filtrelenir:\n\n4624: Başarılı oturum açma\n\n4625: Başarısız oturum açma\n\n4648: Farklı kullanıcıyla kimlik doğrulama girişimi\n\n**2\\. Log Analizi:**  \nElasticsearch, logları indeksler. Bir güvenlik analisti, Kibana üzerinde şu sorguyu çalıştırır:\n\n```\n(event.code:\"4625\" OR event.code:\"4624\") AND winlog.event_data.LogonType:\"10\"\n```\n\n**3\\. Anomali Tespiti:**  \nKibana dashboard'larında:\n\nAynı kullanıcıya 5 dakika içinde 100'den fazla oturum denemesi\n\nBaşarılı oturumun ardından yüksek yetkili işlem çalıştırılması (4688: powershell.exe)\n\nGörselleştirme sayesinde saldırı deseni kolayca fark edilir:\n\nIP bazlı saldırı yoğunluğu haritası\n\nZaman çizelgesinde başarısız ve başarılı oturumların sıralı görünümü\n\n**4\\. Otomasyon ve Müdahale:**  \nLogstash filtreleri, şüpheli IP'leri işaretlemek için güncellenir.\n\nGüvenlik duvarı politikaları, bu IP'leri otomatik olarak engeller (SOAR entegresi varsa otomatik müdahale de yapılabilir).\n\n**Malware** (kötü amaçlı yazılım), bilgisayar sistemlerine zarar vermek, veri çalmak veya yetkisiz erişim sağlamak amacıyla tasarlanmış yazılımlardır. Bu yazılımlar, kullanıcıların bilgisi dışında sistemlere sızarak çeşitli zararlı faaliyetlerde bulunabilirler.\n\n**Yaygın Malware Türleri**  \nVirüsler: Kendilerini diğer dosyalara ekleyerek çoğalan ve sistemlere zarar veren yazılımlardır.\n\n**Truva Atları** (Trojan): Faydalı bir yazılım gibi görünerek kullanıcıyı kandıran, ancak arka planda zararlı işlemler gerçekleştiren yazılımlardır.\n\n**Solucanlar** (Worms): Ağlar üzerinden yayılan ve kendini çoğaltarak sistemleri enfekte eden yazılımlardır.\n\n**Fidye Yazılımları** (Ransomware): Kullanıcının dosyalarını şifreleyerek erişimi engelleyen ve şifreyi çözmek için fidye talep eden yazılımlardır.\n\n**Casus Yazılımlar** (Spyware): Kullanıcının faaliyetlerini izleyerek gizli bilgileri toplayan yazılımlardır.\n\n**Reklam Yazılımları** (Adware): İstenmeyen reklamlar göstererek kullanıcı deneyimini bozan yazılımlardır.\n\n**Dosyasız Malware** (Fileless Malware): Sistemde kalıcı dosyalar bırakmadan, bellekte çalışan ve tespiti zor olan yazılımlardır.\n\n**Malware Nasıl Yayılır?**  \nMalware, çeşitli yollarla sistemlere bulaşabilir:\n\nE-posta ekleri ve bağlantıları\n\nSahte yazılım güncellemeleri\n\nEnfekte USB cihazları\n\nZararlı web siteleri ve reklamlar\n\nSosyal mühendislik saldırıları\n\nBu yöntemlerle kullanıcıları kandırarak sistemlere sızar ve zararlı faaliyetlerini gerçekleştirir.\n\n**Malware analizi**, zararlı yazılımların davranışlarını ve etkilerini anlamak için yapılan bir süreçtir. Bu analiz, iki ana yöntemle gerçekleştirilir:\n\n**1\\. Statik Analiz**  \nStatik analiz, malware'in çalıştırılmadan önce incelenmesidir. Bu yöntemle, yazılımın içeriği, yapısı ve potansiyel tehlikeleri belirlenir.\n\n\\-PEiD: Dosyanın paketlenip paketlenmediğini ve hangi yazılımla paketlendiğini tespit eder.\n\n\\-Dependency Walker: Dosyanın hangi dinamik bağlantı kitaplıklarına (DLL) ihtiyaç duyduğunu gösterir.\n\n\\-Strings: Dosyada bulunan metinleri çıkararak potansiyel IP adresleri, URL'ler veya komutları tespit eder.\n\n**Örnek**: Bir .exe dosyası üzerinde \"Strings\" aracı kullanılarak, içinde \"\u003cins>http://malicious-site.com\u003c/ins>\" gibi bir URL bulunursa, bu dosyanın zararlı bir siteye bağlantı kurmaya çalıştığı anlaşılabilir.\n\n**2\\. Dinamik Analiz**  \nDinamik analiz, malware'in kontrollü bir ortamda çalıştırılarak davranışlarının gözlemlenmesidir. Bu yöntemle, yazılımın sistem üzerinde ne tür değişiklikler yaptığı, hangi dosyaları oluşturduğu veya hangi ağ bağlantılarını kurduğu belirlenir.\n\nAraçlar:\n\n\\-Process Monitor: Gerçek zamanlı olarak sistemdeki dosya, kayıt defteri ve işlem etkinliklerini izler.\n\n\\-Wireshark: Ağ trafiğini analiz ederek malware'in hangi IP adresleriyle iletişim kurduğunu tespit eder.\n\n\\-Cuckoo Sandbox: Malware'i sanal bir ortamda çalıştırarak kapsamlı bir analiz raporu sunar.\n\n**Örnek**: Bir malware, çalıştırıldığında belirli bir IP adresine veri gönderiyorsa, \"Wireshark\" aracıyla bu trafik izlenerek zararlı etkinlikler tespit edilebilir.\n\nSonuç Olarak :\n\nMalware'ler, siber güvenlik dünyasında ciddi tehditler oluşturur. Bu tehditlerle başa çıkmak için malware analiz tekniklerini öğrenmek ve uygulamak önemlidir. Statik ve dinamik analiz yöntemleri, zararlı yazılımların tespiti ve etkisiz hale getirilmesinde kritik rol oynar.\n\n**Hafıza imajı analizi**, bir bilgisayarın RAM (Random Access Memory) içeriğinin incelenmesi sürecidir. Bu analiz, sistemin o anki durumunu, çalışan işlemleri, açık ağ bağlantılarını ve potansiyel kötü amaçlı yazılımları tespit etmek için kullanılır.\n\n**Neden Hafıza Analizi?**\n\n**Geçici Verilerin İncelenmesi**: RAM, sistem kapatıldığında silinen geçici verileri barındırır. Bu veriler arasında şifreler, oturum anahtarları ve geçici dosyalar bulunabilir.\n\n**Kötü Amaçlı Yazılım Tespiti**: Bazı zararlı yazılımlar sadece bellekte çalışır ve disk üzerinde iz bırakmaz. Hafıza analizi, bu tür yazılımların tespiti için kritiktir.\n\n**Olay Müdahalesi**: Siber güvenlik olaylarında, hızlı ve etkili bir müdahale için hafıza analizi önemli bir rol oynar.\n\n**Hafıza İmajı Nasıl Alınır?**  \nHafıza imajı almak için çeşitli araçlar kullanılır. Bu araçlar, sistemin RAM içeriğini bir dosya olarak kaydeder. Bu işlem sırasında sistemin stabilitesini korumak ve verilerin bütünlüğünü sağlamak önemlidir.\n\n**Volatility**, açık kaynaklı bir hafıza adli analiz aracıdır. Python ile yazılmıştır ve Windows, Linux ve macOS sistemlerinin hafıza imajlarını analiz etmek için kullanılır.\n\n**Yaygın Kullanılan Eklentileri**:\n\n\\-pslist: Sistemde çalışan işlemleri listeler.\n\n\\-connscan: Açık ağ bağlantılarını tespit eder.\n\n\\-dlllist: İşlemlere yüklenmiş DLL dosyalarını gösterir.\n\n\\-filescan: Bellekteki dosya yapılarının izlerini arar.\n\nAşağıda, Volatility kullanarak temel bir hafıza analizi örneği sunulmuştur.\n\n**Şüpheli Bir İşlemin Tespiti  \nHafıza İmajının Analizi:**\n\n```\nvolatility -f memory.img - profile=Win7SP1x64 pslist\n```\n\nBu komut, sistemde çalışan işlemleri listeler.\n\n**Şüpheli İşlemin İncelenmesi:**\n\nListelenen işlemler arasında bilinmeyen veya alışılmadık bir işlem tespit edildiğinde, bu işlemin detayları incelenir:\n\n```\nvolatility -f memory.img - profile=Win7SP1x64 dlllist -p\n```\n\nBu komut, belirtilen işlem kimliğine (PID) sahip işlemin yüklü DLL dosyalarını gösterir.\n\n**Ağ Bağlantılarının Kontrolü:**\n\nİşlemin ağ bağlantıları kontrol edilir:\n\n```\nvolatility -f memory.img - profile=Win7SP1x64 netscan\n```\n\nBu komut, sistemdeki açık ağ bağlantılarını listeler.\n\n**Sonuçların Değerlendirilmesi:**\n\nElde edilen bilgiler ışığında, şüpheli işlemin kötü amaçlı olup olmadığı değerlendirilir.\n\n**Kaynakça**\n \n[Kaspersky - Threat Intelligence](https://www.kaspersky.com.tr/resource-center/definitions/threat-intelligence)\n\n[Mitre ATT&CK Nedir? Nasıl Kullanılır?](https://medium.com/%40demezmurat1/mitre-att-ck-nedi%CC%87r-nasil-kullanilir-3c6762c55a74)\n\n[Dark Web Nedir? Nasıl Girilir?](https://www.donanimhaber.com/dark-web-nedir-nasil-girilir--166032)\n\n[Honeypot Nedir?](https://www.webdehayat.com/honey-pot-nedir/)\n\n[Windows Event Log Analizi](https://cyberwebeyeos.com/sistem/windows-event-log-analizi)\n\n[ELK Stack Nedir?](https://bilisimevreni.com.tr/elk-stack-nedir/)\n\n[Malware Nedir?](https://www.mcafee.com/tr-tr/antivirus/malware.html)\n \n[Volatility Memory Forensic Tool](https://medium.com/@lopchannabeen138/volatility-memory-forensic-tool-662b3b572549)\n\n-----\n\n[My LinkedIn](https://www.linkedin.com/in/nur-sena-avci-33154b185/)\n","headingId":"mavi-takım-başlangıç-rehberi"}</script>
+</body>
+
+</html>

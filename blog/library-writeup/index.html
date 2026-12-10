@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Write-up | Gallipoli</title>
+  <meta name="description" content="Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Abdulkadir Kayacan">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Library Write-up | Gallipoli">
+  <meta property="og:description" content="Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/library-writeup/0.png">
+  <meta property="og:image:alt" content="Library Write-up">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/library-writeup/">
+  <meta property="article:published_time" content="2026-11-08T18:06:08Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Library Write-up | Gallipoli">
+  <meta name="twitter:description" content="Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/library-writeup/0.png">
+  <meta name="twitter:image:alt" content="Library Write-up">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/library-writeup/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/library-writeup/#webpage","name":"Library Write-up","description":"Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz","url":"https://gallipoli.xyz/blog/library-writeup/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/library-writeup/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/library-writeup/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/library-writeup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Library Write-up","item":"https://gallipoli.xyz/blog/library-writeup/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/library-writeup/#article","url":"https://gallipoli.xyz/blog/library-writeup/","headline":"Library Write-up","description":"Bu yazıda Tryhackme platformunda bulunan library isimli ctfi çözeceğiz","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/library-writeup/0.png","keywords":["ctf","tryhackme","write-up"],"datePublished":"2026-11-08T18:06:08Z","author":{"@type":"Person","name":"Abdulkadir Kayacan"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/library-writeup/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Library Write-up</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="tryhackme-library-write-up">Library Write-up</h1><p>Abdulkadir Kayacan · <time datetime="2026-11-08T18:06:08Z">8 Kasım 2026</time></p></header><p><img src="/blogs/img/library-writeup/0.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bugün Tryhackme’de bulunan Library isimli ctf odasını çözeceğiz.</p>
+<p>İlk olarak hedef makinede bir nmap taraması yaparak başlayalım.</p>
+<p><img src="/blogs/img/library-writeup/1.png" alt="" loading="lazy" decoding="async"/></p>
+<p><strong>Komut:</strong></p>
+<pre><code class="language-bash">nmap -sV -p- 10.112.181.224
+</code></pre>
+<ul>
+<li><code>-sV</code> parametresini hedefte versiyon taraması yapmak için kullandık.</li>
+<li><code>-p-</code> parametersini hedef makinenin tüm portlarını taramak için kullandık.</li>
+</ul>
+<p>Nmap tarmasına göre hedefte 2 port açık: 22(ssh) ve 80(http).</p>
+<p>80 portundan web sunucusuna girdim ve beni böyle bir sayfa karşıladı.</p>
+<p><img src="/blogs/img/library-writeup/2.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu sayfada bulabildiğim ve işeme yarayabilecek tek şey “meliodas” kullanıcı adı idi.</p>
+<p>Ardından gizli bir dizin bulma umuduyla hedef web sitesinde gobuster ile altdizin taraması yaptım.</p>
+<p><img src="/blogs/img/library-writeup/3.png" alt="" loading="lazy" decoding="async"/></p>
+<p><strong>Komut:</strong></p>
+<pre><code class="language-bash">gobuster dir -u http://10.112.181.224/ -w /usr/share/wordlists/dirb/common.txt
+</code></pre>
+<ul>
+<li><code>dir</code> alt komutu ile altdizin taraması yapacaığımızı belirttik.</li>
+<li><code>-u</code> parametresi ile hedef url belirttik.</li>
+<li><code>-w</code> parametresi ile kullanılacak wordlist yolunu belirttik.</li>
+</ul>
+<p>Burda <code>/robots.txt</code> ilgimi çekti ve ilgili sayfaya gittim.</p>
+<p><img src="/blogs/img/library-writeup/4.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Burda gördüğüm rockyou bana rockyou.txt wordlistini hatırlattı ve odanın bana ipucu verdiğini düşünerek ssh portuna daha önce bulmuş olduğumuz “meliodas” kullanıcı adı ile brute-force saldırısı yapmaya karar verdim.</p>
+<p><img src="/blogs/img/library-writeup/5.png" alt="" loading="lazy" decoding="async"/></p>
+<p><strong>Komut:</strong></p>
+<pre><code class="language-bash">hydra -l meliodas -P /usr/share/wordlists/rockyou.txt 10.112.181.224 ssh -f
+</code></pre>
+<ul>
+<li><code>-l</code> parametresi ile kullanıcı adı belirttik.</li>
+<li><code>-P</code> parametresi ile password dosyası belirttik.</li>
+<li><code>-f</code> parametresini hydra ilk başarılı loginde dursun diye kullandık</li>
+<li><code>ssh</code> diyerek saldıracağımız servisin ssh olduğunu belirttik.</li>
+</ul>
+<p>Hydra bizim için kullanıcı adı ve şifreyi buldu.</p>
+<ul>
+<li><strong>Username:</strong> <code>meliodas</code></li>
+<li><strong>Password:</strong> <code>iloveyou1</code></li>
+</ul>
+<p>Şimdi bu bilgileri kullanarak ssh servisinden girelim.</p>
+<p>Meliodas kullanıcısı olarak giriş yaptıktan sonra home dizininden user.txt dosyasına erişebiliriz.</p>
+<p><img src="/blogs/img/library-writeup/6.png" alt="" loading="lazy" decoding="async"/></p>
+<p><strong>user.txt:</strong> <code>6d488cbb3f111d135722c33cb635f4ec</code></p>
+<p>Şimdi root.txt dosyasına erişmemiz lazım bunun içinde root yetkisine ihtiyacımız var.</p>
+<p>Önce <code>sudo -l</code> komutuyla root yetkisinde çalıştırabildiğimiz neler var kontrol ettim.</p>
+<p><img src="/blogs/img/library-writeup/7.png" alt="" loading="lazy" decoding="async"/></p>
+<p><code>bak.py</code> dosyası root yetkisi ile çalıştırılabiliyor fakat dosyayı değiştiremiyoruz bu nedenle tamamen dosyayı silip yerine kendi root shell dosyamı yazacağım.</p>
+<p><img src="/blogs/img/library-writeup/8.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Şimdi root kullanıcısı olduk. root.txt dosyasını açabiliriz.</p>
+<p><img src="/blogs/img/library-writeup/9.png" alt="" loading="lazy" decoding="async"/></p>
+<p><strong>root.txt:</strong> <code>e8c8c6c256c35515d1d344ee0488c617</code></p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/chocolatefactory-writeup/">Chocolate Factory Write-up</a></li><li><a class="underline" href="/blog/tryhackme-wgel/">TryHackMe — Wgel Writeup</a></li><li><a class="underline" href="/blog/easypeasy-writeup/">TryHackMe - EasyPeasy CTF Write-up</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"library-writeup","content":"\n![](/blogs/img/library-writeup/0.png)\n\nBugün Tryhackme’de bulunan Library isimli ctf odasını çözeceğiz.\n\nİlk olarak hedef makinede bir nmap taraması yaparak başlayalım.\n\n![](/blogs/img/library-writeup/1.png)\n\n**Komut:**\n```bash\nnmap -sV -p- 10.112.181.224\n```\n\n- `-sV` parametresini hedefte versiyon taraması yapmak için kullandık.\n- `-p-` parametersini hedef makinenin tüm portlarını taramak için kullandık.\n\nNmap tarmasına göre hedefte 2 port açık: 22(ssh) ve 80(http).\n\n80 portundan web sunucusuna girdim ve beni böyle bir sayfa karşıladı.\n\n![](/blogs/img/library-writeup/2.png)\n\nBu sayfada bulabildiğim ve işeme yarayabilecek tek şey “meliodas” kullanıcı adı idi.\n\nArdından gizli bir dizin bulma umuduyla hedef web sitesinde gobuster ile altdizin taraması yaptım.\n\n![](/blogs/img/library-writeup/3.png)\n\n**Komut:**\n```bash\ngobuster dir -u http://10.112.181.224/ -w /usr/share/wordlists/dirb/common.txt\n```\n\n- `dir` alt komutu ile altdizin taraması yapacaığımızı belirttik.\n- `-u` parametresi ile hedef url belirttik.\n- `-w` parametresi ile kullanılacak wordlist yolunu belirttik.\n\nBurda `/robots.txt` ilgimi çekti ve ilgili sayfaya gittim.\n\n![](/blogs/img/library-writeup/4.png)\n\nBurda gördüğüm rockyou bana rockyou.txt wordlistini hatırlattı ve odanın bana ipucu verdiğini düşünerek ssh portuna daha önce bulmuş olduğumuz “meliodas” kullanıcı adı ile brute-force saldırısı yapmaya karar verdim.\n\n![](/blogs/img/library-writeup/5.png)\n\n**Komut:**\n```bash\nhydra -l meliodas -P /usr/share/wordlists/rockyou.txt 10.112.181.224 ssh -f\n```\n\n- `-l` parametresi ile kullanıcı adı belirttik.\n- `-P` parametresi ile password dosyası belirttik.\n- `-f` parametresini hydra ilk başarılı loginde dursun diye kullandık\n- `ssh` diyerek saldıracağımız servisin ssh olduğunu belirttik.\n\nHydra bizim için kullanıcı adı ve şifreyi buldu.\n\n- **Username:** `meliodas`\n- **Password:** `iloveyou1`\n\nŞimdi bu bilgileri kullanarak ssh servisinden girelim.\n\nMeliodas kullanıcısı olarak giriş yaptıktan sonra home dizininden user.txt dosyasına erişebiliriz.\n\n![](/blogs/img/library-writeup/6.png)\n\n**user.txt:** `6d488cbb3f111d135722c33cb635f4ec`\n\nŞimdi root.txt dosyasına erişmemiz lazım bunun içinde root yetkisine ihtiyacımız var.\n\nÖnce `sudo -l` komutuyla root yetkisinde çalıştırabildiğimiz neler var kontrol ettim.\n\n![](/blogs/img/library-writeup/7.png)\n\n`bak.py` dosyası root yetkisi ile çalıştırılabiliyor fakat dosyayı değiştiremiyoruz bu nedenle tamamen dosyayı silip yerine kendi root shell dosyamı yazacağım.\n\n![](/blogs/img/library-writeup/8.png)\n\nŞimdi root kullanıcısı olduk. root.txt dosyasını açabiliriz.\n\n![](/blogs/img/library-writeup/9.png)\n\n**root.txt:** `e8c8c6c256c35515d1d344ee0488c617`","headingId":"tryhackme-library-write-up"}</script>
+</body>
+
+</html>

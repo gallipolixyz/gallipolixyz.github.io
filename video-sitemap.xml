@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://gallipoli.xyz/events/siber-guvenligin-psikolojisi/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/8WsSgUKh5c8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Siber Güvenliğin Psikolojisi: İnsan Davranışları Hakkında Araştırmalar</video:title>
+      <video:description>Siber Havadis iş birliğiyle insan davranışları, bilişsel önyargılar ve dijital karar verme üzerine bir söyleşi.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/8WsSgUKh5c8</video:player_loc>
+      <video:publication_date>2026-12-05T22:27:21-08:00</video:publication_date>
+      <video:duration>5203</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/23/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/rHP9SNMC48g/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Penetration Testing Experiences and Career Advice</video:title>
+      <video:description>In this webinar, we will dive into the world of penetration testing through the real-world experiences of a seasoned professional.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/rHP9SNMC48g</video:player_loc>
+      <video:publication_date>2026-04-04T01:29:11-07:00</video:publication_date>
+      <video:duration>5290</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/18/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/5vCNOQVjpfU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Application Security in the Age of AI</video:title>
+      <video:description>In this webinar, we will explore how application security is changing in the age of artificial intelligence. As AI accelerates code generation, organizations must rethink their AppSec strategies. We will discuss LLM-based attack vectors, how vulnerability management is evolving with AI, and what next-generation secure development processes should look like.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/5vCNOQVjpfU</video:player_loc>
+      <video:publication_date>2026-03-08T23:55:13-07:00</video:publication_date>
+      <video:duration>3260</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/17/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/PEfhFCzRM2w/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>AI in Pentesting: The Future of Security Testing</video:title>
+      <video:description>In this session, we will talk about how artificial intelligence is being used in penetration testing and how it is transforming modern security approaches. We will explore AI-powered tools for vulnerability discovery, automation, and attack simulations, along with their advantages, risks, and real-world use cases.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/PEfhFCzRM2w</video:player_loc>
+      <video:publication_date>2026-02-14T22:22:56-08:00</video:publication_date>
+      <video:duration>1300</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/16/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/n2U-dKL0AG8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>AI Security</video:title>
+      <video:description>&quot;Is Artificial Intelligence merely a technological revolution, or does it represent a new security risk?&quot; In an era where algorithms govern decision-making processes, understanding the security of AI systems has become a necessity rather than an option. In this webinar, we will explore model vulnerabilities, data privacy risks, and the next-generation cybersecurity standards evolving alongside artificial intelligence.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/n2U-dKL0AG8</video:player_loc>
+      <video:publication_date>2026-01-17T23:19:34-08:00</video:publication_date>
+      <video:duration>4350</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/15/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/o9GL_iZInVU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Blockchain &amp; Blockchain Security</video:title>
+      <video:description>&quot;Is Blockchain just about cryptocurrency, or is it the secure internet of the future?&quot; In an era where digital assets and decentralization are on the rise, understanding system security has become a necessity. In this webinar, we will discuss blockchain security layers, smart contract vulnerabilities, and evolving cybersecurity standards.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/o9GL_iZInVU</video:player_loc>
+      <video:publication_date>2026-01-10T00:19:17-08:00</video:publication_date>
+      <video:duration>3280</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/14/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/zziHu-AFOPM/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cyber Security &amp; Artificial Intelligence</video:title>
+      <video:description>Artificial intelligence is no longer just a productivity tool; it is a game-changer for cyber security. But is AI keeping us safer, or is it opening the door to new risks? Systems that detect attacks within seconds and algorithms that uncover threats beyond human recognition have become a part of our lives. In this webinar, we explore how security is being redefined in the age of artificial intelligence.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/zziHu-AFOPM</video:player_loc>
+      <video:publication_date>2025-12-20T23:26:24-08:00</video:publication_date>
+      <video:duration>4768</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/13/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/tTDSjzqVAco/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Man In The Middle &amp; Bettercap Workshop</video:title>
+      <video:description>In this live session, we will explore what a Man-In-The-Middle (MITM) attack is and observe how the Bettercap tool can be used in real-world scenarios. If you’re curious about offensive security techniques and network manipulation tactics, don’t miss this interactive training session!</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/tTDSjzqVAco</video:player_loc>
+      <video:publication_date>2025-10-27T00:11:45-07:00</video:publication_date>
+      <video:duration>3412</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/22/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/c8JO2iLiXpw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cloud Computing and Virtualization</video:title>
+      <video:description>Cloud systems are a technological model used today to provide easy access to shared resources over IT systems. We have planned a training session to discuss exactly what this virtual service, which replaces physical hardware, entails.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/c8JO2iLiXpw</video:player_loc>
+      <video:publication_date>2025-10-19T00:33:32-07:00</video:publication_date>
+      <video:duration>5089</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/21/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/bI5ZXXnpEbY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cybersecurity Culture</video:title>
+      <video:description>We are bringing you a crucial topic for companies. In the corporate world, security is only possible through employee awareness and a shared culture.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/bI5ZXXnpEbY</video:player_loc>
+      <video:publication_date>2025-10-08T00:09:50-07:00</video:publication_date>
+      <video:duration>3145</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/20/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/q02RHmr8HUo/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Career Development</video:title>
+      <video:description>We are here with an opportunity to shape your career in cybersecurity. In this webinar, we will learn ways to stand out in the industry under the topics of talent management and career development.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/q02RHmr8HUo</video:player_loc>
+      <video:publication_date>2025-10-05T00:17:08-07:00</video:publication_date>
+      <video:duration>4291</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/qoGKLsIEIbk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Introduction to Burp Suite</video:title>
+      <video:description>Burp Suite, one of the leading web application security tools, is an application that almost every cybersecurity professional has downloaded, installed, or explored at least once.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/qoGKLsIEIbk</video:player_loc>
+      <video:publication_date>2025-09-29T00:04:28-07:00</video:publication_date>
+      <video:duration>3628</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Ar0Uo6Zja7M/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Linux Kernel Architecture and Security 102</video:title>
+      <video:description>In this training, we will dive deeper into the Linux kernel architecture and its security mechanisms. Topics include:</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Ar0Uo6Zja7M</video:player_loc>
+      <video:publication_date>2025-09-21T23:52:09-07:00</video:publication_date>
+      <video:duration>2930</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/11/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K1Fyjw1P2J4/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>From PoC to PR: Roadmap for Open Source Security Contributions</video:title>
+      <video:description>Join us for a training that explores how to contribute to open source projects in the context of security. Topics include:</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/K1Fyjw1P2J4</video:player_loc>
+      <video:publication_date>2025-09-14T00:18:46-07:00</video:publication_date>
+      <video:duration>3415</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/10/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/KKj7pZt6ydc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cyber Intelligence with N8N</video:title>
+      <video:description>We will discuss the logic of n8n as an automation tool, its use cases, and why it can also be preferred in cyber intelligence. Let’s take a closer look at the most popular open-source tool that works by connecting to applications via APIs.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/KKj7pZt6ydc</video:player_loc>
+      <video:publication_date>2025-09-07T01:45:38-07:00</video:publication_date>
+      <video:duration>5790</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/eb1v8ZooRmQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Kişisel Gizlilik ve Güvenlik - Trackerlar</video:title>
+      <video:description>In our daily lives, the websites we visit, mobile applications we use, and devices we interact with constantly leave behind digital traces. Often without realizing it, these traces reveal our identity and habits. Trackers (tracking technologies) collect and process this data — but how exactly do they work, what kind of data do they gather, and what can be done with this information? In this training, we will explore how we are tracked, what privacy tools exist, and how we can protect ourselves.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/eb1v8ZooRmQ</video:player_loc>
+      <video:publication_date>2025-09-09T21:38:46-07:00</video:publication_date>
+      <video:duration>7728</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/6/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7gK30jYU6Mk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GRC and Cybersecurity</video:title>
+      <video:description>What makes an attacker&#39;s job harder? A controlled, well-organized, and awareness-driven cybersecurity environment!</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/7gK30jYU6Mk</video:player_loc>
+      <video:publication_date>2025-09-09T21:38:26-07:00</video:publication_date>
+      <video:duration>3995</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/5/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/9vuoDtLfZc4/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Security Perspectives on Modern Web Applications</video:title>
+      <video:description>We interact with web applications daily—but how do they work and how are they secured? This training will illuminate these questions with a comprehensive approach. We&#39;ll start by examining how HTTP requests are handled and the fundamentals of client-server interactions. Then, we’ll delve into Modern Web Architecture shaped by concepts like microservices, containerization, and service mesh. Understanding the structure isn’t enough—we must identify weaknesses too. We&#39;ll explore how data leaks can occur through cache vulnerabilities and analyze security risks posed by GraphQL’s flexibility with real-world examples.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/9vuoDtLfZc4</video:player_loc>
+      <video:publication_date>2025-09-09T06:08:57-07:00</video:publication_date>
+      <video:duration>7654</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/4/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/-RXKw-lus08/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Linux Kernel 101</video:title>
+      <video:description>Explore the structure and importance of the Linux Kernel—the heart of operating systems. This session will cover how the kernel bridges the system and hardware, focusing on its internal components and security mechanisms.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/-RXKw-lus08</video:player_loc>
+      <video:publication_date>2025-07-17T01:41:23-07:00</video:publication_date>
+      <video:duration>1792</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/2/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/eXItJWBqNaw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Splunk Training 101</video:title>
+      <video:description>Master the fundamentals of cybersecurity with real-time data analysis, SPL (Search Processing Language) queries, log correlation techniques, and alert generation. This training is ideal for aspiring SOC analysts, security professionals, and anyone looking to detect threats through effective log analysis.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/eXItJWBqNaw</video:player_loc>
+      <video:publication_date>2025-07-13T13:39:26-07:00</video:publication_date>
+      <video:duration>3337</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/3/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/8uJBP8BhdU0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Bug Bounty Recon</video:title>
+      <video:description>Learn how to accurately define the scope and analyze targets before starting a web application vulnerability hunt. This training covers system scoping, asset identification, subdomain discovery, IP range analysis, directory enumeration, categorization, and prioritization techniques.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/8uJBP8BhdU0</video:player_loc>
+      <video:publication_date>2025-09-09T06:08:50-07:00</video:publication_date>
+      <video:duration>4551</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gallipoli.xyz/events/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/zGLbBXJrRSw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The New Era of Cybersecurity Shaped by Artificial Intelligence</video:title>
+      <video:description>Explore how artificial intelligence is transforming cybersecurity. From AI-powered attacks to defense mechanisms, discover the future threats and evolving protection strategies in this expert-led session.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/zGLbBXJrRSw</video:player_loc>
+      <video:publication_date>2025-06-10T12:25:15-07:00</video:publication_date>
+      <video:duration>2666</video:duration>
+    </video:video>
+  </url>
+</urlset>

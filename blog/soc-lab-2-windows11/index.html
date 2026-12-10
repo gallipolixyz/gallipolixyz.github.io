@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Lab Rehberi Bölüm 2: Windows 11 | Gallipoli</title>
+  <meta name="description" content="Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="SOC Lab Rehberi Bölüm 2: Windows 11 | Gallipoli">
+  <meta property="og:description" content="Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/soc-lab-2-windows11/win11.webp">
+  <meta property="og:image:alt" content="SOC Lab Rehberi Bölüm 2: Windows 11">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/soc-lab-2-windows11/">
+  <meta property="article:published_time" content="2026-04-17T09:30:20Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="SOC Lab Rehberi Bölüm 2: Windows 11 | Gallipoli">
+  <meta name="twitter:description" content="Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/soc-lab-2-windows11/win11.webp">
+  <meta name="twitter:image:alt" content="SOC Lab Rehberi Bölüm 2: Windows 11">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/soc-lab-2-windows11/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/soc-lab-2-windows11/#webpage","name":"SOC Lab Rehberi Bölüm 2: Windows 11","description":"Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.","url":"https://gallipoli.xyz/blog/soc-lab-2-windows11/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/soc-lab-2-windows11/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/soc-lab-2-windows11/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/soc-lab-2-windows11/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"SOC Lab Rehberi Bölüm 2: Windows 11","item":"https://gallipoli.xyz/blog/soc-lab-2-windows11/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/soc-lab-2-windows11/#article","url":"https://gallipoli.xyz/blog/soc-lab-2-windows11/","headline":"SOC Lab Rehberi Bölüm 2: Windows 11","description":"Bu bölümde, pfSense’in koruması altındaki iç ağımızda (LAN) konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/soc-lab-2-windows11/win11.webp","keywords":["soc","windows","lab"],"datePublished":"2026-04-17T09:30:20Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/soc-lab-2-windows11/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">SOC Lab Rehberi Bölüm 2: Windows 11</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="soc-lab-rehberi-bölüm-2-windows-11">SOC Lab Rehberi Bölüm 2: Windows 11</h1><p>Güven Emre Keskin · <time datetime="2026-04-17T09:30:20Z">17 Nisan 2026</time></p></header><p>Bu bölümde, pfSense’in koruması altındaki iç ağımızda konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.</p>
+<p>Bir SOC laboratuvarında sadece firewall’un olması yeterli değildir; trafiğin bir noktadan bir noktaya akması ve bu akışın izlenebilir olması gerekir. Windows 11, hem modern saldırı yüzeylerini anlamak hem de kurumsal bir uç nokta (endpoint) cihazının nasıl log ürettiğini görmek için ideal bir seçimdir. Bu adımda, analiz makinemizi dış dünyadan izole edip pfSense’in arkasına güvenli bir şekilde yerleştirerek laboratuvarımızın operasyonel yeteneklerini hayata geçiriyoruz.</p>
+<hr/>
+<h2 id="1-windows-11-iso-dosyasını-i̇ndirme">1) Windows 11 ISO Dosyasını İndirme</h2>
+<p>Kuruluma başlamak için ihtiyacımız olan ilk şey, Microsoft&#x27;un resmi web sitesinden indirebileceğimiz güncel bir Windows 11 Disk Görüntüsüdür (ISO).</p>
+<ol>
+<li>
+<p>Microsoft&#x27;un resmi &quot;Windows 11&#x27;i İndirin&quot; sayfasına gidin.</p>
+</li>
+<li>
+<p>Sayfada karşınıza çıkan seçeneklerden &quot;Windows 11 Disk Görüntüsünü (ISO) İndirme&quot; (Disk Image ISO) başlığını bulun. Buradaki açılır menüden &quot;Windows 11 (multi-edition ISO)&quot; seçeneğini işaretleyin.</p>
+</li>
+<li>
+<p>SOC laboratuvarımızda teknik dokümantasyon ve log takibini kolaylaştırmak adına &quot;English (United States)&quot; dilini seçmenizi öneririm. Seçimi yaptıktan sonra &quot;Confirm&quot; butonuna tıklayın.</p>
+</li>
+<li>
+<p>Son aşamada karşınıza çıkan &quot;64-bit Download&quot; butonuna basarak ISO dosyasını bilgisayarınıza indirin.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="2-sanal-makine-oluşturma">2) Sanal Makine Oluşturma</h2>
+<p>ISO dosyamız hazır olduğuna göre VirtualBox üzerinde makinemizi oluşturmaya başlayabiliriz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_1.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu aşamada yaptığımız temel konfigürasyonlar şunlardır:</p>
+<ul>
+<li>
+<p>VM Name: Makinemize soc_win11 ismini veriyoruz. (istediğiniz ismi verebilirsiniz)</p>
+</li>
+<li>
+<p>ISO Image: İndirdiğimiz güncel Windows 11 ISO dosyasını  &quot;ISO Image&quot; satırında seçiyoruz.</p>
+</li>
+<li>
+<p>Edition: Gelişmiş ağ ve güvenlik özelliklerini (Group Policy, RDP vb.) kullanabilmek için Windows 11 Pro sürümüyle ilerliyoruz.</p>
+</li>
+<li>
+<p>Unattended Installation: Bu kutucuğu boş bırakıyoruz. Amacımız, kurulum esnasındaki kullanıcı ve ağ ayarlarını manuel olarak yapılandırarak SOC gereksinimlerimize göre özelleştirmektir.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="3-donanım-kaynaklarının-belirlenmesi">3) Donanım Kaynaklarının Belirlenmesi</h2>
+<p>Windows 11, önceki sürümlere göre donanım konusunda biraz daha seçicidir. Analiz makinemizin hem pfSense üzerinden gelen trafiği akıcı bir şekilde işlemesi hem de güvenlik araçlarını (SIEM agentları, EDR simülatörleri vb.) kasmadan çalıştırabilmesi için kaynaklarımızı cömert ama dengeli kullanıyoruz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_2.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda yaptığımız seçimler:</p>
+<ul>
+<li>
+<p>Base Memory (RAM): Windows 11 için minimum sınır 4 GB (4096 MB) olmalıdır. Eğer ana makinenizin RAM kapasitesi yüksekse 8 GB da verilebilir, ancak laboratuvar ortamı için 4 GB ideal bir başlangıç noktasıdır.</p>
+</li>
+<li>
+<p>Processors (CPU): Akıcı bir deneyim için en az 2 çekirdek (CPU) atıyoruz. Tek çekirdekli bir yapılandırma, analiz sırasında sistemin kilitlenmesine neden olabilir.</p>
+</li>
+<li>
+<p>EFI Desteği: Windows 11&#x27;in modern güvenlik gereksinimleri nedeniyle &quot;Use EFI&quot; kutucuğunun işaretli olduğundan emin oluyoruz. Bu, sistemin güvenli önyükleme (Secure Boot) yapısını simüle etmemize olanak tanır.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="4-sanal-disk-oluşturma">4) Sanal Disk Oluşturma</h2>
+<p>Windows 11, işletim sistemi dosyaları ve çalışma alanı için hatırı sayılır bir disk alanına ihtiyaç duyar. Ayrıca SOC laboratuvarımızda analiz yaparken çeşitli araçlar kuracağımız ve log biriktireceğimiz için diski çok dar tutmamalıyız.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_3.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekrandaki yapılandırma detaylarımız:</p>
+<ul>
+<li>
+<p>Disk Size: Windows 11 için önerilen minimum disk alanı olan 64 GB değerini belirliyoruz. Bu alan, temel analiz araçları ve sistem dosyaları için yeterli bir başlangıç noktasıdır.</p>
+</li>
+<li>
+<p>Hard Disk File Type: Varsayılan olan VDI (VirtualBox Disk Image) formatını seçiyoruz.</p>
+</li>
+<li>
+<p>Depolama Tipi: &quot;Pre-allocate Full Size&quot; seçeneğini işaretlemiyoruz. Bu sayede disk, fiziksel bilgisayarınızda hemen 64 GB yer kaplamak yerine, sadece Windows içinde kullanılan veri miktarı kadar büyüyecektir (Dynamic Allocation).</p>
+</li>
+</ul>
+<p>Ayarları tamamladıktan sonra Finish butonuna basarak sanal makine oluşturma sihirbazını sonlandırıyoruz.</p>
+<hr/>
+<h2 id="5-ağ-kartının-yapılandırılması">5) Ağ Kartının Yapılandırılması</h2>
+<p>Laboratuvar ortamımızda Windows 11 makinesi bir &quot;uç nokta&quot; (endpoint) görevi görür. Bu makinenin internete kendi başına değil, kurduğumuz pfSense üzerinden çıkması ve saldırı senaryolarında pfSense tarafından izlenebilmesi için ağ kartını doğru yapılandırmalıyız.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_4.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda yaptığımız hayati ayarlar şunlardır:</p>
+<ul>
+<li>
+<p>Attached to: Bu seçeneği mutlaka Internal Network olarak ayarlıyoruz. Bu sayede makineyi fiziksel ağımızdan izole ederek tamamen sanal bir ağ içine hapsediyoruz.</p>
+</li>
+<li>
+<p>Name: Ağ ismi olarak pfSense kurulumunda LAN bacağı için belirlediğimiz SOC-LAN ismini seçiyoruz. Böylece Windows 11 ve pfSense LAN bacağı aynı sanal kabloya bağlanmış olur.</p>
+</li>
+<li>
+<p>Promiscuous Mode: Analiz makinemizde trafiği koklamamıza (sniffing) gerek olmadığı için bu ayarı Deny modunda bırakabiliriz.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="6-i̇şletim-sistemi-kurulumu">6) İşletim Sistemi Kurulumu</h2>
+<p>Sanal makinemizi çalıştırdıktan sonra karşımıza gelen kurulum ekranları aşağıdaki gibi olmalıdır.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/settings.png" alt="" loading="lazy" decoding="async"/></p>
+<ol>
+<li>
+<p>Language &amp; Region: Teknik terimlerin evrenselliği ve log takibinin kolaylığı için kurulum dilini English (United States) olarak bırakıyoruz.</p>
+</li>
+<li>
+<p>Keyboard Layout: Kullandığınız fiziksel klavyeye göre düzeni seçin (genellikle US veya TR-Q).</p>
+</li>
+<li>
+<p>Setup Option: &quot;Install Windows 11&quot; seçeneğiyle temiz bir kurulum başlatıyoruz. Dosyalarımızın silineceğine dair uyarıyı onaylayarak devam ediyoruz.</p>
+</li>
+<li>
+<p>Product Key: &quot;I don&#x27;t have a product key&quot; diyerek bu adımı atlıyoruz. Laboratuvar ortamı için Windows&#x27;u etkinleştirmeden de tüm analiz fonksiyonlarını kullanabiliriz.</p>
+</li>
+<li>
+<p>Operating System: İşte en kritik nokta! Listeden mutlaka Windows 11 Pro sürümünü seçiyoruz. Remote Desktop, BitLocker ve Group Policy Management gibi özellikler sadece Pro ve üstü sürümlerde mevcuttur.</p>
+</li>
+<li>
+<p>License Terms: Lisans koşullarını kabul ediyoruz.</p>
+</li>
+</ol>
+<hr/>
+<p>Kurulum sihirbazındaki temel seçimleri yaptıktan sonra Windows, dosyaları nereye yüklemek istediğimizi soruyor. Bu aşamada sanal diskimizi seçiyoruz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_11.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Gerekli tüm yapılandırmaları ve disk seçimini yaptıktan sonra karşımıza çıkan bu özet ekranı, SOC laboratuvarımız için yaptığımız ayarların doğruluğunu teyit etmemizi sağlıyor.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_12.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Install butonuna bastığımızda, kurulum süreci başlıyor. Windows dosyaları kopyalayacak, özellikleri yükleyecek ve sistem birkaç kez yeniden başlayacak.</p>
+<hr/>
+<h2 id="7-i̇nternet-ve-microsoft-hesabı-zorunluluğunu-aşmak-bypassnro">7) İnternet ve Microsoft Hesabı Zorunluluğunu Aşmak (BypassNRO)</h2>
+<p>Kurulum sonrası Windows 11 bizi karşılama ekranıyla selamlıyor. Microsoft&#x27;un bu aşamadaki internet dayatmasını küçük bir komutla devre dışı bırakıyoruz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/connect.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="adım-adım-bypass-süreci">Adım Adım Bypass Süreci:</h3>
+<ol>
+<li>
+<p>Ağ Bağlantısı Ekranı: Karşımıza &quot;Let&#x27;s connect you to a network&quot; ekranı geldiğinde, internetimiz olmadığı için (veya bağlanmak istemediğimiz için) burada takılıyoruz. Normalde &quot;Next&quot; butonu aktif olmayacaktır.</p>
+</li>
+<li>
+<p>Komut Satırını Açma: Klavyemizden Shift + F10 tuş kombinasyonuna basarak siyah komut satırı (CMD) ekranını çağırıyoruz.</p>
+</li>
+<li>
+<p>Komut: Açılan siyah ekrana şu komutu yazıp Enter&#x27;a basıyoruz:
+OOBE\BYPASSNRO</p>
+</li>
+<li>
+<p>Yeniden Başlatma: Bu komutu girdikten sonra sistem otomatik olarak yeniden başlayacaktır.</p>
+</li>
+</ol>
+<hr/>
+<p>Sistem &quot;BYPASSNRO&quot; komutundan sonra yeniden başladığında, karşımıza yine aynı ağ bağlantısı ekranı geliyor. Ancak bu sefer bir farkla!</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_17.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Görselde de görebileceğiniz üzere, artık sağ alt köşede &quot;I don&#x27;t have internet&quot; seçeneği belirdi.
+Bu seçeneğe tıklayarak devam ediyoruz.</p>
+<hr/>
+<h2 id="8-yerel-kullanıcı-hesabı-ve-güvenlik-yapılandırması">8) Yerel Kullanıcı Hesabı ve Güvenlik Yapılandırması</h2>
+<p>Laboratuvarımızda kullanacağımız yerel yönetici hesabını tanımlıyoruz. SOC ortamında bu hesabı, ileride Wazuh dashboard veya analiz araçlarını yönetmek için ana yetkili olarak kullanacağız.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/nps.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu üç adımlı süreçte şu yapılandırmayı uyguluyoruz:</p>
+<ol>
+<li>
+<p>Kullanıcı Adı Belirleme: Makineye &quot;Who&#x27;s going to use this device?&quot; sorusuna karşılık, SOC_Admin ismini veriyoruz. Bu, hem hesabın amacını netleştirir hem de kişisel hesaplardan ayrıştırır.</p>
+</li>
+<li>
+<p>Güçlü Parola Oluşturma: Lab ortamı da olsa, siber güvenlik disiplini gereği tahmin edilmesi zor bir parola belirliyoruz. Unutmayın, bu makine pfSense arkasında olsa bile, ağ içindeki diğer zafiyetli makinelerden gelebilecek yanal hareketlere (Lateral Movement) karşı ilk savunma hattınız parolanızdır.</p>
+</li>
+<li>
+<p>Güvenlik Soruları: Parolayı unutma ihtimaline karşı Windows&#x27;un zorunlu kıldığı 3 adet güvenlik sorusunu yanıtlayarak bu aşamayı tamamlıyoruz.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="9-kurulumun-tamamlanması-masaüstüne-merhaba">9) Kurulumun Tamamlanması: Masaüstüne Merhaba</h2>
+<p>Windows 11 bizi masaüstü ekranıyla karşılıyor.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_23.png" alt="" loading="lazy" decoding="async"/></p>
+<h2 id="10-ağ-bağlantısının-doğrulanması-pfsense-ile-el-sıkışma">10) Ağ Bağlantısının Doğrulanması: pfSense ile El Sıkışma</h2>
+<p>Windows 11 kurulumu bitti ve masaüstüne ulaştık. Ancak makinemiz şu an izole bir sanal kabloyla pfSense’e bağlı. Şimdi, pfSense’in bu makineyi tanıyıp tanımadığını ve doğru IP yapılandırmasını sunup sunmadığını test ediyoruz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/ipconfig.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="bu-süreçte-karşılaştığımız-senaryolar-ve-çözüm-adımlarımız">Bu süreçte karşılaştığımız senaryolar ve çözüm adımlarımız:</h3>
+<ol>
+<li>
+<p>APIPA Sorunu (Görsel 1 &amp; 2): İlk ipconfig komutunu çalıştırdığımızda IPv4 adresinin 169.254.x.x bloğunda olduğunu görüyoruz. Bu bir APIPA (Automatic Private IP Addressing) adresidir.
+Anlamı şudur: &quot;Windows bir DHCP sunucusu aradı ama ağda cevap veren kimseyi bulamadı.&quot; Bu durumun sebebi, pfSense sanal makinemizin henüz kapalı olmasıdır.</p>
+</li>
+<li>
+<p>IP Yenileme (Görsel 3): pfSense makinesini başlattıktan sonra, Windows üzerindeki ağ kartına &quot;tekrar ara&quot; talimatı vermek için şu komutları sırasıyla uyguluyoruz:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>ipconfig /release: Mevcut (hatalı) IP adresini bırakır.</p>
+</li>
+<li>
+<p>ipconfig /renew: pfSense’ten yeni bir adres talep eder.</p>
+</li>
+<li>
+<p>Başarılı Bağlantı: Yenileme işleminden sonra makinemizin başarıyla 192.168.1.100 IP adresini aldığını görüyoruz.</p>
+</li>
+<li>
+<p>Default Gateway: 192.168.1.1 (pfSense LAN bacağı).</p>
+</li>
+<li>
+<p>DNS Suffix: home.arpa (pfSense varsayılanı).</p>
+</li>
+</ul>
+<hr/>
+<p>Doğru IP yapılandırmasını (192.168.1.100) aldığımızı gördükten sonra, bu bağlantının stabilitesini test etmek için pfSense&#x27;e bir ping isteği gönderiyoruz. Bu adım, Windows 11 makinemiz ile pfSense arasındaki sanal kablonun ve konfigürasyonun kusursuz çalıştığının son onayıdır.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_27.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Artık Windows 11 makinemiz, pfSense’in yönettiği iç ağın resmi bir üyesi!</p>
+<hr/>
+<h2 id="11-pfsense-web-arayüzüne-i̇lk-erişim">11) pfSense Web Arayüzüne İlk Erişim</h2>
+<p>Windows 11 üzerinde IP yapılandırmamızın sorunsuz çalıştığını ve gateway&#x27;e (192.168.1.1) ulaşabildiğimizi ping testiyle kanıtlamıştık. Şimdi ise tarayıcımızı açarak bu bağlantıyı görsel bir yönetim paneline dönüştürüyoruz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/pflogin.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="adım-adım-giriş-süreci">Adım Adım Giriş Süreci:</h3>
+<ol>
+<li>
+<p>Sertifika Uyarısı (Görsel 1 &amp; 2): Tarayıcıya <a href="https://192.168.1.1/">https://192.168.1.1</a> yazdığımızda karşımıza &quot;Your connection isn&#x27;t private&quot; uyarısı çıkar. Bu durum sizi korkutmasın; pfSense varsayılan olarak kendi imzaladığı (self-signed) bir SSL sertifikası kullandığı için tarayıcı bunu &quot;tanınmayan bir otorite&quot; olarak görür. Advanced butonuna basarak &quot;Continue to 192.168.1.1 (unsafe)&quot; seçeneğiyle ilerliyoruz.</p>
+</li>
+<li>
+<p>Giriş Paneli (Görsel 3): Karşımıza pfSense giriş ekranı geliyor.</p>
+</li>
+</ol>
+<p>Varsayılan Bilgiler: Henüz bir değişiklik yapmadıysak, sisteme şu bilgilerle giriş yapıyoruz:</p>
+<ul>
+<li>
+<p>Username: admin</p>
+</li>
+<li>
+<p>Password: pfsense</p>
+</li>
+</ul>
+<p>SIGN IN butonuna tıkladığımızda, artık laboratuvarımızın tüm kurallarını yazacağımız, Suricata&#x27;yı yapılandıracağımız ve trafiği izleyeceğimiz pfSense dashboard&#x27;una ulaşmış oluyoruz.</p>
+<hr/>
+<h2 id="12-pfsense-yapılandırması">12) pfSense Yapılandırması</h2>
+<p>Giriş yaptıktan sonra pfSense, sistemi adım adım yapılandırmamıza olanak tanıyan &quot;pfSense Setup Wizard&quot; ekranını karşımıza çıkarıyor. Bu sihirbaz, firewall&#x27;un hostname bilgilerinden zaman sunucusu ayarlarına kadar birçok temel parametreyi tek bir akışta düzenlememizi sağlar.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_33.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Setup Wizard içerisinde ilerlerken, laboratuvar ortamımızın düzenli ve profesyonel görünmesi için bazı temel isimlendirme ve bölge ayarlarını yapıyoruz. Bu ayarlar, ileride log analizi yaparken olayların hangi zaman diliminde ve hangi cihazda gerçekleştiğini anlamamız için kritiktir.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/pfset1.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırdığımız-alanlar">Yapılandırdığımız Alanlar:</h3>
+<ol>
+<li>
+<p>Hostname &amp; Domain (Görsel 1): Cihazımıza ağ üzerindeki ismi olan pfSense adını veriyoruz.</p>
+</li>
+<li>
+<p>Domain: Laboratuvarımız için özel bir alan adı olan soc.lab uzantısını belirliyoruz. Bu sayede cihazlarımıza cihazadi.soc.lab şeklinde erişebiliriz.</p>
+</li>
+<li>
+<p>DNS Sunucuları (Görsel 2): Sistemimize dış dünyayı bulabilmesi için Google DNS adreslerini (8.8.8.8 ve 8.8.4.4) tanımlıyoruz.</p>
+</li>
+<li>
+<p>Override DNS seçeneğini boş bırakarak, pfSense&#x27;in bizim belirlediğimiz DNS&#x27;leri kullanmasını zorunlu kılıyoruz.</p>
+</li>
+<li>
+<p>Zaman Dilimi (Görsel 3): Logların doğru zaman damgalarıyla (timestamp) kaydedilmesi siber olay müdahalesinde (Incident Response) her şeydir. Bu yüzden Timezone ayarını Europe/Istanbul olarak güncelliyoruz.</p>
+</li>
+<li>
+<p>Zaman sunucusu olarak varsayılan 2.pfsense.pool.ntp.org adresini kullanmaya devam ediyoruz.</p>
+</li>
+</ol>
+<hr/>
+<p>pfSense&#x27;in kimlik bilgilerini belirledikten sonra, sihirbaz bizi dış ağ bağlantı ayarlarını yapacağımız Configure WAN Interface ekranına getiriyor. Laboratuvar ortamımızda pfSense, interneti ana makinemizin (Host) ağından alacağı için burada dinamik bir yapı tercih ediyoruz.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/pfset2.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-detayları">Yapılandırma Detayları:</h3>
+<ol>
+<li>
+<p>Configuration Type (Görsel 1): WAN bağlantı tipini DHCP olarak seçiyoruz. Bu sayede pfSense, sanallaştırma platformunuzun sunduğu sanal ağ üzerinden otomatik olarak bir IP adresi alacaktır.</p>
+</li>
+<li>
+<p>General Configuration (Görsel 2): MAC adresi klonlama veya MTU/MSS gibi özel ayarları, spesifik bir ISP kısıtlaması yoksa boş bırakıyoruz. Standart lab ortamları için varsayılan değerler en stabilidir.</p>
+</li>
+<li>
+<p>DHCP Client Configuration (Görsel 3): Burada herhangi bir &quot;DHCP Hostname&quot; belirtmemize gerek yok. pfSense, üst ağdaki DHCP sunucusundan adresini alıp internet çıkışını otomatik olarak organize edecektir.</p>
+</li>
+</ol>
+<hr/>
+<p>WAN arayüzü ayarlarında DHCP seçimini yaptıktan sonra pfSense, farklı bağlantı senaryoları için kullanılabilecek PPPoE ve PPTP gibi protokollerin yapılandırma seçeneklerini sunar. Laboratuvar ortamımızda bu alanları genellikle boş bıraksak da, bu protokollerin ne işe yaradığını bilmek ağ mimarisini anlamak açısından önemlidir.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/pfset3.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-seçenekleri">Yapılandırma Seçenekleri:</h3>
+<ol>
+<li>
+<p>PPPoE Configuration (Görsel 1): Genellikle doğrudan bir modeme bağlıysanız ve internete çıkış için kullanıcı adı/şifre gerekliyse bu alan kullanılır. Sanal labımızda üst katmandan IP aldığımız için buraları yapılandırmadan geçiyoruz.</p>
+</li>
+<li>
+<p>PPTP Configuration (Görsel 2): Eski bir VPN tünelleme protokolü olan PPTP ayarları burada yer alır. Güvenlik zafiyetleri nedeniyle modern siber güvenlik mimarilerinde artık pek tercih edilmese de, pfSense hala uyumluluk adına bu desteği sunmaktadır.</p>
+</li>
+</ol>
+<h3 id="not-eğer-pfsensei-sanal-bir-ortam-yerine-doğrudan-fiziksel-bir-hatta-ana-router-olarak-kuruyorsanız-ispnizden-aldığınız-kullanıcı-bilgilerini-görsel-1deki-alanlara-girmeniz-gerekecektir">Not: Eğer pfSense&#x27;i sanal bir ortam yerine doğrudan fiziksel bir hatta ana router olarak kuruyorsanız, ISP&#x27;nizden aldığınız kullanıcı bilgilerini Görsel 1&#x27;deki alanlara girmeniz gerekecektir.</h3>
+<hr/>
+<p>Sihirbazın sonuna yaklaşırken pfSense, ağ trafiğini filtrelemek ve yerel ağımızı tanımlamak için bizden son onayları istiyor. Bu aşamada yapacağımız seçimler, laboratuvarın izolasyon seviyesini belirler.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/pfset4.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="yapılandırma-adımları">Yapılandırma Adımları:</h3>
+<ol>
+<li>
+<p>RFC1918 ve Bogon Bloklama (Görsel 1): Bu seçenek, yerel ağ adreslerinden (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) WAN bacağına gelen trafiği engeller.</p>
+</li>
+<li>
+<p>Block Bogon Networks: İnternet üzerinde henüz rezerve edilmemiş veya sahte kaynaklı paketleri engeller.</p>
+</li>
+<li>
+<p>LAN Interface (Görsel 2): Burada pfSense&#x27;in iç ağdaki IP adresini (192.168.1.1) ve alt ağ maskesini (24 yani 255.255.255.0) teyit ediyoruz. Bu adres, Windows 11 analiz makinemizin varsayılan geçidi (Gateway) olmaya devam edecek.</p>
+</li>
+<li>
+<p>Yönetici Parolası (Görsel 3): Varsayılan parolayı, sadece sizin bildiğiniz güçlü bir parolayla değiştiriyoruz. Bu parola hem Web arayüzü hem de konsol erişimi için geçerli olacaktır.</p>
+</li>
+</ol>
+<hr/>
+<p>Tüm ağ, kimlik ve güvenlik yapılandırmalarını tamamladıktan sonra, pfSense bu değişiklikleri sisteme işlemeden önce bizden son bir onay istiyor.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_45.png" alt="" loading="lazy" decoding="async"/></p>
+<h3 id="bu-ekrandaki-reload-butonuna-tıkladığınızda">Bu ekrandaki &quot;Reload&quot; butonuna tıkladığınızda:</h3>
+<ul>
+<li>
+<p>pfSense tüm servisleri (DHCP, DNS, Firewall kuralları vb.) yeni ayarlarınızla birlikte yeniden başlatır.</p>
+</li>
+<li>
+<p>Belirlediğiniz yeni yönetici parolası aktif hale gelir.</p>
+</li>
+<li>
+<p>Ağ arayüzleri, tanımladığınız kurallar çerçevesinde trafiği yönetmeye başlar.</p>
+</li>
+</ul>
+<p>Kısa bir bekleme süresinin ardından, pfSense kurulumun başarıyla bittiğini bildiren final mesajını gösterecek ve bizi asıl operasyon merkezimiz olan Dashboard&#x27;a yönlendirecektir.</p>
+<hr/>
+<p>Tüm ağ ayarlarını, güvenlik sıkılaştırmalarını ve DNS yapılandırmalarını geride bıraktık. pfSense, yaptığımız değişiklikleri başarıyla işledi ve artık tam kapasite çalışmaya hazır.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_46.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Finish diyerek devam ediyoruz.</p>
+<hr/>
+<p>Kurulum sihirbazını başarıyla tamamladıktan sonra, bizi pfSense&#x27;in Dashboard paneli karşılıyor.</p>
+<p><img src="/blogs/img/soc-lab-2-windows11/win_47.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Şu anki yapımızda Windows 11 makinemiz ağda tek başına takılıyor. Ancak gerçek bir siber saldırı senaryosu genellikle bir Domain yapısı içerisinde gerçekleşir. Bu yüzden bir sonraki bölümde:</p>
+<ul>
+<li>
+<p>Windows Server 2022 kurulumunu gerçekleştireceğiz.</p>
+</li>
+<li>
+<p>Active Directory Domain Services rolünü kurarak laboratuvarımıza bir kimlik vereceğiz.</p>
+</li>
+<li>
+<p>Windows 11 makinemizi bu domaine dahil ederek merkezi yönetim ve loglama sürecinin ilk adımlarını atacağız.</p>
+</li>
+</ul></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/soc-lab-3-winserver/">SOC Lab Rehberi Bölüm 3: Windows Server</a></li><li><a class="underline" href="/blog/usb-bellek-windows-dijital-izler/">USB Bellek Çıkarıldıktan Sonra Windows’ta Kalan İzler</a></li><li><a class="underline" href="/blog/windows-loglari-ransomware-taramasi/">Windows Güvenlik Logları ile Ransomware Taraması</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"soc-lab-2-windows11","content":"\nBu bölümde, pfSense’in koruması altındaki iç ağımızda konumlanacak, saldırıları analiz edeceğimiz ve güvenlik araçlarımızı koşturacağımız Windows 11 makinesinin kurulumunu gerçekleştiriyoruz.\n\nBir SOC laboratuvarında sadece firewall’un olması yeterli değildir; trafiğin bir noktadan bir noktaya akması ve bu akışın izlenebilir olması gerekir. Windows 11, hem modern saldırı yüzeylerini anlamak hem de kurumsal bir uç nokta (endpoint) cihazının nasıl log ürettiğini görmek için ideal bir seçimdir. Bu adımda, analiz makinemizi dış dünyadan izole edip pfSense’in arkasına güvenli bir şekilde yerleştirerek laboratuvarımızın operasyonel yeteneklerini hayata geçiriyoruz.\n\n---\n\n## 1) Windows 11 ISO Dosyasını İndirme\n\nKuruluma başlamak için ihtiyacımız olan ilk şey, Microsoft'un resmi web sitesinden indirebileceğimiz güncel bir Windows 11 Disk Görüntüsüdür (ISO).\n\n1) Microsoft'un resmi \"Windows 11'i İndirin\" sayfasına gidin.\n\n2) Sayfada karşınıza çıkan seçeneklerden \"Windows 11 Disk Görüntüsünü (ISO) İndirme\" (Disk Image ISO) başlığını bulun. Buradaki açılır menüden \"Windows 11 (multi-edition ISO)\" seçeneğini işaretleyin.\n\n3) SOC laboratuvarımızda teknik dokümantasyon ve log takibini kolaylaştırmak adına \"English (United States)\" dilini seçmenizi öneririm. Seçimi yaptıktan sonra \"Confirm\" butonuna tıklayın.\n\n4) Son aşamada karşınıza çıkan \"64-bit Download\" butonuna basarak ISO dosyasını bilgisayarınıza indirin.\n\n---\n\n## 2) Sanal Makine Oluşturma\n\nISO dosyamız hazır olduğuna göre VirtualBox üzerinde makinemizi oluşturmaya başlayabiliriz.\n\n![](/blogs/img/soc-lab-2-windows11/win_1.png)\n\nBu aşamada yaptığımız temel konfigürasyonlar şunlardır:\n\n* VM Name: Makinemize soc_win11 ismini veriyoruz. (istediğiniz ismi verebilirsiniz)\n\n* ISO Image: İndirdiğimiz güncel Windows 11 ISO dosyasını  \"ISO Image\" satırında seçiyoruz.\n\n* Edition: Gelişmiş ağ ve güvenlik özelliklerini (Group Policy, RDP vb.) kullanabilmek için Windows 11 Pro sürümüyle ilerliyoruz.\n\n* Unattended Installation: Bu kutucuğu boş bırakıyoruz. Amacımız, kurulum esnasındaki kullanıcı ve ağ ayarlarını manuel olarak yapılandırarak SOC gereksinimlerimize göre özelleştirmektir.\n\n---\n\n## 3) Donanım Kaynaklarının Belirlenmesi\n\nWindows 11, önceki sürümlere göre donanım konusunda biraz daha seçicidir. Analiz makinemizin hem pfSense üzerinden gelen trafiği akıcı bir şekilde işlemesi hem de güvenlik araçlarını (SIEM agentları, EDR simülatörleri vb.) kasmadan çalıştırabilmesi için kaynaklarımızı cömert ama dengeli kullanıyoruz.\n\n![](/blogs/img/soc-lab-2-windows11/win_2.png)\n\nBu ekranda yaptığımız seçimler:\n\n* Base Memory (RAM): Windows 11 için minimum sınır 4 GB (4096 MB) olmalıdır. Eğer ana makinenizin RAM kapasitesi yüksekse 8 GB da verilebilir, ancak laboratuvar ortamı için 4 GB ideal bir başlangıç noktasıdır.\n\n* Processors (CPU): Akıcı bir deneyim için en az 2 çekirdek (CPU) atıyoruz. Tek çekirdekli bir yapılandırma, analiz sırasında sistemin kilitlenmesine neden olabilir.\n\n* EFI Desteği: Windows 11'in modern güvenlik gereksinimleri nedeniyle \"Use EFI\" kutucuğunun işaretli olduğundan emin oluyoruz. Bu, sistemin güvenli önyükleme (Secure Boot) yapısını simüle etmemize olanak tanır.\n\n---\n\n## 4) Sanal Disk Oluşturma\n\nWindows 11, işletim sistemi dosyaları ve çalışma alanı için hatırı sayılır bir disk alanına ihtiyaç duyar. Ayrıca SOC laboratuvarımızda analiz yaparken çeşitli araçlar kuracağımız ve log biriktireceğimiz için diski çok dar tutmamalıyız.\n\n![](/blogs/img/soc-lab-2-windows11/win_3.png)\n\nBu ekrandaki yapılandırma detaylarımız:\n\n* Disk Size: Windows 11 için önerilen minimum disk alanı olan 64 GB değerini belirliyoruz. Bu alan, temel analiz araçları ve sistem dosyaları için yeterli bir başlangıç noktasıdır.\n\n* Hard Disk File Type: Varsayılan olan VDI (VirtualBox Disk Image) formatını seçiyoruz.\n\n* Depolama Tipi: \"Pre-allocate Full Size\" seçeneğini işaretlemiyoruz. Bu sayede disk, fiziksel bilgisayarınızda hemen 64 GB yer kaplamak yerine, sadece Windows içinde kullanılan veri miktarı kadar büyüyecektir (Dynamic Allocation).\n\nAyarları tamamladıktan sonra Finish butonuna basarak sanal makine oluşturma sihirbazını sonlandırıyoruz.\n\n---\n\n## 5) Ağ Kartının Yapılandırılması\n\nLaboratuvar ortamımızda Windows 11 makinesi bir \"uç nokta\" (endpoint) görevi görür. Bu makinenin internete kendi başına değil, kurduğumuz pfSense üzerinden çıkması ve saldırı senaryolarında pfSense tarafından izlenebilmesi için ağ kartını doğru yapılandırmalıyız.\n\n![](/blogs/img/soc-lab-2-windows11/win_4.png)\n\nBu ekranda yaptığımız hayati ayarlar şunlardır:\n\n* Attached to: Bu seçeneği mutlaka Internal Network olarak ayarlıyoruz. Bu sayede makineyi fiziksel ağımızdan izole ederek tamamen sanal bir ağ içine hapsediyoruz.\n\n* Name: Ağ ismi olarak pfSense kurulumunda LAN bacağı için belirlediğimiz SOC-LAN ismini seçiyoruz. Böylece Windows 11 ve pfSense LAN bacağı aynı sanal kabloya bağlanmış olur.\n\n* Promiscuous Mode: Analiz makinemizde trafiği koklamamıza (sniffing) gerek olmadığı için bu ayarı Deny modunda bırakabiliriz.\n\n---\n\n## 6) İşletim Sistemi Kurulumu\n\nSanal makinemizi çalıştırdıktan sonra karşımıza gelen kurulum ekranları aşağıdaki gibi olmalıdır.\n\n![](/blogs/img/soc-lab-2-windows11/settings.png)\n\n1) Language & Region: Teknik terimlerin evrenselliği ve log takibinin kolaylığı için kurulum dilini English (United States) olarak bırakıyoruz.\n\n2) Keyboard Layout: Kullandığınız fiziksel klavyeye göre düzeni seçin (genellikle US veya TR-Q).\n\n3) Setup Option: \"Install Windows 11\" seçeneğiyle temiz bir kurulum başlatıyoruz. Dosyalarımızın silineceğine dair uyarıyı onaylayarak devam ediyoruz.\n\n4) Product Key: \"I don't have a product key\" diyerek bu adımı atlıyoruz. Laboratuvar ortamı için Windows'u etkinleştirmeden de tüm analiz fonksiyonlarını kullanabiliriz.\n\n5) Operating System: İşte en kritik nokta! Listeden mutlaka Windows 11 Pro sürümünü seçiyoruz. Remote Desktop, BitLocker ve Group Policy Management gibi özellikler sadece Pro ve üstü sürümlerde mevcuttur.\n\n6) License Terms: Lisans koşullarını kabul ediyoruz.\n\n---\n\nKurulum sihirbazındaki temel seçimleri yaptıktan sonra Windows, dosyaları nereye yüklemek istediğimizi soruyor. Bu aşamada sanal diskimizi seçiyoruz.\n\n![](/blogs/img/soc-lab-2-windows11/win_11.png)\n\n--- \n\nGerekli tüm yapılandırmaları ve disk seçimini yaptıktan sonra karşımıza çıkan bu özet ekranı, SOC laboratuvarımız için yaptığımız ayarların doğruluğunu teyit etmemizi sağlıyor.\n\n![](/blogs/img/soc-lab-2-windows11/win_12.png)\n\nInstall butonuna bastığımızda, kurulum süreci başlıyor. Windows dosyaları kopyalayacak, özellikleri yükleyecek ve sistem birkaç kez yeniden başlayacak.\n\n---\n\n## 7) İnternet ve Microsoft Hesabı Zorunluluğunu Aşmak (BypassNRO)\n\nKurulum sonrası Windows 11 bizi karşılama ekranıyla selamlıyor. Microsoft'un bu aşamadaki internet dayatmasını küçük bir komutla devre dışı bırakıyoruz.\n\n![](/blogs/img/soc-lab-2-windows11/connect.png)\n\n#### Adım Adım Bypass Süreci:\n\n1) Ağ Bağlantısı Ekranı: Karşımıza \"Let's connect you to a network\" ekranı geldiğinde, internetimiz olmadığı için (veya bağlanmak istemediğimiz için) burada takılıyoruz. Normalde \"Next\" butonu aktif olmayacaktır.\n\n2) Komut Satırını Açma: Klavyemizden Shift + F10 tuş kombinasyonuna basarak siyah komut satırı (CMD) ekranını çağırıyoruz.\n\n3) Komut: Açılan siyah ekrana şu komutu yazıp Enter'a basıyoruz:\nOOBE\\BYPASSNRO\n\n4) Yeniden Başlatma: Bu komutu girdikten sonra sistem otomatik olarak yeniden başlayacaktır.\n\n---\n\nSistem \"BYPASSNRO\" komutundan sonra yeniden başladığında, karşımıza yine aynı ağ bağlantısı ekranı geliyor. Ancak bu sefer bir farkla!\n\n![](/blogs/img/soc-lab-2-windows11/win_17.png)\n\nGörselde de görebileceğiniz üzere, artık sağ alt köşede \"I don't have internet\" seçeneği belirdi.\nBu seçeneğe tıklayarak devam ediyoruz.\n\n---\n\n## 8) Yerel Kullanıcı Hesabı ve Güvenlik Yapılandırması\n\nLaboratuvarımızda kullanacağımız yerel yönetici hesabını tanımlıyoruz. SOC ortamında bu hesabı, ileride Wazuh dashboard veya analiz araçlarını yönetmek için ana yetkili olarak kullanacağız.\n\n![](/blogs/img/soc-lab-2-windows11/nps.png)\n\nBu üç adımlı süreçte şu yapılandırmayı uyguluyoruz:\n\n1) Kullanıcı Adı Belirleme: Makineye \"Who's going to use this device?\" sorusuna karşılık, SOC_Admin ismini veriyoruz. Bu, hem hesabın amacını netleştirir hem de kişisel hesaplardan ayrıştırır.\n\n2) Güçlü Parola Oluşturma: Lab ortamı da olsa, siber güvenlik disiplini gereği tahmin edilmesi zor bir parola belirliyoruz. Unutmayın, bu makine pfSense arkasında olsa bile, ağ içindeki diğer zafiyetli makinelerden gelebilecek yanal hareketlere (Lateral Movement) karşı ilk savunma hattınız parolanızdır.\n\n3) Güvenlik Soruları: Parolayı unutma ihtimaline karşı Windows'un zorunlu kıldığı 3 adet güvenlik sorusunu yanıtlayarak bu aşamayı tamamlıyoruz.\n\n---\n\n## 9) Kurulumun Tamamlanması: Masaüstüne Merhaba\n\nWindows 11 bizi masaüstü ekranıyla karşılıyor.\n\n![](/blogs/img/soc-lab-2-windows11/win_23.png)\n\n## 10) Ağ Bağlantısının Doğrulanması: pfSense ile El Sıkışma\n\nWindows 11 kurulumu bitti ve masaüstüne ulaştık. Ancak makinemiz şu an izole bir sanal kabloyla pfSense’e bağlı. Şimdi, pfSense’in bu makineyi tanıyıp tanımadığını ve doğru IP yapılandırmasını sunup sunmadığını test ediyoruz.\n\n![](/blogs/img/soc-lab-2-windows11/ipconfig.png)\n\n### Bu süreçte karşılaştığımız senaryolar ve çözüm adımlarımız:\n\n1) APIPA Sorunu (Görsel 1 & 2): İlk ipconfig komutunu çalıştırdığımızda IPv4 adresinin 169.254.x.x bloğunda olduğunu görüyoruz. Bu bir APIPA (Automatic Private IP Addressing) adresidir. \nAnlamı şudur: \"Windows bir DHCP sunucusu aradı ama ağda cevap veren kimseyi bulamadı.\" Bu durumun sebebi, pfSense sanal makinemizin henüz kapalı olmasıdır.\n\n2) IP Yenileme (Görsel 3): pfSense makinesini başlattıktan sonra, Windows üzerindeki ağ kartına \"tekrar ara\" talimatı vermek için şu komutları sırasıyla uyguluyoruz:\n\n* ipconfig /release: Mevcut (hatalı) IP adresini bırakır.\n\n* ipconfig /renew: pfSense’ten yeni bir adres talep eder.\n\n* Başarılı Bağlantı: Yenileme işleminden sonra makinemizin başarıyla 192.168.1.100 IP adresini aldığını görüyoruz.\n\n* Default Gateway: 192.168.1.1 (pfSense LAN bacağı).\n\n* DNS Suffix: home.arpa (pfSense varsayılanı).\n\n---\n\nDoğru IP yapılandırmasını (192.168.1.100) aldığımızı gördükten sonra, bu bağlantının stabilitesini test etmek için pfSense'e bir ping isteği gönderiyoruz. Bu adım, Windows 11 makinemiz ile pfSense arasındaki sanal kablonun ve konfigürasyonun kusursuz çalıştığının son onayıdır.\n\n![](/blogs/img/soc-lab-2-windows11/win_27.png)\n\nArtık Windows 11 makinemiz, pfSense’in yönettiği iç ağın resmi bir üyesi!\n\n---\n\n## 11) pfSense Web Arayüzüne İlk Erişim\n\nWindows 11 üzerinde IP yapılandırmamızın sorunsuz çalıştığını ve gateway'e (192.168.1.1) ulaşabildiğimizi ping testiyle kanıtlamıştık. Şimdi ise tarayıcımızı açarak bu bağlantıyı görsel bir yönetim paneline dönüştürüyoruz.\n\n![](/blogs/img/soc-lab-2-windows11/pflogin.png)\n\n### Adım Adım Giriş Süreci:\n\n1) Sertifika Uyarısı (Görsel 1 & 2): Tarayıcıya https://192.168.1.1 yazdığımızda karşımıza \"Your connection isn't private\" uyarısı çıkar. Bu durum sizi korkutmasın; pfSense varsayılan olarak kendi imzaladığı (self-signed) bir SSL sertifikası kullandığı için tarayıcı bunu \"tanınmayan bir otorite\" olarak görür. Advanced butonuna basarak \"Continue to 192.168.1.1 (unsafe)\" seçeneğiyle ilerliyoruz.\n\n2) Giriş Paneli (Görsel 3): Karşımıza pfSense giriş ekranı geliyor.\n\nVarsayılan Bilgiler: Henüz bir değişiklik yapmadıysak, sisteme şu bilgilerle giriş yapıyoruz:\n\n* Username: admin\n\n* Password: pfsense\n\nSIGN IN butonuna tıkladığımızda, artık laboratuvarımızın tüm kurallarını yazacağımız, Suricata'yı yapılandıracağımız ve trafiği izleyeceğimiz pfSense dashboard'una ulaşmış oluyoruz.\n\n---\n\n## 12) pfSense Yapılandırması\n\nGiriş yaptıktan sonra pfSense, sistemi adım adım yapılandırmamıza olanak tanıyan \"pfSense Setup Wizard\" ekranını karşımıza çıkarıyor. Bu sihirbaz, firewall'un hostname bilgilerinden zaman sunucusu ayarlarına kadar birçok temel parametreyi tek bir akışta düzenlememizi sağlar.\n\n![](/blogs/img/soc-lab-2-windows11/win_33.png)\n\n---\n\nSetup Wizard içerisinde ilerlerken, laboratuvar ortamımızın düzenli ve profesyonel görünmesi için bazı temel isimlendirme ve bölge ayarlarını yapıyoruz. Bu ayarlar, ileride log analizi yaparken olayların hangi zaman diliminde ve hangi cihazda gerçekleştiğini anlamamız için kritiktir.\n\n![](/blogs/img/soc-lab-2-windows11/pfset1.png)\n\n### Yapılandırdığımız Alanlar:\n\n1) Hostname & Domain (Görsel 1): Cihazımıza ağ üzerindeki ismi olan pfSense adını veriyoruz.\n\n2) Domain: Laboratuvarımız için özel bir alan adı olan soc.lab uzantısını belirliyoruz. Bu sayede cihazlarımıza cihazadi.soc.lab şeklinde erişebiliriz.\n\n3) DNS Sunucuları (Görsel 2): Sistemimize dış dünyayı bulabilmesi için Google DNS adreslerini (8.8.8.8 ve 8.8.4.4) tanımlıyoruz.\n\n4) Override DNS seçeneğini boş bırakarak, pfSense'in bizim belirlediğimiz DNS'leri kullanmasını zorunlu kılıyoruz.\n\n5) Zaman Dilimi (Görsel 3): Logların doğru zaman damgalarıyla (timestamp) kaydedilmesi siber olay müdahalesinde (Incident Response) her şeydir. Bu yüzden Timezone ayarını Europe/Istanbul olarak güncelliyoruz.\n\n6) Zaman sunucusu olarak varsayılan 2.pfsense.pool.ntp.org adresini kullanmaya devam ediyoruz.\n\n---\n\npfSense'in kimlik bilgilerini belirledikten sonra, sihirbaz bizi dış ağ bağlantı ayarlarını yapacağımız Configure WAN Interface ekranına getiriyor. Laboratuvar ortamımızda pfSense, interneti ana makinemizin (Host) ağından alacağı için burada dinamik bir yapı tercih ediyoruz.\n\n![](/blogs/img/soc-lab-2-windows11/pfset2.png)\n\n### Yapılandırma Detayları:\n\n1) Configuration Type (Görsel 1): WAN bağlantı tipini DHCP olarak seçiyoruz. Bu sayede pfSense, sanallaştırma platformunuzun sunduğu sanal ağ üzerinden otomatik olarak bir IP adresi alacaktır.\n\n2) General Configuration (Görsel 2): MAC adresi klonlama veya MTU/MSS gibi özel ayarları, spesifik bir ISP kısıtlaması yoksa boş bırakıyoruz. Standart lab ortamları için varsayılan değerler en stabilidir.\n\n3) DHCP Client Configuration (Görsel 3): Burada herhangi bir \"DHCP Hostname\" belirtmemize gerek yok. pfSense, üst ağdaki DHCP sunucusundan adresini alıp internet çıkışını otomatik olarak organize edecektir.\n\n---\n\nWAN arayüzü ayarlarında DHCP seçimini yaptıktan sonra pfSense, farklı bağlantı senaryoları için kullanılabilecek PPPoE ve PPTP gibi protokollerin yapılandırma seçeneklerini sunar. Laboratuvar ortamımızda bu alanları genellikle boş bıraksak da, bu protokollerin ne işe yaradığını bilmek ağ mimarisini anlamak açısından önemlidir.\n\n![](/blogs/img/soc-lab-2-windows11/pfset3.png)\n\n### Yapılandırma Seçenekleri:\n\n1) PPPoE Configuration (Görsel 1): Genellikle doğrudan bir modeme bağlıysanız ve internete çıkış için kullanıcı adı/şifre gerekliyse bu alan kullanılır. Sanal labımızda üst katmandan IP aldığımız için buraları yapılandırmadan geçiyoruz.\n\n2) PPTP Configuration (Görsel 2): Eski bir VPN tünelleme protokolü olan PPTP ayarları burada yer alır. Güvenlik zafiyetleri nedeniyle modern siber güvenlik mimarilerinde artık pek tercih edilmese de, pfSense hala uyumluluk adına bu desteği sunmaktadır.\n\n### Not: Eğer pfSense'i sanal bir ortam yerine doğrudan fiziksel bir hatta ana router olarak kuruyorsanız, ISP'nizden aldığınız kullanıcı bilgilerini Görsel 1'deki alanlara girmeniz gerekecektir.\n\n---\n\nSihirbazın sonuna yaklaşırken pfSense, ağ trafiğini filtrelemek ve yerel ağımızı tanımlamak için bizden son onayları istiyor. Bu aşamada yapacağımız seçimler, laboratuvarın izolasyon seviyesini belirler.\n\n![](/blogs/img/soc-lab-2-windows11/pfset4.png)\n\n### Yapılandırma Adımları:\n\n1) RFC1918 ve Bogon Bloklama (Görsel 1): Bu seçenek, yerel ağ adreslerinden (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) WAN bacağına gelen trafiği engeller.\n\n2) Block Bogon Networks: İnternet üzerinde henüz rezerve edilmemiş veya sahte kaynaklı paketleri engeller.\n\n3) LAN Interface (Görsel 2): Burada pfSense'in iç ağdaki IP adresini (192.168.1.1) ve alt ağ maskesini (24 yani 255.255.255.0) teyit ediyoruz. Bu adres, Windows 11 analiz makinemizin varsayılan geçidi (Gateway) olmaya devam edecek.\n\n4) Yönetici Parolası (Görsel 3): Varsayılan parolayı, sadece sizin bildiğiniz güçlü bir parolayla değiştiriyoruz. Bu parola hem Web arayüzü hem de konsol erişimi için geçerli olacaktır.\n\n---\n\nTüm ağ, kimlik ve güvenlik yapılandırmalarını tamamladıktan sonra, pfSense bu değişiklikleri sisteme işlemeden önce bizden son bir onay istiyor.\n\n![](/blogs/img/soc-lab-2-windows11/win_45.png)\n\n### Bu ekrandaki \"Reload\" butonuna tıkladığınızda:\n\n* pfSense tüm servisleri (DHCP, DNS, Firewall kuralları vb.) yeni ayarlarınızla birlikte yeniden başlatır.\n\n* Belirlediğiniz yeni yönetici parolası aktif hale gelir.\n\n* Ağ arayüzleri, tanımladığınız kurallar çerçevesinde trafiği yönetmeye başlar.\n\nKısa bir bekleme süresinin ardından, pfSense kurulumun başarıyla bittiğini bildiren final mesajını gösterecek ve bizi asıl operasyon merkezimiz olan Dashboard'a yönlendirecektir.\n\n---\n\nTüm ağ ayarlarını, güvenlik sıkılaştırmalarını ve DNS yapılandırmalarını geride bıraktık. pfSense, yaptığımız değişiklikleri başarıyla işledi ve artık tam kapasite çalışmaya hazır.\n\n![](/blogs/img/soc-lab-2-windows11/win_46.png)\n\nFinish diyerek devam ediyoruz.\n\n---\n\nKurulum sihirbazını başarıyla tamamladıktan sonra, bizi pfSense'in Dashboard paneli karşılıyor.\n\n![](/blogs/img/soc-lab-2-windows11/win_47.png)\n\n---\n\nŞu anki yapımızda Windows 11 makinemiz ağda tek başına takılıyor. Ancak gerçek bir siber saldırı senaryosu genellikle bir Domain yapısı içerisinde gerçekleşir. Bu yüzden bir sonraki bölümde:\n\n* Windows Server 2022 kurulumunu gerçekleştireceğiz.\n\n* Active Directory Domain Services rolünü kurarak laboratuvarımıza bir kimlik vereceğiz.\n\n* Windows 11 makinemizi bu domaine dahil ederek merkezi yönetim ve loglama sürecinin ilk adımlarını atacağız.","headingId":"soc-lab-rehberi-bölüm-2-windows-11"}</script>
+</body>
+
+</html>

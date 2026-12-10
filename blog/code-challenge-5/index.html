@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Challenge 5 | Gallipoli</title>
+  <meta name="description" content="Bu challenge’da Ruby on Rails ile yazılmış bir JWT token servisinde hassas bilgilerin token içerisine gömülmesi incelenmektedir.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Ferhat Karasu">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Code Challenge 5 | Gallipoli">
+  <meta property="og:description" content="Bu challenge’da Ruby on Rails ile yazılmış bir JWT token servisinde hassas bilgilerin token içerisine gömülmesi incelenmektedir.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/code-challenge_5/carbon.png">
+  <meta property="og:image:alt" content="Code Challenge 5">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/code-challenge-5/">
+  <meta property="article:published_time" content="2026-02-19T12:51:43Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Code Challenge 5 | Gallipoli">
+  <meta name="twitter:description" content="Bu challenge’da Ruby on Rails ile yazılmış bir JWT token servisinde hassas bilgilerin token içerisine gömülmesi incelenmektedir.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/code-challenge_5/carbon.png">
+  <meta name="twitter:image:alt" content="Code Challenge 5">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/code-challenge-5/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/code-challenge-5/#webpage","name":"Code Challenge 5","description":"Bu challenge’da Ruby on Rails ile yazılmış bir JWT token servisinde hassas bilgilerin token içerisine gömülmesi incelenmektedir.","url":"https://gallipoli.xyz/blog/code-challenge-5/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/code-challenge-5/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/code-challenge-5/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/code-challenge-5/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Code Challenge 5","item":"https://gallipoli.xyz/blog/code-challenge-5/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/code-challenge-5/#article","url":"https://gallipoli.xyz/blog/code-challenge-5/","headline":"Code Challenge 5","description":"Bu challenge’da Ruby on Rails ile yazılmış bir JWT token servisinde hassas bilgilerin token içerisine gömülmesi incelenmektedir.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/code-challenge_5/carbon.png","keywords":["code-challenge","jwt","ruby"],"datePublished":"2026-02-19T12:51:43Z","author":{"@type":"Person","name":"Ferhat Karasu"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/code-challenge-5/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Code Challenge 5</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="code-challenge-5-write-up-information-disclosure">Code Challenge 5</h1><p>Ferhat Karasu · <time datetime="2026-02-19T12:51:43Z">19 Şubat 2026</time></p></header><p>Bu challenge&#x27;da Ruby on Rails ile yazılmış bir JWT token servisinde
+hassas bilgilerin token içerisine gömülmesi incelenmektedir.</p>
+<p>Uygulamanın amacı, kullanıcı doğrulaması sonrası bir JWT üretmek
+ve bu token üzerinden kimlik doğrulama sağlamaktır.</p>
+<p>Ancak token payload&#x27;ına gereksiz ve hassas veriler eklendiği için
+Sensitive Information Disclosure zafiyeti oluşmaktadır.</p>
+<hr/>
+<h2 id="kaynak-kod">Kaynak Kod</h2>
+<p><img src="/blogs/img/code-challenge_5/carbon.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<h2 id="zafiyet-türü">Zafiyet Türü</h2>
+<p>Sensitive Information Disclosure via JWT<br/>
+Insecure Token Design</p>
+<hr/>
+<h2 id="zafiyet-analizi">Zafiyet Analizi</h2>
+<p>Token üretim fonksiyonu:</p>
+<pre><code class="language-ruby">def self.generate_token(user, password)
+  payload = {
+    sub: user.id,
+    email: user.email,
+    roles: user.roles.pluck(:name),
+    department: user.department,
+    iat: Time.now.to_i,
+    password: password,
+    exp: 8.hours.from_now.to_i,
+    iss: &#x27;authbridge&#x27;
+  }
+
+  JWT.encode(payload, SECRET_KEY, ALGORITHM)
+end
+</code></pre>
+<p>JWT payload içerisine aşağıdaki bilgiler eklenmektedir:</p>
+<ul>
+<li>Kullanıcı ID</li>
+<li>Email</li>
+<li>Roller</li>
+<li>Department</li>
+<li>Password</li>
+<li>Issuer bilgisi</li>
+</ul>
+<p>JWT yapısı gereği payload şifrelenmez, yalnızca imzalanır.</p>
+<p>Bu nedenle:</p>
+<ul>
+<li>Token ele geçirildiğinde, Base64 decode edilerek içeriği herkes tarafından okunabilir. Özellikle password alanının token içerisine konulması
+ciddi bir güvenlik hatasıdır.</li>
+</ul>
+<h2 id="exploit">Exploit</h2>
+<p>JWT token üç bölümden oluşur:</p>
+<pre><code class="language-ruby">HEADER.PAYLOAD.SIGNATURE
+
+{
+  &quot;sub&quot;: 12,
+  &quot;email&quot;: &quot;user@example.com&quot;,
+  &quot;roles&quot;: [&quot;employee&quot;],
+  &quot;department&quot;: &quot;finance&quot;,
+  &quot;password&quot;: &quot;PlainTextPassword&quot;,
+  &quot;iat&quot;: 1710000000,
+  &quot;exp&quot;: 1710028800,
+  &quot;iss&quot;: &quot;authbridge&quot;
+}
+</code></pre>
+<p>Saldırgan:</p>
+<ul>
+<li>Token&#x27;ı ele geçirir (XSS, log sızıntısı, local storage, network capture vs.)</li>
+<li>Payload&#x27;ı decode eder</li>
+<li>Kullanıcının açık şekilde şifresini elde eder</li>
+<li>JWT imzası doğrulanmadan bile payload okunabilir.</li>
+<li>Bu nedenle zafiyet exploitation için SECRET_KEY bilinmesine gerek yoktur.</li>
+</ul>
+<h2 id="sonuç">Sonuç</h2>
+<ul>
+<li>Kullanıcı şifreleri token içinde taşınmaktadır</li>
+<li>JWT şifrelenmediği için payload herkes tarafından okunabilir</li>
+<li>Token sızıntısı doğrudan credential sızıntısına yol açar</li>
+<li>Aynı şifre başka sistemlerde kullanılıyorsa zincirleme ihlal oluşabilir</li>
+<li>Rol ve departman bilgileri de gereksiz şekilde ifşa edilmektedir</li>
+</ul>
+<h2 id="güvenli-çözüm">Güvenli Çözüm</h2>
+<ul>
+<li>JWT içerisine hassas veri konulmamalıdır</li>
+<li>Özellikle password asla token payload&#x27;ında yer almamalıdır</li>
+<li>Token minimal claim prensibi ile oluşturulmalıdır</li>
+</ul>
+<p>Örnek güvenli payload:</p>
+<pre><code class="language-ruby">payload = {
+  sub: user.id,
+  roles: user.roles.pluck(:name),
+  iat: Time.now.to_i,
+  exp: 8.hours.from_now.to_i,
+  iss: &#x27;authbridge&#x27;
+}
+</code></pre>
+<ul>
+<li>JWT yalnızca kimlik doğrulama amacıyla kullanılmalı, hassas veri taşıma aracı olarak kullanılmamalıdır.</li>
+</ul></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/code-challenge-4/">Code Challenge 4</a></li><li><a class="underline" href="/blog/code-challenge-3/">Code Challenge 3</a></li><li><a class="underline" href="/blog/code-challenge-2/">Code Challenge 2</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"code-challenge-5","content":"\nBu challenge'da Ruby on Rails ile yazılmış bir JWT token servisinde\nhassas bilgilerin token içerisine gömülmesi incelenmektedir.\n\nUygulamanın amacı, kullanıcı doğrulaması sonrası bir JWT üretmek\nve bu token üzerinden kimlik doğrulama sağlamaktır.\n\nAncak token payload'ına gereksiz ve hassas veriler eklendiği için\nSensitive Information Disclosure zafiyeti oluşmaktadır.\n\n---\n\n## Kaynak Kod\n\n![](/blogs/img/code-challenge_5/carbon.png)\n\n---\n\n## Zafiyet Türü\n\nSensitive Information Disclosure via JWT  \nInsecure Token Design\n\n---\n\n## Zafiyet Analizi\n\nToken üretim fonksiyonu:\n\n```ruby\ndef self.generate_token(user, password)\n  payload = {\n    sub: user.id,\n    email: user.email,\n    roles: user.roles.pluck(:name),\n    department: user.department,\n    iat: Time.now.to_i,\n    password: password,\n    exp: 8.hours.from_now.to_i,\n    iss: 'authbridge'\n  }\n\n  JWT.encode(payload, SECRET_KEY, ALGORITHM)\nend\n```\nJWT payload içerisine aşağıdaki bilgiler eklenmektedir:\n\n- Kullanıcı ID\n- Email\n- Roller\n- Department\n- Password\n- Issuer bilgisi\n\nJWT yapısı gereği payload şifrelenmez, yalnızca imzalanır.\n\nBu nedenle:\n- Token ele geçirildiğinde, Base64 decode edilerek içeriği herkes tarafından okunabilir. Özellikle password alanının token içerisine konulması\nciddi bir güvenlik hatasıdır.\n\n\n# Exploit\n\nJWT token üç bölümden oluşur:\n\n```ruby\nHEADER.PAYLOAD.SIGNATURE\n\n{\n  \"sub\": 12,\n  \"email\": \"user@example.com\",\n  \"roles\": [\"employee\"],\n  \"department\": \"finance\",\n  \"password\": \"PlainTextPassword\",\n  \"iat\": 1710000000,\n  \"exp\": 1710028800,\n  \"iss\": \"authbridge\"\n}\n```\n\nSaldırgan:\n\n- Token'ı ele geçirir (XSS, log sızıntısı, local storage, network capture vs.)\n- Payload'ı decode eder\n- Kullanıcının açık şekilde şifresini elde eder\n- JWT imzası doğrulanmadan bile payload okunabilir.\n- Bu nedenle zafiyet exploitation için SECRET_KEY bilinmesine gerek yoktur.\n\n# Sonuç\n\n- Kullanıcı şifreleri token içinde taşınmaktadır\n- JWT şifrelenmediği için payload herkes tarafından okunabilir\n- Token sızıntısı doğrudan credential sızıntısına yol açar\n- Aynı şifre başka sistemlerde kullanılıyorsa zincirleme ihlal oluşabilir\n- Rol ve departman bilgileri de gereksiz şekilde ifşa edilmektedir\n\n# Güvenli Çözüm\n\n- JWT içerisine hassas veri konulmamalıdır\n- Özellikle password asla token payload'ında yer almamalıdır\n- Token minimal claim prensibi ile oluşturulmalıdır\n\nÖrnek güvenli payload:\n```ruby\npayload = {\n  sub: user.id,\n  roles: user.roles.pluck(:name),\n  iat: Time.now.to_i,\n  exp: 8.hours.from_now.to_i,\n  iss: 'authbridge'\n}\n```\n- JWT yalnızca kimlik doğrulama amacıyla kullanılmalı, hassas veri taşıma aracı olarak kullanılmamalıdır.","headingId":"code-challenge-5-write-up-information-disclosure"}</script>
+</body>
+
+</html>

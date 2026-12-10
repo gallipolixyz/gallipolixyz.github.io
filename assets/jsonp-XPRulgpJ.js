@@ -1,0 +1,1 @@
+import n from"./json-DvpDFqLY.js";function s(s){s.register(n),s.languages.jsonp=s.languages.extend("json",{punctuation:/[{}[\]();,.]/}),s.languages.insertBefore("jsonp","punctuation",{function:/(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*\()/})}s.displayName="jsonp",s.aliases=[];export{s as default};

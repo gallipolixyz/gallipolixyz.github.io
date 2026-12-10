@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting up Jenkins with using Keycloak | Gallipoli</title>
+  <meta name="description" content="This blogpost contains detailed information about; Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Kadir Arslan">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Setting up Jenkins with using Keycloak | Gallipoli">
+  <meta property="og:description" content="This blogpost contains detailed information about; Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/set-up-jenkins-with-keycloak/1.png">
+  <meta property="og:image:alt" content="Setting up Jenkins with using Keycloak">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/">
+  <meta property="article:published_time" content="2026-03-14T23:43:13Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Setting up Jenkins with using Keycloak | Gallipoli">
+  <meta name="twitter:description" content="This blogpost contains detailed information about; Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/set-up-jenkins-with-keycloak/1.png">
+  <meta name="twitter:image:alt" content="Setting up Jenkins with using Keycloak">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/#webpage","name":"Setting up Jenkins with using Keycloak","description":"This blogpost contains detailed information about; Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.","url":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/","inLanguage":"en","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Setting up Jenkins with using Keycloak","item":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/#article","url":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/","headline":"Setting up Jenkins with using Keycloak","description":"This blogpost contains detailed information about; Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.","inLanguage":"en","image":"https://gallipoli.xyz/blogs/img/set-up-jenkins-with-keycloak/1.png","keywords":["devsecops","jenkins","auth"],"datePublished":"2026-03-14T23:43:13Z","author":{"@type":"Person","name":"Kadir Arslan"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/set-up-jenkins-with-keycloak/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">Setting up Jenkins with using Keycloak</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="setting-up-jenkins-with-using-keycloak">Setting up Jenkins with using Keycloak</h1><p>Kadir Arslan · <time datetime="2026-03-14T23:43:13Z">March 15, 2026</time></p></header><p>This blogpost contains detailed information about;</p>
+<p>Setting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.</p>
+<h2 id="1-using-multipass-setting-up-an-ubuntu-jammy-virtual-machine-on-your-local-pcmac">1. Using Multipass, setting up an Ubuntu Jammy virtual machine on your local PC/Mac.</h2>
+<p>Multipass is a tool to generate cloud-style Ubuntu VMs quickly on Linux, macOS, and Windows. After installation process we can check available images with command ;</p>
+<pre><code class="language-bash">multipass find
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/1.png" alt="Screenshot 1" loading="lazy" decoding="async"/></p>
+<p>And, as described on official documentation we should run the command below to run Jammy with necessary Disk space, memory and CPU.</p>
+<pre><code class="language-bash">multipass launch jammy --cpus 4 --disk 60G --memory 8G
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/2.png" alt="Screenshot 2" loading="lazy" decoding="async"/></p>
+<p>After set-up process we&#x27;re able to get shell for created image.</p>
+<pre><code class="language-bash">multipass shell devoted-boxer
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/3.png" alt="Screenshot 3" loading="lazy" decoding="async"/></p>
+<h2 id="2-deploying-a-single-server-kubernetes-deployment-using-k3s">2. Deploying a Single-server Kubernetes deployment using k3s</h2>
+<p>We can quickly run the command below to deploy k3s to our server.</p>
+<pre><code class="language-bash">curl -sfL https://get.k3s.io | sh -
+</code></pre>
+<p>After that, with the systemctl we can be sure that it&#x27;s working properly.</p>
+<pre><code class="language-bash">systemctl status k3s
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/4.png" alt="Screenshot 4" loading="lazy" decoding="async"/></p>
+<h2 id="3-utilizing-longhorn-as-the-distributed-block-storage-system-and-use-longhorn-controller-on-the-disks-created-within-kubernetes">3. Utilizing Longhorn as the Distributed block storage system and use Longhorn controller on the disks created within Kubernetes</h2>
+<p>First of all, we should install helm to utilize the Longhorn. We can use official documentation to set-up helm on server.</p>
+<pre><code class="language-bash">curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg &gt; /dev/null
+</code></pre>
+<pre><code class="language-bash">sudo apt-get install apt-transport-https --yes
+</code></pre>
+<pre><code class="language-bash">echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main&quot; | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+</code></pre>
+<pre><code class="language-bash">sudo apt-get update
+</code></pre>
+<pre><code class="language-bash">sudo apt-get install helm
+</code></pre>
+<p>After installation we can verify helm installation with the command helm version.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/5.png" alt="Screenshot 5" loading="lazy" decoding="async"/></p>
+<p>For the installation of Longhorn, we can use steps that mentioned on official documentation.
+Add the Longhorn Helm repository:</p>
+<pre><code class="language-bash">helm repo add longhorn https://charts.longhorn.io
+</code></pre>
+<p>Fetch the latest charts from the repository:</p>
+<pre><code class="language-bash">helm repo update
+</code></pre>
+<p>Install Longhorn in the longhorn-system namespace.</p>
+<pre><code class="language-bash">helm install longhorn longhorn/longhorn --namespace longhorn-system --create-namespace --version 1.6.0
+</code></pre>
+<p>To confirm that the deployment succeeded, we can run:</p>
+<pre><code class="language-bash">kubectl -n longhorn-system get pod
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/6.png" alt="Screenshot 6" loading="lazy" decoding="async"/></p>
+<p>After installation of longhorn, we&#x27;re able to access Longhorn UI. To access longhorn UI we can use ingress controller.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/7.png" alt="Screenshot 7" loading="lazy" decoding="async"/></p>
+<pre><code class="language-bash">kubectl -n longhorn-system apply -f longhorn-ingress.yml
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/8.png" alt="Screenshot 8" loading="lazy" decoding="async"/></p>
+<h2 id="4-deploying-jenkins-into-the-cluster-using-helm">4. Deploying Jenkins into the cluster using Helm.</h2>
+<p>First of all, we need to create a new namespace for jenkins.</p>
+<pre><code class="language-bash">kubectl create ns jenkins
+</code></pre>
+<p>For the installation with helm, we need to run command below:</p>
+<pre><code class="language-bash">helm install jenkins jenkins/jenkins -n jenkins
+</code></pre>
+<p>We can see running pod on jenkins namespace with command kubectl get pod -n jenkins.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/9.png" alt="Screenshot 9" loading="lazy" decoding="async"/></p>
+<p>We need to get the password of the Jenkins user admin to login with the UI.</p>
+<pre><code class="language-bash">printf $(kubectl get secret --namespace jenkins jenkins -o jsonpath=&quot;{.data.jenkins-admin-password}&quot; | base64 --decode);echo
+</code></pre>
+<p>The password is Bpt5oAz2rVIuSjCBYyAcLb . (Since it&#x27;s a example I just paste the password in clear text.)</p>
+<p>For the accessing UI, there is a 2 option. We can enable ingress controller or we can use port-forward command like below:</p>
+<pre><code class="language-bash">kubectl --namespace jenkins port-forward svc/jenkins 8081:8080 --address 0.0.0.0
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/10.png" alt="Screenshot 10" loading="lazy" decoding="async"/></p>
+<p>We&#x27;re able to see the persistent volume on Longhorn for the Jenkins.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/11.png" alt="Screenshot 11" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/12.png" alt="Screenshot 12" loading="lazy" decoding="async"/></p>
+<h2 id="5-deploy-keycloak-into-the-cluster">5. Deploy Keycloak into the cluster.</h2>
+<p>To get started of Keycloak installation we should add Helm repository</p>
+<pre><code class="language-bash">helm repo add bitnami https://charts.bitnami.com/bitnami
+</code></pre>
+<pre><code class="language-bash">helm repo update
+</code></pre>
+<p>Next, create a new namespace for your Keycloak deployment and install</p>
+<pre><code class="language-bash">kubectl create namespace keycloak
+</code></pre>
+<pre><code class="language-bash">helm install keycloak bitnami/keycloak --namespace keycloak
+</code></pre>
+<p>This command will deploy Keycloak with the default configuration, which includes a single replica and an embedded PostgreSQL database.</p>
+<p>With kubectl get pods -n keycloak we&#x27;re able to see running pods.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/13.png" alt="Screenshot 13" loading="lazy" decoding="async"/></p>
+<p>We should get the password of the user to login with the UI. To do this we can run command below:</p>
+<pre><code class="language-bash">printf $(kubectl get secret --namespace keycloak keycloak -o jsonpath=&quot;{.data.admin-password}&quot; | base64 --decode);echo
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/14.png" alt="Screenshot 14" loading="lazy" decoding="async"/></p>
+<p>The password is YeEZd2W9rB . (Since it&#x27;s an example I just paste the password in clear text.)</p>
+<p>For the accessing UI, there is a 2 option. We can enable ingress controller or we can use port-forward command like below:</p>
+<pre><code class="language-bash">kubectl --namespace keycloak port-forward svc/keycloak 8082:8080 --address 0.0.0.0
+</code></pre>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/15.png" alt="Screenshot 15" loading="lazy" decoding="async"/></p>
+<p>We&#x27;re able to see persistent volumes on Longhorn UI.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/16.png" alt="Screenshot 16" loading="lazy" decoding="async"/></p>
+<h2 id="6-integrating-keycloak-with-jenkins-using-saml-and-openid-connect-oidc">6. Integrating Keycloak with Jenkins using SAML and OpenID Connect (OIDC).</h2>
+<p>For both SAML or OpenID authentication methods, we need to prepare client, realm and a bunch of configuration. I&#x27;ll provide a detailed description of these steps.</p>
+<p>First of all, I used these plugins;</p>
+<p>Keycloak Authentication Plugin
+Matrix Authorization Strategy Plugin
+Role-based Authorization Strategy plugin
+SAML</p>
+<h3 id="saml">SAML</h3>
+<p>Keycloak Configuration</p>
+<p>Created a realm named DreamJenkinsSAML on Keycloak.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/17.png" alt="Screenshot 17" loading="lazy" decoding="async"/></p>
+<p>Prepare 2 roles as jenkins_admin and jenkins_readonly.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/18.png" alt="Screenshot 18" loading="lazy" decoding="async"/></p>
+<p>Prepare 2 users which are named admin and user.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/19.png" alt="Screenshot 19" loading="lazy" decoding="async"/></p>
+<p>Assign jenkins_admin role for the admin user.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/20.png" alt="Screenshot 20" loading="lazy" decoding="async"/></p>
+<p>Assign jenkins_readonly role to the user.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/21.png" alt="Screenshot 21" loading="lazy" decoding="async"/></p>
+<p>So with these steps, Keycloak configuration is ready to use with Jenkins.</p>
+<h3 id="jenkins-configuration">Jenkins Configuration</h3>
+<p>We should change Jenkins URL from Dashboard &gt; Manage Jenkins &gt; System &gt; Jenkins Location &gt; Jenkins URL.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/22.png" alt="Screenshot 22" loading="lazy" decoding="async"/></p>
+<p>We need to install plugins. As mentioned on the official documentation of Configuration as a Code plugin we&#x27;re not able to install plugins using JCasC.</p>
+<blockquote>
+<p>To configure a plugin with JCasC:</p>
+<p>Use the UI of the current system to install and configure the plugin</p>
+</blockquote>
+<p><a href="https://www.jenkins.io/doc/book/managing/casc/#configuring-a-plugin-with-jcasc">https://www.jenkins.io/doc/book/managing/casc/#configuring-a-plugin-with-jcasc</a></p>
+<p>To install plugins we should go Dashboard &gt; Manage Jenkins &gt; Plugins &gt; Available Plugins.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/23.png" alt="Screenshot 23" loading="lazy" decoding="async"/></p>
+<p>So, we&#x27;re ready to provide .yaml file to Configuration as a code plugin. But first of all let&#x27;s check the .yaml file.</p>
+<pre><code class="language-yaml">  authorizationStrategy:
+    roleBased:
+      roles:
+        global:
+        - entries:
+          - user: &quot;admin&quot;
+          - group: &quot;jenkins_admin&quot;
+          name: &quot;admin&quot;
+          pattern: &quot;.*&quot;
+          permissions:
+          - &quot;Overall/Administer&quot;
+        - entries:
+          - group: &quot;jenkins_readonly&quot;
+          name: &quot;read_only&quot;
+          pattern: &quot;.*&quot;
+          permissions:
+          - &quot;Overall/Read&quot;
+...
+securityRealm:
+    saml:
+      binding: &quot;urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect&quot;
+      displayNameAttributeName: &quot;urn:oid:2.5.4.42&quot;
+      emailAttributeName: &quot;urn:oid:1.2.840.113549.1.9.1&quot;
+      groupsAttributeName: &quot;Role&quot;
+      idpMetadataConfiguration:
+        period: 1440
+        url: &quot;http://192.168.64.4:8082/realms/DreamJenkinsSAML/protocol/saml/descriptor&quot;
+      maximumAuthenticationLifetime: 86400
+      usernameCaseConversion: &quot;none&quot;
+</code></pre>
+<p>Here are some key points from the configuration:</p>
+<p>Authorization Strategy: Role-based authorization with roles for admin and read-only users.</p>
+<p>Security Realm: SAML-based security realm configuration.</p>
+<p>I prepared an S3 bucket and uploaded a configuration file to the bucket.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/24.png" alt="Screenshot 24" loading="lazy" decoding="async"/></p>
+<p>We can enable this configuration with provide URL to the Configuration as a Code plugin. Dashboard &gt; Manage Jenkins &gt; Configuration as Code</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/25.png" alt="Screenshot 25" loading="lazy" decoding="async"/></p>
+<p>We can see that The configuration can be applied. We need to click Apply new configuration, and jenkins is updated.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/26.png" alt="Screenshot 26" loading="lazy" decoding="async"/></p>
+<p>So, we can check Security settings and we expect that Security Realm is SAML after the uploading this configuration.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/27.png" alt="Screenshot 27" loading="lazy" decoding="async"/></p>
+<p>Also, roles should be updated.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/28.png" alt="Screenshot 28" loading="lazy" decoding="async"/></p>
+<p>After that, we need to create a client on Keycloak. To do this, we need to go Dashboard &gt; Manage Jenkins &gt; Security and click Service Provider metadata link.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/29.png" alt="Screenshot 29" loading="lazy" decoding="async"/></p>
+<p>It&#x27;s redirect to the <a href="http://192.168.64.4:8081/manage/securityRealm/metadata">http://192.168.64.4:8081/manage/securityRealm/metadata</a> to get metadata for preparing client. We should download this to the file named like jenkins-sp-metadata.xml.</p>
+<p>And then we need to go to the Keycloak and click import client.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/30.png" alt="Screenshot 30" loading="lazy" decoding="async"/></p>
+<p>With these steps, we need to be able to Login Jenkins with SAML authentication and Role-Based authorization.</p>
+<p>Try if SAML authentication working properly:</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/31.png" alt="Screenshot 31" loading="lazy" decoding="async"/></p>
+<p>Try Admin Access:</p>
+<p>Admin user information</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/32.png" alt="Screenshot 32" loading="lazy" decoding="async"/></p>
+<p>Login jenkins with using admin credentials</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/33.png" alt="Screenshot 33" loading="lazy" decoding="async"/></p>
+<p>As configured, we can see the admin user uses the name as Kadir.</p>
+<p>Admin user credentials:</p>
+<p>username: admin / <a>kadirarslan.sec@gmail.com</a></p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/34.png" alt="Screenshot 34" loading="lazy" decoding="async"/></p>
+<p>We&#x27;re able to create new jobs or manage jenkins since we&#x27;re admin.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/35.png" alt="Screenshot 35" loading="lazy" decoding="async"/></p>
+<p>Try Read Only user Access:</p>
+<p>Read only user credentials:</p>
+<p>username: user/kadoarslan@gmail.com</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/36.png" alt="Screenshot 36" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/37.png" alt="Screenshot 37" loading="lazy" decoding="async"/></p>
+<p>This is read only by the user. As you can see it&#x27;s not able to create jobs or manage jenkins.</p>
+<h3 id="openid">OpenID</h3>
+<p>Keycloak Configuration</p>
+<p>Create a realm named DreamJenkinsOID.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/43.png" alt="Screenshot 43" loading="lazy" decoding="async"/></p>
+<p>Create client &quot;jenkins&quot; - set root url to Jenkins-url</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/44.png" alt="Screenshot 44" loading="lazy" decoding="async"/></p>
+<p>Get adaptor config from Client &gt; Action</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/45.png" alt="Screenshot 45" loading="lazy" decoding="async"/></p>
+<pre><code class="language-yaml">{
+&quot;realm&quot;: &quot;DreamJenkinsOID&quot;,
+&quot;auth-server-url&quot;: &quot;http://192.168.64.4:8082/&quot;,
+&quot;ssl-required&quot;: &quot;external&quot;,
+&quot;resource&quot;: &quot;jenkins&quot;,
+&quot;public-client&quot;: true,
+&quot;verify-token-audience&quot;: true,
+&quot;use-resource-role-mappings&quot;: true,
+&quot;confidential-port&quot;: 0
+}
+</code></pre>
+<p>Create roles jenkins_admin and jenkins_readonly.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/38.png" alt="Screenshot 38" loading="lazy" decoding="async"/></p>
+<p>Create users admin and assign jenkins_admin role.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/39.png" alt="Screenshot 39" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/40.png" alt="Screenshot 40" loading="lazy" decoding="async"/></p>
+<p>Create a user and assign jenkins_readonly role.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/41.png" alt="Screenshot 41" loading="lazy" decoding="async"/></p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/42.png" alt="Screenshot 42" loading="lazy" decoding="async"/></p>
+<h3 id="jenkins--configuration">Jenkins  Configuration</h3>
+<p>We should do the same steps as described in the SAML configuration. Which is installing plugins etc…</p>
+<p>After then that we need to install the jenkins-oid.yml file to Jenkins using Configuration as a Code plugin. Here are the keypoints from the jenkins-oid.yml file.</p>
+<pre><code class="language-yaml">authorizationStrategy:
+    roleBased:
+      roles:
+        global:
+        - entries:
+          - user: &quot;admin&quot;
+          - group: &quot;jenkins_admin&quot;
+          name: &quot;admin&quot;
+          pattern: &quot;.*&quot;
+          permissions:
+          - &quot;Overall/Administer&quot;
+        - entries:
+          - group: &quot;jenkins_readonly&quot;
+          name: &quot;read_only&quot;
+          pattern: &quot;.*&quot;
+          permissions:
+          - &quot;Overall/Read&quot;
+....
+securityRealm:
+    keycloak:
+      keycloakJson: |-
+        {
+          &quot;realm&quot;: &quot;DreamJenkinsOID&quot;,
+          &quot;auth-server-url&quot;: &quot;http://192.168.64.4:8082/&quot;,
+          &quot;ssl-required&quot;: &quot;external&quot;,
+          &quot;resource&quot;: &quot;jenkins&quot;,
+          &quot;public-client&quot;: true,
+          &quot;verify-token-audience&quot;: true,
+          &quot;use-resource-role-mappings&quot;: true,
+          &quot;confidential-port&quot;: 0
+        }
+      keycloakRespectAccessTokenTimeout: false
+      keycloakValidate: false
+</code></pre>
+<p>We can apply new configuration as we did on the SAML part.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/46.png" alt="Screenshot 46" loading="lazy" decoding="async"/></p>
+<p>After that, we&#x27;re able to see Security Realm is changed to the Keycloak Authentication plugin and Authorization is Role-Based.</p>
+<p><img src="/blogs/img/set-up-jenkins-with-keycloak/47.png" alt="Screenshot 47" loading="lazy" decoding="async"/></p>
+<p>We&#x27;re able to login using keycloak open id protocol.</p>
+<p>Please check my github repository to get full version of .yaml files. <a href="https://github.com/KadirArslan/Jenkins-Authentication-Authorization">https://github.com/KadirArslan/Jenkins-Authentication-Authorization</a></p>
+<p>Conclusion
+In this blog post, we dive into setting up an environment using Ubuntu Jammy, Kubernetes with k3s, Longhorn for distributed storage, Jenkins for continuous integration, and Keycloak for identity and access management. We explored each step in detail, from creating virtual machines with Multipass to deploying applications into the Kubernetes cluster and integrating Keycloak for authentication.</p>
+<p>By following the provided instructions, readers can replicate the entire setup on their own systems, gaining hands-on experience with modern development tools and techniques. The integration of SAML and OpenID Connect protocols with Keycloak and Jenkins adds an extra layer of security and flexibility to the development workflow, ensuring smooth authentication and authorization processes.</p>
+<p>Thank you for taking the time to read this blog post. If you have any questions or need further assistance, feel free to reach out!</p>
+<p>If you&#x27;re interested in discussing these techniques or collaborating on similar research, feel free to join our community on Telegram: <a href="https://t.me/gallipolixyz">https://t.me/gallipolixyz</a></p>
+<p><a href="https://www.linkedin.com/in/kadirarslan1/">About the Author</a></p>
+<p>Kadir is a Security Engineer. He has professional experience in security engineering working with Fortune 500.</p></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">Related articles</h2><ul><li><a class="underline" href="/blog/version-control-git-github/">Git and GitHub</a></li><li><a class="underline" href="/blog/remember-me-forget-mfa/">Remember Me. Forget MFA</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">All articles</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"set-up-jenkins-with-keycloak","content":"\nThis blogpost contains detailed information about;\n\nSetting up an Ubuntu Jammy virtual machine, deploying a Single-server Kubernetes cluster using k3s, implementing Longhorn as the Distributed block storage system, deploying Jenkins through Helm, and integrating Keycloak with Jenkins using SAML and OpenID Connect protocols.\n\n## 1. Using Multipass, setting up an Ubuntu Jammy virtual machine on your local PC/Mac.\n\nMultipass is a tool to generate cloud-style Ubuntu VMs quickly on Linux, macOS, and Windows. After installation process we can check available images with command ;\n\n```bash\nmultipass find\n```\n\n![Screenshot 1](/blogs/img/set-up-jenkins-with-keycloak/1.png)\n\nAnd, as described on official documentation we should run the command below to run Jammy with necessary Disk space, memory and CPU.\n\n```bash\nmultipass launch jammy --cpus 4 --disk 60G --memory 8G\n```\n\n![Screenshot 2](/blogs/img/set-up-jenkins-with-keycloak/2.png)\n\nAfter set-up process we're able to get shell for created image.\n\n```bash\nmultipass shell devoted-boxer\n```\n\n![Screenshot 3](/blogs/img/set-up-jenkins-with-keycloak/3.png)\n\n## 2. Deploying a Single-server Kubernetes deployment using k3s\n\nWe can quickly run the command below to deploy k3s to our server.\n\n```bash\ncurl -sfL https://get.k3s.io | sh -\n```\n\nAfter that, with the systemctl we can be sure that it's working properly.\n\n```bash\nsystemctl status k3s\n```\n\n![Screenshot 4](/blogs/img/set-up-jenkins-with-keycloak/4.png)\n\n## 3. Utilizing Longhorn as the Distributed block storage system and use Longhorn controller on the disks created within Kubernetes\n\nFirst of all, we should install helm to utilize the Longhorn. We can use official documentation to set-up helm on server.\n\n```bash\ncurl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null\n```\n\n```bash\nsudo apt-get install apt-transport-https --yes\n```\n\n```bash\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main\" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list\n```\n\n```bash\nsudo apt-get update\n```\n\n```bash\nsudo apt-get install helm\n```\n\nAfter installation we can verify helm installation with the command helm version.\n\n![Screenshot 5](/blogs/img/set-up-jenkins-with-keycloak/5.png)\n\nFor the installation of Longhorn, we can use steps that mentioned on official documentation.\nAdd the Longhorn Helm repository:\n\n```bash\nhelm repo add longhorn https://charts.longhorn.io\n```\n\nFetch the latest charts from the repository:\n\n```bash\nhelm repo update\n```\n\nInstall Longhorn in the longhorn-system namespace.\n\n```bash\nhelm install longhorn longhorn/longhorn --namespace longhorn-system --create-namespace --version 1.6.0\n```\n\nTo confirm that the deployment succeeded, we can run:\n\n```bash\nkubectl -n longhorn-system get pod\n```\n\n![Screenshot 6](/blogs/img/set-up-jenkins-with-keycloak/6.png)\n\nAfter installation of longhorn, we're able to access Longhorn UI. To access longhorn UI we can use ingress controller.\n\n![Screenshot 7](/blogs/img/set-up-jenkins-with-keycloak/7.png)\n\n```bash\nkubectl -n longhorn-system apply -f longhorn-ingress.yml\n```\n\n![Screenshot 8](/blogs/img/set-up-jenkins-with-keycloak/8.png)\n\n## 4. Deploying Jenkins into the cluster using Helm.\nFirst of all, we need to create a new namespace for jenkins.\n\n```bash\nkubectl create ns jenkins\n```\n\nFor the installation with helm, we need to run command below:\n\n```bash\nhelm install jenkins jenkins/jenkins -n jenkins\n```\n\nWe can see running pod on jenkins namespace with command kubectl get pod -n jenkins.\n\n![Screenshot 9](/blogs/img/set-up-jenkins-with-keycloak/9.png)\n\nWe need to get the password of the Jenkins user admin to login with the UI.\n\n```bash\nprintf $(kubectl get secret --namespace jenkins jenkins -o jsonpath=\"{.data.jenkins-admin-password}\" | base64 --decode);echo\n```\n\nThe password is Bpt5oAz2rVIuSjCBYyAcLb . (Since it's a example I just paste the password in clear text.)\n\nFor the accessing UI, there is a 2 option. We can enable ingress controller or we can use port-forward command like below:\n\n```bash\nkubectl --namespace jenkins port-forward svc/jenkins 8081:8080 --address 0.0.0.0\n```\n![Screenshot 10](/blogs/img/set-up-jenkins-with-keycloak/10.png)\n\nWe're able to see the persistent volume on Longhorn for the Jenkins.\n\n![Screenshot 11](/blogs/img/set-up-jenkins-with-keycloak/11.png)\n\n![Screenshot 12](/blogs/img/set-up-jenkins-with-keycloak/12.png)\n\n## 5. Deploy Keycloak into the cluster.\nTo get started of Keycloak installation we should add Helm repository\n\n```bash\nhelm repo add bitnami https://charts.bitnami.com/bitnami\n```\n\n```bash\nhelm repo update\n```\n\nNext, create a new namespace for your Keycloak deployment and install\n\n```bash\nkubectl create namespace keycloak\n```\n\n```bash\nhelm install keycloak bitnami/keycloak --namespace keycloak\n```\n\nThis command will deploy Keycloak with the default configuration, which includes a single replica and an embedded PostgreSQL database.\n\nWith kubectl get pods -n keycloak we're able to see running pods.\n\n![Screenshot 13](/blogs/img/set-up-jenkins-with-keycloak/13.png)\n\nWe should get the password of the user to login with the UI. To do this we can run command below:\n\n```bash\nprintf $(kubectl get secret --namespace keycloak keycloak -o jsonpath=\"{.data.admin-password}\" | base64 --decode);echo\n```\n\n![Screenshot 14](/blogs/img/set-up-jenkins-with-keycloak/14.png)\n\nThe password is YeEZd2W9rB . (Since it's an example I just paste the password in clear text.)\n\nFor the accessing UI, there is a 2 option. We can enable ingress controller or we can use port-forward command like below:\n\n```bash\nkubectl --namespace keycloak port-forward svc/keycloak 8082:8080 --address 0.0.0.0\n```\n\n![Screenshot 15](/blogs/img/set-up-jenkins-with-keycloak/15.png)\n\nWe're able to see persistent volumes on Longhorn UI.\n\n![Screenshot 16](/blogs/img/set-up-jenkins-with-keycloak/16.png)\n\n## 6. Integrating Keycloak with Jenkins using SAML and OpenID Connect (OIDC).\nFor both SAML or OpenID authentication methods, we need to prepare client, realm and a bunch of configuration. I'll provide a detailed description of these steps.\n\nFirst of all, I used these plugins;\n\nKeycloak Authentication Plugin\nMatrix Authorization Strategy Plugin\nRole-based Authorization Strategy plugin\nSAML\n\n### SAML\n\nKeycloak Configuration\n\nCreated a realm named DreamJenkinsSAML on Keycloak.\n\n![Screenshot 17](/blogs/img/set-up-jenkins-with-keycloak/17.png)\n\nPrepare 2 roles as jenkins_admin and jenkins_readonly.\n\n![Screenshot 18](/blogs/img/set-up-jenkins-with-keycloak/18.png)\n\nPrepare 2 users which are named admin and user.\n\n![Screenshot 19](/blogs/img/set-up-jenkins-with-keycloak/19.png)\n\nAssign jenkins_admin role for the admin user.\n\n![Screenshot 20](/blogs/img/set-up-jenkins-with-keycloak/20.png)\n\nAssign jenkins_readonly role to the user.\n\n![Screenshot 21](/blogs/img/set-up-jenkins-with-keycloak/21.png)\n\nSo with these steps, Keycloak configuration is ready to use with Jenkins.\n\n### Jenkins Configuration\n\nWe should change Jenkins URL from Dashboard > Manage Jenkins > System > Jenkins Location > Jenkins URL.\n\n![Screenshot 22](/blogs/img/set-up-jenkins-with-keycloak/22.png)\n\nWe need to install plugins. As mentioned on the official documentation of Configuration as a Code plugin we're not able to install plugins using JCasC.\n\n> To configure a plugin with JCasC:\n> \n> Use the UI of the current system to install and configure the plugin\n\nhttps://www.jenkins.io/doc/book/managing/casc/#configuring-a-plugin-with-jcasc\n\nTo install plugins we should go Dashboard > Manage Jenkins > Plugins > Available Plugins.\n\n![Screenshot 23](/blogs/img/set-up-jenkins-with-keycloak/23.png)\n\nSo, we're ready to provide .yaml file to Configuration as a code plugin. But first of all let's check the .yaml file.\n\n```yaml\n  authorizationStrategy:\n    roleBased:\n      roles:\n        global:\n        - entries:\n          - user: \"admin\"\n          - group: \"jenkins_admin\"\n          name: \"admin\"\n          pattern: \".*\"\n          permissions:\n          - \"Overall/Administer\"\n        - entries:\n          - group: \"jenkins_readonly\"\n          name: \"read_only\"\n          pattern: \".*\"\n          permissions:\n          - \"Overall/Read\"\n...\nsecurityRealm:\n    saml:\n      binding: \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\"\n      displayNameAttributeName: \"urn:oid:2.5.4.42\"\n      emailAttributeName: \"urn:oid:1.2.840.113549.1.9.1\"\n      groupsAttributeName: \"Role\"\n      idpMetadataConfiguration:\n        period: 1440\n        url: \"http://192.168.64.4:8082/realms/DreamJenkinsSAML/protocol/saml/descriptor\"\n      maximumAuthenticationLifetime: 86400\n      usernameCaseConversion: \"none\"\n```\n\nHere are some key points from the configuration:\n\nAuthorization Strategy: Role-based authorization with roles for admin and read-only users.\n\nSecurity Realm: SAML-based security realm configuration.\n\nI prepared an S3 bucket and uploaded a configuration file to the bucket.\n\n![Screenshot 24](/blogs/img/set-up-jenkins-with-keycloak/24.png)\n\nWe can enable this configuration with provide URL to the Configuration as a Code plugin. Dashboard > Manage Jenkins > Configuration as Code\n\n![Screenshot 25](/blogs/img/set-up-jenkins-with-keycloak/25.png)\n\nWe can see that The configuration can be applied. We need to click Apply new configuration, and jenkins is updated.\n\n![Screenshot 26](/blogs/img/set-up-jenkins-with-keycloak/26.png)\n\nSo, we can check Security settings and we expect that Security Realm is SAML after the uploading this configuration.\n\n![Screenshot 27](/blogs/img/set-up-jenkins-with-keycloak/27.png)\n\nAlso, roles should be updated.\n\n![Screenshot 28](/blogs/img/set-up-jenkins-with-keycloak/28.png)\n\nAfter that, we need to create a client on Keycloak. To do this, we need to go Dashboard > Manage Jenkins > Security and click Service Provider metadata link.\n\n![Screenshot 29](/blogs/img/set-up-jenkins-with-keycloak/29.png)\n\nIt's redirect to the http://192.168.64.4:8081/manage/securityRealm/metadata to get metadata for preparing client. We should download this to the file named like jenkins-sp-metadata.xml.\n\nAnd then we need to go to the Keycloak and click import client.\n\n![Screenshot 30](/blogs/img/set-up-jenkins-with-keycloak/30.png)\n\nWith these steps, we need to be able to Login Jenkins with SAML authentication and Role-Based authorization.\n\nTry if SAML authentication working properly:\n\n![Screenshot 31](/blogs/img/set-up-jenkins-with-keycloak/31.png)\n\nTry Admin Access:\n\nAdmin user information\n\n![Screenshot 32](/blogs/img/set-up-jenkins-with-keycloak/32.png)\n\nLogin jenkins with using admin credentials\n\n![Screenshot 33](/blogs/img/set-up-jenkins-with-keycloak/33.png)\n\nAs configured, we can see the admin user uses the name as Kadir.\n\nAdmin user credentials:\n\nusername: admin / kadirarslan.sec@gmail.com\n\n![Screenshot 34](/blogs/img/set-up-jenkins-with-keycloak/34.png)\n\nWe're able to create new jobs or manage jenkins since we're admin.\n\n![Screenshot 35](/blogs/img/set-up-jenkins-with-keycloak/35.png)\n\nTry Read Only user Access:\n\nRead only user credentials:\n\nusername: user/kadoarslan@gmail.com\n\n![Screenshot 36](/blogs/img/set-up-jenkins-with-keycloak/36.png)\n\n![Screenshot 37](/blogs/img/set-up-jenkins-with-keycloak/37.png)\n\nThis is read only by the user. As you can see it's not able to create jobs or manage jenkins.\n\n### OpenID\n\nKeycloak Configuration\n\nCreate a realm named DreamJenkinsOID.\n\n![Screenshot 43](/blogs/img/set-up-jenkins-with-keycloak/43.png)\n\nCreate client \"jenkins\" - set root url to Jenkins-url\n\n![Screenshot 44](/blogs/img/set-up-jenkins-with-keycloak/44.png)\n\nGet adaptor config from Client > Action\n\n![Screenshot 45](/blogs/img/set-up-jenkins-with-keycloak/45.png)\n\n```yaml\n{\n\"realm\": \"DreamJenkinsOID\",\n\"auth-server-url\": \"http://192.168.64.4:8082/\",\n\"ssl-required\": \"external\",\n\"resource\": \"jenkins\",\n\"public-client\": true,\n\"verify-token-audience\": true,\n\"use-resource-role-mappings\": true,\n\"confidential-port\": 0\n}\n```\n\nCreate roles jenkins_admin and jenkins_readonly.\n\n![Screenshot 38](/blogs/img/set-up-jenkins-with-keycloak/38.png)\n\nCreate users admin and assign jenkins_admin role.\n\n![Screenshot 39](/blogs/img/set-up-jenkins-with-keycloak/39.png)\n\n![Screenshot 40](/blogs/img/set-up-jenkins-with-keycloak/40.png)\n\nCreate a user and assign jenkins_readonly role.\n\n![Screenshot 41](/blogs/img/set-up-jenkins-with-keycloak/41.png)\n\n![Screenshot 42](/blogs/img/set-up-jenkins-with-keycloak/42.png)\n\n### Jenkins  Configuration\n\nWe should do the same steps as described in the SAML configuration. Which is installing plugins etc…\n\nAfter then that we need to install the jenkins-oid.yml file to Jenkins using Configuration as a Code plugin. Here are the keypoints from the jenkins-oid.yml file.\n\n```yaml\nauthorizationStrategy:\n    roleBased:\n      roles:\n        global:\n        - entries:\n          - user: \"admin\"\n          - group: \"jenkins_admin\"\n          name: \"admin\"\n          pattern: \".*\"\n          permissions:\n          - \"Overall/Administer\"\n        - entries:\n          - group: \"jenkins_readonly\"\n          name: \"read_only\"\n          pattern: \".*\"\n          permissions:\n          - \"Overall/Read\"\n....\nsecurityRealm:\n    keycloak:\n      keycloakJson: |-\n        {\n          \"realm\": \"DreamJenkinsOID\",\n          \"auth-server-url\": \"http://192.168.64.4:8082/\",\n          \"ssl-required\": \"external\",\n          \"resource\": \"jenkins\",\n          \"public-client\": true,\n          \"verify-token-audience\": true,\n          \"use-resource-role-mappings\": true,\n          \"confidential-port\": 0\n        }\n      keycloakRespectAccessTokenTimeout: false\n      keycloakValidate: false\n```\n\nWe can apply new configuration as we did on the SAML part.\n\n![Screenshot 46](/blogs/img/set-up-jenkins-with-keycloak/46.png)\n\nAfter that, we're able to see Security Realm is changed to the Keycloak Authentication plugin and Authorization is Role-Based.\n\n![Screenshot 47](/blogs/img/set-up-jenkins-with-keycloak/47.png)\n\nWe're able to login using keycloak open id protocol.\n\nPlease check my github repository to get full version of .yaml files. \u003chttps://github.com/KadirArslan/Jenkins-Authentication-Authorization>\n\nConclusion\nIn this blog post, we dive into setting up an environment using Ubuntu Jammy, Kubernetes with k3s, Longhorn for distributed storage, Jenkins for continuous integration, and Keycloak for identity and access management. We explored each step in detail, from creating virtual machines with Multipass to deploying applications into the Kubernetes cluster and integrating Keycloak for authentication.\n\nBy following the provided instructions, readers can replicate the entire setup on their own systems, gaining hands-on experience with modern development tools and techniques. The integration of SAML and OpenID Connect protocols with Keycloak and Jenkins adds an extra layer of security and flexibility to the development workflow, ensuring smooth authentication and authorization processes.\n\nThank you for taking the time to read this blog post. If you have any questions or need further assistance, feel free to reach out!\n\nIf you're interested in discussing these techniques or collaborating on similar research, feel free to join our community on Telegram: [https://t.me/gallipolixyz](https://t.me/gallipolixyz)\n\n[About the Author](https://www.linkedin.com/in/kadirarslan1/)\n\nKadir is a Security Engineer. He has professional experience in security engineering working with Fortune 500.","headingId":"setting-up-jenkins-with-using-keycloak"}</script>
+</body>
+
+</html>

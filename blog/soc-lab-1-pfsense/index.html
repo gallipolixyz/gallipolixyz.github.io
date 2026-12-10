@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Lab Rehberi Bölüm 1: pfSense Firewall | Gallipoli</title>
+  <meta name="description" content="Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Güven Emre Keskin">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="SOC Lab Rehberi Bölüm 1: pfSense Firewall | Gallipoli">
+  <meta property="og:description" content="Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.">
+  <meta property="og:image" content="https://gallipoli.xyz/blogs/img/soc-lab-1-pfsense/pfsense.webp">
+  <meta property="og:image:alt" content="SOC Lab Rehberi Bölüm 1: pfSense Firewall">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/soc-lab-1-pfsense/">
+  <meta property="article:published_time" content="2026-04-12T21:54:17Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="SOC Lab Rehberi Bölüm 1: pfSense Firewall | Gallipoli">
+  <meta name="twitter:description" content="Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.">
+  <meta name="twitter:image" content="https://gallipoli.xyz/blogs/img/soc-lab-1-pfsense/pfsense.webp">
+  <meta name="twitter:image:alt" content="SOC Lab Rehberi Bölüm 1: pfSense Firewall">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/soc-lab-1-pfsense/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli (gallipoli.xyz) is a volunteer cybersecurity community that publishes Turkish and English articles, hosts online events, and offers learning tracks and career support.","@language":"en"},{"@value":"Gallipoli (gallipoli.xyz), Türkçe ve İngilizce yazılar yayımlayan, çevrim içi etkinlikler düzenleyen, eğitim alanları ve kariyer desteği sunan gönüllü bir siber güvenlik topluluğudur.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/GallipoliLogo.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/#webpage","name":"SOC Lab Rehberi Bölüm 1: pfSense Firewall","description":"Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.","url":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/#article"},"breadcrumb":{"@id":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gallipoli.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gallipoli.xyz/blog/"},{"@type":"ListItem","position":3,"name":"SOC Lab Rehberi Bölüm 1: pfSense Firewall","item":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/"}]},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/#article","url":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/","headline":"SOC Lab Rehberi Bölüm 1: pfSense Firewall","description":"Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/soc-lab-1-pfsense/pfsense.webp","keywords":["soc","network","firewall"],"datePublished":"2026-04-12T21:54:17Z","author":{"@type":"Person","name":"Güven Emre Keskin"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/soc-lab-1-pfsense/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-DRYgEn3J.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-BvHTwIYM.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CJi6exXm.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-DwQ1p4Bw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CpLkmWVE.css">
+</head>
+
+<body>
+  <div id="root"><div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><nav aria-label="Breadcrumb" class="mb-5"><ol><li><a class="underline" href="/">Home</a></li><li><a class="underline" href="/blog/">Blog</a></li><li aria-current="page">SOC Lab Rehberi Bölüm 1: pfSense Firewall</li></ol></nav><article class="prose prose-invert max-w-none break-words"><header><h1 id="soc-lab-rehberi-bölüm-1-pfsense-firewall">SOC Lab Rehberi Bölüm 1: pfSense Firewall</h1><p>Güven Emre Keskin · <time datetime="2026-04-12T21:54:17Z">13 Nisan 2026</time></p></header><p>Bu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.</p>
+<p>Modern siber güvenlik operasyonlarının kalbi olan bir SOC (Security Operations Center) yapısını anlamanın en iyi yolu, onu sıfırdan inşa etmektir. Bu serinin ilk adımında, laboratuvarımızın trafik polisliğini yapacak ve ağlarımızı birbirinden izole ederek güvenli bir oyun alanı sağlayacak olan pfSense firewall kurulumuyla temelleri atıyoruz.</p>
+<hr/>
+<h2 id="laboratuvar-mimarisi-ve-topoloji">Laboratuvar Mimarisi ve Topoloji</h2>
+<p>Projeye başlamadan önce inşa edeceğimiz yapıyı anlamak kritik bir öneme sahip. Bu lab ortamında sadece makineleri kurmuyoruz; gerçek bir kurumsal ağı simüle etmek için trafiği izole ediyor ve segmentlere ayırıyoruz.</p>
+<p>Laboratuvarımızda kullandığımız her araç, profesyonel bir SOC ortamındaki bir ihtiyacı karşılamak üzere seçilmiştir:</p>
+<ul>
+<li>
+<p>pfSense (Firewall/Router): Ağın giriş ve çıkış kapısı. Sadece ağları birbirinden ayırmakla kalmaz, aynı zamanda üzerindeki Suricata ile ağ tabanlı saldırı tespiti (NIDS) yapmamıza olanak sağlar.</p>
+</li>
+<li>
+<p>Wazuh (SIEM/EDR): Laboratuvarın beyni. Uç noktalardan  logları toplar, analiz eder ve bir tehdit algıladığında bize alarm üretir.</p>
+</li>
+<li>
+<p>Sysmon (System Monitor): Windows sistemlerde standart logların yetmediği durumlarda; süreç oluşturma, ağ bağlantıları ve dosya zaman damgası değişiklikleri gibi derinlemesine görünürlük sağlayan kritik bir yardımcı araçtır.</p>
+</li>
+<li>
+<p>Active Directory (Windows Server 2022): Gerçekçi bir kurumsal yapı simülasyonu. Kullanıcı yönetimi, grup politikaları (GPO) ve merkezi log yönetiminin nasıl çalıştığını test etmemizi sağlar.</p>
+</li>
+<li>
+<p>Kali Linux (Offensive Security): &quot;Kırmızı Takım&quot; rolünde, savunma mekanizmalarımızı test etmek için kullanacağımız saldırı platformumuz.</p>
+</li>
+</ul>
+<h3 id="önemli-not">Önemli Not</h3>
+<ul>
+<li>Laboratuvarımızı kurarken yapacağımız tüm yapılandırma ve sanallaştırma işlemlerini VirtualBox üzerinden gerçekleştireceğiz. Eğer farklı bir sanallaştırma platformu (VMware, Proxmox vb.) kullanıyorsanız, ağ ayarları kısmında benzer mantığı kendi platformunuza uyarlamanız gerekebilir.</li>
+</ul>
+<hr/>
+<h2 id="1-pfsense-iso-dosyasını-i̇ndirme">1. pfSense ISO Dosyasını İndirme</h2>
+<p>Kuruluma geçmeden önce güncel pfSense imajına sahip olmamız gerekiyor. Netgate&#x27;in resmi web sitesinden Community Edition (CE) versiyonunu ücretsiz olarak indirebilirsiniz:</p>
+<ul>
+<li>
+<p>1- pfSense resmi indirme sitesi olan <a href="https://www.pfsense.org/download/">https://www.pfsense.org/download/</a> adresine gidin.</p>
+</li>
+<li>
+<p>2- Download seçeneğine tıkladıktan sonra &quot;AMD64 ISO IPMI/Virtual Machines&quot; seçeneğini seçin.</p>
+</li>
+<li>
+<p>3- Sepetinize ekledikten sonra hesabınızı ve bilgilerinizi girip ISO dosyasını indirin.</p>
+</li>
+</ul>
+<p>Not: Merak etmeyin bu ISO dosyası tamamen ücretsiz!</p>
+<hr/>
+<h2 id="2-sanal-makine-oluşturma">2. Sanal Makine Oluşturma</h2>
+<p>pfSense kurulumuna başlarken ilk adımımız VirtualBox üzerinde uygun kaynaklara sahip sanal makineyi hazırlamak.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_1.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Görselde de görebileceğiniz üzere, temel yapılandırma şu şekildedir:</p>
+<ul>
+<li>
+<p>Name: pfsense (Makineyi kolayca tanımak için).</p>
+</li>
+<li>
+<p>ISO Image: İndirdiğimiz iso dosyasını seçiyoruz.</p>
+</li>
+<li>
+<p>Type: BSD</p>
+</li>
+<li>
+<p>Version: FreeBSD (64-bit)</p>
+</li>
+</ul>
+<p>Önemli: pfSense, FreeBSD tabanlı bir işletim sistemi olduğu için &quot;Version&quot; kısmında FreeBSD (64-bit) seçili olduğundan emin olun.</p>
+<p>Bu aşamada &quot;Unattended Installation&quot; seçeneğini işaretlemeden devam ediyoruz çünkü kurulum sırasında ağ yapılandırmasını manuel olarak kontrol etmek istiyoruz.</p>
+<hr/>
+<h2 id="3-donanım-kaynaklarının-belirlenmesi">3. Donanım Kaynaklarının Belirlenmesi</h2>
+<p>Sanal makinemizin ismini ve işletim sistemini seçtikten sonra, pfSense&#x27;in akıcı çalışması için gerekli olan kaynakları atıyoruz. pfSense oldukça verimli bir sistem olsa da, ilerleyen aşamalarda üzerine kuracağımız Suricata gibi paketlerin performanslı çalışması için kaynakları biraz esnek tutmakta fayda var.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_2.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Bu aşamada yaptığımız seçimler:</p>
+<ul>
+<li>
+<p>Base Memory (RAM): 2048 MB (2 GB). Standart bir kurulum için 1 GB yeterli olsa da, SOC labımızda trafik analizi yapacağımız için 2 GB ayırmak sistemin tıkanmasını önleyecektir.</p>
+</li>
+<li>
+<p>Processors (CPU): 2 CPU. Tek çekirdek de iş görecektir ancak paket işleme hızını artırmak adına 2 çekirdek ideal bir tercihtir.</p>
+</li>
+<li>
+<p>EFI: Bu seçeneği işaretlemiyoruz. Standart BIOS kurulumu pfSense CE için daha sorunsuz bir deneyim sunar.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="4-sanal-disk-oluşturma">4. Sanal Disk Oluşturma</h2>
+<p>Donanım kaynaklarını belirledikten sonra, işletim sisteminin ve log verilerinin saklanacağı sanal disk alanını tanımlıyoruz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_3.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<p>Buradaki tercihlerimiz şu şekildedir:</p>
+<ul>
+<li>
+<p>Create a New Virtual Hard Disk: Yeni bir disk oluştur seçeneğiyle ilerliyoruz.</p>
+</li>
+<li>
+<p>Disk Size: 20 GB. pfSense temel kurulumu için aslında 8 GB bile yeterlidir; ancak Suricata logları ve ileride ekleyeceğimiz paketlerin diskte yer kaplayacağını düşünerek 20 GB güvenli bir tercihtir.</p>
+</li>
+<li>
+<p>VDI (VirtualBox Disk Image): VirtualBox’ın yerel disk formatını kullanıyoruz.</p>
+</li>
+<li>
+<p>Pre-allocate Full Size: Bu seçeneği işaretlemiyoruz. Böylece disk, bilgisayarınızda fiziksel olarak hemen 20 GB yer kaplamaz; kullanıldıkça boyutu artar (Dynamically Allocated).</p>
+</li>
+</ul>
+<p>&quot;Finish&quot; butonuna tıklayarak sanal makine oluşturma sihirbazını tamamlıyoruz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_4.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Görselde görebileceğiniz üzere, oluşturduğumuz pfSense adlı makinemiz yerini almış durumda (kali linux&#x27;u şimdilik göz ardı edebilirsiniz).</p>
+<hr/>
+<h2 id="5-ağ-kartlarının-yapılandırılması">5. Ağ Kartlarının Yapılandırılması</h2>
+<p>pfSense&#x27;in laboratuvarımızda trafiği yönetebilmesi, saldırgan ve kurban ağlarını birbirinden ayırabilmesi için toplamda 3 adet ağ adaptörü tanımlamamız gerekiyor. Her bir adaptörün farklı bir görevi ve bağlantı tipi olacak.</p>
+<p>Settings &gt; Network sekmesine giderek yapılandırmaya başlıyoruz.</p>
+<h3 id="adapter-1-dış-dünya-wan">Adapter 1: Dış Dünya (WAN)</h3>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_5.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Görselde gördüğünüz ilk adaptörümüz olan Adapter 1, pfSense&#x27;in internete çıkış kapısıdır.</p>
+<ul>
+<li>Attached to: NAT</li>
+</ul>
+<p>Görevi: Bu kart, pfSense&#x27;e (ve onun üzerinden diğer makinelere) internet erişimi sağlar. Gerçek dünyadaki bir firewall&#x27;un internet servis sağlayıcınıza bağlanan bacağı (WAN) olarak düşünebilirsiniz.</p>
+<h3 id="adapter-2-güvenli-bölge-lan">Adapter 2: Güvenli Bölge (LAN)</h3>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_6.png" alt="" loading="lazy" decoding="async"/></p>
+<p>İkinci adaptörümüzü, kurban makinelerin ve Wazuh sunucumuzun bulunacağı iç ağa ayırıyoruz.</p>
+<p>Bu sekmede yaptığımız ayarların detayları:</p>
+<ul>
+<li>
+<p>Attached to: Internal Network</p>
+</li>
+<li>
+<p>Name: SOC-LAN (Bu ismi manuel olarak istediğimiz şekilde giriyoruz. Daha sonra diğer makineleri bu ağa bağlarken aynı ismi kullanacağız).</p>
+</li>
+<li>
+<p>Promiscuous Mode: Allow All</p>
+</li>
+</ul>
+<p>Görevi: Burası bizim kurumsal iç ağımızı simüle eder.</p>
+<h4 id="neden-allow-all">Neden &quot;Allow All&quot;?</h4>
+<p>&quot;Promiscuous Mode&quot; ayarını Allow All olarak seçmemizin çok önemli bir nedeni var. İlerleyen aşamalarda pfSense üzerindeki Suricata veya ağ trafiğini dinleyen diğer araçların, bu ağ üzerindeki tüm paketleri (kendisine gelmese bile) yakalayabilmesini istiyoruz. SOC labında tam görünürlük sağlamak için bu ayar hayat kurtarıcıdır.</p>
+<h3 id="adapter-3-saldırı-bölgesi-lan">Adapter 3: Saldırı Bölgesi (LAN)</h3>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_7.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Son olarak, Kali Linux saldırı makinemizi konumlandıracağımız izole ağ segmentini oluşturuyoruz.</p>
+<p>Bu adaptörün yapılandırması şu şekildedir:</p>
+<ul>
+<li>
+<p>Attached to: Internal Network</p>
+</li>
+<li>
+<p>Name: SOC-ATTACK</p>
+</li>
+<li>
+<p>Promiscuous Mode: Allow All</p>
+</li>
+</ul>
+<p>Görevi: Kali Linux bu ağa bağlanacak. Buradan gelecek tüm trafik pfSense üzerinden geçmek zorunda kalacak, böylece saldırıları gerçek zamanlı olarak analiz edebileceğiz.</p>
+<h4 id="neden-ayrı-bir-ağ">Neden Ayrı Bir Ağ?</h4>
+<p>Saldırgan makineyi (Kali) kurbanların olduğu LAN ağına koymak yerine ayrı bir segmentte tutuyoruz. Bu sayede pfSense, iki ağ arasındaki trafiği denetleyen bir &quot;router/firewall&quot; görevi görüyor. Bu yapı, gerçek bir kurumsal ağdaki DMZ veya dış ağ saldırılarını simüle etmemize olanak tanıyor.</p>
+<hr/>
+<h3 id="artık-kuruluma-hazırız">Artık Kuruluma Hazırız!</h3>
+<p>Tüm sanal donanım ve ağ ayarlarını tamamladık. Artık sanal makinemizi başlatabilir ve pfSense&#x27;in kurulum ekranına geçiş yapabiliriz.</p>
+<hr/>
+<h2 id="6-i̇şletim-sistemi-kurulumu">6. İşletim Sistemi Kurulumu</h2>
+<h3 id="61">6.1)</h3>
+<p>Sanal makinemizi başlattığımızda, bizi pfSense&#x27;in telif hakları ve dağıtım bildirimlerini içeren standart karşılama ekranı karşılıyor.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_8.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu aşamada yapmamız gereken tek şey:</p>
+<ul>
+<li>Klavyemizdeki yön tuşlarını kullanarak [Accept] seçeneğinin üzerine gelmek ve Enter tuşuna basarak devam etmektir.</li>
+</ul>
+<hr/>
+<h3 id="62">6.2)</h3>
+<p>Lisansı kabul ettikten sonra pfSense bizi ana menüyle karşılıyor. Bu ekran, sistemin diske mi kurulacağını yoksa sadece bir kurtarma kabuğu (shell) mu açılacağını sorduğu bölümdür.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_9.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Burada yapmamız gereken işlem çok net:</p>
+<ul>
+<li>
+<p>Install pfSense seçeneği üzerinde olduğumuzdan emin oluyoruz.</p>
+</li>
+<li>
+<p>OK butonuna basarak kurulumu başlatıyoruz.</p>
+</li>
+</ul>
+<hr/>
+<h3 id="63">6.3)</h3>
+<p>Kurulumun bu aşamasında, az önce VirtualBox ayarlarında oluşturduğumuz ağ kartlarını pfSense&#x27;e tanıtıyoruz. Görselde görebileceğiniz üzere sistem, aktif olan 3 adet ağ kartını (em0, em1, em2) otomatik olarak algılamış durumda.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_10.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda ilk olarak WAN arayüzünü seçmemiz isteniyor:</p>
+<ul>
+<li>Seçimimiz: em0 (Görselde seçili olan ilk kart).</li>
+</ul>
+<p>Neden em0? VirtualBox ayarlarında &quot;Adapter 1&quot; olarak NAT modunda tanımladığımız ve internete çıkışımızı sağlayacak olan kart budur.</p>
+<p>MAC adreslerini kontrol ederek (08:00:27... ile başlayan adresler) VirtualBox&#x27;taki sıralamayla eşleştiğinden emin olduktan sonra OK diyerek devam ediyoruz.</p>
+<hr/>
+<h3 id="64">6.4)</h3>
+<p>WAN arayüzü olarak em0 kartını belirledikten sonra, bu hattın çalışma modunu konfigüre ediyoruz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_11.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda dikkat etmemiz gereken noktalar:</p>
+<ul>
+<li>
+<p>Interface Mode: DHCP (client). Sanal makinemiz internet erişimini VirtualBox&#x27;ın NAT servisinden alacağı için IP adresini otomatik olarak çekmesi en sorunsuz yöntemdir.</p>
+</li>
+<li>
+<p>VLAN Settings: Herhangi bir VLAN yapılandırması yapmıyoruz (Disabled).</p>
+</li>
+<li>
+<p>Use local resolver: Varsayılan değerde (false) bırakıyoruz.</p>
+</li>
+</ul>
+<p>Her şey görseldeki gibi görünüyorsa &quot;Continue&quot; seçeneği üzerindeyken OK diyerek bir sonraki aşamaya geçiyoruz.</p>
+<hr/>
+<h3 id="65">6.5)</h3>
+<p>WAN yapılandırmasını bitirir bitirmez sistem bizden LAN arayüzünü seçmemizi istiyor. Bu, laboratuvarımızın iç ağ trafiğini yönetecek olan bacak olacak.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_12.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Buradaki seçimimiz:</p>
+<ul>
+<li>
+<p>Seçimimiz: em1 (Görseldeki listeden ikinci aktif kartı seçiyoruz).</p>
+</li>
+<li>
+<p>Neden em1? VirtualBox ayarlarında &quot;Adapter 2&quot; olarak SOC-LAN ismiyle tanımladığımız kart budur.</p>
+</li>
+</ul>
+<p>Önemli: Eğer bu aşamada yanlış kartı seçerseniz, daha sonra iç ağdaki makineler internete çıkamaz veya firewall arayüzüne erişemezsiniz. Bu yüzden VirtualBox&#x27;taki sıralamayı (em0=WAN, em1=LAN) takip etmek en sağlıklısıdır.</p>
+<hr/>
+<h3 id="66">6.6)</h3>
+<p>LAN arayüzü (em1) için çalışma modunu ve IP dağıtım (DHCP) ayarlarını bu ekranda yapıyoruz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_13.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Buradaki ayarların ne anlama geldiğine bakalım:</p>
+<ul>
+<li>
+<p>Interface Mode: STATIC. LAN bacağı genellikle sabit bir IP adresine sahip olur.</p>
+</li>
+<li>
+<p>IP Address: 192.168.1.1/24. pfSense&#x27;in bu ağdaki kendi adresi ve aynı zamanda kurban makinelerin varsayılan ağ geçidi (Gateway) adresi olacaktır.</p>
+</li>
+<li>
+<p>DHCPD Enabled: true. İç ağa bağlayacağımız makinelerin otomatik olarak IP alabilmesi için DHCP sunucusunu aktif ediyoruz.</p>
+</li>
+<li>
+<p>DHCP Range: 192.168.1.100 - 192.168.1.199 Makinelerimize bu aralıkta IP dağıtılacak.</p>
+</li>
+</ul>
+<p>&quot;Continue&quot; diyerek bu ayarları onaylıyoruz. pfSense artık iç ağdaki cihazlara kimlik dağıtmaya ve onları yönetmeye hazır.</p>
+<hr/>
+<h3 id="67">6.7)</h3>
+<p>WAN ve LAN ayarlarını tamamladıktan sonra, pfSense bize yaptığımız eşleştirmelerin son bir özetini sunar. Bu ekran, her şeyin doğru segmentlere bağlandığından emin olduğumuz &quot;check-point&quot; noktasıdır.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_14.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Ekranda görüldüğü üzere:</p>
+<ul>
+<li>
+<p>WAN -&gt; em0: İnternet çıkışımız.</p>
+</li>
+<li>
+<p>LAN -&gt; em1: Güvenli iç ağımız (SOC-LAN).</p>
+</li>
+</ul>
+<p>Burada &quot;Continue&quot; seçeneğini belirleyerek ilerliyoruz. Eğer bu listede bir yanlışlık görseydik, &quot;Assign/Configure&quot; diyerek kartları tekrar eşleştirmemiz gerekecekti. Bizim senaryomuzda VirtualBox sıralamasıyla tam uyumlu ilerlediğimiz için doğrudan kuruluma devam edebiliriz.</p>
+<hr/>
+<h3 id="68">6.8)</h3>
+<p>Kuruluma devam ederken karşımıza bir abonelik doğrulama ekranı çıkıyor. pfSense, kurumsal destekli &quot;Plus&quot; versiyonunu önerse de biz tamamen açık kaynaklı ve ücretsiz olan topluluk sürümüyle ilerleyeceğiz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_15.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda:</p>
+<ul>
+<li>
+<p>Alt kısımda bulunan seçeneklerden [ Install CE ] seçeneğini belirliyoruz.</p>
+</li>
+<li>
+<p>Enter tuşuna basarak ücretsiz Community Edition kurulumunu onaylıyoruz.</p>
+</li>
+</ul>
+<hr/>
+<h3 id="69">6.9)</h3>
+<p>Kurulumun bu aşamasında pfSense, diski nasıl yapılandıracağımızı soruyor. Modern sistemlerde performans ve veri güvenliği açısından ZFS yapısı önerilir.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_16.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekrandaki ayarlarımız:</p>
+<ul>
+<li>
+<p>File System: ZFS (recommended default). ZFS, özellikle elektrik kesintisi gibi durumlarda dosya bütünlüğünü koruma konusunda UFS&#x27;ye göre çok daha başarılıdır.</p>
+</li>
+<li>
+<p>Partition Scheme: GPT (compatible with MBR). Modern sanallaştırma ortamları için en uyumlu şemadır.</p>
+</li>
+</ul>
+<p>Varsayılan ayarlarda herhangi bir değişiklik yapmadan &quot;Continue&quot; seçeneği üzerindeyken OK diyoruz. Bu adımdan sonra pfSense dosyaları diske kopyalamaya başlayacak.</p>
+<hr/>
+<h3 id="610">6.10)</h3>
+<p>ZFS dosya sistemini onayladıktan sonra, pfSense bizden disk havuzu için bir yapılandırma seçmemizi istiyor.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_17.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda karşımıza çıkan seçeneklerin en başında yer alan &quot;stripe&quot; modunu seçiyoruz:</p>
+<ul>
+<li>stripe - No Redundancy: Biz şu an sanal bir ortamda tek bir disk (VirtualBox VDI) kullandığımız için herhangi bir yedeklilik (mirroring/RAID) yapmamıza gerek yok. Bu seçenek, mevcut tek diskimizi en yüksek performansla kullanmamızı sağlar.</li>
+</ul>
+<p>OK butonuna basarak bu adımı geçiyoruz.</p>
+<hr/>
+<h3 id="611">6.11)</h3>
+<p>ZFS yapılandırmasını tamamladıktan sonra sistem, pfSense yazılımının hangi diske kurulacağını seçmemizi istiyor.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_18.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu ekranda:</p>
+<ul>
+<li>
+<p>Disk Listesi: Sanal makinemizi oluştururken ayırdığımız 20 GB&#x27;lık alan ada0 (VBOX HARDDISK) olarak karşımıza çıkıyor.</p>
+</li>
+<li>
+<p>Seçim: Boşluk (Space) tuşuna basarak diski [X] şeklinde işaretliyoruz.</p>
+</li>
+<li>
+<p>Onay: Ardından OK diyerek devam ediyoruz.</p>
+</li>
+</ul>
+<hr/>
+<p>Dikkat: Bu adımdan sonra sistem seçili diskteki tüm verilerin silineceğine dair bir uyarı veriyor.
+Sanal bir disk kullandığımız için &quot;Yes&quot; diyerek gönül rahatlığıyla devam edebiliriz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_19.png" alt="" loading="lazy" decoding="async"/></p>
+<hr/>
+<h3 id="612">6.12)</h3>
+<p>Disk yapılandırmasını tamamladıktan sonra, pfSense CE (Community Edition) içinde hangi spesifik sürümü kuracağımızı seçiyoruz.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_20.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Burada yapmamız gereken:</p>
+<ul>
+<li>
+<p>Listedeki en üstte yer alan &quot;Current Stable Version (2.8.1)&quot; (veya o anki en güncel sürüm hangisiyse) seçeneğini belirliyoruz.</p>
+</li>
+<li>
+<p>OK butonuna basarak kurulum işlemini nihayete erdiriyoruz.</p>
+</li>
+</ul>
+<h4 id="neden-güncel-sürüm">Neden Güncel Sürüm?</h4>
+<p>Güvenlik odaklı bir laboratuvar kurduğumuz için firewall yazılımının en güncel yamalara ve özelliklere sahip olması kritik önem taşır. Güncel sürüm, en yeni tehditlere karşı daha iyi koruma ve daha stabil bir performans sunar.</p>
+<hr/>
+<p>Tüm konfigürasyon adımlarını tamamladıktan sonra pfSense, çekirdek dosyaları ve gerekli yazılım paketlerini diske yazmaya başlar.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_21.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu aşamada sistem şunları gerçekleştirir:</p>
+<ul>
+<li>
+<p>Sürüm Doğrulaması: Seçtiğimiz 2.8.1 kararlı sürümünün kurulumu teyit edilir.</p>
+</li>
+<li>
+<p>Ağ Ayarlarının Aktarımı: Kurulum sihirbazında belirlediğimiz WAN ve LAN ayarları yeni sisteme ihraç edilir.</p>
+</li>
+<li>
+<p>ZFS Havuzunun Oluşturulması: Belirlediğimiz disk üzerinde dosya sistemi inşa edilir.</p>
+</li>
+<li>
+<p>Paket Yönetimi: Temel pfSense paketleri (pkg) indirilerek kurulur.</p>
+</li>
+</ul>
+<hr/>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_22.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Ekranda gördüğümüz &quot;pfSense Post Installation setup .. done&quot; ifadesi, yazılımsal kurulumun hatasız bittiği anlamına gelir. Artık sistemimiz bir firewall olarak uyanmaya hazır.</p>
+<p>Burada yapmamız gereken tek şey:</p>
+<ul>
+<li>Alt kısımdaki &lt; OK &gt; butonuna basarak sihirbazdan çıkmak.</li>
+</ul>
+<hr/>
+<p>Ve nihayet beklediğimiz ekran! pfSense kurulumu saniyeler içinde tamamlandı ve karşımıza &quot;Installation of pfSense complete!&quot; uyarısı geldi.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_23.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Bu aşamada karşımızda iki seçenek var:</p>
+<ul>
+<li>
+<p>Shell: Kurulumdan sonra terminale düşüp manuel bir komut çalıştırmak isterseniz kullanılır. Bizim şu aşamada buna ihtiyacımız yok.</p>
+</li>
+<li>
+<p>Reboot: Kurulum medyasını (ISO) devreden çıkarıp, işletim sistemini kurduğumuz disk üzerinden başlatmamızı sağlar.</p>
+</li>
+</ul>
+<h4 id="reboot-butonuna-bastıktan-sonra-virtualbox-ayarlarından-iso-dosyasını-çıkarmayı-unutmayın-aksi-takdirde-makine-tekrar-kurulum-ekranına-dönecektir">[Reboot] butonuna bastıktan sonra VirtualBox ayarlarından ISO dosyasını çıkarmayı unutmayın. Aksi takdirde makine tekrar kurulum ekranına dönecektir.</h4>
+<p>Reboot komutunu verdikten sonra pfSense ilk kez boot edilecek ve bizi menüsü karşılayacak.</p>
+<hr/>
+<p>Sistem başarıyla boot edildiğinde bizi pfSense’in kontrol merkezi karşılıyor. Bu ekran, firewall&#x27;a fiziksel (veya sanallaştırma üzerinden) bağlı olduğumuzda her türlü acil müdahaleyi yapabileceğimiz yerdir.</p>
+<p><img src="/blogs/img/soc-lab-1-pfsense/pfsense_25.png" alt="" loading="lazy" decoding="async"/></p>
+<p>Mevcut Durumumuz:</p>
+<ul>
+<li>
+<p>WAN (wan) -&gt; em0: 10.0.2.15/24 IP&#x27;sini VirtualBox&#x27;tan almış. Yani internet erişimimiz tamam!</p>
+</li>
+<li>
+<p>LAN (lan) -&gt; em1: 192.168.1.1/24 adresinde sabitlenmiş. İç ağımızın kapısı burası.</p>
+</li>
+</ul>
+<p>Görselde fark edebileceğiniz üzere sadece 2 arayüz listelenmiş durumda. Kurulum sırasında atladığımız 3. ağ kartımızı (em2) daha sonra kali linux kurarken sisteme dahil edeceğiz.</p>
+<hr/>
+<p>Artık çalışan, internete çıkan ve iç ağa hükmeden bir firewall cihazımız var.</p>
+<h4 id="bundan-sonraki-adımda-tarayıcımız-üzerinden-pfsensein-web-arayüzüne-girip-kuralları-yazmaya-başlayacağız">Bundan sonraki adımda, tarayıcımız üzerinden pfSense&#x27;in web arayüzüne girip kuralları yazmaya başlayacağız.</h4></article><section class="mt-8" id="related-articles"><h2 class="text-2xl font-bold">İlgili yazılar</h2><ul><li><a class="underline" href="/blog/ag-trafik-analizi/">Ağ Trafik Analizi</a></li><li><a class="underline" href="/blog/opnsense-trafik-analiz/">Gelenekselden Modern&#39;e C2 Altyapıları ve OPNsense ile Trafik Analizi</a></li><li><a class="underline" href="/blog/usb-bellek-windows-dijital-izler/">USB Bellek Çıkarıldıktan Sonra Windows’ta Kalan İzler</a></li></ul></section><p class="mt-6"><a class="underline" href="/blog/">Tüm yazılar</a></p></main></div></div><script id="initial-article" type="application/json">{"slug":"soc-lab-1-pfsense","content":"\nBu bölümde, SOC laboratuvarımızın ağ trafiğini yönetmek ve güvenliği sağlamak için pfSense firewall kurulumunu gerçekleştiriyoruz.\n\nModern siber güvenlik operasyonlarının kalbi olan bir SOC (Security Operations Center) yapısını anlamanın en iyi yolu, onu sıfırdan inşa etmektir. Bu serinin ilk adımında, laboratuvarımızın trafik polisliğini yapacak ve ağlarımızı birbirinden izole ederek güvenli bir oyun alanı sağlayacak olan pfSense firewall kurulumuyla temelleri atıyoruz.\n\n---\n\n## Laboratuvar Mimarisi ve Topoloji\n\nProjeye başlamadan önce inşa edeceğimiz yapıyı anlamak kritik bir öneme sahip. Bu lab ortamında sadece makineleri kurmuyoruz; gerçek bir kurumsal ağı simüle etmek için trafiği izole ediyor ve segmentlere ayırıyoruz.\n\nLaboratuvarımızda kullandığımız her araç, profesyonel bir SOC ortamındaki bir ihtiyacı karşılamak üzere seçilmiştir:\n\n* pfSense (Firewall/Router): Ağın giriş ve çıkış kapısı. Sadece ağları birbirinden ayırmakla kalmaz, aynı zamanda üzerindeki Suricata ile ağ tabanlı saldırı tespiti (NIDS) yapmamıza olanak sağlar.\n\n* Wazuh (SIEM/EDR): Laboratuvarın beyni. Uç noktalardan  logları toplar, analiz eder ve bir tehdit algıladığında bize alarm üretir.\n\n* Sysmon (System Monitor): Windows sistemlerde standart logların yetmediği durumlarda; süreç oluşturma, ağ bağlantıları ve dosya zaman damgası değişiklikleri gibi derinlemesine görünürlük sağlayan kritik bir yardımcı araçtır.\n\n* Active Directory (Windows Server 2022): Gerçekçi bir kurumsal yapı simülasyonu. Kullanıcı yönetimi, grup politikaları (GPO) ve merkezi log yönetiminin nasıl çalıştığını test etmemizi sağlar.\n\n* Kali Linux (Offensive Security): \"Kırmızı Takım\" rolünde, savunma mekanizmalarımızı test etmek için kullanacağımız saldırı platformumuz.\n\n#### Önemli Not\n* Laboratuvarımızı kurarken yapacağımız tüm yapılandırma ve sanallaştırma işlemlerini VirtualBox üzerinden gerçekleştireceğiz. Eğer farklı bir sanallaştırma platformu (VMware, Proxmox vb.) kullanıyorsanız, ağ ayarları kısmında benzer mantığı kendi platformunuza uyarlamanız gerekebilir.\n\n---\n\n\n## 1. pfSense ISO Dosyasını İndirme\n\nKuruluma geçmeden önce güncel pfSense imajına sahip olmamız gerekiyor. Netgate'in resmi web sitesinden Community Edition (CE) versiyonunu ücretsiz olarak indirebilirsiniz:\n\n* 1- pfSense resmi indirme sitesi olan [https://www.pfsense.org/download/](https://www.pfsense.org/download/) adresine gidin.\n\n* 2- Download seçeneğine tıkladıktan sonra \"AMD64 ISO IPMI/Virtual Machines\" seçeneğini seçin.\n\n* 3- Sepetinize ekledikten sonra hesabınızı ve bilgilerinizi girip ISO dosyasını indirin.\n\nNot: Merak etmeyin bu ISO dosyası tamamen ücretsiz!\n\n---\n\n## 2. Sanal Makine Oluşturma    \n\npfSense kurulumuna başlarken ilk adımımız VirtualBox üzerinde uygun kaynaklara sahip sanal makineyi hazırlamak.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_1.png)\n\n---\n\nGörselde de görebileceğiniz üzere, temel yapılandırma şu şekildedir:\n\n* Name: pfsense (Makineyi kolayca tanımak için).\n\n* ISO Image: İndirdiğimiz iso dosyasını seçiyoruz.\n\n* Type: BSD\n\n* Version: FreeBSD (64-bit)\n\nÖnemli: pfSense, FreeBSD tabanlı bir işletim sistemi olduğu için \"Version\" kısmında FreeBSD (64-bit) seçili olduğundan emin olun. \n\nBu aşamada \"Unattended Installation\" seçeneğini işaretlemeden devam ediyoruz çünkü kurulum sırasında ağ yapılandırmasını manuel olarak kontrol etmek istiyoruz.\n\n---\n\n## 3. Donanım Kaynaklarının Belirlenmesi\n\nSanal makinemizin ismini ve işletim sistemini seçtikten sonra, pfSense'in akıcı çalışması için gerekli olan kaynakları atıyoruz. pfSense oldukça verimli bir sistem olsa da, ilerleyen aşamalarda üzerine kuracağımız Suricata gibi paketlerin performanslı çalışması için kaynakları biraz esnek tutmakta fayda var.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_2.png)\n\n---\n\nBu aşamada yaptığımız seçimler:\n\n* Base Memory (RAM): 2048 MB (2 GB). Standart bir kurulum için 1 GB yeterli olsa da, SOC labımızda trafik analizi yapacağımız için 2 GB ayırmak sistemin tıkanmasını önleyecektir.\n\n* Processors (CPU): 2 CPU. Tek çekirdek de iş görecektir ancak paket işleme hızını artırmak adına 2 çekirdek ideal bir tercihtir.\n\n* EFI: Bu seçeneği işaretlemiyoruz. Standart BIOS kurulumu pfSense CE için daha sorunsuz bir deneyim sunar.\n\n---\n\n## 4. Sanal Disk Oluşturma\n\nDonanım kaynaklarını belirledikten sonra, işletim sisteminin ve log verilerinin saklanacağı sanal disk alanını tanımlıyoruz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_3.png)\n\n---\n\nBuradaki tercihlerimiz şu şekildedir:\n\n* Create a New Virtual Hard Disk: Yeni bir disk oluştur seçeneğiyle ilerliyoruz.\n\n* Disk Size: 20 GB. pfSense temel kurulumu için aslında 8 GB bile yeterlidir; ancak Suricata logları ve ileride ekleyeceğimiz paketlerin diskte yer kaplayacağını düşünerek 20 GB güvenli bir tercihtir.\n\n* VDI (VirtualBox Disk Image): VirtualBox’ın yerel disk formatını kullanıyoruz.\n\n* Pre-allocate Full Size: Bu seçeneği işaretlemiyoruz. Böylece disk, bilgisayarınızda fiziksel olarak hemen 20 GB yer kaplamaz; kullanıldıkça boyutu artar (Dynamically Allocated).\n\n\"Finish\" butonuna tıklayarak sanal makine oluşturma sihirbazını tamamlıyoruz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_4.png)\n\nGörselde görebileceğiniz üzere, oluşturduğumuz pfSense adlı makinemiz yerini almış durumda (kali linux'u şimdilik göz ardı edebilirsiniz).\n\n---\n\n## 5. Ağ Kartlarının Yapılandırılması\n\npfSense'in laboratuvarımızda trafiği yönetebilmesi, saldırgan ve kurban ağlarını birbirinden ayırabilmesi için toplamda 3 adet ağ adaptörü tanımlamamız gerekiyor. Her bir adaptörün farklı bir görevi ve bağlantı tipi olacak.\n\nSettings > Network sekmesine giderek yapılandırmaya başlıyoruz.\n\n### Adapter 1: Dış Dünya (WAN)\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_5.png)\n\nGörselde gördüğünüz ilk adaptörümüz olan Adapter 1, pfSense'in internete çıkış kapısıdır.\n\n* Attached to: NAT\n\nGörevi: Bu kart, pfSense'e (ve onun üzerinden diğer makinelere) internet erişimi sağlar. Gerçek dünyadaki bir firewall'un internet servis sağlayıcınıza bağlanan bacağı (WAN) olarak düşünebilirsiniz.\n\n### Adapter 2: Güvenli Bölge (LAN)\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_6.png)\n\nİkinci adaptörümüzü, kurban makinelerin ve Wazuh sunucumuzun bulunacağı iç ağa ayırıyoruz.\n\nBu sekmede yaptığımız ayarların detayları:\n\n* Attached to: Internal Network\n\n* Name: SOC-LAN (Bu ismi manuel olarak istediğimiz şekilde giriyoruz. Daha sonra diğer makineleri bu ağa bağlarken aynı ismi kullanacağız).\n\n* Promiscuous Mode: Allow All\n\nGörevi: Burası bizim kurumsal iç ağımızı simüle eder.\n\n#### Neden \"Allow All\"?\n\"Promiscuous Mode\" ayarını Allow All olarak seçmemizin çok önemli bir nedeni var. İlerleyen aşamalarda pfSense üzerindeki Suricata veya ağ trafiğini dinleyen diğer araçların, bu ağ üzerindeki tüm paketleri (kendisine gelmese bile) yakalayabilmesini istiyoruz. SOC labında tam görünürlük sağlamak için bu ayar hayat kurtarıcıdır.\n\n### Adapter 3: Saldırı Bölgesi (LAN)\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_7.png)\n\nSon olarak, Kali Linux saldırı makinemizi konumlandıracağımız izole ağ segmentini oluşturuyoruz.\n\nBu adaptörün yapılandırması şu şekildedir:\n\n* Attached to: Internal Network\n\n* Name: SOC-ATTACK\n\n* Promiscuous Mode: Allow All\n\nGörevi: Kali Linux bu ağa bağlanacak. Buradan gelecek tüm trafik pfSense üzerinden geçmek zorunda kalacak, böylece saldırıları gerçek zamanlı olarak analiz edebileceğiz.\n\n#### Neden Ayrı Bir Ağ?\nSaldırgan makineyi (Kali) kurbanların olduğu LAN ağına koymak yerine ayrı bir segmentte tutuyoruz. Bu sayede pfSense, iki ağ arasındaki trafiği denetleyen bir \"router/firewall\" görevi görüyor. Bu yapı, gerçek bir kurumsal ağdaki DMZ veya dış ağ saldırılarını simüle etmemize olanak tanıyor.\n\n---\n\n### Artık Kuruluma Hazırız!\nTüm sanal donanım ve ağ ayarlarını tamamladık. Artık sanal makinemizi başlatabilir ve pfSense'in kurulum ekranına geçiş yapabiliriz.\n\n---\n\n## 6. İşletim Sistemi Kurulumu\n\n### 6.1)\n\nSanal makinemizi başlattığımızda, bizi pfSense'in telif hakları ve dağıtım bildirimlerini içeren standart karşılama ekranı karşılıyor.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_8.png)\n\nBu aşamada yapmamız gereken tek şey:\n\n* Klavyemizdeki yön tuşlarını kullanarak [Accept] seçeneğinin üzerine gelmek ve Enter tuşuna basarak devam etmektir.\n\n---\n\n### 6.2)\n\nLisansı kabul ettikten sonra pfSense bizi ana menüyle karşılıyor. Bu ekran, sistemin diske mi kurulacağını yoksa sadece bir kurtarma kabuğu (shell) mu açılacağını sorduğu bölümdür.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_9.png)\n\nBurada yapmamız gereken işlem çok net:\n\n* Install pfSense seçeneği üzerinde olduğumuzdan emin oluyoruz.\n\n* OK butonuna basarak kurulumu başlatıyoruz.\n\n---\n\n### 6.3)\n\nKurulumun bu aşamasında, az önce VirtualBox ayarlarında oluşturduğumuz ağ kartlarını pfSense'e tanıtıyoruz. Görselde görebileceğiniz üzere sistem, aktif olan 3 adet ağ kartını (em0, em1, em2) otomatik olarak algılamış durumda.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_10.png)\n\nBu ekranda ilk olarak WAN arayüzünü seçmemiz isteniyor:\n\n* Seçimimiz: em0 (Görselde seçili olan ilk kart).\n\nNeden em0? VirtualBox ayarlarında \"Adapter 1\" olarak NAT modunda tanımladığımız ve internete çıkışımızı sağlayacak olan kart budur.\n\nMAC adreslerini kontrol ederek (08:00:27... ile başlayan adresler) VirtualBox'taki sıralamayla eşleştiğinden emin olduktan sonra OK diyerek devam ediyoruz.\n\n---\n\n### 6.4)\n\nWAN arayüzü olarak em0 kartını belirledikten sonra, bu hattın çalışma modunu konfigüre ediyoruz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_11.png)\n\nBu ekranda dikkat etmemiz gereken noktalar:\n\n* Interface Mode: DHCP (client). Sanal makinemiz internet erişimini VirtualBox'ın NAT servisinden alacağı için IP adresini otomatik olarak çekmesi en sorunsuz yöntemdir.\n\n* VLAN Settings: Herhangi bir VLAN yapılandırması yapmıyoruz (Disabled).\n\n* Use local resolver: Varsayılan değerde (false) bırakıyoruz.\n\nHer şey görseldeki gibi görünüyorsa \"Continue\" seçeneği üzerindeyken OK diyerek bir sonraki aşamaya geçiyoruz.\n\n---\n\n### 6.5) \n\nWAN yapılandırmasını bitirir bitirmez sistem bizden LAN arayüzünü seçmemizi istiyor. Bu, laboratuvarımızın iç ağ trafiğini yönetecek olan bacak olacak.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_12.png)\n\nBuradaki seçimimiz:\n\n* Seçimimiz: em1 (Görseldeki listeden ikinci aktif kartı seçiyoruz).\n\n* Neden em1? VirtualBox ayarlarında \"Adapter 2\" olarak SOC-LAN ismiyle tanımladığımız kart budur.\n\nÖnemli: Eğer bu aşamada yanlış kartı seçerseniz, daha sonra iç ağdaki makineler internete çıkamaz veya firewall arayüzüne erişemezsiniz. Bu yüzden VirtualBox'taki sıralamayı (em0=WAN, em1=LAN) takip etmek en sağlıklısıdır.\n\n---\n\n### 6.6)\n\nLAN arayüzü (em1) için çalışma modunu ve IP dağıtım (DHCP) ayarlarını bu ekranda yapıyoruz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_13.png)\n\nBuradaki ayarların ne anlama geldiğine bakalım:\n\n* Interface Mode: STATIC. LAN bacağı genellikle sabit bir IP adresine sahip olur.\n\n* IP Address: 192.168.1.1/24. pfSense'in bu ağdaki kendi adresi ve aynı zamanda kurban makinelerin varsayılan ağ geçidi (Gateway) adresi olacaktır.\n\n* DHCPD Enabled: true. İç ağa bağlayacağımız makinelerin otomatik olarak IP alabilmesi için DHCP sunucusunu aktif ediyoruz.\n\n* DHCP Range: 192.168.1.100 - 192.168.1.199 Makinelerimize bu aralıkta IP dağıtılacak.\n\n\"Continue\" diyerek bu ayarları onaylıyoruz. pfSense artık iç ağdaki cihazlara kimlik dağıtmaya ve onları yönetmeye hazır.\n\n---\n\n### 6.7)\n\nWAN ve LAN ayarlarını tamamladıktan sonra, pfSense bize yaptığımız eşleştirmelerin son bir özetini sunar. Bu ekran, her şeyin doğru segmentlere bağlandığından emin olduğumuz \"check-point\" noktasıdır.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_14.png)\n\nEkranda görüldüğü üzere:\n\n* WAN -> em0: İnternet çıkışımız.\n\n* LAN -> em1: Güvenli iç ağımız (SOC-LAN).\n\nBurada \"Continue\" seçeneğini belirleyerek ilerliyoruz. Eğer bu listede bir yanlışlık görseydik, \"Assign/Configure\" diyerek kartları tekrar eşleştirmemiz gerekecekti. Bizim senaryomuzda VirtualBox sıralamasıyla tam uyumlu ilerlediğimiz için doğrudan kuruluma devam edebiliriz.\n\n---\n\n### 6.8)\n\nKuruluma devam ederken karşımıza bir abonelik doğrulama ekranı çıkıyor. pfSense, kurumsal destekli \"Plus\" versiyonunu önerse de biz tamamen açık kaynaklı ve ücretsiz olan topluluk sürümüyle ilerleyeceğiz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_15.png)\n\nBu ekranda:\n\n* Alt kısımda bulunan seçeneklerden [ Install CE ] seçeneğini belirliyoruz.\n\n* Enter tuşuna basarak ücretsiz Community Edition kurulumunu onaylıyoruz.\n\n---\n\n### 6.9)\n\nKurulumun bu aşamasında pfSense, diski nasıl yapılandıracağımızı soruyor. Modern sistemlerde performans ve veri güvenliği açısından ZFS yapısı önerilir.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_16.png)\n\nBu ekrandaki ayarlarımız:\n\n* File System: ZFS (recommended default). ZFS, özellikle elektrik kesintisi gibi durumlarda dosya bütünlüğünü koruma konusunda UFS'ye göre çok daha başarılıdır.\n\n* Partition Scheme: GPT (compatible with MBR). Modern sanallaştırma ortamları için en uyumlu şemadır.\n\nVarsayılan ayarlarda herhangi bir değişiklik yapmadan \"Continue\" seçeneği üzerindeyken OK diyoruz. Bu adımdan sonra pfSense dosyaları diske kopyalamaya başlayacak.\n\n---\n\n### 6.10)\n\nZFS dosya sistemini onayladıktan sonra, pfSense bizden disk havuzu için bir yapılandırma seçmemizi istiyor.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_17.png)\n\nBu ekranda karşımıza çıkan seçeneklerin en başında yer alan \"stripe\" modunu seçiyoruz:\n\n* stripe - No Redundancy: Biz şu an sanal bir ortamda tek bir disk (VirtualBox VDI) kullandığımız için herhangi bir yedeklilik (mirroring/RAID) yapmamıza gerek yok. Bu seçenek, mevcut tek diskimizi en yüksek performansla kullanmamızı sağlar.\n\nOK butonuna basarak bu adımı geçiyoruz.\n\n---\n\n### 6.11)\n\nZFS yapılandırmasını tamamladıktan sonra sistem, pfSense yazılımının hangi diske kurulacağını seçmemizi istiyor.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_18.png)\n\nBu ekranda:\n\n* Disk Listesi: Sanal makinemizi oluştururken ayırdığımız 20 GB'lık alan ada0 (VBOX HARDDISK) olarak karşımıza çıkıyor.\n\n* Seçim: Boşluk (Space) tuşuna basarak diski [X] şeklinde işaretliyoruz.\n\n* Onay: Ardından OK diyerek devam ediyoruz.\n\n---\n\nDikkat: Bu adımdan sonra sistem seçili diskteki tüm verilerin silineceğine dair bir uyarı veriyor.\nSanal bir disk kullandığımız için \"Yes\" diyerek gönül rahatlığıyla devam edebiliriz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_19.png)\n\n---\n\n### 6.12)\n\nDisk yapılandırmasını tamamladıktan sonra, pfSense CE (Community Edition) içinde hangi spesifik sürümü kuracağımızı seçiyoruz.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_20.png)\n\nBurada yapmamız gereken:\n\n* Listedeki en üstte yer alan \"Current Stable Version (2.8.1)\" (veya o anki en güncel sürüm hangisiyse) seçeneğini belirliyoruz.\n\n* OK butonuna basarak kurulum işlemini nihayete erdiriyoruz.\n\n#### Neden Güncel Sürüm?\nGüvenlik odaklı bir laboratuvar kurduğumuz için firewall yazılımının en güncel yamalara ve özelliklere sahip olması kritik önem taşır. Güncel sürüm, en yeni tehditlere karşı daha iyi koruma ve daha stabil bir performans sunar.\n\n---\n\nTüm konfigürasyon adımlarını tamamladıktan sonra pfSense, çekirdek dosyaları ve gerekli yazılım paketlerini diske yazmaya başlar.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_21.png)\n\nBu aşamada sistem şunları gerçekleştirir:\n\n* Sürüm Doğrulaması: Seçtiğimiz 2.8.1 kararlı sürümünün kurulumu teyit edilir.\n\n* Ağ Ayarlarının Aktarımı: Kurulum sihirbazında belirlediğimiz WAN ve LAN ayarları yeni sisteme ihraç edilir.\n\n* ZFS Havuzunun Oluşturulması: Belirlediğimiz disk üzerinde dosya sistemi inşa edilir.\n\n* Paket Yönetimi: Temel pfSense paketleri (pkg) indirilerek kurulur.\n\n---\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_22.png)\n\n\nEkranda gördüğümüz \"pfSense Post Installation setup .. done\" ifadesi, yazılımsal kurulumun hatasız bittiği anlamına gelir. Artık sistemimiz bir firewall olarak uyanmaya hazır.\n\nBurada yapmamız gereken tek şey:\n\n* Alt kısımdaki \u003c OK > butonuna basarak sihirbazdan çıkmak.\n\n---\n\nVe nihayet beklediğimiz ekran! pfSense kurulumu saniyeler içinde tamamlandı ve karşımıza \"Installation of pfSense complete!\" uyarısı geldi.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_23.png)\n\nBu aşamada karşımızda iki seçenek var:\n\n* Shell: Kurulumdan sonra terminale düşüp manuel bir komut çalıştırmak isterseniz kullanılır. Bizim şu aşamada buna ihtiyacımız yok.\n\n* Reboot: Kurulum medyasını (ISO) devreden çıkarıp, işletim sistemini kurduğumuz disk üzerinden başlatmamızı sağlar.\n\n#### [Reboot] butonuna bastıktan sonra VirtualBox ayarlarından ISO dosyasını çıkarmayı unutmayın. Aksi takdirde makine tekrar kurulum ekranına dönecektir. \n\nReboot komutunu verdikten sonra pfSense ilk kez boot edilecek ve bizi menüsü karşılayacak.\n\n---\n\nSistem başarıyla boot edildiğinde bizi pfSense’in kontrol merkezi karşılıyor. Bu ekran, firewall'a fiziksel (veya sanallaştırma üzerinden) bağlı olduğumuzda her türlü acil müdahaleyi yapabileceğimiz yerdir.\n\n![](/blogs/img/soc-lab-1-pfsense/pfsense_25.png)\n\nMevcut Durumumuz:\n\n* WAN (wan) -> em0: 10.0.2.15/24 IP'sini VirtualBox'tan almış. Yani internet erişimimiz tamam!\n\n* LAN (lan) -> em1: 192.168.1.1/24 adresinde sabitlenmiş. İç ağımızın kapısı burası.\n\nGörselde fark edebileceğiniz üzere sadece 2 arayüz listelenmiş durumda. Kurulum sırasında atladığımız 3. ağ kartımızı (em2) daha sonra kali linux kurarken sisteme dahil edeceğiz.\n\n---\n\nArtık çalışan, internete çıkan ve iç ağa hükmeden bir firewall cihazımız var.\n\n#### Bundan sonraki adımda, tarayıcımız üzerinden pfSense'in web arayüzüne girip kuralları yazmaya başlayacağız.\n","headingId":"soc-lab-rehberi-bölüm-1-pfsense-firewall"}</script>
+</body>
+
+</html>
