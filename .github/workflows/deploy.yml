@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: '23 5 * * *'
+    - cron: '23 */2 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -38,15 +38,23 @@ jobs:
       - name: Test application Worker
         run: node --test workers/applications/index.test.mjs
 
-      - name: Refresh YouTube channel views and uploads
+      - name: Test security news refresh
+        run: python3 -B -m unittest discover -s scripts -p "test_*.py"
+
+      - name: Refresh YouTube and cybersecurity news snapshots
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           snapshot_dir=$(mktemp -d)
           if git fetch --no-tags --depth=1 origin gh-pages; then
             git show FETCH_HEAD:youtube-views.json > "$snapshot_dir/views.json" 2>/dev/null || true
             git show FETCH_HEAD:youtube-releases.json > "$snapshot_dir/releases.json" 2>/dev/null || true
+            git show FETCH_HEAD:security-news.json > "$snapshot_dir/security-news.json" 2>/dev/null || true
+            git show FETCH_HEAD:cyber-watch-cache.json > "$snapshot_dir/cyber-watch-cache.json" 2>/dev/null || true
           fi
+          python3 -B scripts/update-security-news.py --previous "$snapshot_dir/security-news.json"
+          python3 -B scripts/update-cyber-watch.py --previous "$snapshot_dir/cyber-watch-cache.json"
           node scripts/update-youtube-views.mjs "$snapshot_dir/views.json"
           node scripts/update-youtube-releases.mjs "$snapshot_dir/releases.json"
 

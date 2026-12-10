@@ -1,0 +1,443 @@
+{
+  "updatedAt": "2026-12-10T20:57:47.845715+00:00",
+  "articles": [
+    {
+      "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+      "publishedAt": "2026-12-10T20:18:19+00:00"
+    },
+    {
+      "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+      "publishedAt": "2026-12-10T19:51:39+00:00"
+    },
+    {
+      "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+      "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+      "publishedAt": "2026-12-10T19:39:59+00:00"
+    },
+    {
+      "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
+      "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
+      "publishedAt": "2026-12-10T16:16:55+00:00"
+    },
+    {
+      "title": "Cross-Tenant Escape in Neoclouds: From One GPU to 164 TB of Data in Runpod",
+      "url": "https://lava.security/blog/runpod-security-vulnerability",
+      "publishedAt": "2026-12-10T15:22:32+00:00"
+    },
+    {
+      "title": "libexpat and Sorona.xyz are not on the same team",
+      "url": "https://blog.hartwork.org/posts/libexpat-and-soronaxyz-are-not-on-the-same-team/",
+      "publishedAt": "2026-12-10T13:45:45+00:00"
+    }
+  ],
+  "alert": {
+    "title": "JetBrains TeamCity · CVE-2026-136858",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-136858",
+    "dateAdded": "2026-12-10"
+  },
+  "feeds": {
+    "lobsters": [
+      {
+        "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
+        "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+        "publishedAt": "2026-12-10T19:51:39+00:00"
+      },
+      {
+        "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
+        "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
+        "publishedAt": "2026-12-10T16:16:55+00:00"
+      },
+      {
+        "title": "Cross-Tenant Escape in Neoclouds: From One GPU to 164 TB of Data in Runpod",
+        "url": "https://lava.security/blog/runpod-security-vulnerability",
+        "publishedAt": "2026-12-10T15:22:32+00:00"
+      },
+      {
+        "title": "Unpatched critical vulnerabilities in orjson",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+        "publishedAt": "2026-12-10T15:16:49+00:00"
+      },
+      {
+        "title": "libexpat and Sorona.xyz are not on the same team",
+        "url": "https://blog.hartwork.org/posts/libexpat-and-soronaxyz-are-not-on-the-same-team/",
+        "publishedAt": "2026-12-10T13:45:45+00:00"
+      },
+      {
+        "title": "Why UUIDs won't protect your secrets",
+        "url": "https://alexsci.com/blog/uuids-and-idor/",
+        "publishedAt": "2026-12-09T22:17:42+00:00"
+      },
+      {
+        "title": "Et tu .NET?",
+        "url": "https://www.the-independent.com/tech/security/microsoft-bug-vulnerability-urgent-update-warning-b3099817.html",
+        "publishedAt": "2026-12-09T20:45:37+00:00"
+      },
+      {
+        "title": "NemesIIS: The Path to RCE in Microsoft IIS",
+        "url": "https://www.slcyber.io/research/nemesiis-writeup",
+        "publishedAt": "2026-12-09T08:15:30+00:00"
+      },
+      {
+        "title": "Finding a zero-day RCE in Zoom's custom video codec",
+        "url": "https://mrbruh.com/zoom/",
+        "publishedAt": "2026-12-08T01:29:41+00:00"
+      },
+      {
+        "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
+        "url": "https://agus.red/writeups/tcp-port-hijack/",
+        "publishedAt": "2026-12-07T22:03:33+00:00"
+      },
+      {
+        "title": "Exit Signs: a Deep Dive into the Backhaul Infrastructure of User-Installed Residential Proxies",
+        "url": "https://arxiv.org/abs/2612.07426",
+        "publishedAt": "2026-12-07T21:41:47+00:00"
+      },
+      {
+        "title": "Security incident follow-up",
+        "url": "https://hex.pm/blog/security-incident-follow-up",
+        "publishedAt": "2026-12-07T16:25:49+00:00"
+      },
+      {
+        "title": "How I Found an RCE on www.google.com",
+        "url": "https://simonkoeck.com/writeups/google-formbox-django-template-rce",
+        "publishedAt": "2026-12-07T11:58:00+00:00"
+      },
+      {
+        "title": "A Wave of Data Leaks in Japan Comes From a Single Marketing Tool",
+        "url": "https://unseen-japan.com/karte-data-leak-japan-banks/",
+        "publishedAt": "2026-12-07T08:44:45+00:00"
+      },
+      {
+        "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+        "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+        "publishedAt": "2026-12-05T13:59:52+00:00"
+      },
+      {
+        "title": "Easy Anti-Cheat for Linux v2 Brings Fortnite to Linux in Beta",
+        "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
+        "publishedAt": "2026-12-04T21:30:04+00:00"
+      },
+      {
+        "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+        "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+        "publishedAt": "2026-12-02T22:25:01+00:00"
+      },
+      {
+        "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "publishedAt": "2026-12-02T16:29:47+00:00"
+      },
+      {
+        "title": "Advent of Sysadmin 2026",
+        "url": "https://sadservers.com/advent2026",
+        "publishedAt": "2026-12-02T00:02:31+00:00"
+      },
+      {
+        "title": "age and post-quantum cryptography",
+        "url": "https://age-encryption.org/pq-warning",
+        "publishedAt": "2026-12-01T14:56:05+00:00"
+      },
+      {
+        "title": "Advent of CVE - 24 daily security puzzles on a 100% static site",
+        "url": "https://adventofcve.com/",
+        "publishedAt": "2026-12-01T09:14:30+00:00"
+      },
+      {
+        "title": "usb2shell: Root on Linux from a USB Plug-In",
+        "url": "https://www.usb2shell.com/",
+        "publishedAt": "2026-11-30T17:34:10+00:00"
+      },
+      {
+        "title": "How Immutable is Your Immutable Root of Trust?",
+        "url": "https://danielmangum.com/posts/how-immutable-rot/",
+        "publishedAt": "2026-11-30T17:21:22+00:00"
+      },
+      {
+        "title": "Memory Tagging Extension (MTE) exploit mitigation for Mastodon",
+        "url": "https://yawn.net/blog/mte-for-mastodon/",
+        "publishedAt": "2026-11-28T19:57:07+00:00"
+      }
+    ],
+    "bleepingcomputer": [
+      {
+        "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+        "publishedAt": "2026-12-10T20:18:19+00:00"
+      },
+      {
+        "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+        "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+        "publishedAt": "2026-12-10T19:39:59+00:00"
+      },
+      {
+        "title": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+        "publishedAt": "2026-12-10T17:14:11+00:00"
+      },
+      {
+        "title": "Nestlé confirms cyberattack impacting customer, partner data",
+        "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+        "publishedAt": "2026-12-10T14:04:41+00:00"
+      },
+      {
+        "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+        "publishedAt": "2026-12-10T09:44:22+00:00"
+      },
+      {
+        "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+        "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+        "publishedAt": "2026-12-10T08:01:11+00:00"
+      },
+      {
+        "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+        "publishedAt": "2026-12-10T07:35:31+00:00"
+      },
+      {
+        "title": "HashiCorp confirms Terraform cloud breach, suspends services",
+        "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+        "publishedAt": "2026-12-09T23:05:10+00:00"
+      },
+      {
+        "title": "Bare metal host Latitude.sh breach led to customer server hacks",
+        "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+        "publishedAt": "2026-12-09T20:57:15+00:00"
+      },
+      {
+        "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
+        "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+        "publishedAt": "2026-12-09T20:11:08+00:00"
+      },
+      {
+        "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+        "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+        "publishedAt": "2026-12-09T15:52:58+00:00"
+      }
+    ],
+    "trailofbits": [
+      {
+        "title": "Unpatched critical vulnerabilities in orjson",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+        "publishedAt": "2026-12-10T12:00:00+00:00"
+      },
+      {
+        "title": "A patching playbook built from 500+ merged fixes",
+        "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+        "publishedAt": "2026-12-08T12:00:00+00:00"
+      },
+      {
+        "title": "Answering your questions about Anthropic's lattice cryptography results",
+        "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+        "publishedAt": "2026-12-01T18:30:00+00:00"
+      },
+      {
+        "title": "After Binance, check what your signing systems can approve",
+        "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+        "publishedAt": "2026-11-06T12:00:00+00:00"
+      },
+      {
+        "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
+        "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
+        "publishedAt": "2026-11-03T12:00:00+00:00"
+      },
+      {
+        "title": "Backporting security fixes at scale with Codex",
+        "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+        "publishedAt": "2026-11-02T12:00:00+00:00"
+      },
+      {
+        "title": "Your AI agent fixed the bug, but what else did it change?",
+        "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
+        "publishedAt": "2026-10-21T15:00:00+00:00"
+      },
+      {
+        "title": "Package managers have an integrity problem",
+        "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
+        "publishedAt": "2026-10-14T11:00:00+00:00"
+      },
+      {
+        "title": "SequenceHash: multihashing for the rest of us",
+        "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
+        "publishedAt": "2026-10-02T11:00:00+00:00"
+      },
+      {
+        "title": "Don't let TEEs break your MPC",
+        "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
+        "publishedAt": "2026-09-25T11:00:00+00:00"
+      },
+      {
+        "title": "SAML: A fractal of bad design",
+        "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
+        "publishedAt": "2026-09-21T11:00:00+00:00"
+      },
+      {
+        "title": "Auditing in the age of (good enough) AI",
+        "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
+        "publishedAt": "2026-09-18T11:00:00+00:00"
+      },
+      {
+        "title": "1Password's AI patching benchmark is misleading",
+        "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+        "publishedAt": "2026-09-15T11:00:00+00:00"
+      },
+      {
+        "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
+        "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+        "publishedAt": "2026-09-09T11:00:00+00:00"
+      },
+      {
+        "title": "VMs won't contain cyber-capable agents",
+        "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
+        "publishedAt": "2026-08-26T11:00:00+00:00"
+      },
+      {
+        "title": "State divergence enables unauthorized access",
+        "url": "https://blog.trailofbits.com/2026/08/25/state-divergence-enables-unauthorized-access/",
+        "publishedAt": "2026-08-25T11:00:00+00:00"
+      },
+      {
+        "title": "How Trail of Bits helps verify the integrity of your Signal chats",
+        "url": "https://blog.trailofbits.com/2026/08/11/how-trail-of-bits-helps-verify-the-integrity-of-your-signal-chats/",
+        "publishedAt": "2026-08-11T17:30:00+00:00"
+      },
+      {
+        "title": "A few notes on AWS Nitro Enclaves: KMS integration",
+        "url": "https://blog.trailofbits.com/2026/08/05/a-few-notes-on-aws-nitro-enclaves-kms-integration/",
+        "publishedAt": "2026-08-05T11:00:00+00:00"
+      },
+      {
+        "title": "Building secure Uniswap v4 hooks",
+        "url": "https://blog.trailofbits.com/2026/07/30/building-secure-uniswap-v4-hooks/",
+        "publishedAt": "2026-07-30T11:00:00+00:00"
+      },
+      {
+        "title": "How we use /goal to find bugs in Patch the Planet",
+        "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
+        "publishedAt": "2026-07-28T11:00:00+00:00"
+      }
+    ],
+    "ncsc": [
+      {
+        "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+        "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
+        "publishedAt": "2026-12-09T12:00:00+00:00"
+      },
+      {
+        "title": "NCSC advises urgent action on migration to post-quantum cryptography",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+        "publishedAt": "2026-12-02T12:00:00+00:00"
+      },
+      {
+        "title": "NCSC statement on recent post-quantum cryptography research",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+        "publishedAt": "2026-12-01T12:00:00+00:00"
+      },
+      {
+        "title": "NCSC scheme will help critical organisations test their cyber defences",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-scheme-help-critical-organisations-test-their-cyber-defences",
+        "publishedAt": "2026-11-11T12:00:00+00:00"
+      },
+      {
+        "title": "Cyber chief: UK facing AI-powered attacks on critical infrastructure within two years",
+        "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
+        "publishedAt": "2026-11-03T12:00:00+00:00"
+      },
+      {
+        "title": "Critical security issue affecting PHP",
+        "url": "https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php",
+        "publishedAt": "2026-10-21T12:00:00+00:00"
+      },
+      {
+        "title": "China-linked malicious actors called out by UK and international partners for targeting sensitive data globally",
+        "url": "https://www.ncsc.gov.uk/news/china-linked-actors-called-out-by-uk-and-international-partners-for-targeting-sensitive-data",
+        "publishedAt": "2026-10-08T12:00:00+00:00"
+      },
+      {
+        "title": "Incident affecting ASOS customers",
+        "url": "https://www.ncsc.gov.uk/news/incident-affecting-asos-customers",
+        "publishedAt": "2026-10-06T12:00:00+00:00"
+      },
+      {
+        "title": "Exploitation of vulnerabilities affecting Citrix NetScaler ADC and Citrix NetScaler Gateway",
+        "url": "https://www.ncsc.gov.uk/news/exploitation-of-vulnerabilities-affecting-citrix-netscaler-adc-and-citrix-netscaler-gateway",
+        "publishedAt": "2026-09-28T12:00:00+00:00"
+      },
+      {
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "publishedAt": "2026-09-15T12:00:00+00:00"
+      },
+      {
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "publishedAt": "2026-09-15T12:00:00+00:00"
+      },
+      {
+        "title": "Disruptive cyber activity highlights risk from internet-exposed systems and edge devices",
+        "url": "https://www.ncsc.gov.uk/news/disruptive-cyber-activity-highlights-risk-from-internet-exposed-systems-and-edge-devices",
+        "publishedAt": "2026-08-27T12:00:00+00:00"
+      },
+      {
+        "title": "NCSC statement in response to recent incidents resulting from frontier AI evaluations",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-statement-in-response-to-recent-incidents-resulting-from-frontier-ai-evaluations",
+        "publishedAt": "2026-08-04T12:00:00+00:00"
+      },
+      {
+        "title": "UK and partners expose Russian state-supported actors for new ‘zero-click’ phishing campaign targeting Western organisations",
+        "url": "https://www.ncsc.gov.uk/news/uk-and-partners-expose-russian-state-supported-actors-for-new-zero-click-phishing-campaign",
+        "publishedAt": "2026-07-23T12:00:00+00:00"
+      },
+      {
+        "title": "UK and Allies urge critical sectors to improve defences against Russian intelligence targeting",
+        "url": "https://www.ncsc.gov.uk/news/uk-and-allies-urge-critical-sectors-to-improve-defences-against-russian-intelligence-targeting",
+        "publishedAt": "2026-07-13T12:00:00+00:00"
+      },
+      {
+        "title": "The AI shift in cyber risk: why leaders must act now",
+        "url": "https://www.ncsc.gov.uk/news/the-ai-shift-in-cyber-risk-why-leaders-must-act-now",
+        "publishedAt": "2026-06-22T12:00:00+00:00"
+      },
+      {
+        "title": "Alert: NCSC issues advice following global targeting of Fortinet firewalls and VPN gateways",
+        "url": "https://www.ncsc.gov.uk/news/advice-following-global-targeting-of-fortinet-firewalls-and-vpn-gateways",
+        "publishedAt": "2026-06-18T12:00:00+00:00"
+      },
+      {
+        "title": "NCSC CEO: Hostile states linked to three-quarters of cyber attacks affecting UK's critical systems",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-ceo-hostile-states-linked-to-three-quarters-of-cyber-attacks",
+        "publishedAt": "2026-06-17T12:00:00+00:00"
+      },
+      {
+        "title": "Executive Summary: Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/executive-summary-defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "publishedAt": "2026-04-23T12:00:00+00:00"
+      },
+      {
+        "title": "Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "publishedAt": "2026-04-23T12:00:00+00:00"
+      }
+    ]
+  },
+  "sourceStatus": {
+    "bleepingcomputer": {
+      "lastSuccessAt": "2026-12-10T20:57:47.845715+00:00",
+      "ok": true
+    },
+    "trailofbits": {
+      "lastSuccessAt": "2026-12-10T20:57:47.845715+00:00",
+      "ok": true
+    },
+    "ncsc": {
+      "lastSuccessAt": "2026-12-10T20:57:47.845715+00:00",
+      "ok": true
+    },
+    "lobsters": {
+      "lastSuccessAt": "2026-12-10T20:57:47.845715+00:00",
+      "ok": true
+    }
+  }
+}
