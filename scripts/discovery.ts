@@ -1,5 +1,5 @@
 import { blogs } from '../src/data/blogs';
-import { communityDescription, communityGuide, communityName } from '../src/data/community';
+import { communityDescription, communityGuide, communityName, getStarterArticles } from '../src/data/community';
 import { articlePath, blogFeedPath, siteOrigin } from '../src/data/routes';
 import { escapeHtml } from './html';
 
@@ -24,6 +24,12 @@ export function renderLlmIndex() {
     '## Community and resources',
     '',
     ...entries,
+    '',
+    '## Starter articles',
+    '',
+    ...getStarterArticles('en').map(({ title, path, language, description }) =>
+      `- [${title}](${new URL(path, siteOrigin).href}): [${language}] ${description}`
+    ),
     '',
     '## Optional',
     '',

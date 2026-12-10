@@ -10,7 +10,7 @@ import { contactEmail, careerApplicationLink } from '../src/data/career';
 import { getAllEvents, getEventById } from '../src/data/events';
 import { detailBreadcrumbs, getPageMeta } from '../src/data/pages';
 import { articlePath, blogFeedPath, eventPath } from '../src/data/routes';
-import { communityDescription, communityGuide, communityTagline } from '../src/data/community';
+import { communityDescription, communityGuide, communityTagline, getStarterArticles } from '../src/data/community';
 import { communityChannels, telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
 import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
@@ -57,9 +57,14 @@ function section(id: string, title: string, body: string) {
 
 function renderCommunityGuide(language: 'en' | 'tr') {
   const title = language === 'tr' ? 'Gallipoli’de neler bulabilirsiniz?' : 'What you can find at Gallipoli';
-  return section('community-guide', title, communityGuide[language].map(({ title, text, label, path }) =>
+  const entries = communityGuide[language].map(({ title, text, label, path }) =>
     `<div class="mt-4"><h3 class="text-xl font-semibold">${e(title)}</h3><p>${e(text)}</p>${link(label, path)}</div>`
-  ).join(''));
+  ).join('');
+  const starterTitle = language === 'tr' ? 'Başlangıç yazıları' : 'Articles to start with';
+  const starterArticles = getStarterArticles(language).map(({ title, path, language: articleLanguage }) =>
+    `<li><a class="underline" href="${e(path)}" lang="${articleLanguage}" hreflang="${articleLanguage}">${e(title)}</a></li>`
+  ).join('');
+  return section('community-guide', title, `${entries}<div class="mt-4"><h3 class="text-xl font-semibold">${starterTitle}</h3><ul>${starterArticles}</ul></div>`);
 }
 
 function shell(body: string) {

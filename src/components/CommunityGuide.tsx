@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { communityGuide } from '../data/community';
+import { communityGuide, getStarterArticles } from '../data/community';
 
 export function CommunityGuide({ language }: { language: 'en' | 'tr' }) {
   return (
@@ -15,6 +15,16 @@ export function CommunityGuide({ language }: { language: 'en' | 'tr' }) {
             : <a className="underline" href={path}>{label}</a>}
         </div>
       ))}
+      <div>
+        <h3 className="text-xl font-semibold">{language === 'tr' ? 'Başlangıç yazıları' : 'Articles to start with'}</h3>
+        <ul className="mt-2 list-disc space-y-1 pl-6">
+          {getStarterArticles(language).map(({ path, title, language: articleLanguage }) => (
+            <li key={path}>
+              <Link className="underline" to={path} hrefLang={articleLanguage} lang={articleLanguage}>{title}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

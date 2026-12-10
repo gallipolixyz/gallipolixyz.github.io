@@ -1,3 +1,5 @@
+import { blogs } from './blogs';
+import { articlePath } from './routes';
 import { contactEmail } from './career';
 import { telegramUrl } from './communityChannels';
 
@@ -23,3 +25,19 @@ export const communityGuide = {
     { title: 'Topluluğa nasıl katılabilirim?', text: `Telegram grubuna katılabilir veya katılım, etkinlik önerileri ve iş birliği için ${contactEmail} adresine yazabilirsiniz.`, label: 'Telegram grubuna katılın', path: telegramUrl },
   ],
 };
+
+const starterSlugs = ['blue-team-beginners-guide', 'modern-web-nasil-calisir', 'version-control-git-github'];
+
+export function getStarterArticles(language: 'en' | 'tr') {
+  return starterSlugs
+    .flatMap((slug) => {
+      const article = blogs.find((blog) => blog.slug === slug);
+      return article ? [{
+        title: article.title,
+        path: articlePath(slug),
+        language: article.language ?? 'tr',
+        description: article.excerpt,
+      }] : [];
+    })
+    .sort((a, b) => Number(b.language === language) - Number(a.language === language));
+}
