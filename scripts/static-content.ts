@@ -65,7 +65,9 @@ export async function readStaticArticle(path: string, outputDir: string) {
 export function renderStaticContent(path: string, article?: Awaited<ReturnType<typeof readStaticArticle>>, endpoint?: string) {
   const page = getPageMeta(path);
   const title = `<h1 class="mb-4 text-4xl font-bold">${e(page.headline)}</h1>`;
-  const intro = `${title}<p class="mb-5">${e(page.description)}</p>`;
+  const description = e(page.description);
+  const intro = `${title}<p class="mb-5">${description}</p>`;
+  const masthead = `<header class="page-masthead mb-8">${title}<p class="mx-auto max-w-2xl text-muted">${description}</p></header>`;
   if (page.redirectTo) return shell(`${intro}<p>${link('Continue', page.redirectTo)}</p>`);
 
   if (article) {
@@ -110,17 +112,17 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     case '/':
       return shell(`<section class="relative isolate flex min-h-[calc(100svh-8rem)] items-center justify-center overflow-hidden px-4 text-center"><img src="/assets/scene-poster.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover"><div class="absolute inset-0 -z-10 bg-black/[0.65]"></div><div><h1 class="text-5xl font-bold text-ink sm:text-6xl md:text-8xl">GALLIPOLI</h1><p class="mt-6 font-mono text-lg text-ink md:text-2xl">&lt; ${e(communityTagline)} /&gt;</p><a class="brand-action mt-12 inline-block rounded-lg px-8 py-4 font-mono text-lg" href="${e(telegramUrl)}">Join Gallipoli_</a></div></section>`);
     case '/blog':
-      return shell(`${intro}${guideLink}${articleList(blogs)}`);
+      return shell(`${masthead}${guideLink}${articleList(blogs)}`);
     case '/events':
-      return shell(`${intro}${eventList(getAllEvents())}`);
+      return shell(`${masthead}${eventList(getAllEvents())}`);
     case '/about':
-      return shell(`${intro}<p>${e(communityDescription.en)}</p>${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} Total Views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
+      return shell(`${masthead}<p>${e(communityDescription.en)}</p>${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} Total Views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
     case '/programs':
-      return shell(`${intro}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p>${careerForm || `<p>${link('Apply via Google Form_', careerFormUrl)}</p>`}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}`);
+      return shell(`${masthead}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p>${careerForm || `<p>${link('Apply via Google Form_', careerFormUrl)}</p>`}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}`);
     case '/teams':
-      return shell(`${intro}${section('team', 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · ${e(member.role)}</li>`).join('')}</ul>`)}${section('mentors', 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · ${e(mentor.role)}</li>`).join('')}</ul>`)}`);
+      return shell(`${masthead}${section('team', 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · ${e(member.role)}</li>`).join('')}</ul>`)}${section('mentors', 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · ${e(mentor.role)}</li>`).join('')}</ul>`)}`);
     case '/contact':
-      return shell(`${intro}<p>${link(contactEmail, `mailto:${contactEmail}`)}</p>${section('career', 'Career Matching Program', `<p>${link('Learn about the program', '/programs/#career')}</p>${careerForm}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}${guestForm ? section('guest', 'Guest speaker proposal', guestForm) : ''}${section('social', 'Connect with Gallipoli', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`);
+      return shell(`${masthead}<p>${link(contactEmail, `mailto:${contactEmail}`)}</p>${section('career', 'Career Matching Program', `<p>${link('Learn about the program', '/programs/#career')}</p>${careerForm}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}${guestForm ? section('guest', 'Guest speaker proposal', guestForm) : ''}${section('social', 'Connect with Gallipoli', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`);
     default:
       return shell(intro);
   }

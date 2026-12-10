@@ -171,12 +171,14 @@ export const CoreTeam: React.FC = () => {
     <div className="min-h-screen bg-canvas text-ink pt-28 pb-20 flex flex-col items-center justify-center relative">
       <div className="container mx-auto px-4 max-w-6xl">
         <ScrollAnimation>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-6 tracking-tight font-mono">
-            Our Team_
-          </h1>
-          <p className="text-center max-w-3xl mx-auto mb-16 text-lg font-mono text-zinc-300 leading-relaxed">
-            Meet the core team behind Gallipoli — a group of passionate, creative, and experienced professionals dedicated to cybersecurity excellence.
-          </p>
+          <header className="page-masthead mb-8">
+            <h1 className="mb-4 text-4xl font-extrabold tracking-tight font-mono md:text-5xl">
+              Our Team_
+            </h1>
+            <p className="mx-auto max-w-2xl font-mono text-base leading-relaxed text-muted sm:text-lg">
+              Meet the core team behind Gallipoli — a group of passionate, creative, and experienced professionals dedicated to cybersecurity excellence.
+            </p>
+          </header>
         </ScrollAnimation>
 
         <motion.div

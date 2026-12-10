@@ -77,15 +77,15 @@ export function Contact() {
   const activeAccent = tabs.find((tab) => tab.id === activeTab)?.accent ?? 'cyan';
 
   return (
-    <div className="min-h-screen bg-canvas text-ink pt-24 pb-20 px-4">
+    <div className="min-h-screen bg-canvas text-ink pt-28 pb-20 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header Section */}
-        <div className="text-center mb-10">
+        <header className="page-masthead mb-8">
           <motion.h1
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold font-mono tracking-tight text-brand mb-4"
+            className="text-4xl md:text-5xl font-bold font-mono tracking-tight text-ink mb-4"
           >
             Contact Us_
           </motion.h1>
@@ -93,12 +93,12 @@ export function Contact() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-zinc-400 font-mono text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
+            className="text-muted font-mono text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
           >
             Whether you want to reach out, apply for our career program, or join our
             broadcasts as a guest speaker — we'd love to hear from you.
           </motion.p>
-        </div>
+        </header>
 
         {/* Tab Buttons */}
         <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto mb-10">

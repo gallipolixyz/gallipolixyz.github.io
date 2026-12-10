@@ -9,9 +9,9 @@ export function BeginnerGuideContent({ Link = 'a' }: {
 
   return (
     <article className="space-y-10">
-      <header className="space-y-4">
+      <header className="page-masthead space-y-4 text-left">
         <h1 className="text-4xl font-bold text-ink sm:text-5xl">{beginnerGuide.title}</h1>
-        <p className="text-lg">{beginnerGuide.description}</p>
+        <p className="max-w-2xl text-lg text-muted">{beginnerGuide.description}</p>
       </header>
       <nav aria-label="Rehber bölümleri">
         <ul className="flex flex-wrap gap-x-6 gap-y-3">

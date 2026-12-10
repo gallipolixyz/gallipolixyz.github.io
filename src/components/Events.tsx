@@ -44,36 +44,44 @@ export function Events() {
   return (
     <div className="min-h-screen bg-canvas text-ink py-12">
       <div className="container mx-auto px-4 max-w-6xl">
-        
+
+        <header className="page-masthead mb-6 sm:mb-8">
+          <h1 className="text-4xl font-bold md:text-5xl">Events</h1>
+          <p className="mx-auto mt-4 max-w-xl font-mono text-base leading-relaxed text-muted sm:text-lg">
+            Explore upcoming cybersecurity webinars and watch recordings of past events.
+          </p>
+        </header>
+
         {/* İstatistik Paneli */}
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
+          className="grid grid-cols-3 gap-2 sm:gap-6 mb-6 sm:mb-10"
         >
-          <div className="bg-emerald-400/5 border border-emerald-400/30 rounded-lg p-6 text-center backdrop-blur-sm">
-            <TrendingUp className="w-8 h-8 mx-auto mb-2 text-emerald-400" />
-            <div className="text-3xl font-bold text-ink">{upcomingEvents.length}</div>
-            <div className="text-sm font-mono text-emerald-400/80 mt-1">Upcoming Events</div>
+          <div className="bg-emerald-400/5 border border-emerald-400/30 rounded-lg px-1.5 py-3 text-center backdrop-blur-sm sm:p-6">
+            <TrendingUp className="mx-auto mb-1 h-5 w-5 sm:mb-2 sm:h-8 sm:w-8 text-emerald-400" />
+            <div className="text-xl font-bold text-ink sm:text-3xl">{upcomingEvents.length}</div>
+            <div className="text-xs font-mono sm:text-sm text-emerald-400/80 mt-1">Upcoming Events</div>
           </div>
-          <div className="bg-violet-400/5 border border-violet-400/30 rounded-lg p-6 text-center backdrop-blur-sm">
-            <Clock className="w-8 h-8 mx-auto mb-2 text-violet-400" />
-            <div className="text-3xl font-bold text-ink">{pastEvents.length}</div>
-            <div className="text-sm font-mono text-violet-400/80 mt-1">Past Events</div>
+          <div className="bg-violet-400/5 border border-violet-400/30 rounded-lg px-1.5 py-3 text-center backdrop-blur-sm sm:p-6">
+            <Clock className="mx-auto mb-1 h-5 w-5 sm:mb-2 sm:h-8 sm:w-8 text-violet-400" />
+            <div className="text-xl font-bold text-ink sm:text-3xl">{pastEvents.length}</div>
+            <div className="text-xs font-mono sm:text-sm text-violet-400/80 mt-1">Past Events</div>
           </div>
-          <div className="bg-black/40 border border-line rounded-lg p-6 text-center backdrop-blur-sm">
-            <Calendar className="w-8 h-8 mx-auto mb-2 text-brand" />
-            <div className="text-3xl font-bold text-ink">{allEvents.length}</div>
-            <div className="text-sm font-mono text-muted mt-1">Total Events</div>
+          <div className="bg-black/40 border border-line rounded-lg px-1.5 py-3 text-center backdrop-blur-sm sm:p-6">
+            <Calendar className="mx-auto mb-1 h-5 w-5 sm:mb-2 sm:h-8 sm:w-8 text-brand" />
+            <div className="text-xl font-bold text-ink sm:text-3xl">{allEvents.length}</div>
+            <div className="text-xs font-mono sm:text-sm text-muted mt-1">Total Events</div>
           </div>
         </motion.div>
 
         {/* Sekme Yapısı */}
         <div className="flex justify-center mb-8">
-          <div className="bg-black/60 border border-line p-1 rounded-lg flex gap-2 backdrop-blur-sm">
+          <div className="grid w-full max-w-md grid-cols-3 gap-1 rounded-lg border border-line bg-black/60 p-1 backdrop-blur-sm sm:w-auto sm:gap-2">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-6 py-2 rounded font-mono text-sm transition-all ${
+              aria-pressed={activeTab === 'all'}
+              className={`rounded px-1 py-2 font-mono text-xs transition-colors sm:px-6 sm:text-sm ${
                 activeTab === 'all'
                   ? 'bg-brand/20 border border-line text-ink'
                   : 'text-muted hover:text-ink'
@@ -83,7 +91,8 @@ export function Events() {
             </button>
             <button
               onClick={() => setActiveTab('upcoming')}
-              className={`px-6 py-2 rounded font-mono text-sm transition-all ${
+              aria-pressed={activeTab === 'upcoming'}
+              className={`rounded px-1 py-2 font-mono text-xs transition-colors sm:px-6 sm:text-sm ${
                 activeTab === 'upcoming'
                   ? 'bg-emerald-400/15 border border-emerald-400/50 text-ink'
                   : 'text-muted hover:text-ink'
@@ -93,7 +102,8 @@ export function Events() {
             </button>
             <button
               onClick={() => setActiveTab('past')}
-              className={`px-6 py-2 rounded font-mono text-sm transition-all ${
+              aria-pressed={activeTab === 'past'}
+              className={`rounded px-1 py-2 font-mono text-xs transition-colors sm:px-6 sm:text-sm ${
                 activeTab === 'past'
                   ? 'bg-violet-400/15 border border-violet-400/50 text-ink'
                   : 'text-muted hover:text-ink'

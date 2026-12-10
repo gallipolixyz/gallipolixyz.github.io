@@ -32,19 +32,19 @@ export const BlogList: React.FC = () => {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-canvas text-ink pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-5xl">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Blog</h1>
-          <p className="text-center max-w-3xl mx-auto mb-12 text-lg font-mono text-zinc-300 leading-relaxed">
+        <motion.header className="page-masthead mb-8" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Blog</h1>
+          <p className="mx-auto mb-5 max-w-2xl font-mono text-base leading-relaxed text-muted sm:text-lg">
             Welcome to Gallipoli's blog section — your gateway to practical insights, tips, and
             stories from the world of cybersecurity.
           </p>
-          <p className="mb-8 text-center">
+          <p>
             <Link to={beginnerGuide.path} lang="tr" hrefLang="tr" className="group inline-flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 font-mono text-emerald-400 transition-colors hover:border-emerald-300 hover:bg-emerald-400/20 hover:text-emerald-300">
               {beginnerGuide.title}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </p>
-        </motion.div>
+        </motion.header>
 
         {/* Arama Çubuğu ve Filtreler */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>

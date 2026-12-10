@@ -21,15 +21,17 @@ export function About() {
   ];
 
   return (
-    <div className="min-h-screen bg-canvas text-ink py-20">
+    <div className="min-h-screen bg-canvas text-ink pt-12 pb-20">
       <div className="container mx-auto px-4">
         {/* Introduction */}
         <section className="mb-20">
-          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center">What is Gallipoli_</h1>
-          <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
-                     <p className="mb-6">
+          <header className="page-masthead mb-8">
+            <h1 className="text-4xl font-bold md:text-5xl">What is Gallipoli_</h1>
+            <p className="mx-auto mt-4 max-w-2xl font-mono text-base leading-relaxed text-muted sm:text-lg">
               Gallipoli is a volunteer cybersecurity community. We see digital security not as content to be shared, but as something people learn together.
             </p>
+          </header>
+          <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
             <p className="mb-6">
               We are not a malicious hacker group. Rather than causing harm, our purpose is to empower individuals with the knowledge, vision, and tools they need to protect themselves in the complexity of the digital world. Everything we do is built on volunteer effort.
             </p>

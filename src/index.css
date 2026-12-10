@@ -22,6 +22,45 @@
 }
 
 @layer components {
+  .page-masthead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid #354239;
+    border-radius: 0.875rem;
+    background: #1b221e;
+    text-align: center;
+  }
+
+  .page-masthead::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-end: clamp(-1.25rem, 2vw, 2rem);
+    width: clamp(10rem, 25vw, 22rem);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background: var(--brand-color);
+    opacity: 0.16;
+    mask: url('/assets/gallipoli-mark-dark.png') center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  @media (max-width: 639px) {
+    .page-masthead::before {
+      inset-inline-end: -2.75rem;
+      opacity: 0.09;
+    }
+  }
+
+  @media print {
+    .page-masthead::before {
+      display: none;
+    }
+  }
+
   .brand-action {
     @apply bg-action text-canvas font-semibold transition-colors hover:bg-ink;
   }
