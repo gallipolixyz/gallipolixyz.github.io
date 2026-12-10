@@ -13,21 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Install Sharp with Linux binary
-        run: npm install --platform=linux --arch=x64 sharp
+      - name: Lint
+        run: npm run lint
 
       - name: Build
         run: npm run build
+
+      - name: Check generated pages
+        run: npm run check:build
 
       - name: Add .nojekyll file
         run: touch dist/.nojekyll

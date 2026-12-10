@@ -5,7 +5,7 @@ import { PageTransition } from '../components/PageTransition';
 export function Programs() {
   return (
     <PageTransition>
-      <main className="pt-16">
+      <main id="main-content" tabIndex={-1} className="pt-16">
         <ProgramsComponent />
         <section id="career" className="scroll-mt-24">
           <CareerComponent />

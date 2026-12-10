@@ -3,6 +3,19 @@
   publish = "dist"
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/career"
+  to = "/programs/#career"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/timeline"
+  to = "/about/#timeline"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/social"
+  to = "/contact/#social"
+  status = 301
+  force = true

@@ -52,7 +52,7 @@ Geleneksel modelde geliştiriciler kodu yazıp "duvarın üzerinden" operasyon e
 
 DevOps, sonsuzluk (∞) işaretiyle gösterilir; çünkü süreç hiç bitmeyen bir **geri bildirim döngüsüdür**. Sol taraf *Development*, sağ taraf *Operations* sürecini temsil eder.
 
-![DevOps sonsuzluk döngüsü](/blogs/img/D_1.jpeg)
+![DevOps sonsuzluk döngüsü](/blogs/img/devops/D_1.jpeg)
 
 ### Development (Geliştirme) Tarafı
 

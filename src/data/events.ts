@@ -1,28 +1,11 @@
 import { Event } from '../types/event';
 
-// 1. Mevcut Event interface'ini projenin kalanını bozmadan genişletiyoruz
-declare module '../types/event' {
-  interface Event {
-    youtubeUrl?: string; // Geçmiş etkinliklerin YouTube video/embed linki
-    speaker?: {
-      name: string;
-      role: string;
-      bio: string;
-      image: string;     // Profil fotoğrafı yolu veya URL'i
-      linkedin?: string; // Opsiyonel LinkedIn profil linki
-    };
-  }
-}
+// Calendar dates and advertised times are in Türkiye (UTC+3).
+export const eventTimeZone = 'Europe/Istanbul';
 
-const isEventPast = (eventDate: Date): boolean => {
-  const today = new Date();
-  const oneDayAfterEvent = new Date(eventDate);
-  oneDayAfterEvent.setDate(oneDayAfterEvent.getDate() + 1);
+type EventEntry = Omit<Event, 'isPast'> & { endsAt?: string };
 
-  return today >= oneDayAfterEvent;
-};
-
-export const mockEvents: Event[] = [
+const events: EventEntry[] = [
   {
     id: '1',
     title: 'The New Era of Cybersecurity Shaped by Artificial Intelligence',
@@ -53,7 +36,6 @@ export const mockEvents: Event[] = [
       'security-architecture',
       'kick-stream'
     ],
-    isPast: isEventPast(new Date('2025-06-09')),
     prerequisites: ['Interest in cybersecurity and emerging technologies'],
     agenda: [
       'Introduction: The Rise of AI in Security',
@@ -92,7 +74,6 @@ export const mockEvents: Event[] = [
       'kick-stream',
       'security-analytics'
     ],
-    isPast: isEventPast(new Date('2025-07-05')),
     prerequisites: ['Basic interest in cybersecurity and log analysis'],
     agenda: [
       'What is Splunk and How Does It Work?',
@@ -131,7 +112,6 @@ export const mockEvents: Event[] = [
       'web-security',
       'kick-stream'
     ],
-    isPast: isEventPast(new Date('2025-06-28')),
     prerequisites: ['Basic interest in web application security and reconnaissance'],
     agenda: [
       'Understanding the importance of target scoping',
@@ -170,7 +150,6 @@ export const mockEvents: Event[] = [
       'device-drivers',
       'kick-stream'
     ],
-    isPast: isEventPast(new Date('2025-07-13')),
     prerequisites: ['Basic interest in operating systems and system-level security'],
     agenda: [
       'What is the Kernel and why is it so critical?',
@@ -210,7 +189,6 @@ export const mockEvents: Event[] = [
       'graphql',
       'kick-stream'
     ],
-    isPast: isEventPast(new Date('2025-07-20')),
     prerequisites: ['Basic understanding of web development or interest in application security'],
     agenda: [
       'Step-by-step breakdown of Web Application Architecture',
@@ -249,7 +227,6 @@ export const mockEvents: Event[] = [
       'iso27001',
       'kick-stream'
     ],
-    isPast: isEventPast(new Date('2025-07-27')),
     prerequisites: ['General interest in cybersecurity and risk management'],
     agenda: [
       'Introduction to GRC (Governance, Risk, Compliance)',
@@ -286,7 +263,6 @@ export const mockEvents: Event[] = [
       'kick-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-07-28')),
     prerequisites: ['Basic understanding of software development lifecycle'],
     agenda: [
       'Introduction to DevSecOps',
@@ -323,7 +299,6 @@ export const mockEvents: Event[] = [
       'kick-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-08-09')),
     prerequisites: ['Basic understanding of network protocols'],
     agenda: [
       'Introduction to Wi-Fi architecture',
@@ -361,7 +336,6 @@ export const mockEvents: Event[] = [
       'kick-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-08-16')),
     prerequisites: ['Interest in online privacy and security'],
     agenda: [
       'Introduction to trackers and digital footprints',
@@ -400,7 +374,6 @@ export const mockEvents: Event[] = [
       'kick-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-09-06')),
     prerequisites: ['Interest in cyber intelligence and automation tools'],
     agenda: [
       'Introduction to n8n as an automation tool',
@@ -439,7 +412,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-09-13')),
     prerequisites: ['Interest in open source projects and cybersecurity'],
     agenda: [
       'Introduction to the philosophy of open source',
@@ -478,7 +450,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-09-21')),
     prerequisites: ['Basic knowledge of Linux and system security'],
     agenda: [
       'Deeper look into Linux kernel architecture',
@@ -517,7 +488,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-10-26')),
     prerequisites: ['Basic understanding of networking concepts'],
     agenda: [
       'Introduction to Man-In-The-Middle attacks',
@@ -554,7 +524,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-12-20')),
     prerequisites: ['Interest in AI and basic cybersecurity awareness'],
     agenda: [
       'The evolution of AI in the cyber landscape',
@@ -593,7 +562,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2026-01-09')),
     prerequisites: ['Interest in blockchain technology and web3 security'],
     agenda: [
       'Security Layers of Blockchain Technology',
@@ -632,7 +600,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2026-01-17')),
     prerequisites: ['Interest in artificial intelligence and cybersecurity'],
     agenda: [
       'Security Layers of AI Systems',
@@ -671,7 +638,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2026-02-14')),
     prerequisites: ['Basic interest in cybersecurity and penetration testing'],
     agenda: [
       'Introduction to AI in Pentesting',
@@ -711,7 +677,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2026-03-08')),
     prerequisites: ['Interest in application security and artificial intelligence'],
     agenda: [
       'How AI is reshaping application security',
@@ -748,7 +713,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-09-28')),
     prerequisites: ['Beginner-level interest in web application security'],
     agenda: [
       'What is Burp Suite and what is it used for?',
@@ -784,7 +748,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-10-04')),
     prerequisites: ['Anyone looking to build a career in cybersecurity'],
     agenda: [
       'Career planning in the cybersecurity industry',
@@ -821,7 +784,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-10-07')),
     prerequisites: ['Interest in corporate security and awareness'],
     agenda: [
       'What is cybersecurity culture in the corporate world?',
@@ -857,7 +819,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2025-10-18')),
     prerequisites: ['Basic interest in IT systems and cloud technologies'],
     agenda: [
       'What is cloud computing?',
@@ -893,7 +854,6 @@ export const mockEvents: Event[] = [
       'youtube-stream',
       'gallipoli'
     ],
-    isPast: isEventPast(new Date('2026-04-03')),
     prerequisites: ['Interest in cybersecurity and penetration testing'],
     agenda: [
       'Real-world penetration testing experiences',
@@ -901,23 +861,57 @@ export const mockEvents: Event[] = [
       'Career advice for aspiring cybersecurity professionals',
       'Q&A Session with Kayhan Kayıhan'
     ]
+  },
+  {
+    id: 'siber-guvenligin-psikolojisi',
+    title: 'Siber Güvenliğin Psikolojisi: İnsan Davranışları Hakkında Araştırmalar',
+    description: 'Siber Havadis iş birliğiyle insan davranışları, bilişsel önyargılar ve dijital karar verme üzerine bir söyleşi.',
+    date: new Date('2026-12-05'),
+    time: '20:00',
+    duration: '87 min',
+    endsAt: '2026-12-05T18:22:42Z',
+    language: 'tr',
+    type: 'webinar',
+    difficulty: 'beginner',
+    instructor: 'Şahinde Ceren Omrak',
+    location: 'online',
+    youtubeUrl: 'https://www.youtube.com/watch?v=8WsSgUKh5c8',
+    announcementLink: 'https://www.linkedin.com/company/gallipolixyz/',
+    tags: ['cybersecurity', 'psychology'],
+  },
+  {
+    id: 'riemann-hipotezi',
+    title: 'Riemann Hipotezi kanıtlanırsa ne değişir?',
+    description: 'Necdet Yücel ve moderatör Güven Emre Keskin, Riemann Hipotezi’nin kanıtlanmasının matematik ve bilim dünyası için ne anlama gelebileceğini konuşuyor.',
+    date: new Date('2026-12-10'),
+    time: '20:00',
+    language: 'tr',
+    type: 'webinar',
+    difficulty: 'beginner',
+    instructor: 'Necdet Yücel',
+    location: 'online',
+    meetingLink: 'https://www.youtube.com/@gallipolixyz/streams',
+    announcementLink: 'https://www.linkedin.com/company/gallipolixyz/',
+    tags: ['mathematics', 'webinar'],
   }
 ];
 
-// Helper functions
-// Yeni filtre mimarisi için tüm etkinlikleri tarihe göre getiren fonksiyon
-export const getUpcomingEvents = (): Event[] => {
-  return mockEvents.filter(event => !event.isPast).sort((a, b) => a.date.getTime() - b.date.getTime());
-};
+function withStatus({ endsAt, ...event }: EventEntry, now: number): Event {
+  const localDate = event.date.toISOString().slice(0, 10);
+  const end = endsAt ? Date.parse(endsAt) : Date.parse(`${localDate}T00:00:00+03:00`) + 86_400_000;
+  return { ...event, isPast: now >= end };
+}
 
-export const getPastEvents = (): Event[] => {
-  return mockEvents.filter(event => event.isPast).sort((a, b) => b.date.getTime() - a.date.getTime());
-};
+export function getAllEvents(now = Date.now()): Event[] {
+  return events.map((event) => withStatus(event, now))
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+}
 
-export const getAllEvents = (): Event[] => {
-  return [...mockEvents].sort((a, b) => b.date.getTime() - a.date.getTime());
-};
+export function getPastEvents(now = Date.now()): Event[] {
+  return getAllEvents(now).filter((event) => event.isPast);
+}
 
-export const getEventById = (id: string): Event | undefined => {
-  return mockEvents.find(event => event.id === id);
-};
+export function getEventById(id: string): Event | undefined {
+  const event = events.find((entry) => entry.id === id);
+  return event && withStatus(event, Date.now());
+}

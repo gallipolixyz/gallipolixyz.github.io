@@ -1,152 +1,26 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { CardAnimation } from '../components/CardAnimation';
 import { ScrollAnimation } from '../components/ScrollAnimation';
 import { MentorSlider } from '../components/MentorSlider';
 import '../index.css';
 import { ArrowRight } from 'lucide-react';
 
-const mentors = [
-  {
-    name: 'Ömer Çıtak',
-    role: 'WebSec Team Mentor',
-    bio: 'Senior Application Security Engineer',
-    image: '/img/omer.jpeg',
-    link: '/coming-soon',
-  },
-  {
-    name: 'Evren Yalçın',
-    role: 'AI Security Team Mentor',
-    bio: 'AI Red Teaming | Application Security',
-    image: '/img/evren.jpg',
-    link: '/coming-soon',
-  },
-  {
-    name: 'Kaan Özdinçer',
-    role: 'Open Source Team Mentor',
-    bio: 'DevOps & Platform Engineer',
-    image: '/img/kaan-ozdincer.jpeg',
-    link: '/coming-soon',
-  },
-  {
-    name: 'Necdet Yücel',
-    role: 'Linux Team Mentor',
-    bio: 'Instructor at Çanakkale Onsekiz Mart University',
-    image: '/img/necdet.jpg',
-    link: '/coming-soon',
-  },
-  {
-    name: 'Sarp Dora Yönden',
-    role: 'Bug Bounty Team Mentor',
-    bio: 'Cyber Security Researcher',
-    image: '/img/sarp.png',
-    link: '/coming-soon',
-  },
-];
-
-interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-  image: string;
-  linkedin?: string;
-}
-
-const team: TeamMember[] = [
-  {
-    name: 'MG',
-    role: 'Founder',
-    bio: '',
-    image: '/img/mg.jpg',
-    linkedin: 'https://www.linkedin.com/in/mgogebakan/',
-  },
-  {
-    name: 'k4yra',
-    role: 'Community Leader',
-    bio: '',
-    image: '/img/pp2.jpeg',
-    linkedin: 'https://www.linkedin.com/in/kayra-öksüz-ab061a1ba',
-  },
-  {
-    name: 'ss',
-    role: 'Beta Team Lead',
-    bio: '',
-    image: '/img/emre.jpg',
-    linkedin: 'https://www.linkedin.com/in/güven-emre-keskin-553160294/',
-  },
-  {
-    name: 'simi',
-    role: 'Alpha Team Lead',
-    bio: '',
-    image: '/img/simi.jpg',
-    linkedin: 'https://www.linkedin.com/in/simge-yigit-simiv/',
-  },
-  {
-    name: 'Meryem',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/meryem.png',
-    linkedin: 'https://www.linkedin.com/in/meryem-%C5%9Fahin-027a5a2a6/'
-  },
-  {
-    name: 'bade',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/Bade.jpg',
-    linkedin: 'https://www.linkedin.com/in/bagdagul-caglar-'
-  },
-  {
-    name: 'sebü',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/Sebu.jpeg',
-    linkedin: 'https://www.linkedin.com/in/sebahat-k-929b45375'
-  },
-  {
-    name: 'hinula',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/hinula.jpg',
-    linkedin: 'https://www.linkedin.com/in/hiranurgemalmaz',
-  },
-    {
-    name: 'Griffin',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/ayman-balbale.jpg',
-    linkedin: 'https://www.linkedin.com/in/aymaan-balbale-4468b2336',
-  },
-    {
-    name: 'lambert',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/kadir-kayacan.jpg',
-    linkedin: 'https://www.linkedin.com/in/kadirkayacan',
-  },
-    {
-    name: 'burak',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/burak.jpg',
-    linkedin: 'https://www.linkedin.com/in/burak-kira%C3%A7-51b80a386',
-  },
-    {
-    name: 'onur',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/onur.jpg',
-    linkedin: 'https://www.linkedin.com/in/onurkutuk',
-  }
-  
-];
+import { mentors, team } from '../data/team';
 
 export const CoreTeam: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const activeMember = openIndex === null ? null : team[openIndex];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (activeMember && dialog && !dialog.open) dialog.showModal();
+  }, [activeMember]);
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     show: {
-      opacity: 1,
       transition: {
         staggerChildren: 0.1,
         delayChildren: 0.3,
@@ -155,7 +29,7 @@ export const CoreTeam: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-custom-cyan pt-28 pb-20 flex flex-col items-center justify-center relative">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan pt-28 pb-20 flex flex-col items-center justify-center relative">
       <div className="container mx-auto px-4 max-w-6xl">
         <ScrollAnimation>
           <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-6 tracking-tight font-mono drop-shadow-[0_2px_16px_rgba(0,255,255,0.2)]">
@@ -175,17 +49,17 @@ export const CoreTeam: React.FC = () => {
           {team.map((member, index) => (
             <CardAnimation key={member.name} index={index}>
               <motion.div
-                className="bg-black border-2 border-custom-cyan/40 rounded-xl shadow-[0_0_16px_2px_rgba(0,255,255,0.10)] overflow-hidden transition-all duration-300 hover:border-custom-cyan hover:shadow-[0_0_32px_8px_rgba(0,255,255,0.25)] flex flex-col items-center p-6 h-[340px] cursor-pointer"
+                className="bg-black border-2 border-custom-cyan/40 rounded-xl shadow-[0_0_16px_2px_rgba(0,255,255,0.10)] overflow-hidden transition-all duration-300 hover:border-custom-cyan hover:shadow-[0_0_32px_8px_rgba(0,255,255,0.25)] flex flex-col items-center p-6 min-h-[340px]"
                 whileHover={{ scale: 1.02, boxShadow: '0 0 32px 4px rgba(0,255,255,0.25)' }}
-                onClick={() => setOpenIndex(index)}
               >
                 <div className="w-20 h-20 aspect-square rounded-full overflow-hidden border-4 border-custom-cyan/30 mb-5 shadow-md bg-black shrink-0">
                   <img
                     src={member.image}
-                    alt={member.name}
+                    alt=""
+                    loading="lazy"
                     className="w-full h-full object-cover rounded-full"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + member.name + '&background=000&color=0ff';
+                      if (!e.currentTarget.src.endsWith('/favicon.ico')) e.currentTarget.src = '/favicon.ico';
                     }}
                   />
                 </div>
@@ -203,9 +77,18 @@ export const CoreTeam: React.FC = () => {
                 >
                   {member.bio}
                 </p>
-                <div className="flex gap-3 mt-auto">
+                <div className="mt-auto flex items-center gap-3">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`View profile for ${member.name}`}
+                    onClick={() => setOpenIndex(index)}
+                    className="rounded border border-custom-cyan/60 px-3 py-1 text-sm hover:bg-custom-cyan/10"
+                  >
+                    View profile
+                  </button>
                   {member.linkedin && (
-                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fuchsia-400 transition text-lg">
+                    <a href={member.linkedin} aria-label={`${member.name} on LinkedIn`} target="_blank" rel="noopener noreferrer" className="hover:text-fuchsia-400 transition text-lg">
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.79-1.75-1.76s.784-1.76 1.75-1.76 1.75.79 1.75 1.76-.784 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v5.61z" /></svg>
                     </a>
                   )}
@@ -221,55 +104,36 @@ export const CoreTeam: React.FC = () => {
           <MentorSlider mentors={mentors} />
         </div>
       </div>
-      <AnimatePresence>
-        {openIndex !== null && (
-          <>
-            <motion.div
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpenIndex(null)}
-            />
-            <motion.div
-              className="fixed inset-0 z-50 flex items-center justify-center px-4"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-            >
-              <div className="relative bg-black border-2 border-custom-cyan rounded-2xl shadow-2xl p-10 max-w-md w-full flex flex-col items-center">
-                <button
-                  className="absolute top-3 right-3 text-custom-cyan text-2xl hover:text-white transition"
-                  onClick={() => setOpenIndex(null)}
-                  aria-label="Kapat"
-                >
-                  &times;
-                </button>
-                <div className="w-28 h-28 aspect-square rounded-full overflow-hidden border-4 border-custom-cyan/50 mb-6 shadow-md bg-black shrink-0">
-                  <img
-                    src={team[openIndex].image}
-                    alt={team[openIndex].name}
-                    className="w-full h-full object-cover rounded-full"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + team[openIndex].name + '&background=000&color=0ff';
-                    }}
-                  />
-                </div>
-                <h2 className="text-2xl font-bold mb-1 text-center font-mono text-white drop-shadow">{team[openIndex].name}</h2>
-                <p className="text-custom-cyan/70 font-mono text-sm mb-3 text-center">{team[openIndex].role}</p>
-                <p className="text-custom-cyan/80 text-center font-mono text-base mb-4">{team[openIndex].bio}</p>
-                <div className="flex gap-3 mt-auto">
-                  {team[openIndex].linkedin && (
-                    <a href={team[openIndex].linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fuchsia-400 transition text-xl">
-                      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.79-1.75-1.76s.784-1.76 1.75-1.76 1.75.79 1.75 1.76-.784 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v5.61z" /></svg>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {activeMember && (
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="team-profile-name"
+          onClose={() => setOpenIndex(null)}
+          className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-2 border-custom-cyan bg-black p-6 text-center text-custom-cyan shadow-2xl backdrop:bg-black/70 sm:p-10"
+        >
+          <form method="dialog" className="mb-3 text-right">
+            <button type="submit" className="rounded border border-custom-cyan/60 px-3 py-1 hover:bg-custom-cyan/10">
+              Close profile
+            </button>
+          </form>
+          <img
+            src={activeMember.image}
+            alt=""
+            className="mx-auto mb-4 h-28 w-28 rounded-full border-4 border-custom-cyan/50 object-cover"
+            onError={(event) => {
+              if (!event.currentTarget.src.endsWith('/favicon.ico')) event.currentTarget.src = '/favicon.ico';
+            }}
+          />
+          <h2 id="team-profile-name" className="mb-2 text-2xl font-bold text-white">{activeMember.name}</h2>
+          <p className="mb-3 font-mono text-sm">{activeMember.role}</p>
+          {activeMember.bio && <p className="mb-4 text-white">{activeMember.bio}</p>}
+          {activeMember.linkedin && (
+            <a href={activeMember.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              {activeMember.name} on LinkedIn
+            </a>
+          )}
+        </dialog>
+      )}
 
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -297,7 +161,7 @@ export const CoreTeam: React.FC = () => {
         </div>
       </motion.section>
 
-    </div>
+    </main>
   );
 };
 

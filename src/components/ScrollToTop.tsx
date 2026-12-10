@@ -13,7 +13,12 @@ const ScrollToTop: React.FC = () => {
     // Wait for the page transition and the mobile menu collapse to finish (framer-motion
     // resets the scroll position while measuring height: 'auto'), then retry briefly
     // until the target section exists.
-    const id = decodeURIComponent(hash.slice(1));
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      return;
+    }
     let attempts = 0;
     let timer: number | undefined;
 
@@ -22,7 +27,7 @@ const ScrollToTop: React.FC = () => {
       if (target) {
         const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         return;
       }
       if (attempts++ < 20) {

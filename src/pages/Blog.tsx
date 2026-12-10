@@ -1,4 +1,3 @@
-import React from 'react';
 import { BlogList as BlogsComponent } from '../components/Blogs';
 import { PageTransition } from '../components/PageTransition';
 

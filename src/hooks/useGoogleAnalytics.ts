@@ -3,18 +3,17 @@ import { useLocation } from 'react-router-dom';
 
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void;
+    gtag?: (command: 'event', name: 'page_view', fields: { page_location: string; page_title: string }) => void;
   }
 }
 
 export const useGoogleAnalytics = () => {
-  const location = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
-    if (window.gtag) {
-      window.gtag('config', 'G-QWGSJB3DHZ', {
-        page_path: location.pathname + location.search,
-      });
-    }
-  }, [location]);
+    window.gtag?.('event', 'page_view', {
+      page_location: new URL(pathname + search, window.location.origin).href,
+      page_title: document.title,
+    });
+  }, [pathname, search]);
 };

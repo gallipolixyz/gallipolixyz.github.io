@@ -8,7 +8,6 @@ interface Mentor {
     role: string;
     bio: string;
     image: string;
-    link: string;
 }
 
 interface Props {
@@ -39,6 +38,8 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                 {/* Navigation Arrows */}
                 <div className="absolute left-2 md:-left-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
+                        type="button"
+                        aria-label="Previous mentors"
                         onClick={() => scroll('left')}
                         className="bg-black/80 hover:bg-cyan-700/80 transition-all duration-300 p-2 md:p-3 rounded-full border border-cyan-400/50 hover:border-cyan-400 shadow-lg hover:shadow-cyan-500/25"
                     >
@@ -48,6 +49,8 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
 
                 <div className="absolute right-2 md:-right-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
+                        type="button"
+                        aria-label="Next mentors"
                         onClick={() => scroll('right')}
                         className="bg-black/80 hover:bg-cyan-700/80 transition-all duration-300 p-2 md:p-3 rounded-full border border-cyan-400/50 hover:border-cyan-400 shadow-lg hover:shadow-cyan-500/25"
                     >
@@ -73,15 +76,7 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                             <h3 className="text-base md:text-lg font-bold text-white text-center mb-1">{mentor.name}</h3>
                             <p className="text-sm md:text-md font-mono text-custom-cyan text-center mb-2">{mentor.role}</p>
                             <p className="text-xs md:text-sm font-mono text-custom-cyan/80 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{mentor.bio}</p>
-                            <a
-                                href={mentor.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-custom-cyan hover:text-white transition font-mono text-sm md:text-md"
-                            >
-                                Go to Program
-                                <span className="text-sm md:text-base">↗</span>
-                            </a>
+
                         </motion.div>
                     ))}
                 </div>

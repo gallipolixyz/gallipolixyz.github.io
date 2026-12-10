@@ -1,6 +1,6 @@
 # Gallipoli Website
 
-The official website for the Gallipoli cybersecurity community.
+The official website for the Gallipoli cybersecurity community. Browse articles, events and learning programs at [gallipoli.xyz](https://gallipoli.xyz/). Join the community on [Telegram](https://t.me/gallipolixyz) or watch sessions on [YouTube](https://www.youtube.com/@gallipolixyz).
 
 ## Development
 
@@ -11,8 +11,9 @@ npm install
 # Start development server
 npm run dev
 
-# Build for production
+# Build for production and validate the generated routes
 npm run build
+npm run check:build
 
 # Preview production build
 npm run preview
@@ -21,6 +22,22 @@ npm run preview
 ## Deployment
 
 The website is automatically deployed to GitHub Pages when changes are pushed to the main branch.
+
+Enable **Enforce HTTPS** in the repository’s GitHub Pages settings to redirect HTTP traffic. The build includes the custom domain, static HTML for each content route, a sitemap, and the 404 page.
+
+Add blog metadata to `src/data/blogs.ts` and write the article in `public/blogs/<slug>.md`. Articles default to Turkish. Set `language: 'en'` for English articles. Use `publishedAt` for the confirmed publication timestamp in ISO 8601 format. Historical dates come from the first deployment that contains both the listed article and its Markdown file.
+
+Add confirmed event details in `src/data/events.ts` when publishing announcements. Use local Türkiye time for the advertised date and time. Set the official recording URL after the broadcast. The site links to LinkedIn for additional announcements.
+
+### Search and feed discovery
+
+The build generates complete HTML for public routes, JSON-LD, both XML sitemaps, `robots.txt`, a short `llms.txt` directory and the blog RSS feed at `/feed.xml`. Keep the English and Turkish community profiles aligned in `src/data/community.ts`. Use the source article and event records for names, links, languages and dates.
+
+The wildcard in `robots.txt` keeps the public site crawlable. OpenAI and Anthropic document separate crawlers for search and model training. Check their current rules before changing crawler access. [OpenAI crawlers](https://developers.openai.com/api/docs/bots) · [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+
+For recordings, add the verified YouTube upload timestamp, thumbnail URL and duration in `src/data/videoMetadata.ts`. Recordings without these fields still play on the event page.
+
+After deployment, verify the production sitemap, RSS feed and a sample article without JavaScript. Submit the production sitemaps through the verified Google Search Console and Bing Webmaster Tools properties.
 
 ### Manual Deployment
 
