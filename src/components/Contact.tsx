@@ -134,7 +134,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                     <Mail size={24} className="text-accent" />
                   </div>
 
-                  <span className="block text-xs font-mono tracking-widest text-accent/70 uppercase mb-2">
+                  <span className="block text-xs font-mono tracking-widest text-accent uppercase mb-2">
                     {tr ? "E-posta adresimiz" : "Email address"}
                   </span>
 
@@ -244,7 +244,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
 
                 {/* How It Works Container */}
                 <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
-                  <span className="block text-xs font-mono tracking-widest text-accent/60 uppercase mb-4">
+                  <span className="block text-xs font-mono tracking-widest text-accent uppercase mb-4">
                     {tr ? "Bundan sonra ne oluyor?" : "What happens next?"}
                   </span>
 
@@ -348,7 +348,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
 
                 {/* How It Works Container */}
                 <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
-                  <span className="block text-xs font-mono tracking-widest text-accent/60 uppercase mb-4">
+                  <span className="block text-xs font-mono tracking-widest text-accent uppercase mb-4">
                     {tr ? "Bundan sonra ne oluyor?" : "What happens next?"}
                   </span>
 

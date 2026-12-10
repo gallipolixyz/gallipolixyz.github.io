@@ -84,11 +84,11 @@ export const MentorSlider: React.FC<Props> = ({ mentors, language = 'en' }) => {
                             <p className="text-xs md:text-sm font-mono text-zinc-400 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{tr ? (mentor.bioTr ?? mentor.bio) : mentor.bio}</p>
                             <a
                                 href={tr ? `${turkishGuide.path}#${mentor.link.split("#")[1]}` : mentor.link}
-                                aria-label={tr ? `${mentor.name} ile ilgili öğrenme kaynakları` : `Explore related resources for ${mentor.role}`} hrefLang={language}
+                                aria-label={tr ? `Kaynaklara bak · ${mentor.name}` : `Explore related resources for ${mentor.role}`} hrefLang={language}
                                 className="flex items-center gap-1 text-accent hover:text-ink transition font-mono text-sm md:text-md"
                             >
                                 {tr ? "Kaynaklara bak" : "Explore related resources"}
-                                <span className="text-sm md:text-base">→</span>
+                                <span aria-hidden="true" className="text-sm md:text-base">→</span>
                             </a>
                         </motion.div>
                     ))}
