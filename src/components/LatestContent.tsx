@@ -1,3 +1,7 @@
+import { rotationDayMs } from '../utils/homeRotation';
+import { useHomeRotation } from '../hooks/useHomeRotation';
+import { getAllEvents } from '../data/events';
+import { getRecording } from '../data/videoMetadata';
 import { sitePaths } from '../data/siteLanguage';
 import { blogPaths } from '../data/blogCopy';
 import { articleThumbnail } from '../data/shareImages';
@@ -31,7 +35,6 @@ type PublishedBlog = (typeof blogs)[number] & { publishedAt: string };
 const articles: Release[] = blogs
   .filter((blog): blog is PublishedBlog => Boolean(blog.publishedAt && Number.isFinite(Date.parse(blog.publishedAt))))
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-  .slice(0, itemCount)
   .map((blog) => ({
     ...blog,
     href: articlePath(blog.slug),
@@ -39,12 +42,23 @@ const articles: Release[] = blogs
     thumbnail: articleThumbnail(blog.slug, blog.image, 640),
   }));
 
-const videos: Release[] = youtubeReleases.slice(0, itemCount).map(({ id, title, publishedAt }) => ({
+const uploads: Release[] = youtubeReleases.map(({ id, title, publishedAt }) => ({
   title,
   publishedAt,
   href: `https://www.youtube.com/watch?v=${id}`,
   image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
 }));
+
+const recordings = getAllEvents().flatMap((event) => {
+  const recording = getRecording(event);
+  return recording ? [{
+    title: event.title,
+    href: `https://www.youtube.com/watch?v=${recording.id}`,
+    publishedAt: recording.uploadDate,
+    image: recording.thumbnailUrl,
+  }] : [];
+});
+const videoArchive = [...new Map([...recordings, ...uploads].map((video) => [video.href, video])).values()];
 
 function ReleaseItem({ item, video, lead, language, optimized }: { item: Release; video: boolean; lead: boolean; language: 'en' | 'tr'; optimized: boolean }) {
   const ImageIcon = video ? ArrowUpRight : ArrowRight;
@@ -99,13 +113,15 @@ function ReleaseItem({ item, video, lead, language, optimized }: { item: Release
 
 export function LatestContent({ language = 'en', optimized = false }: { language?: 'en' | 'tr'; optimized?: boolean }) {
   const tr = language === 'tr';
+  const articleSelection = useHomeRotation(articles, 'articles', itemCount);
+  const videoSelection = useHomeRotation(videoArchive, 'videos', itemCount);
   const groups = [
-    { id: 'latest-articles', title: tr ? 'Son makaleler' : 'Latest articles', items: articles, href: blogPaths[language], link: tr ? 'Tüm makaleler' : 'All articles', video: false },
-    { id: 'latest-videos', title: tr ? 'Son videolar' : 'Latest videos', items: videos, href: `${youtubeUrl}/videos`, link: tr ? 'YouTube kanalı' : 'YouTube channel', video: true },
+    { id: 'latest-articles', title: tr ? 'Seçili makaleler' : 'Featured articles', items: articleSelection, href: blogPaths[language], link: tr ? 'Tüm makaleler' : 'All articles', video: false },
+    { id: 'latest-videos', title: tr ? 'Seçili videolar' : 'Featured videos', items: videoSelection, href: `${youtubeUrl}/videos`, link: tr ? 'YouTube kanalı' : 'YouTube channel', video: true },
   ];
 
   return (
-    <section id="latest" tabIndex={-1} aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
+    <section id="latest" data-rotation-day={Math.floor(Date.now() / rotationDayMs)} tabIndex={-1} aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-6xl">
         <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{tr ? 'Gelibolu’da son günlerde ne yaptık?' : 'What we’ve been up to at Gallipoli'}</h2>
         <div className="grid gap-10 md:grid-cols-2 md:gap-7">
@@ -134,7 +150,7 @@ export function RecentCommunityVideos({ language = 'en' }: { language?: keyof ty
     <section className="my-7 rounded-xl border border-line bg-panel p-4 sm:p-5">
       <h2 className="text-xl font-semibold">{language === 'tr' ? 'Gelibolu’dan son videolar' : 'Recent Gallipoli videos'}</h2>
       <ul className="mt-3 space-y-3">
-        {videos.map(({ title, href, publishedAt }) => (
+        {uploads.slice(0, itemCount).map(({ title, href, publishedAt }) => (
           <li key={href} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <a href={href} className="text-brand underline" data-track="content_next" data-placement="events_channel">{title}</a>
             <time className="shrink-0 text-xs text-muted" dateTime={publishedAt}>{dateFormat.format(new Date(publishedAt))}</time>

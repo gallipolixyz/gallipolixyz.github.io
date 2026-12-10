@@ -1,3 +1,4 @@
+import { eligibleHomeContent, selectHomeContent } from '../src/utils/homeRotation.ts';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -32,7 +33,28 @@ assert.ok(latestArticleLinks.every((href) => canonicalPaths.has(href)), 'Latest 
 const latestVideoIds = [...home.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/g)]
   .map(([, id]) => id);
 assert.equal(latestVideoIds.length, 3, 'Expected three YouTube links on the home page');
-assert.deepEqual(latestVideoIds, releases.slice(0, 3).map(({ id }) => id), 'Home videos must match the published list');
+const homepageRotationDay = Number(home.match(/id="latest" data-rotation-day="(\d+)"/)?.[1]);
+assert.ok(Number.isInteger(homepageRotationDay), 'Missing UTC rotation day');
+const eventVideoIds = [...(await readOutput('video-sitemap.xml'))
+  .matchAll(/<video:player_loc>https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})<\/video:player_loc>/g)]
+  .map(([, id]) => id);
+const videoPool = [...new Set([...releases.map(({ id }) => id), ...eventVideoIds])]
+  .map((id) => ({ href: `https://www.youtube.com/watch?v=${id}` }));
+const articlePool = [...canonicalPaths].filter((path) => /^\/blog\/[^/]+\/$/.test(path)).map((href) => ({ href }));
+for (const [pool, selected] of [
+  [articlePool, latestArticleLinks],
+  [videoPool, latestVideoIds.map((id) => `https://www.youtube.com/watch?v=${id}`)],
+]) {
+  const eligible = eligibleHomeContent(pool, homepageRotationDay);
+  const nextDay = eligibleHomeContent(pool, homepageRotationDay + 1);
+  assert.ok(eligible.length >= 6 && nextDay.length >= 6, 'Both day groups need two distinct visits');
+  assert.ok(selected.every((href) => eligible.some((entry) => entry.href === href)), 'Home cards must belong to today’s group');
+  const first = selectHomeContent(pool, homepageRotationDay, 3);
+  const second = selectHomeContent(pool, homepageRotationDay, 3, first.history);
+  assert.ok(second.items.every(({ href }) => !first.items.some((entry) => entry.href === href)), 'Two visits should rotate all three cards');
+  assert.ok(nextDay.every(({ href }) => !eligible.some((item) => item.href === href)), 'Daily pools must not overlap');
+}
+
 
 const securityNews = JSON.parse(await readOutput('security-news.json'));
 const newsSection = home.match(/<section id="security-news"[^>]*>.*?<\/section>/s)?.[0];
