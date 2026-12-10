@@ -124,7 +124,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
 
   switch (path) {
     case '/':
-      return shell(`${intro}<p>${e(communityTagline)}</p><p>${link('Join on Telegram', telegramUrl)} · <a class="underline" href="/tr/" hreflang="tr" lang="tr">Türkçe</a></p>${section('latest-articles', 'Latest articles', articleList(blogs.slice(0, 3)))}${section('recordings', 'Recent events', eventList(getAllEvents().slice(0, 3)))}`);
+      return shell(`<section class="relative isolate flex min-h-[calc(100svh-8rem)] items-center justify-center overflow-hidden px-4 text-center"><img src="/assets/scene-poster.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover"><div class="absolute inset-0 -z-10 bg-black/40"></div><div><h1 class="bg-gradient-to-r from-custom-cyan via-white to-custom-cyan bg-clip-text text-5xl font-bold text-transparent sm:text-6xl md:text-8xl">GALLIPOLI</h1><p class="mt-6 font-mono text-lg text-custom-cyan/90 md:text-2xl">&lt; ${e(communityTagline)} /&gt;</p><a class="mt-12 inline-block rounded-lg border-2 border-custom-cyan/50 bg-custom-cyan/10 px-8 py-4 font-mono text-lg text-custom-cyan" href="${e(telegramUrl)}">Join Gallipoli_</a></div></section><p class="py-3 text-center text-sm"><a class="underline" href="/tr/" hreflang="tr" lang="tr">Türkçe</a></p>`);
     case '/blog':
       return shell(`${intro}<p class="mb-5">${link('Subscribe via RSS', blogFeedPath)}</p>${articleList(blogs)}`);
     case '/events':
