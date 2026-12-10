@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
+import sharp from 'sharp';
 
 const dist = new URL('../dist/', import.meta.url);
 const origin = 'https://gallipoli.xyz';
@@ -49,11 +50,34 @@ await Promise.all(sitemap.map(async (url) => {
   assert.doesNotMatch(html, /<meta name="robots" content="noindex"/, `Indexable page marked noindex: ${pathname}`);
   assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, `Expected one H1 for ${pathname}`);
 
-  const image = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
-  assert.ok(image, `Missing share image for ${pathname}`);
-  const imageUrl = new URL(image);
+  const shareTag = (key) => {
+    const matches = [...html.matchAll(new RegExp(`<meta property="${key}" content="([^"]+)">`, 'g'))];
+    assert.equal(matches.length, 1, `Expected a single ${key} for ${pathname}`);
+    return matches[0][1];
+  };
+  const sharedTitle = shareTag('og:title');
+  const sharedDescription = shareTag('og:description');
+  if (pathname === '/') {
+    assert.equal(sharedTitle, 'Cybersecurity community');
+    assert.ok(!sharedDescription.includes('gallipoli.xyz'), 'Repeated URL in homepage share description');
+  }
+  assert.ok(shareTag('og:image:alt'));
+  const imageUrl = new URL(shareTag('og:image'));
   assert.equal(imageUrl.protocol, 'https:', `Insecure share image for ${pathname}`);
-  if (imageUrl.origin === origin) await access(new URL(imageUrl.pathname.slice(1), dist));
+  if (imageUrl.origin === origin) {
+    const imagePath = new URL(imageUrl.pathname.slice(1), dist);
+    if (imageUrl.pathname.startsWith('/assets/social/v2/articles/') ||
+        imageUrl.pathname === '/assets/gallipoli-share-v2.jpg') {
+      assert.equal(shareTag('og:image:type'), 'image/jpeg');
+      const metadata = await sharp(await readFile(imagePath)).metadata();
+      assert.equal(metadata.format, 'jpeg');
+      assert.equal(String(metadata.width), shareTag('og:image:width'));
+      assert.equal(String(metadata.height), shareTag('og:image:height'));
+      assert.deepEqual([metadata.width, metadata.height], [1200, 630]);
+    } else {
+      await access(imagePath);
+    }
+  }
 
   const schema = html.match(/<script id="page-structured-data" type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
   assert.ok(schema, `Missing structured data for ${pathname}`);

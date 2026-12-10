@@ -5,12 +5,27 @@ import { getAllEvents } from './events';
 import { getRecording } from './videoMetadata';
 import { articlePath, eventPath, pageKey, pagePath, routeAliases, siteOrigin } from './routes';
 
-const defaultImage = '/assets/gallipoli-social.png';
+import { articleShareImage, defaultShareImage, shareImageHeight, shareImageWidth } from './shareImages';
+
+const homeShare = {
+  title: 'Cybersecurity community',
+  description: 'Read original articles in Turkish and English, watch expert talks, and learn with cybersecurity volunteers.',
+};
+
+function compactShareText(text: string, maxLength: number) {
+  const compact = text.replace(/\s+/g, ' ').trim();
+  const characters = Array.from(compact);
+  if (characters.length <= maxLength) return compact;
+  const prefix = characters.slice(0, maxLength - 1).join('');
+  const wordBoundary = prefix.lastIndexOf(' ');
+  return `${wordBoundary > maxLength / 2 ? prefix.slice(0, wordBoundary) : prefix}…`;
+}
 
 interface PageMeta {
   title: string;
   description: string;
   image?: string;
+  shareImage?: string;
   language?: 'en' | 'tr';
   author?: string;
   tags?: string[];
@@ -41,6 +56,7 @@ for (const blog of blogs) {
     title: blog.title,
     description: blog.excerpt,
     image: blog.image,
+    shareImage: articleShareImage(blog.slug, blog.image),
     language: blog.language ?? 'tr',
     author: blog.author,
     tags: blog.tags,
@@ -50,10 +66,12 @@ for (const blog of blogs) {
 }
 
 for (const event of getAllEvents()) {
+  const cover = getRecording(event)?.thumbnailUrl ?? event.image;
   pages[pageKey(eventPath(event.id))] = {
     title: event.title,
     description: event.description.split('\n')[0],
-    image: getRecording(event)?.thumbnailUrl ?? event.image ?? event.speaker?.image,
+    image: cover ?? event.speaker?.image,
+    shareImage: cover ?? defaultShareImage,
     language: event.language,
     tags: event.tags,
     kind: 'event',
@@ -67,14 +85,24 @@ export function getPageMeta(pathname: string) {
   const language = page?.language ?? 'en';
   const description = page?.description ?? 'This page could not be found. Explore the Gallipoli blog and events.';
   const canonical = page ? new URL(page.redirectTo?.split('#')[0] ?? pagePath(path), siteOrigin).href : undefined;
+  const shareImage = page?.shareImage ?? page?.image ?? defaultShareImage;
+  const standardizedImage = shareImage === defaultShareImage || shareImage.startsWith('/assets/social/v2/articles/');
   return {
     headline,
     title: path === '/' || path === '/tr' ? headline : `${headline} | ${communityName}`,
     description,
     language,
     locale: language === 'tr' ? 'tr_TR' : 'en_US',
-    image: new URL(page?.image || defaultImage, siteOrigin).href,
-    imageAlt: page?.image ? headline : 'Gallipoli — A hacker saved my life',
+    image: new URL(page?.image || defaultShareImage, siteOrigin).href,
+    share: {
+      title: compactShareText(path === '/' ? homeShare.title : headline, 100),
+      description: compactShareText(path === '/' ? homeShare.description : description, 145),
+      image: new URL(shareImage, siteOrigin).href,
+      imageAlt: shareImage === defaultShareImage ? 'Gallipoli monogram on a charcoal background' : headline,
+      imageType: standardizedImage ? 'image/jpeg' : undefined,
+      imageWidth: standardizedImage ? String(shareImageWidth) : undefined,
+      imageHeight: standardizedImage ? String(shareImageHeight) : undefined,
+    },
     canonical,
     kind: page?.kind,
     author: page?.author,
@@ -93,19 +121,22 @@ export function getMetadataTags(page: ReturnType<typeof getPageMeta>) {
     { attribute: 'name', key: 'author', value: page.author },
     { attribute: 'property', key: 'og:site_name', value: communityName },
     { attribute: 'property', key: 'og:locale', value: page.locale },
-    { attribute: 'property', key: 'og:title', value: page.title },
-    { attribute: 'property', key: 'og:description', value: page.description },
-    { attribute: 'property', key: 'og:image', value: page.image },
-    { attribute: 'property', key: 'og:image:alt', value: page.imageAlt },
+    { attribute: 'property', key: 'og:title', value: page.share.title },
+    { attribute: 'property', key: 'og:description', value: page.share.description },
+    { attribute: 'property', key: 'og:image', value: page.share.image },
+    { attribute: 'property', key: 'og:image:type', value: page.share.imageType },
+    { attribute: 'property', key: 'og:image:width', value: page.share.imageWidth },
+    { attribute: 'property', key: 'og:image:height', value: page.share.imageHeight },
+    { attribute: 'property', key: 'og:image:alt', value: page.share.imageAlt },
     { attribute: 'property', key: 'og:type', value: page.kind === 'article' ? 'article' : 'website' },
     { attribute: 'property', key: 'og:url', value: page.canonical },
     { attribute: 'property', key: 'article:published_time', value: page.publishedAt },
     { attribute: 'name', key: 'twitter:card', value: 'summary_large_image' },
     { attribute: 'name', key: 'twitter:site', value: '@Gallipolixyz' },
-    { attribute: 'name', key: 'twitter:title', value: page.title },
-    { attribute: 'name', key: 'twitter:description', value: page.description },
-    { attribute: 'name', key: 'twitter:image', value: page.image },
-    { attribute: 'name', key: 'twitter:image:alt', value: page.imageAlt },
+    { attribute: 'name', key: 'twitter:title', value: page.share.title },
+    { attribute: 'name', key: 'twitter:description', value: page.share.description },
+    { attribute: 'name', key: 'twitter:image', value: page.share.image },
+    { attribute: 'name', key: 'twitter:image:alt', value: page.share.imageAlt },
   ] as const;
 }
 

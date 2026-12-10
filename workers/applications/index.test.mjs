@@ -63,3 +63,86 @@ test('does not report success when the mail service rejects delivery', async () 
   assert.equal(response.status, 502);
   assert.equal((await response.json()).ok, false);
 });
+
+test('attaches PDFs from native forms and rejects oversized and mislabeled files', async () => {
+  const { env, sent } = bindings();
+  async function submit(content) {
+    const body = new FormData();
+    for (const [key, value] of Object.entries(sample)) body.set(key, value);
+    body.set('cv', new Blob([content], { type: 'application/pdf' }), 'resume.pdf');
+    return await worker.fetch(new Request(endpoint, {
+      method: 'POST',
+      headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.1', Accept: 'application/json' },
+      body,
+    }), env);
+  }
+
+  assert.equal((await submit('%PDF-1.7\nSynthetic test content')).status, 200);
+  assert.equal(sent[0].attachments[0].filename, 'cv.pdf');
+  assert.match(new TextDecoder().decode(sent[0].attachments[0].content), /^%PDF-/);
+  assert.equal((await submit('Mislabeled file')).status, 400);
+  assert.equal((await submit('%PDF-' + 'a'.repeat(2 * 1024 * 1024))).status, 400);
+  assert.equal(sent.length, 1);
+});
+
+test('cannot claim or list another account’s application even with the reference', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { readFileSync } = await import('node:fs');
+  const { createHash } = await import('node:crypto');
+  const db = new DatabaseSync(':memory:');
+  db.exec(readFileSync(new URL('./migrations/0001_application_tracking.sql', import.meta.url), 'utf8'));
+  const { env } = bindings();
+  Object.assign(env, {
+    GOOGLE_CLIENT_ID: 'test',
+    GOOGLE_CLIENT_SECRET: 'test',
+    APPLICATIONS_DB: {
+      prepare(query) {
+        const statement = db.prepare(query);
+        return {
+          bind(...args) {
+            return {
+              first: async () => statement.get(...args),
+              all: async () => ({ results: statement.all(...args) }),
+              run: async () => statement.run(...args),
+            };
+          },
+        };
+      },
+    },
+  });
+  const owner = 'a'.repeat(43);
+  const other = 'b'.repeat(43);
+  const addSession = db.prepare('INSERT INTO sessions VALUES (?, ?, ?, ?)');
+  for (const [token, subject, email] of [[owner, 'owner', sample.email], [other, 'other', 'other@example.com']]) {
+    addSession.run(createHash('sha256').update(token).digest('base64url'), subject, email, Date.now() + 60_000);
+  }
+
+  const root = origin + '/api/applications';
+  const submitted = await worker.fetch(new Request(root, {
+    method: 'POST',
+    headers: { Origin: origin, Accept: 'application/json', 'CF-Connecting-IP': '192.0.2.1' },
+    body: new URLSearchParams(sample),
+  }), env);
+  assert.equal(submitted.status, 200);
+  const { reference } = await submitted.json();
+  async function visit(path, token, body) {
+    return await worker.fetch(new Request(root + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { Origin: origin, Cookie: '__Secure-gallipoli-app=' + token },
+      body: body && new URLSearchParams(body),
+    }), env);
+  }
+  assert.equal((await visit('/claim', other, { reference })).status, 404);
+  assert.equal((await visit('/claim', owner, { reference })).status, 303);
+  const ownerPage = await visit('/account', owner);
+  assert.match(await ownerPage.text(), new RegExp(reference));
+  assert.doesNotMatch(await (await visit('/account', other)).text(), new RegExp(reference));
+  assert.equal((await visit('/review', other)).status, 403);
+  env.APPLICATION_REVIEWER_SUBS = 'owner';
+  assert.equal((await visit('/review', owner, {
+    reference, status: 'closed', result: '<script>private update</script>',
+  })).status, 303);
+  assert.match(await (await visit('/account', owner)).text(), /&lt;script&gt;private update/);
+  assert.doesNotMatch(await (await visit('/account', other)).text(), /private update/);
+  db.close();
+});

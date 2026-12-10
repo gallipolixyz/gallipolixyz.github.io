@@ -7,6 +7,7 @@ import { getMetadataTags, getPageMeta, pages } from '../src/data/pages';
 import { blogFeedPath, pageKey, pagePath, siteOrigin } from '../src/data/routes';
 import { getStructuredData, serializeStructuredData } from '../src/data/structuredData';
 import { renderBlogFeed, renderLlmIndex } from './discovery';
+import { writeArticleShareImages } from './share-images';
 import { escapeHtml } from './html';
 import { readStaticArticle, renderStaticContent } from './static-content';
 import { renderSitemap, renderVideoSitemap } from './sitemap';
@@ -53,6 +54,7 @@ export function staticPages(applicationEndpoint?: string): Plugin {
     },
     async writeBundle({ dir }, bundle) {
       const out = resolve(dir ?? 'dist');
+      await writeArticleShareImages(out);
       const template = await readFile(resolve(out, 'index.html'), 'utf8');
       const paths = Object.keys(pages);
       const articleChunk = Object.values(bundle).find((entry) =>
