@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="ssrf-sunucuyu-kendi-silahına-çevirmek">SSRF: Sunucuyu Kendi Silahına Çevirmek</h1><p>Burak Kıraç · <time datetime="2026-09-18T15:00:30Z">18 Eylül 2026</time></p></header><p>Web güvenliğinde en çok yanlış anlaşılan zafiyetlerden biri SSRF&#x27;dir — çünkü ilk bakışta &quot;zararsız&quot; görünür. Kullanıcıdan bir URL alıp o adrese istek atan her özellik (bir önizleme aracı, bir webhook sistemi, bir PDF oluşturucu, bir resim indirme özelliği) potansiyel bir SSRF kapısıdır. Bu yazıda SSRF&#x27;nin ne olduğunu, neden özellikle cloud ortamlarında bu kadar yıkıcı hale geldiğini ve nasıl savunulacağını ele alıyorum.</p>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="ssrf-sunucuyu-kendi-silahına-çevirmek">SSRF: Sunucuyu Kendi Silahına Çevirmek</h1><p>Burak Kıraç · <time datetime="2026-09-18T15:00:30Z">18 Eylül 2026</time></p></header><p>Web güvenliğinde en çok yanlış anlaşılan zafiyetlerden biri SSRF&#x27;dir — çünkü ilk bakışta &quot;zararsız&quot; görünür. Kullanıcıdan bir URL alıp o adrese istek atan her özellik (bir önizleme aracı, bir webhook sistemi, bir PDF oluşturucu, bir resim indirme özelliği) potansiyel bir SSRF kapısıdır. Bu yazıda SSRF&#x27;nin ne olduğunu, neden özellikle cloud ortamlarında bu kadar yıkıcı hale geldiğini ve nasıl savunulacağını ele alıyorum.</p>
 <hr/>
 <h2 id="1-ssrf-nedir">1. SSRF Nedir?</h2>
 <p><strong>Server-Side Request Forgery (SSRF)</strong>, bir saldırganın, hedef sunucuyu kendi adına — sunucunun kendi ağ konumundan ve kendi kimliğiyle — istek atmaya zorlamasıdır. Saldırgan doğrudan iç ağa erişemez, ama sunucuyu bir vekil (proxy) gibi kullanarak dolaylı yoldan erişir.</p>

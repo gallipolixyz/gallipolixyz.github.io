@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="ctf-solution-exploiting-wordpress-royal-elementor-to-root-gridloy">CTF Solution: Exploiting WordPress Royal Elementor to Root Gridloy</h1><p>Osman Erdem Dutar · <time datetime="2026-05-17T13:57:05Z">17 Mayıs 2026</time></p></header><h2 id="giriş">Giriş</h2>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="ctf-solution-exploiting-wordpress-royal-elementor-to-root-gridloy">CTF Solution: Exploiting WordPress Royal Elementor to Root Gridloy</h1><p>Osman Erdem Dutar · <time datetime="2026-05-17T13:57:05Z">17 Mayıs 2026</time></p></header><h2 id="giriş">Giriş</h2>
 <p>Royal Elementor Addons, WordPress sitelerinde arayüz ve form oluşturmak için kullanılan popüler eklentilerden biridir. Özellikle <code>1.3.78</code> ve önceki sürümlerde bulunan <strong>Unauthenticated Arbitrary File Upload</strong> zafiyeti, hedef sistemde kimlik doğrulaması olmadan zararlı dosya yüklenmesine ve bunun sonucunda <strong>Remote Code Execution (RCE)</strong> elde edilmesine yol açabilir.</p>
 <p>Bu zafiyeti diğerlerinden ayıran en çarpıcı özellik, saldırganın sistemde kayıtlı herhangi bir hesaba (admin, yazar veya abone) ihtiyaç duymadan, dışarıdan anonim bir kullanıcı olarak doğrudan sunucuya zararlı dosya yükleyebilmesidir.</p>
 <h2 id="teknik-detay-dosya-doğrulama-zafiyeti">Teknik Detay: Dosya Doğrulama Zafiyeti</h2>

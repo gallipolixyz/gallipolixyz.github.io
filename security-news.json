@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:08:54.303470+00:00",
+  "updatedAt": "2026-12-10T21:25:06.068341+00:00",
   "articles": [
     {
       "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
@@ -424,19 +424,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-10T21:08:54.303470+00:00",
+      "lastSuccessAt": "2026-12-10T21:25:06.068341+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-10T21:08:54.303470+00:00",
+      "lastSuccessAt": "2026-12-10T21:25:06.068341+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-10T21:08:54.303470+00:00",
+      "lastSuccessAt": "2026-12-10T21:25:06.068341+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-10T21:08:54.303470+00:00",
+      "lastSuccessAt": "2026-12-10T21:25:06.068341+00:00",
       "ok": true
     }
   }

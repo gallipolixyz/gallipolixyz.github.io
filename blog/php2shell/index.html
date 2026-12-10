@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="php2shell-krizi-cve-2026-109618--cve-2026-109619">PHP2Shell Krizi: CVE-2026-109618 &amp; CVE-2026-109619</h1><p>bcaglarr · <time datetime="2026-10-24T11:35:23Z">24 Ekim 2026</time></p></header><p><img src="/blogs/img/php2shell/kapak-00.png" alt="PHP2Shell: PHP çekirdeğinde iki kritik güvenlik açığı" loading="lazy" decoding="async"/></p>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="php2shell-krizi-cve-2026-109618--cve-2026-109619">PHP2Shell Krizi: CVE-2026-109618 &amp; CVE-2026-109619</h1><p>bcaglarr · <time datetime="2026-10-24T11:35:23Z">24 Ekim 2026</time></p></header><p><img src="/blogs/img/php2shell/kapak-00.png" alt="PHP2Shell: PHP çekirdeğinde iki kritik güvenlik açığı" loading="lazy" decoding="async"/></p>
 <p>W3Techs’in 23 Ekim 2026 verilerine göre, sunucu tarafı programlama dili belirlenebilen web sitelerinin %69,3’ünde kullanılan PHP programlama dilinin çekirdeğinde, kimlik doğrulaması gerektirmeyen Kritik Uzaktan Kod Çalıştırma (Remote Code Execution - RCE) zafiyetleri keşfedilmiştir. Kamuoyunda &quot;PHP2Shell&quot; olarak bilinen bu zafiyetler, CVE-2026-109618 ve CVE-2026-109619 numaralarıyla tescillenmiş ve CVSS v4.0 üzerinden 9.2 (Kritik) skor ile derecelendirilmiştir.</p>
 <p>İlgili zafiyet; WordPress, Laravel veya Magento gibi uygulamaların kaynak kodunda değil, doğrudan PHP motorunun bellek yönetiminde bulunmaktadır. Bu yapısal durum nedeniyle, kullanılan uygulamalar en güncel sürümlerinde olsa dahi, altyapıda çalışan PHP sürümünün yamalanmaması halinde saldırganın PHP web worker sürecinin yetkileriyle kod çalıştırması riski bulunmaktadır. Sunucunun tamamına erişimin kapsamı, süreç yetkilerine ve sistemin izolasyonuna bağlıdır.</p>
 <p>Bu yazıda; söz konusu zafiyetin teknik kök nedenleri, yapay zeka destekli keşif süreci, ifşa sonrası daralan müdahale süresinin yarattığı hukuki ve operasyonel baskı, acil yama stratejileri ve saldırı sonrası İhlal Göstergesi (Indicator of Compromise - IOC) tespit yöntemleri detaylı olarak incelenmektedir.</p>

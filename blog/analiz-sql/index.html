@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="bug-bounty-rapor-analizi--owncloud-android--filecontentprovider-sql-injection">Bug Bounty Rapor Analizi : ownCloud Android — FileContentProvider SQL Injection</h1><p>Simge Yiğit · <time datetime="2026-04-05T17:20:14Z">5 Nisan 2026</time></p></header><p><img src="/blogs/img/sql-rapor-analiz/owncloudlogo.png" alt="" loading="lazy" decoding="async"/></p>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="bug-bounty-rapor-analizi--owncloud-android--filecontentprovider-sql-injection">Bug Bounty Rapor Analizi : ownCloud Android — FileContentProvider SQL Injection</h1><p>Simge Yiğit · <time datetime="2026-04-05T17:20:14Z">5 Nisan 2026</time></p></header><p><img src="/blogs/img/sql-rapor-analiz/owncloudlogo.png" alt="" loading="lazy" decoding="async"/></p>
 <hr/>
 <p>Bu yazıda, ownCloud Android uygulamasında keşfedilen ve CVE-2023–23948 olarak kayıtlara geçen SQL Injection zafiyetini, orijinal HackerOne raporunu temel alarak inceleyeceğiz. Zafiyet, uygulamanın veri yönetimi için kullandığı FileContentProvider bileşeninin exported=true olarak bırakılmasından kaynaklanıyor. Cihazdaki herhangi bir uygulama — hiçbir özel izin istemeden — bu bileşen üzerinden SQL Injection gerçekleştirebiliyor.</p>
 <p>Rapor, GitHub Security Lab (GHSL) ekibinden Tony Torralba (@atorralba) tarafından hazırlanmış. GHSL, açık kaynak projelerde güvenlik araştırmaları yapan ve responsible disclosure süreçlerini yöneten bir ekip. Orijinal rapora HackerOne #1650264 üzerinden ulaşabilirsiniz.</p>

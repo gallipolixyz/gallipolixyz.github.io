@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="cohort--ssrfden-roota-bir-htb-yolculuğu">Cohort — SSRF&#39;den Root&#39;a Bir HTB Yolculuğu</h1><p>Burak Kıraç · <time datetime="2026-10-05T21:46:12Z">6 Ekim 2026</time></p></header><p>Bu yazıda HTB üzerinde çözdüğüm <strong>Cohort</strong> adlı makineyi anlatıyorum. Makine, &quot;Cohort Analytics&quot; adında bir abonelik/analitik şirketinin web sitesi ve bu sitenin arkasında çalışan birkaç iç servis etrafında kurulmuş. Hikâyenin özeti şu: sitedeki zararsız görünen bir &quot;URL doğrulama&quot; formu aslında sunucunun kendi iç ağına istek atmasını sağlıyor (SSRF), bu sayede dışarıdan görünmeyen bir not defteri (notebook) uygulamasını buluyoruz, o uygulamadaki güncel bir zafiyetten faydalanıp sisteme giriyoruz, sonra da işletim sisteminin paket yöneticisindeki bir zafiyetle root oluyoruz.</p>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="cohort--ssrfden-roota-bir-htb-yolculuğu">Cohort — SSRF&#39;den Root&#39;a Bir HTB Yolculuğu</h1><p>Burak Kıraç · <time datetime="2026-10-05T21:46:12Z">6 Ekim 2026</time></p></header><p>Bu yazıda HTB üzerinde çözdüğüm <strong>Cohort</strong> adlı makineyi anlatıyorum. Makine, &quot;Cohort Analytics&quot; adında bir abonelik/analitik şirketinin web sitesi ve bu sitenin arkasında çalışan birkaç iç servis etrafında kurulmuş. Hikâyenin özeti şu: sitedeki zararsız görünen bir &quot;URL doğrulama&quot; formu aslında sunucunun kendi iç ağına istek atmasını sağlıyor (SSRF), bu sayede dışarıdan görünmeyen bir not defteri (notebook) uygulamasını buluyoruz, o uygulamadaki güncel bir zafiyetten faydalanıp sisteme giriyoruz, sonra da işletim sisteminin paket yöneticisindeki bir zafiyetle root oluyoruz.</p>
 <p>Amaç sadece &quot;flag&#x27;i almak&quot; değil, her adımda <em>neden</em> o komutu çalıştırdığımı ve <em>ne bulduğumu</em> anlamak, bu yüzden aşağıda her adımı mümkün olduğunca sade anlatmaya çalıştım.</p>
 <hr/>
 <h2 id="1-keşif-nmap-taraması">1. Keşif: Nmap Taraması</h2>

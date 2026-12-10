@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="ssrf-bulutta-neden-bu-kadar-tehlikeli-metadata-servislerinin-anatomisi-ve-bulut-ele-geçirme-senaryoları">SSRF Bulutta Neden Bu Kadar Tehlikeli? Metadata Servislerinin Anatomisi ve Bulut Ele Geçirme Senaryoları</h1><p>Meryem Şahin · <time datetime="2026-09-15T07:04:41Z">15 Eylül 2026</time></p></header><h2 id="ssrf-mantığı-ve-bulut-ekosistemindeki-yeri">SSRF Mantığı ve Bulut Ekosistemindeki Yeri</h2>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="ssrf-bulutta-neden-bu-kadar-tehlikeli-metadata-servislerinin-anatomisi-ve-bulut-ele-geçirme-senaryoları">SSRF Bulutta Neden Bu Kadar Tehlikeli? Metadata Servislerinin Anatomisi ve Bulut Ele Geçirme Senaryoları</h1><p>Meryem Şahin · <time datetime="2026-09-15T07:04:41Z">15 Eylül 2026</time></p></header><h2 id="ssrf-mantığı-ve-bulut-ekosistemindeki-yeri">SSRF Mantığı ve Bulut Ekosistemindeki Yeri</h2>
 <p>Server-Side Request Forgery (SSRF), bir web uygulamasının kullanıcıdan gelen girdilerle harici veya dahili kaynaklara HTTP isteği göndermesini sağlayan kritik bir güvenlik açığıdır. Geleneksel mimarilerde SSRF genellikle dahili ağdaki port taramaları veya servis keşifleriyle sınırlıyken, bulut (cloud) ortamlarında bu açık doğrudan tüm altyapının ele geçirilmesine kapı aralar. Bulut sağlayıcılarının sanal makinelerle (VM/EC2) haberleşmek için kullandığı özel yönetim servisleri, SSRF zafiyetlerinin etki alanını üstel düzeyde artırır.</p>
 <p><img src="/blogs/img/ssrf/1.jpg" alt="AWS" loading="lazy" decoding="async"/></p>
 <h2 id="aws-instance-metadata-service-imds-mimarisi">AWS Instance Metadata Service (IMDS) Mimarisi</h2>

@@ -41,7 +41,7 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
+  <script type="module" crossorigin src="/assets/index-Df5K9Kil.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
@@ -49,7 +49,7 @@
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="reactor-sıfır-tıklamalı-bir-rceden-root-shelle">Reactor: Sıfır Tıklamalı Bir RCE&#39;den Root Shell&#39;e</h1><p>Burak Kıraç · <time datetime="2026-09-18T15:05:28Z">18 Eylül 2026</time></p></header><p><strong>Hack The Box — Write-Up</strong></p>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Cyber Watch</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="reactor-sıfır-tıklamalı-bir-rceden-root-shelle">Reactor: Sıfır Tıklamalı Bir RCE&#39;den Root Shell&#39;e</h1><p>Burak Kıraç · <time datetime="2026-09-18T15:05:28Z">18 Eylül 2026</time></p></header><p><strong>Hack The Box — Write-Up</strong></p>
 <p>HTB üzerindeki <strong>Reactor</strong> makinesini, taze bir React tedarik zinciri açığı olan <strong>CVE-2025-55182</strong> üzerinden düşürdüğüm ve ardından unutulmuş bir Node.js debug portuyla root olduğum tam süreç.</p>
 <p><code>CVE-2025-55182 · CVSS 10.0</code> · <code>Next.js / React Server Components</code> · <code>Node.js Inspector Yetki Yükseltme</code> · <code>Zorluk: Kolay–Orta</code></p>
 <p>Bugün HTB&#x27;de bulunan <strong>Reactor</strong> makinesini çözüyoruz, umarım güzel bir yazı olur. Makine, bir nükleer santral izleme paneli teması etrafında kurulmuş; ama gerçek hikâye, bu paneli çalıştıran Next.js uygulamasında saklı.</p>
