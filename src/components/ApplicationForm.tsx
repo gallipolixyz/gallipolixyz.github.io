@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { ApplicationType } from '../data/applicationEndpoint';
 
-const fieldClass = 'w-full rounded-lg border border-custom-cyan/40 bg-black px-3 py-2 text-white';
+const fieldClass = 'w-full rounded-lg border border-control bg-canvas px-3 py-2 text-ink';
 const applicationText = {
   career: { title: 'Career application', message: 'Tell us about your cybersecurity interests and career goals' },
   guest: { title: 'Guest speaker proposal', message: 'Tell us what you would like to present and who it would help' },
@@ -50,7 +50,7 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
 
   return (
     <form action={endpoint} method="post" aria-label={copy.title} onSubmit={submit}
-      className="mx-auto max-w-2xl space-y-4 rounded-lg border border-custom-cyan/30 p-5 text-left text-white">
+      className="mx-auto max-w-2xl space-y-4 rounded-lg border border-line bg-panel p-5 text-left text-ink">
       <input type="hidden" name="application_type" value={type} />
       <div hidden>
         <label htmlFor={`${id}-confirmation`}>Leave blank</label>
@@ -74,7 +74,7 @@ export function ApplicationForm({ endpoint, type }: { endpoint: string; type: Ap
       </label>
       <p className="text-sm text-white/85">Gallipoli uses these details to review your application and reply by email.</p>
       <button type="submit" disabled={pending}
-        className="rounded border border-custom-cyan bg-custom-cyan/15 px-4 py-2 text-white disabled:opacity-70">
+        className="brand-action rounded px-4 py-2 disabled:opacity-70">
         {pending ? 'Sending…' : 'Send application'}
       </button>
       {status && <p role={error ? 'alert' : 'status'}>{status}</p>}

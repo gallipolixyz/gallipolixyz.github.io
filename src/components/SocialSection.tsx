@@ -12,9 +12,9 @@ export function SocialSection() {
   ];
 
   return (
-    <section id="social" className="scroll-mt-24 bg-black flex flex-col items-center justify-center text-center py-24 md:py-32">
+    <section id="social" className="scroll-mt-24 bg-canvas flex flex-col items-center justify-center text-center py-24 md:py-32">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bold mb-8 text-custom-cyan">Connect_</h2>
+        <h2 className="text-4xl md:text-5xl font-bold mb-8 text-ink">Connect_</h2>
         <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-zinc-300 font-mono">
           Join our community across platforms
         </p>
@@ -25,12 +25,12 @@ export function SocialSection() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center p-6 border border-accent/25 rounded-lg backdrop-blur-sm bg-accent/5 hover:bg-accent/10 hover:border-accent/60 hover:shadow-[0_0_20px_rgb(var(--accent)/0.15)] transition-all duration-300 group"
+              className="flex flex-col items-center p-6 border border-line rounded-lg backdrop-blur-sm bg-panel hover:bg-accent/10 hover:border-control transition-all duration-300 group"
               aria-label={social.label}
               style={accentStyle(social.accent)}
             >
               <social.icon className="w-8 h-8 mb-3 text-accent transition-transform group-hover:scale-110" />
-              <span className="font-mono text-sm text-zinc-300 group-hover:text-white transition-colors">
+              <span className="font-mono text-sm text-zinc-300 group-hover:text-ink transition-colors">
                 {social.label.split(' ').pop()}
               </span>
             </a>

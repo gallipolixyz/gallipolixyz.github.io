@@ -29,9 +29,9 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
   useGoogleAnalytics();
 
   return (
-    <div className="min-h-screen bg-black text-custom-cyan">
+    <div className="min-h-screen bg-canvas text-ink">
       <nav aria-label="Skip links" lang="en">
-        <a href="#main-content" className="sr-only z-[60] rounded bg-black p-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#main-content" className="sr-only z-[60] rounded bg-canvas p-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
       </nav>

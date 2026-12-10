@@ -75,7 +75,7 @@ const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: n
   >
     <div
       style={accentStyle(track.accent)}
-      className="bg-accent/[0.04] border border-accent/25 rounded-lg p-6 pl-7 backdrop-blur-sm hover:bg-accent/10 hover:border-accent/50 transition-all duration-300 click-ripple interactive-hover"
+      className="bg-panel border border-line rounded-lg p-6 pl-7 backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300 click-ripple interactive-hover"
       onClick={(e) => {
         const element = e.currentTarget;
         const ripple = document.createElement('span');
@@ -93,12 +93,12 @@ const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: n
         ripple.addEventListener('animationend', () => ripple.remove());
       }}
     >
-      <span className="absolute inset-y-0 left-0 w-1 bg-accent/70" />
+      <span className="absolute inset-y-0 left-0 w-1 bg-panel" />
       <div className="flex items-center mb-4">
-        <div className="mr-3 shrink-0 rounded-lg border border-accent/30 bg-accent/10 p-2">
+        <div className="mr-3 shrink-0 rounded-lg border border-line bg-panel p-2">
           <track.icon className="w-6 h-6 text-accent" />
         </div>
-        <h3 className="text-xl font-bold text-white">{track.title}</h3>
+        <h3 className="text-xl font-bold text-ink">{track.title}</h3>
       </div>
       <p className="font-mono text-zinc-300 mb-4">{track.description}</p>
       <div className="grid grid-cols-2 gap-2">
@@ -115,7 +115,7 @@ const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: n
 
 export function Programs() {
   return (
-    <div className="min-h-screen bg-black text-custom-cyan py-20">
+    <div className="min-h-screen bg-canvas text-ink py-20">
       <div className="container mx-auto px-4">
         <ScrollAnimation>
           <section className="mb-20">
@@ -146,24 +146,24 @@ export function Programs() {
         </section>
 
         <ScrollAnimation direction="up" delay={0.2}>
-          <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+          <section className="mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">How It Works_</h2>
             <div className="max-w-3xl mx-auto">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div style={accentStyle('violet')} className="flex flex-col items-center text-center p-6">
-                  <div className="mb-4 rounded-xl border border-accent/30 bg-accent/10 p-3">
+                  <div className="mb-4 rounded-xl border border-line bg-panel p-3">
                     <Users className="w-8 h-8 text-accent" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Community-Led Learning</h3>
+                  <h3 className="text-xl font-bold mb-3 text-ink">Community-Led Learning</h3>
                   <p className="font-mono text-zinc-300">
                     Join live sessions, watch recordings, and learn from experienced community members. Share your knowledge and grow together.
                   </p>
                 </div>
                 <div style={accentStyle('amber')} className="flex flex-col items-center text-center p-6">
-                  <div className="mb-4 rounded-xl border border-accent/30 bg-accent/10 p-3">
+                  <div className="mb-4 rounded-xl border border-line bg-panel p-3">
                     <BookOpen className="w-8 h-8 text-accent" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Flexible Format</h3>
+                  <h3 className="text-xl font-bold mb-3 text-ink">Flexible Format</h3>
                   <p className="font-mono text-zinc-300">
                     Learn at your own pace with async content, recorded workshops, and hands-on labs. Access resources 24/7.
                   </p>
@@ -183,7 +183,7 @@ export function Programs() {
               href="https://t.me/gallipolixyz"
               target="_blank"
               rel="noopener noreferrer"
-              className="click-ripple interactive-hover group inline-flex items-center px-8 py-4 bg-custom-cyan/10 border-2 border-custom-cyan/50 rounded-lg font-mono text-lg text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all duration-300"
+              className="click-ripple interactive-hover group inline-flex items-center px-8 py-4 bg-brand/10 border-2 border-line rounded-lg font-mono text-lg text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all duration-300"
             >
               Start Your Journey
               <ArrowRight className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" />

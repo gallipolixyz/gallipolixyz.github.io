@@ -5,7 +5,7 @@ import { getAllEvents } from './events';
 import { getRecording } from './videoMetadata';
 import { articlePath, eventPath, pageKey, pagePath, routeAliases, siteOrigin } from './routes';
 
-const defaultImage = '/assets/GallipoliLogo.png';
+const defaultImage = '/assets/gallipoli-social.png';
 
 interface PageMeta {
   title: string;
@@ -74,7 +74,7 @@ export function getPageMeta(pathname: string) {
     language,
     locale: language === 'tr' ? 'tr_TR' : 'en_US',
     image: new URL(page?.image || defaultImage, siteOrigin).href,
-    imageAlt: page?.image ? headline : 'Gallipoli logo',
+    imageAlt: page?.image ? headline : 'Gallipoli — A hacker saved my life',
     canonical,
     kind: page?.kind,
     author: page?.author,

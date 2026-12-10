@@ -35,7 +35,7 @@ const getDifficultyColor = (difficulty: Event['difficulty']) => {
     case 'advanced':
       return 'text-red-400 border-red-400/50 bg-red-400/10';
     default:
-      return 'text-custom-cyan border-custom-cyan/50 bg-custom-cyan/10';
+      return 'text-brand border-line bg-brand/10';
   }
 };
 
@@ -50,9 +50,9 @@ const getTypeColor = (type: Event['type']) => {
     case 'meetup':
       return 'text-green-400 border-green-400/50 bg-green-400/10';
     case 'conference':
-      return 'text-custom-cyan border-custom-cyan/50 bg-custom-cyan/10';
+      return 'text-brand border-line bg-brand/10';
     default:
-      return 'text-custom-cyan border-custom-cyan/50 bg-custom-cyan/10';
+      return 'text-brand border-line bg-brand/10';
   }
 };
 
@@ -81,7 +81,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
       <Link
         to={eventPath(event.id)}
         className={`relative block bg-black/40 border rounded-lg p-6 pt-12 backdrop-blur-sm hover:bg-black/60 transition-all duration-300 group ${isUpcoming
-          ? 'border-custom-cyan/30 hover:border-custom-cyan/60'
+          ? 'border-line hover:border-control'
           : 'border-white/20 hover:border-white/40 opacity-75'
           }`}
         style={{ textDecoration: 'none' }}
@@ -96,8 +96,8 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           )}
 
           {isUpcoming ? (
-            <div className="px-2 py-1 bg-custom-cyan/20 border border-custom-cyan/50 rounded-full">
-              <span className="text-xs font-mono text-custom-cyan">UPCOMING</span>
+            <div className="px-2 py-1 bg-brand/20 border border-line rounded-full">
+              <span className="text-xs font-mono text-brand">UPCOMING</span>
             </div>
           ) : (
             <div className="px-2 py-1 bg-white/10 border border-white/30 rounded-full">
@@ -107,11 +107,11 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
         </div>
 
         <div className="flex items-start gap-4 mb-4">
-          <div className="p-3 bg-custom-cyan/10 border border-custom-cyan/30 rounded-lg">
-            <TypeIcon className="w-6 h-6 text-custom-cyan" />
+          <div className="p-3 bg-brand/10 border border-line rounded-lg">
+            <TypeIcon className="w-6 h-6 text-brand" />
           </div>
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-custom-cyan transition-colors">
+            <h3 className="text-xl font-bold text-ink mb-2 group-hover:text-ink transition-colors">
               {event.title}
             </h3>
             <div className="flex items-center gap-3 flex-wrap">
@@ -130,20 +130,20 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
         </p>
 
         <div className="space-y-2 mb-4">
-          <div className="flex items-center gap-2 text-custom-cyan/90">
+          <div className="flex items-center gap-2 text-ink">
             <Calendar className="w-4 h-4" />
             <span className="font-mono text-sm">{formatDate(event.date)}</span>
           </div>
-          <div className="flex items-center gap-2 text-custom-cyan/90">
+          <div className="flex items-center gap-2 text-ink">
             <Clock className="w-4 h-4" />
             <span className="font-mono text-sm">{event.time} • {event.duration}</span>
           </div>
-          <div className="flex items-center gap-2 text-custom-cyan/90">
+          <div className="flex items-center gap-2 text-ink">
             <MapPin className="w-4 h-4" />
             <span className="font-mono text-sm capitalize">{event.location}</span>
           </div>
           {event.maxParticipants && (
-            <div className="flex items-center gap-2 text-custom-cyan/90">
+            <div className="flex items-center gap-2 text-ink">
               <Users className="w-4 h-4" />
               <span className="font-mono text-sm">
                 {event.currentParticipants || 0}/{event.maxParticipants} participants
@@ -151,7 +151,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
             </div>
           )}
           {instructorName && (
-            <div className="flex items-center gap-2 text-custom-cyan/90">
+            <div className="flex items-center gap-2 text-ink">
               <Shield className="w-4 h-4" />
               <span className="font-mono text-sm">by {instructorName}</span>
             </div>
@@ -178,7 +178,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <span
-            className="click-ripple interactive-hover group inline-flex items-center justify-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-sm text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all w-full sm:w-auto pointer-events-none"
+            className="click-ripple interactive-hover group inline-flex items-center justify-center px-4 py-2 bg-brand/10 border border-line rounded font-mono text-sm text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all w-full sm:w-auto pointer-events-none"
           >
             View Details
             <ArrowRight className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" />

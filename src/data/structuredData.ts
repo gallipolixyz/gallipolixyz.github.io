@@ -23,7 +23,7 @@ const organization = {
   slogan: communityTagline,
   email: contactEmail,
   url: rootUrl,
-  logo: `${siteOrigin}/assets/GallipoliLogo.png`,
+  logo: `${siteOrigin}/assets/gallipoli-mark-dark.png`,
   sameAs: communityChannels.map(({ url }) => url),
 };
 

@@ -31,7 +31,7 @@ const getDifficultyColor = (difficulty: Event['difficulty']) => {
     case 'advanced':
       return 'text-red-400 border-red-400/50 bg-red-400/10';
     default:
-      return 'text-custom-cyan border-custom-cyan/50 bg-custom-cyan/10';
+      return 'text-brand border-line bg-brand/10';
   }
 };
 
@@ -46,9 +46,9 @@ const getTypeColor = (type: Event['type']) => {
     case 'meetup':
       return 'text-green-400 border-green-400/50 bg-green-400/10';
     case 'conference':
-      return 'text-custom-cyan border-custom-cyan/50 bg-custom-cyan/10';
+      return 'text-brand border-line bg-brand/10';
     default:
-      return 'text-custom-cyan border-custom-cyan/50 bg-custom-cyan/10';
+      return 'text-brand border-line bg-brand/10';
   }
 };
 
@@ -75,10 +75,10 @@ export function EventDetails() {
   if (!id) {
     return (
       <PageTransition>
-        <div className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
+        <div className="min-h-screen bg-canvas text-ink flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <Link to="/events/" className="text-custom-cyan hover:text-white">
+            <Link to="/events/" className="text-brand hover:text-ink">
               ← Back to Events
             </Link>
           </div>
@@ -92,14 +92,14 @@ export function EventDetails() {
   if (!event) {
     return (
       <PageTransition>
-        <div className="min-h-screen bg-black text-custom-cyan flex items-center justify-center">
+        <div className="min-h-screen bg-canvas text-ink flex items-center justify-center">
           <div className="text-center">
-            <AlertCircle className="w-16 h-16 text-custom-cyan/50 mx-auto mb-4" />
+            <AlertCircle className="w-16 h-16 text-brand/50 mx-auto mb-4" />
             <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
-            <p className="font-mono text-custom-cyan/70 mb-6">The event you're looking for doesn't exist or has been removed.</p>
+            <p className="font-mono text-muted mb-6">The event you're looking for doesn't exist or has been removed.</p>
             <Link
               to="/events/"
-              className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
+              className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Events
@@ -117,7 +117,7 @@ export function EventDetails() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
+      <div className="min-h-screen bg-canvas text-ink pt-28 pb-20">
         <div className="container mx-auto px-2 sm:px-4">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -126,7 +126,7 @@ export function EventDetails() {
           >
             <button
               onClick={() => navigate('/events')}
-              className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
+              className="click-ripple interactive-hover inline-flex items-center px-4 py-2 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Events
@@ -140,9 +140,9 @@ export function EventDetails() {
                 <motion.section
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-black/40 border border-custom-cyan/30 rounded-lg p-2 sm:p-4 backdrop-blur-sm"
+                  className="bg-black/40 border border-line rounded-lg p-2 sm:p-4 backdrop-blur-sm"
                 >
-                  <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-custom-cyan/20 bg-black">
+                  <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-line bg-canvas">
                     <iframe
                       src={embedVideoUrl}
                       title={event.title}
@@ -157,12 +157,12 @@ export function EventDetails() {
               <motion.section
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-black/40 border border-custom-cyan/30 rounded-lg p-4 sm:p-8 backdrop-blur-sm min-w-0 overflow-x-auto"
+                className="bg-black/40 border border-line rounded-lg p-4 sm:p-8 backdrop-blur-sm min-w-0 overflow-x-auto"
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-6 min-w-0">
                   <div className="flex flex-row items-center gap-4 min-w-0 w-full">
-                    <div className="p-4 bg-custom-cyan/10 border border-custom-cyan/30 rounded-lg flex-shrink-0 flex items-center justify-center">
-                      <TypeIcon className="w-8 h-8 text-custom-cyan" />
+                    <div className="p-4 bg-brand/10 border border-line rounded-lg flex-shrink-0 flex items-center justify-center">
+                      <TypeIcon className="w-8 h-8 text-brand" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2 min-w-0">
@@ -173,8 +173,8 @@ export function EventDetails() {
                           {event.difficulty.toUpperCase()}
                         </span>
                         {isUpcoming ? (
-                          <div className="px-3 py-1 bg-custom-cyan/20 border border-custom-cyan/50 rounded-full">
-                            <span className="text-sm font-mono text-custom-cyan">UPCOMING</span>
+                          <div className="px-3 py-1 bg-brand/20 border border-line rounded-full">
+                            <span className="text-sm font-mono text-brand">UPCOMING</span>
                           </div>
                         ) : (
                           <div className="px-3 py-1 bg-white/10 border border-white/30 rounded-full">
@@ -182,11 +182,11 @@ export function EventDetails() {
                           </div>
                         )}
                       </div>
-                      <h1 className="text-xl sm:text-2xl md:text-4xl font-bold text-white mb-1 sm:mb-2 break-words min-w-0">{event.title}</h1>
+                      <h1 className="text-xl sm:text-2xl md:text-4xl font-bold text-ink mb-1 sm:mb-2 break-words min-w-0">{event.title}</h1>
                     </div>
                   </div>
                 </div>
-                <p className="text-base sm:text-lg font-mono text-custom-cyan/90 break-words min-w-0 ml-0 sm:ml-20">{event.description}</p>
+                <p className="text-base sm:text-lg font-mono text-ink break-words min-w-0 ml-0 sm:ml-20">{event.description}</p>
               </motion.section>
 
               {instructorName && (
@@ -194,40 +194,40 @@ export function EventDetails() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 }}
-                  className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 sm:p-8 backdrop-blur-sm"
+                  className="bg-black/40 border border-line rounded-lg p-6 sm:p-8 backdrop-blur-sm"
                 >
-                  <h2 className="text-2xl font-bold text-white mb-6">Speaker Profile_</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">Speaker Profile_</h2>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                     {event.speaker?.image ? (
                       <img 
                         src={event.speaker.image} 
                         alt={instructorName} 
-                        className="w-20 h-20 rounded-full object-cover border-2 border-custom-cyan/40 bg-custom-cyan/5 flex-shrink-0"
+                        className="w-20 h-20 rounded-full object-cover border-2 border-line bg-panel flex-shrink-0"
                       />
                     ) : (
-                      <div className="w-20 h-20 rounded-full border-2 border-custom-cyan/30 bg-custom-cyan/10 flex items-center justify-center flex-shrink-0">
-                        <Shield className="w-8 h-8 text-custom-cyan/70" />
+                      <div className="w-20 h-20 rounded-full border-2 border-line bg-brand/10 flex items-center justify-center flex-shrink-0">
+                        <Shield className="w-8 h-8 text-muted" />
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-4 mb-2">
                         <div>
-                          <h3 className="text-xl font-bold text-white">{instructorName}</h3>
-                          <p className="text-sm font-mono text-custom-cyan/80">{event.speaker?.role || 'Guest Instructor'}</p>
+                          <h3 className="text-xl font-bold text-ink">{instructorName}</h3>
+                          <p className="text-sm font-mono text-muted">{event.speaker?.role || 'Guest Instructor'}</p>
                         </div>
                         {event.speaker?.linkedin && (
                           <a 
                             href={event.speaker.linkedin}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 bg-custom-cyan/10 hover:bg-custom-cyan/20 border border-custom-cyan/30 hover:border-custom-cyan text-custom-cyan hover:text-white rounded transition-all"
+                            className="p-2 bg-brand/10 hover:bg-ink/10 border border-line hover:border-control text-brand hover:text-ink rounded transition-all"
                             title="LinkedIn Profile"
                           >
                             <Linkedin className="w-4 h-4" />
                           </a>
                         )}
                       </div>
-                      <p className="text-sm font-mono text-custom-cyan/70 break-words leading-relaxed">
+                      <p className="text-sm font-mono text-muted break-words leading-relaxed">
                         {event.speaker?.bio || 'Experienced professional contributing cyber security knowledge to the Gallipoli ecosystem.'}
                       </p>
                     </div>
@@ -239,37 +239,37 @@ export function EventDetails() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
+                className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
               >
-                <h2 className="text-2xl font-bold text-white mb-6">Event Details_</h2>
+                <h2 className="text-2xl font-bold text-ink mb-6">Event Details_</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex items-center gap-3">
-                    <Calendar className="w-5 h-5 text-custom-cyan" />
+                    <Calendar className="w-5 h-5 text-brand" />
                     <div>
-                      <div className="text-sm font-mono text-custom-cyan/70">Date</div>
-                      <div className="font-mono text-white">{formatDate(event.date)}</div>
+                      <div className="text-sm font-mono text-muted">Date</div>
+                      <div className="font-mono text-ink">{formatDate(event.date)}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Clock className="w-5 h-5 text-custom-cyan" />
+                    <Clock className="w-5 h-5 text-brand" />
                     <div>
-                      <div className="text-sm font-mono text-custom-cyan/70">Time & Duration</div>
-                      <div className="font-mono text-white">{event.time} • {event.duration}</div>
+                      <div className="text-sm font-mono text-muted">Time & Duration</div>
+                      <div className="font-mono text-ink">{event.time} • {event.duration}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <MapPin className="w-5 h-5 text-custom-cyan" />
+                    <MapPin className="w-5 h-5 text-brand" />
                     <div>
-                      <div className="text-sm font-mono text-custom-cyan/70">Location</div>
-                      <div className="font-mono text-white capitalize">{event.location}</div>
+                      <div className="text-sm font-mono text-muted">Location</div>
+                      <div className="font-mono text-ink capitalize">{event.location}</div>
                     </div>
                   </div>
                   {event.maxParticipants && (
                     <div className="flex items-center gap-3">
-                      <Users className="w-5 h-5 text-custom-cyan" />
+                      <Users className="w-5 h-5 text-brand" />
                       <div>
-                        <div className="text-sm font-mono text-custom-cyan/70">Participants</div>
-                        <div className="font-mono text-white">
+                        <div className="text-sm font-mono text-muted">Participants</div>
+                        <div className="font-mono text-ink">
                           {event.currentParticipants || 0}/{event.maxParticipants}
                         </div>
                       </div>
@@ -283,14 +283,14 @@ export function EventDetails() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
+                  className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
                 >
-                  <h2 className="text-2xl font-bold text-white mb-6">Prerequisites_</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">Prerequisites_</h2>
                   <div className="space-y-3">
                     {event.prerequisites.map((prerequisite, index) => (
                       <div key={index} className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
-                        <span className="font-mono text-custom-cyan/90">{prerequisite}</span>
+                        <span className="font-mono text-ink">{prerequisite}</span>
                       </div>
                     ))}
                   </div>
@@ -302,16 +302,16 @@ export function EventDetails() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
+                  className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
                 >
-                  <h2 className="text-2xl font-bold text-white mb-6">Agenda_</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">Agenda_</h2>
                   <div className="space-y-3">
                     {event.agenda.map((item, index) => (
                       <div key={index} className="flex items-start gap-3">
-                        <div className="w-6 h-6 bg-custom-cyan/20 border border-custom-cyan/50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className="text-xs font-mono text-custom-cyan">{index + 1}</span>
+                        <div className="w-6 h-6 bg-brand/20 border border-line rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <span className="text-xs font-mono text-brand">{index + 1}</span>
                         </div>
-                        <span className="font-mono text-custom-cyan/90">{item}</span>
+                        <span className="font-mono text-ink">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -322,9 +322,9 @@ export function EventDetails() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="bg-black/40 border border-custom-cyan/30 rounded-lg p-8 backdrop-blur-sm"
+                className="bg-black/40 border border-line rounded-lg p-8 backdrop-blur-sm"
               >
-                <h2 className="text-2xl font-bold text-white mb-6">Tags_</h2>
+                <h2 className="text-2xl font-bold text-ink mb-6">Tags_</h2>
                 <div className="flex flex-wrap gap-3">
                   {event.tags.map((tag, index) => (
                     <span
@@ -343,9 +343,9 @@ export function EventDetails() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
-                className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 backdrop-blur-sm sticky top-24"
+                className="bg-black/40 border border-line rounded-lg p-6 backdrop-blur-sm sticky top-24"
               >
-                <h3 className="text-xl font-bold text-white mb-4">Action_</h3>
+                <h3 className="text-xl font-bold text-ink mb-4">Action_</h3>
 
                 {isUpcoming ? (
                   <div className="space-y-4">
@@ -354,7 +354,7 @@ export function EventDetails() {
                         href={event.meetingLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
+                        className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
                       >
                         Open Event
                         <ExternalLink className="w-4 h-4 ml-2" />
@@ -365,7 +365,7 @@ export function EventDetails() {
                       href="https://t.me/gallipolixyz"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-white/10 border border-white/30 rounded font-mono text-white hover:bg-white/20 hover:border-white transition-all"
+                      className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-white/10 border border-white/30 rounded font-mono text-ink hover:bg-white/20 hover:border-white transition-all"
                     >
                       Join Telegram Group
                       <ExternalLink className="w-4 h-4 ml-2" />
@@ -384,7 +384,7 @@ export function EventDetails() {
                         href={event.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-red-500/10 border border-red-500/40 rounded font-mono text-red-400 hover:bg-red-500/20 hover:border-red-500 hover:text-white transition-all"
+                        className="click-ripple interactive-hover w-full inline-flex items-center justify-center px-6 py-3 bg-red-500/10 border border-red-500/40 rounded font-mono text-red-400 hover:bg-red-500/20 hover:border-red-500 hover:text-ink transition-all"
                       >
                         Watch on YouTube
                         <Play className="w-4 h-4 ml-2 fill-current" />
@@ -398,25 +398,25 @@ export function EventDetails() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
-                className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 backdrop-blur-sm"
+                className="bg-black/40 border border-line rounded-lg p-6 backdrop-blur-sm"
               >
-                <h3 className="text-xl font-bold text-white mb-4">Quick Info_</h3>
+                <h3 className="text-xl font-bold text-ink mb-4">Quick Info_</h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="font-mono text-custom-cyan/70">Type:</span>
-                    <span className="font-mono text-white capitalize">{event.type}</span>
+                    <span className="font-mono text-muted">Type:</span>
+                    <span className="font-mono text-ink capitalize">{event.type}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-mono text-custom-cyan/70">Level:</span>
-                    <span className="font-mono text-white capitalize">{event.difficulty}</span>
+                    <span className="font-mono text-muted">Level:</span>
+                    <span className="font-mono text-ink capitalize">{event.difficulty}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-mono text-custom-cyan/70">Duration:</span>
-                    <span className="font-mono text-white">{event.duration}</span>
+                    <span className="font-mono text-muted">Duration:</span>
+                    <span className="font-mono text-ink">{event.duration}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-mono text-custom-cyan/70">Format:</span>
-                    <span className="font-mono text-white capitalize">{event.location}</span>
+                    <span className="font-mono text-muted">Format:</span>
+                    <span className="font-mono text-ink capitalize">{event.location}</span>
                   </div>
                 </div>
               </motion.div>

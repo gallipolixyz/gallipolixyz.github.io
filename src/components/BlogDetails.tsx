@@ -24,14 +24,14 @@ function CodeBlock({ language, value }: { language: string; value: string }) {
   const [copyStatus, setCopyStatus] = useState('');
 
   return (
-    <div className="relative my-6 max-w-full overflow-x-auto rounded-lg border border-cyan-900/40 bg-[#181c24]">
-      <div className="rounded-t-lg border-b border-cyan-900/20 bg-[#10141a] px-3 py-3">
-        <span className="text-sm text-white" role="status">{copyStatus}</span>
+    <div className="relative my-6 max-w-full overflow-x-auto rounded-lg border border-line bg-panel">
+      <div className="rounded-t-lg border-b border-line bg-canvas px-3 py-3">
+        <span className="text-sm text-ink" role="status">{copyStatus}</span>
         <button
           type="button"
           aria-label="Copy code"
           title="Copy"
-          className="absolute right-0 top-0 m-1 rounded-md bg-cyan-600 p-1 text-white hover:bg-cyan-500"
+          className="absolute right-0 top-0 m-1 rounded-md brand-action p-1"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(value);
@@ -136,13 +136,13 @@ export const BlogDetails: FC = () => {
   }, [content, hash]);
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-gradient-to-tr from-black via-slate-900 to-gray-900 text-sky-200 pt-28 pb-20 px-3 sm:px-6 relative overflow-hidden">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-canvas text-ink pt-28 pb-20 px-3 sm:px-6 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: '0 0 200px 100px rgba(14, 116, 144, 0.3), 0 0 400px 200px rgba(14, 116, 144, 0.15)', filter: 'blur(80px)', zIndex: 0 }} />
 
       <div className="container mx-auto max-w-7xl relative z-10">
         <ScrollAnimation direction="up" delay={0.1}>
           <h1 id={current?.headingId} className="scroll-mt-24 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-4 leading-tight tracking-wide ">
-            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-sky-400 text-transparent bg-clip-text drop-shadow-lg">
+            <span className="text-ink">
               {heading}
             </span>
           </h1>
@@ -151,8 +151,8 @@ export const BlogDetails: FC = () => {
         {/* Makale çok uzun olduğu için ScrollAnimation ile sarmalanmıyor:
             görünürlük gözlemcisi tetiklenmeyip içeriği görünmez bırakabiliyor (özellikle yeni sekmede açılınca) */}
         <div>
-          <article className="prose prose-invert mx-auto w-full max-w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl bg-white/5 border border-cyan-300/10 rounded-xl sm:rounded-3xl px-2 sm:px-4 md:px-6 lg:px-10 py-4 sm:py-8 md:py-12 shadow-xl prose-p:max-w-none prose-headings:max-w-none prose-headings:scroll-mt-24 prose-code:before:content-none prose-code:after:content-none" style={{ lineHeight: '1.9', fontFamily: "'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", wordBreak: 'break-word', boxShadow: '0 8px 32px 0 rgba(14, 116, 144, 0.5)', color: '#e2e8f0', transition: 'all 0.3s ease', fontSize: '1.15rem', backdropFilter: 'none' }}>
-            {loading && (<p role="status" className="text-center font-mono text-cyan-200">Loading blog content...</p>)}
+          <article className="prose prose-invert prose-a:text-brand mx-auto w-full max-w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl bg-panel border border-line rounded-xl sm:rounded-3xl px-2 sm:px-4 md:px-6 lg:px-10 py-4 sm:py-8 md:py-12 shadow-xl prose-p:max-w-none prose-headings:max-w-none prose-headings:scroll-mt-24 prose-code:before:content-none prose-code:after:content-none" style={{ lineHeight: '1.9', fontFamily: "'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", wordBreak: 'break-word', boxShadow: '0 8px 32px 0 rgba(14, 116, 144, 0.5)', color: '#e2e8f0', transition: 'all 0.3s ease', fontSize: '1.15rem', backdropFilter: 'none' }}>
+            {loading && (<p role="status" className="text-center font-mono text-brand">Loading blog content...</p>)}
             {error && (<p role="alert" className="text-center font-mono text-red-300">{error}</p>)}
             {!loading && !error && (
               <ReactMarkdown
@@ -164,7 +164,7 @@ export const BlogDetails: FC = () => {
                     <input type={type} checked={checked} disabled={disabled} aria-label={checked ? 'Completed task' : 'Incomplete task'} readOnly />
                   ),
                   a: ({ href, children, title }) => {
-                    const className = 'text-sky-300 underline underline-offset-2 hover:text-sky-200';
+                    const className = 'text-brand underline underline-offset-2 hover:text-ink';
                     if (!href) return <span>{children}</span>;
                     if (href.startsWith('#')) {
                       return <Link to={href} title={title} className={className}>{children}</Link>;
@@ -209,7 +209,7 @@ export const BlogDetails: FC = () => {
         )}
         <ScrollAnimation direction="up" delay={0.3}>
           <div className="mt-8 sm:mt-12 md:mt-16 text-center">
-            <Link to="/blog/" className="inline-block mt-6 px-8 py-3 border-2 border-sky-400/50 rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-white transition duration-300 cursor-pointer">← Back to Blog List</Link>
+            <Link to="/blog/" className="inline-block mt-6 px-8 py-3 border-2 border-control rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-ink transition duration-300 cursor-pointer">← Back to Blog List</Link>
           </div>
         </ScrollAnimation>
       </div>

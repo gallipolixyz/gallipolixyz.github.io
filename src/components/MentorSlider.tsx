@@ -29,8 +29,8 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
     };
 
     return (
-        <div className="w-full py-12 md:py-24 relative from-black via-[#0a2233] to-black">
-            <h2 className="text-2xl md:text-4xl font-mono font-extrabold text-center mb-8 md:mb-12 text-cyan-300 drop-shadow">Mentors_</h2>
+        <div className="w-full py-12 md:py-24 relative bg-canvas">
+            <h2 className="text-2xl md:text-4xl font-mono font-extrabold text-center mb-8 md:mb-12 text-ink drop-shadow">Mentors_</h2>
 
             <p className="text-center max-w-3xl mx-auto mb-12 md:mb-16 text-sm md:text-lg font-mono text-zinc-300 leading-relaxed px-4">
                 Learn from the best — our mentors are industry leaders, seasoned cybersecurity experts, and dedicated educators committed to guiding you toward mastery.
@@ -42,18 +42,18 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                 <div className="absolute left-2 md:-left-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
                         onClick={() => scroll('left')}
-                        className="bg-black/80 hover:bg-cyan-700/80 transition-all duration-300 p-2 md:p-3 rounded-full border border-cyan-400/50 hover:border-cyan-400 shadow-lg hover:shadow-cyan-500/25"
+                        className="bg-black/80 hover:bg-ink/10 transition-all duration-300 p-2 md:p-3 rounded-full border border-control hover:border-control shadow-lg hover:shadow-cyan-500/25"
                     >
-                        <ChevronLeft className="text-cyan-200 w-5 h-5 md:w-6 md:h-6" />
+                        <ChevronLeft className="text-ink w-5 h-5 md:w-6 md:h-6" />
                     </button>
                 </div>
 
                 <div className="absolute right-2 md:-right-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
                         onClick={() => scroll('right')}
-                        className="bg-black/80 hover:bg-cyan-700/80 transition-all duration-300 p-2 md:p-3 rounded-full border border-cyan-400/50 hover:border-cyan-400 shadow-lg hover:shadow-cyan-500/25"
+                        className="bg-black/80 hover:bg-ink/10 transition-all duration-300 p-2 md:p-3 rounded-full border border-control hover:border-control shadow-lg hover:shadow-cyan-500/25"
                     >
-                        <ChevronRight className="text-cyan-200 w-5 h-5 md:w-6 md:h-6" />
+                        <ChevronRight className="text-ink w-5 h-5 md:w-6 md:h-6" />
                     </button>
                 </div>
 
@@ -67,20 +67,20 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                         <motion.div
                             key={idx}
                             style={accentStyle(mentor.accent ?? 'cyan')}
-                            className="min-w-[240px] md:min-w-[280px] max-w-[240px] md:max-w-[280px] bg-[#071923] border border-accent/30 rounded-xl shadow-xl p-4 md:p-6 flex flex-col items-center justify-between hover:border-accent/60 hover:shadow-[0_0_24px_rgb(var(--accent)/0.2)] transition-all duration-300 snap-center"
+                            className="min-w-[240px] md:min-w-[280px] max-w-[240px] md:max-w-[280px] bg-panel border border-line rounded-xl shadow-xl p-4 md:p-6 flex flex-col items-center justify-between hover:border-control transition-all duration-300 snap-center"
                             whileHover={{ scale: 1.02 }}
                         >
-                            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-4 border-accent/70 mb-3 md:mb-4">
+                            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-4 border-line mb-3 md:mb-4">
                                 <img src={mentor.image} alt={mentor.name} className="w-full h-full object-cover" />
                             </div>
-                            <h3 className="text-base md:text-lg font-bold text-white text-center mb-1">{mentor.name}</h3>
+                            <h3 className="text-base md:text-lg font-bold text-ink text-center mb-1">{mentor.name}</h3>
                             <p className="text-sm md:text-md font-mono text-accent text-center mb-2">{mentor.role}</p>
                             <p className="text-xs md:text-sm font-mono text-zinc-400 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{mentor.bio}</p>
                             <a
                                 href={mentor.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-accent hover:text-white transition font-mono text-sm md:text-md"
+                                className="flex items-center gap-1 text-accent hover:text-ink transition font-mono text-sm md:text-md"
                             >
                                 Go to Program
                                 <span className="text-sm md:text-base">↗</span>

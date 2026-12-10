@@ -51,7 +51,7 @@ function section(id: string, title: string, body: string) {
 }
 
 function shell(body: string) {
-  return `<div class="min-h-screen bg-black text-white"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5">${navItems.map(([label, url]) => link(label, url)).join('')}</nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10">${body}</main></div>`;
+  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5">${navItems.map(([label, url]) => link(label, url)).join('')}</nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10">${body}</main></div>`;
 }
 
 export async function readStaticArticle(path: string, outputDir: string) {
@@ -85,7 +85,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
       ? `<p class="mt-6" lang="tr">${link(`Bu yazının öğrenme rotası · ${beginnerGuide.title}`, `${beginnerGuide.path}#${guideSection}`)}</p>`
       : '';
     const headingId = article.headingId ? ` id="${e(article.headingId)}"` : '';
-    return shell(`<article class="prose prose-invert max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1></header>${markup}</article>${guide}<p class="mt-6">${link('← Back to Blog List', '/blog/')}</p>`);
+    return shell(`<article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1></header>${markup}</article>${guide}<p class="mt-6">${link('← Back to Blog List', '/blog/')}</p>`);
   }
 
   if (page.kind === 'event') {
@@ -108,7 +108,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     case pageKey(beginnerGuide.path):
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
     case '/':
-      return shell(`<section class="relative isolate flex min-h-[calc(100svh-8rem)] items-center justify-center overflow-hidden px-4 text-center"><img src="/assets/scene-poster.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover"><div class="absolute inset-0 -z-10 bg-black/40"></div><div><h1 class="bg-gradient-to-r from-custom-cyan via-white to-custom-cyan bg-clip-text text-5xl font-bold text-transparent sm:text-6xl md:text-8xl">GALLIPOLI</h1><p class="mt-6 font-mono text-lg text-custom-cyan/90 md:text-2xl">&lt; ${e(communityTagline)} /&gt;</p><a class="mt-12 inline-block rounded-lg border-2 border-custom-cyan/50 bg-custom-cyan/10 px-8 py-4 font-mono text-lg text-custom-cyan" href="${e(telegramUrl)}">Join Gallipoli_</a></div></section>`);
+      return shell(`<section class="relative isolate flex min-h-[calc(100svh-8rem)] items-center justify-center overflow-hidden px-4 text-center"><img src="/assets/scene-poster.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover"><div class="absolute inset-0 -z-10 bg-black/[0.65]"></div><div><h1 class="text-5xl font-bold text-ink sm:text-6xl md:text-8xl">GALLIPOLI</h1><p class="mt-6 font-mono text-lg text-ink md:text-2xl">&lt; ${e(communityTagline)} /&gt;</p><a class="brand-action mt-12 inline-block rounded-lg px-8 py-4 font-mono text-lg" href="${e(telegramUrl)}">Join Gallipoli_</a></div></section>`);
     case '/blog':
       return shell(`${intro}${guideLink}${articleList(blogs)}`);
     case '/events':
