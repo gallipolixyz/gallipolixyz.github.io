@@ -10,7 +10,7 @@ import { escapeHtml } from './html';
 import { readStaticArticle, renderStaticContent } from './static-content';
 import { renderSitemap, renderVideoSitemap } from './sitemap';
 
-export function staticPages(): Plugin {
+export function staticPages(applicationEndpoint?: string): Plugin {
   return {
     name: 'gallipoli-static-pages',
     configurePreviewServer(server) {
@@ -76,7 +76,7 @@ export function staticPages(): Plugin {
         const structuredData = getStructuredData(path);
         if (structuredData) metadata.push(`<script id="page-structured-data" type="application/ld+json">${serializeStructuredData(structuredData)}</script>`);
         const article = page.kind === 'article' ? await readStaticArticle(path, out) : undefined;
-        const fallback = renderStaticContent(path, article);
+        const fallback = renderStaticContent(path, article, applicationEndpoint);
         const initialArticle = article
           ? `<script id="initial-article" type="application/json">${JSON.stringify(article).replace(/</g, '\\u003c')}</script>`
           : '';
