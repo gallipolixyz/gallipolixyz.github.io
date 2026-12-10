@@ -1,29 +1,38 @@
-import { LatestContent } from '../src/components/LatestContent';
-import { ApplicationForm } from '../src/components/ApplicationForm';
+import { Career } from '../src/components/Career';
+import { MemoryRouter } from 'react-router-dom';
+import { Contact } from '../src/components/Contact';
+import { SocialSection } from '../src/components/SocialSection';
+import { sitePaths } from '../src/data/siteLanguage';
+import { About } from '../src/components/About';
+import { blogCopy, blogPaths } from '../src/data/blogCopy';
+import { ArticleNext } from '../src/components/ArticleNext';
+import { Hero } from '../src/components/Hero';
+import { CommunityPaths, CommunityFooter, CommunityImpact } from '../src/components/CommunityPaths';
+import { CommunityContent } from '../src/pages/Community';
+import { TurkishGuideContent } from '../src/pages/TurkishGuide';
+import { turkishGuide } from '../src/data/turkishGuide';
+import { LatestContent, RecentCommunityVideos } from '../src/components/LatestContent';
 import { BeginnerGuideContent } from '../src/pages/BeginnerGuide';
 import { beginnerGuide, beginnerSectionForArticle } from '../src/data/beginnerGuide';
-import { youtubeViewsLabel } from '../src/data/youtubeViews';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
-import { blogs } from '../src/data/blogs';
+import { blogs, formatArticleDate } from '../src/data/blogs';
 import { learningTracks } from '../src/data/programs';
 import { mentors, team } from '../src/data/team';
-import { careerFormHelpText, careerFormUrl, careerInquiryLink, contactEmail } from '../src/data/career';
-import { getAllEvents, getEventById } from '../src/data/events';
+import { getAllEvents, getEventById, getPastEvents, getUpcomingEvents } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
 import { articlePath, eventPath, pageKey } from '../src/data/routes';
-import { communityDescription, communityTagline } from '../src/data/community';
-import { communityChannels, telegramUrl } from '../src/data/communityChannels';
+import { telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
 import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
 import { escapeHtml as e } from './html';
 
 const navItems = [
   ['Home', '/'], ['About', '/about/'], ['Programs', '/programs/'], ['Events', '/events/'],
-  ['Blog', '/blog/'], ['Team', '/teams/'], ['Contact', '/contact/'],
+  ['Blog', '/blog/'], ['Community', '/community/'], ['Türkçe', '/tr/'], ['Team', '/teams/'], ['Contact', '/contact/'],
 ];
 
 function link(label: string, href: string) {
@@ -51,8 +60,13 @@ function section(id: string, title: string, body: string) {
   return `<section class="mt-8" id="${e(id)}"><h2 class="text-2xl font-bold">${e(title)}</h2>${body}</section>`;
 }
 
-function shell(body: string) {
-  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pt-5">${navItems.map(([label, url]) => link(label, url)).join('')}</nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10">${body}</main></div>`;
+function shell(body: string, language: 'tr' | 'en' = 'en', landing = false, fixedHeader = false) {
+  const links = language === 'tr'
+    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['English', '/']]
+    : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : navItems;
+  const label = language === 'tr' ? 'Ana menü' : 'Main navigation';
+  const mainClass = landing || fixedHeader ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';
+  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4${fixedHeader ? ' fixed inset-x-3 top-3 z-50 rounded-xl border border-line bg-canvas/95' : ''}">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
 }
 
 export async function readStaticArticle(path: string, outputDir: string) {
@@ -65,6 +79,7 @@ export async function readStaticArticle(path: string, outputDir: string) {
 
 export function renderStaticContent(path: string, article?: Awaited<ReturnType<typeof readStaticArticle>>, endpoint?: string) {
   const page = getPageMeta(path);
+  const tr = page.language === "tr";
   const title = `<h1 class="mb-4 text-4xl font-bold">${e(page.headline)}</h1>`;
   const description = e(page.description);
   const intro = `${title}<p class="mb-5">${description}</p>`;
@@ -87,8 +102,13 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     const guide = guideSection
       ? `<p class="mt-6" lang="en">${link(`Learning roadmap · ${beginnerGuide.title}`, `${beginnerGuide.path}#${guideSection}`)}</p>`
       : '';
+    const metadata = blogs.find(({ slug }) => slug === article.slug);
+    const next = metadata ? renderToStaticMarkup(createElement(ArticleNext, { article: metadata })) : '';
+    const byline = metadata
+      ? `<p>${e(metadata.author)}${metadata.publishedAt ? ` · <time datetime="${e(metadata.publishedAt)}">${e(formatArticleDate(metadata.publishedAt, page.language))}</time>` : ''}</p>`
+      : '';
     const headingId = article.headingId ? ` id="${e(article.headingId)}"` : '';
-    return shell(`<article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1></header>${markup}</article>${guide}<p class="mt-6">${link('← Back to Blog List', '/blog/')}</p>`);
+    return shell(`<article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1${headingId}>${e(article.sourceTitle ?? page.headline)}</h1>${byline}</header>${markup}</article>${guide}${next}<p class="mt-6">${link(page.language === 'tr' ? '← Makalelere dön' : '← Back to articles', blogPaths[page.language])}</p>`, page.language);
   }
 
   if (page.kind === 'event') {
@@ -100,30 +120,60 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
       : event.meetingLink ? `<p>${link(event.isPast ? 'Check for the recording' : 'Open the event', event.meetingLink)}</p>` : '';
     const description = event.description.split(/\n\s*\n/).map((paragraph) => `<p>${e(paragraph)}</p>`).join('');
     const agenda = event.agenda?.length ? section('agenda', 'Agenda', `<ul>${event.agenda.map((item) => `<li>${e(item)}</li>`).join('')}</ul>`) : '';
-    return shell(`${title}${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
+    return shell(`${title}<p>${link('Get event announcements on Telegram', telegramUrl)}</p>${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
   }
 
-  const careerForm = endpoint && (path === '/programs' || path === '/contact') ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'career' })) : '';
-  const guestForm = endpoint && path === '/contact' ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'guest' })) : '';
-  const help = endpoint ? 'Need help applying?' : careerFormHelpText;
-  const guideLink = `<p class="mb-5">${link(beginnerGuide.title, beginnerGuide.path)}</p>`;
+  const guideLink = `<p class="mb-5">${link(tr ? turkishGuide.title : beginnerGuide.title, tr ? turkishGuide.path : beginnerGuide.path)}</p>`;
   switch (path) {
     case pageKey(beginnerGuide.path):
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
+    case pageKey(turkishGuide.path):
+      return shell(renderToStaticMarkup(createElement(TurkishGuideContent)), 'tr');
+    case '/community':
+    case '/topluluk':
+      return shell(renderToStaticMarkup(createElement(CommunityContent, { language: page.language })), page.language);
+    case '/tr':
     case '/':
-      return shell(`<section id="hero" class="relative isolate flex h-[calc(100svh-8rem)] min-h-[420px] items-center justify-center overflow-hidden px-4 pb-10 text-center"><img src="/assets/scene-poster.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover"><div class="absolute inset-0 -z-10 bg-black/[0.65]"></div><div><h1 class="text-5xl font-bold text-ink sm:text-6xl md:text-8xl">GALLIPOLI</h1><p class="mt-6 font-mono text-lg text-ink md:text-2xl">&lt; ${e(communityTagline)} /&gt;</p><a class="brand-action mt-12 inline-block rounded-lg px-8 py-4 font-mono text-lg" href="${e(telegramUrl)}">Join Gallipoli_</a></div><a href="#latest" class="hero-latest-link">Latest from Gallipoli <span aria-hidden="true">↓</span></a></section>${renderToStaticMarkup(createElement(LatestContent))}`);
+      return shell(renderToStaticMarkup(createElement(Hero, { language: page.language }))
+        + renderToStaticMarkup(createElement(CommunityPaths, { language: page.language }))
+        + renderToStaticMarkup(createElement(LatestContent, { language: page.language, optimized: true }))
+        + renderToStaticMarkup(createElement(CommunityImpact, { language: page.language })), page.language, true);
     case '/blog':
-      return shell(`${masthead}${guideLink}${articleList(blogs)}`);
+    case '/tr/blog': {
+      const copy = blogCopy[page.language];
+      const guide = page.language === 'tr' ? turkishGuide : beginnerGuide;
+      const altLanguage = page.language === 'tr' ? 'en' : 'tr';
+      const altLabel = altLanguage === 'en' ? 'English' : 'Türkçe';
+      const intro = `<header class="page-masthead mb-8"><h1 class="text-4xl font-bold">${e(copy.title)}</h1><p>${e(copy.intro)}</p><p>${link(copy.guide, guide.path)} · <a class="underline" href="${blogPaths[altLanguage]}" lang="${altLanguage}" hreflang="${altLanguage}">${altLabel}</a></p></header>`;
+      return shell(`${intro}${articleList(blogs)}<p class="mt-8">${link(copy.contribute, copy.contributePath)}</p>`, page.language);
+    }
     case '/events':
-      return shell(`${masthead}${eventList(getAllEvents())}`);
+    case '/tr/events': {
+      const recording = getPastEvents().find(({ youtubeUrl }) => youtubeUrl);
+      const watch = recording ? `<p>${link(tr ? 'Son etkinlik kaydını izle' : 'Watch the latest event recording', eventPath(recording.id))}</p>` : '';
+      const empty = tr ? 'Yeni etkinliğin tarihi henüz belli değil.' : 'We haven’t announced the next event yet.';
+      return shell(`${masthead}<p>${link(tr ? 'Duyuruları Telegram’da takip et' : 'Get event announcements on Telegram', telegramUrl)}</p>${getUpcomingEvents().length ? '' : `<p>${empty}</p>`}${watch}${renderToStaticMarkup(createElement(RecentCommunityVideos, { language: page.language }))}${eventList(getAllEvents())}`, page.language);
+    }
     case '/about':
-      return shell(`${masthead}<p>${e(communityDescription.en)}</p>${section('impact', 'Our Impact', `<p>${youtubeViewsLabel} Total Views</p>`)}${section('timeline', 'Gallipoli History_', '<p>The Gallipoli community was initially established in June 2024.</p>')}`);
+    case '/tr/about':
+      return shell(renderToStaticMarkup(createElement(About, { language: page.language })), page.language);
     case '/programs':
-      return shell(`${masthead}${guideLink}${section('learning-tracks', 'Learning tracks', `<ul class="space-y-4">${learningTracks.map((track) => `<li><h3>${e(track.title)}</h3><p>${e(track.description)}</p></li>`).join('')}</ul>`)}${section('career', 'Career Matching Program', `<p>Share your cybersecurity interests and career goals with the Gallipoli team.</p>${careerForm || `<p>${link('Apply via Google Form_', careerFormUrl)}</p>`}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}`);
+    case '/tr/programs': {
+      const tracks = learningTracks.map((track) => {
+        const content = tr ? track.tr : track;
+        return `<li><h3>${e(content.title)}</h3><p>${e(content.description)}</p><p>${e(content.outcome)}</p><p>${link(tr ? 'İlgili kaynaklara bak' : 'Start with these resources', `${beginnerGuide.path}#${track.section}`)}</p></li>`;
+      }).join('');
+      const career = `<section id="career" class="scroll-mt-24">${renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [sitePaths.programs[page.language]] }, createElement(Career, { language: page.language, endpoint })))}</section>`;
+      return shell(`${masthead}${guideLink}${section('learning-tracks', tr ? 'Bir konu seç' : 'Pick a topic', `<ul class="space-y-4">${tracks}</ul>`)}${career}`, page.language);
+    }
     case '/teams':
-      return shell(`${masthead}${section('team', 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · ${e(member.role)}</li>`).join('')}</ul>`)}${section('mentors', 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · ${e(mentor.role)}</li>`).join('')}</ul>`)}`);
+    case '/tr/teams':
+      return shell(`${masthead}${section('team', tr ? 'Ekibimiz' : 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · <span lang="en">${e(member.role)}</span></li>`).join('')}</ul>`)}${section('mentors', tr ? 'Mentorlarımız' : 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · <span lang="en">${e(mentor.role)}</span></li>`).join('')}</ul>`)}`, page.language);
     case '/contact':
-      return shell(`${masthead}<p>${link(contactEmail, `mailto:${contactEmail}`)}</p>${section('career', 'Career Matching Program', `<p>${link('Learn about the program', '/programs/#career')}</p>${careerForm}<p>${e(help)} ${link('Email the team', careerInquiryLink)}.</p>`)}${guestForm ? section('guest', 'Guest speaker proposal', guestForm) : ''}${section('social', 'Connect with Gallipoli', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`);
+    case '/tr/contact':
+      return shell(renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [sitePaths.contact[page.language]] },
+        createElement(Contact, { language: page.language, endpoint, staticView: true })))
+        + renderToStaticMarkup(createElement(SocialSection, { language: page.language })), page.language, false, true);
     default:
       return shell(intro);
   }

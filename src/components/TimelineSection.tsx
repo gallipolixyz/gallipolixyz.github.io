@@ -1,18 +1,11 @@
+import React from 'react';
 import { StoryTimeline } from './StoryTimeline';
 
-export function TimelineSection() {
+export function TimelineSection({ language = 'en' }: { language?: 'en' | 'tr' }): React.ReactElement {
   return (
-    <section id="timeline" className="scroll-mt-24 bg-canvas pt-10">
-      <div className="max-w-4xl mx-auto px-4 text-center mt-10">
-        <h2 className="text-5xl font-extrabold text-ink uppercase tracking-widest mb-4">
-          Gallipoli History_
-        </h2>
-        <p className="text-zinc-400 text-lg max-w-xl mx-auto">
-          Every step we have taken and every milestone we have achieved in the cybersecurity ecosystem—from day one to today.
-        </p>
-      </div>
-
-      <StoryTimeline />
+    <section id="timeline" className="scroll-mt-24">
+      <h2 className="mb-5 text-2xl font-semibold">{language === 'tr' ? 'Buraya nasıl geldik?' : 'How we got here'}</h2>
+      <StoryTimeline language={language} />
     </section>
   );
 }

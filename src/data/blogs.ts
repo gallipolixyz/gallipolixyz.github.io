@@ -1,6 +1,6 @@
 import { normalizeSearch } from '../utils/search';
 
-interface Blog {
+export interface Blog {
   slug: string;
   title: string;
   excerpt: string;

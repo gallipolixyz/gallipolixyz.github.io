@@ -1,3 +1,5 @@
+import { turkishGuide } from '../data/turkishGuide';
+import type { SiteLanguage } from '../data/siteLanguage';
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -7,7 +9,9 @@ import '../index.css';
 interface Mentor {
     name: string;
     role: string;
+    roleTr?: string;
     bio: string;
+    bioTr?: string;
     image: string;
     link: string;
     accent?: Accent;
@@ -15,9 +19,11 @@ interface Mentor {
 
 interface Props {
     mentors: Mentor[];
+    language?: SiteLanguage;
 }
 
-export const MentorSlider: React.FC<Props> = ({ mentors }) => {
+export const MentorSlider: React.FC<Props> = ({ mentors, language = 'en' }) => {
+    const tr = language === 'tr';
     const scrollRef = useRef<HTMLDivElement>(null);
 
     const scroll = (direction: 'left' | 'right') => {
@@ -30,10 +36,10 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
 
     return (
         <div className="w-full py-12 md:py-24 relative bg-canvas">
-            <h2 className="text-2xl md:text-4xl font-mono font-extrabold text-center mb-8 md:mb-12 text-ink drop-shadow">Mentors_</h2>
+            <h2 className="text-2xl md:text-4xl font-mono font-extrabold text-center mb-8 md:mb-12 text-ink drop-shadow">{tr ? "Mentorlarımız" : "Meet the mentors"}</h2>
 
             <p className="text-center max-w-3xl mx-auto mb-12 md:mb-16 text-sm md:text-lg font-mono text-zinc-300 leading-relaxed px-4">
-                Learn from the best — our mentors are industry leaders, seasoned cybersecurity experts, and dedicated educators committed to guiding you toward mastery.
+                {tr ? "Mentorlarımız işlerinde ve derslerinde neler denediklerini bizimle paylaşıyor. Bir konu ilgini çekerse kartındaki kaynaklardan başlayabilirsin." : "Our mentors share what they’ve tried at work and in the classroom. If a topic catches your eye, start with the resources on their card."}
             </p>
 
             {/* Slider Container with Navigation */}
@@ -41,7 +47,7 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                 {/* Navigation Arrows */}
                 <div className="absolute left-2 md:-left-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
-                        onClick={() => scroll('left')}
+                        aria-label={tr ? "Önceki mentorlar" : "Previous mentors"} onClick={() => scroll('left')}
                         className="bg-black/80 hover:bg-ink/10 transition-all duration-300 p-2 md:p-3 rounded-full border border-control hover:border-control shadow-lg hover:shadow-cyan-500/25"
                     >
                         <ChevronLeft className="text-ink w-5 h-5 md:w-6 md:h-6" />
@@ -50,7 +56,7 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
 
                 <div className="absolute right-2 md:-right-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
-                        onClick={() => scroll('right')}
+                        aria-label={tr ? "Sonraki mentorlar" : "Next mentors"} onClick={() => scroll('right')}
                         className="bg-black/80 hover:bg-ink/10 transition-all duration-300 p-2 md:p-3 rounded-full border border-control hover:border-control shadow-lg hover:shadow-cyan-500/25"
                     >
                         <ChevronRight className="text-ink w-5 h-5 md:w-6 md:h-6" />
@@ -74,16 +80,15 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                                 <img src={mentor.image} alt={mentor.name} className="w-full h-full object-cover" />
                             </div>
                             <h3 className="text-base md:text-lg font-bold text-ink text-center mb-1">{mentor.name}</h3>
-                            <p className="text-sm md:text-md font-mono text-accent text-center mb-2">{mentor.role}</p>
-                            <p className="text-xs md:text-sm font-mono text-zinc-400 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{mentor.bio}</p>
+                            <p className="text-sm md:text-md font-mono text-accent text-center mb-2">{tr ? (mentor.roleTr ?? mentor.role) : mentor.role}</p>
+                            <p className="text-xs md:text-sm font-mono text-zinc-400 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{tr ? (mentor.bioTr ?? mentor.bio) : mentor.bio}</p>
                             <a
-                                href={mentor.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href={tr ? `${turkishGuide.path}#${mentor.link.split("#")[1]}` : mentor.link}
+                                aria-label={tr ? `Kaynaklara bak · ${mentor.name}` : `Explore related resources for ${mentor.role}`} hrefLang={language}
                                 className="flex items-center gap-1 text-accent hover:text-ink transition font-mono text-sm md:text-md"
                             >
-                                Go to Program
-                                <span className="text-sm md:text-base">↗</span>
+                                {tr ? "Kaynaklara bak" : "Explore related resources"}
+                                <span aria-hidden="true" className="text-sm md:text-base">→</span>
                             </a>
                         </motion.div>
                     ))}

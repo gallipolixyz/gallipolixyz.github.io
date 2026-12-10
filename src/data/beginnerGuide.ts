@@ -2,7 +2,7 @@ import { blogs } from './blogs';
 import { articlePath } from './routes';
 
 export const beginnerGuide = {
-  path: '/siber-guvenlige-baslangic/',
+  path: '/getting-started-in-cybersecurity/',
   title: 'Getting Started in Cybersecurity',
   description: 'A practical beginner roadmap from Gallipoli. Learn networking and Linux, practice investigating alerts, and explore application security, cloud security, and cybersecurity careers.',
 };

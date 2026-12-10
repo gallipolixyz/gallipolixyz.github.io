@@ -1,3 +1,8 @@
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import { turkishGuide, turkishGuideSections } from '../data/turkishGuide';
+import { blogPaths } from '../data/blogCopy';
+import { ArticleNext } from './ArticleNext';
+import { blogs, formatArticleDate } from '../data/blogs';
 import { beginnerGuide, beginnerSectionForArticle } from '../data/beginnerGuide';
 import { isValidElement, useEffect, useState, type ComponentProps, type FC } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -93,7 +98,15 @@ function readInitialArticle(slug: string | null): ArticleResult | null {
 export const BlogDetails: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const guideSection = beginnerSectionForArticle(slug);
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
+  const backSearch = typeof state?.blogSearch === 'string' ? state.blogSearch : '';
+  const metadata = blogs.find((article) => article.slug === slug);
+  const language = useSiteLanguage();
+  const tr = language === 'tr';
+  const backPath = blogPaths[language];
+  const contentLanguage = metadata?.language ?? 'tr';
+  const roadmap = tr ? turkishGuide : beginnerGuide;
+  const roadmapHash = !tr || turkishGuideSections.some(({ id }) => id === guideSection) ? `#${guideSection}` : '';
   const safeSlug = slug && isValidSlug(slug) ? slug : null;
   const [result, setResult] = useState<ArticleResult | null>(() => readInitialArticle(safeSlug));
   const [zoom, setZoom] = useState<{ slug: string; src: string } | null>(null);
@@ -101,7 +114,7 @@ export const BlogDetails: FC = () => {
   const loading = !!safeSlug && !current;
   const error = !safeSlug ? 'Invalid article identifier.' : current?.error;
   const content = current?.content;
-  const heading = current?.sourceTitle ?? safeSlug?.replace(/-/g, ' ') ?? 'Article not found';
+  const heading = current?.sourceTitle ?? safeSlug?.replace(/-/g, ' ') ?? (tr ? 'Makaleyi bulamadık' : 'Article not found');
 
   useEffect(() => {
     if (!safeSlug) return;
@@ -141,19 +154,23 @@ export const BlogDetails: FC = () => {
 
       <div className="container mx-auto max-w-7xl relative z-10">
         <ScrollAnimation direction="up" delay={0.1}>
-          <h1 id={current?.headingId} className="scroll-mt-24 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-4 leading-tight tracking-wide ">
+          <h1 id={current?.headingId} lang={metadata ? contentLanguage : language} className="scroll-mt-24 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-4 leading-tight tracking-wide ">
             <span className="text-ink">
               {heading}
             </span>
           </h1>
         </ScrollAnimation>
 
+        {metadata && <p className="mb-6 text-center text-sm text-muted">
+          {metadata.author}{metadata.publishedAt ? ` · ${formatArticleDate(metadata.publishedAt, language)}` : ''}
+        </p>}
+
         {/* Makale çok uzun olduğu için ScrollAnimation ile sarmalanmıyor:
             görünürlük gözlemcisi tetiklenmeyip içeriği görünmez bırakabiliyor (özellikle yeni sekmede açılınca) */}
         <div>
-          <article className="prose prose-invert prose-a:text-brand mx-auto w-full max-w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl bg-panel border border-line rounded-xl sm:rounded-3xl px-2 sm:px-4 md:px-6 lg:px-10 py-4 sm:py-8 md:py-12 shadow-xl prose-p:max-w-none prose-headings:max-w-none prose-headings:scroll-mt-24 prose-code:before:content-none prose-code:after:content-none" style={{ lineHeight: '1.9', fontFamily: "'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", wordBreak: 'break-word', boxShadow: '0 8px 32px 0 rgba(14, 116, 144, 0.5)', color: '#e2e8f0', transition: 'all 0.3s ease', fontSize: '1.15rem', backdropFilter: 'none' }}>
-            {loading && (<p role="status" className="text-center font-mono text-brand">Loading blog content...</p>)}
-            {error && (<p role="alert" className="text-center font-mono text-red-300">{error}</p>)}
+          <article lang={contentLanguage} className="prose prose-invert prose-a:text-brand mx-auto w-full max-w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl bg-panel border border-line rounded-xl sm:rounded-3xl px-2 sm:px-4 md:px-6 lg:px-10 py-4 sm:py-8 md:py-12 shadow-xl prose-p:max-w-none prose-headings:max-w-none prose-headings:scroll-mt-24 prose-code:before:content-none prose-code:after:content-none" style={{ lineHeight: '1.9', fontFamily: "'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", wordBreak: 'break-word', boxShadow: '0 8px 32px 0 rgba(14, 116, 144, 0.5)', color: '#e2e8f0', transition: 'all 0.3s ease', fontSize: '1.15rem', backdropFilter: 'none' }}>
+            {loading && (<p role="status" className="text-center font-mono text-brand" lang={language}>{tr ? "Makale yükleniyor…" : "Loading the article…"}</p>)}
+            {error && (<p role="alert" className="text-center font-mono text-red-300" lang={language}>{tr ? "Makaleyi açamadık." : error}</p>)}
             {!loading && !error && (
               <ReactMarkdown
                 {...articleMarkdownOptions(current?.headingId)}
@@ -200,16 +217,17 @@ export const BlogDetails: FC = () => {
           </article>
         </div>
 
+        {metadata && !error && !loading && <ArticleNext article={metadata} language={language} />}
         {guideSection && (
           <p className="mt-8 text-center">
-            <Link to={`${beginnerGuide.path}#${guideSection}`} lang="en" hrefLang="en" className="underline">
-              Learning roadmap · {beginnerGuide.title}
+            <Link to={`${roadmap.path}${roadmapHash}`} hrefLang={language} className="underline">
+              {tr ? "Rehbere dön" : "Back to the learning roadmap"}
             </Link>
           </p>
         )}
         <ScrollAnimation direction="up" delay={0.3}>
           <div className="mt-8 sm:mt-12 md:mt-16 text-center">
-            <Link to="/blog/" className="inline-block mt-6 px-8 py-3 border-2 border-control rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-ink transition duration-300 cursor-pointer">← Back to Blog List</Link>
+            <Link to={{ pathname: backPath, search: backSearch }} state={state?.blogSearch !== undefined ? { restoreBlogScroll: true } : undefined} className="inline-block mt-6 px-8 py-3 border-2 border-control rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-ink transition duration-300 cursor-pointer">{backPath === blogPaths.tr ? '← Makalelere dön' : '← Back to articles'}</Link>
           </div>
         </ScrollAnimation>
       </div>

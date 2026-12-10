@@ -1,3 +1,6 @@
+import { sitePaths } from '../data/siteLanguage';
+import { blogPaths } from '../data/blogCopy';
+import { articleThumbnail } from '../data/shareImages';
 import React from 'react';
 import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { blogs } from '../data/blogs';
@@ -13,6 +16,7 @@ interface Release {
   author?: string;
   excerpt?: string;
   language?: string;
+  thumbnail?: string;
 }
 
 const itemCount = 3;
@@ -32,6 +36,7 @@ const articles: Release[] = blogs
     ...blog,
     href: articlePath(blog.slug),
     language: blog.language ?? 'tr',
+    thumbnail: articleThumbnail(blog.slug, blog.image, 640),
   }));
 
 const videos: Release[] = youtubeReleases.slice(0, itemCount).map(({ id, title, publishedAt }) => ({
@@ -41,20 +46,20 @@ const videos: Release[] = youtubeReleases.slice(0, itemCount).map(({ id, title, 
   image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
 }));
 
-function ReleaseItem({ item, video, lead }: { item: Release; video: boolean; lead: boolean }) {
+function ReleaseItem({ item, video, lead, language, optimized }: { item: Release; video: boolean; lead: boolean; language: 'en' | 'tr'; optimized: boolean }) {
   const ImageIcon = video ? ArrowUpRight : ArrowRight;
 
   return (
     <li>
       <a
-        href={item.href}
+        href={item.href} data-track="content_next" data-placement="home_latest"
         className={lead
           ? 'group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel transition-colors hover:border-control'
           : 'group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-line bg-panel p-2.5 transition-colors hover:border-control sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:gap-4'}
       >
         <div className={`relative overflow-hidden bg-canvas ${lead ? 'aspect-video' : 'aspect-video rounded-md'}`}>
           <img
-            src={item.image}
+            src={optimized ? item.thumbnail ?? item.image : item.image}
             alt=""
             loading="lazy"
             decoding="async"
@@ -81,7 +86,7 @@ function ReleaseItem({ item, video, lead }: { item: Release; video: boolean; lea
           {lead && item.excerpt && <p lang={item.language} className="mt-2 text-sm leading-relaxed text-muted">{item.excerpt}</p>}
           {lead && (
             <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-brand">
-              {video ? 'Watch on YouTube' : 'Read article'}
+              {video ? (language === 'tr' ? 'YouTube’da izle' : 'Watch on YouTube') : (language === 'tr' ? 'Makaleyi oku' : 'Read article')}
               <ImageIcon aria-hidden="true" size={16} />
             </span>
           )}
@@ -92,16 +97,17 @@ function ReleaseItem({ item, video, lead }: { item: Release; video: boolean; lea
   );
 }
 
-export function LatestContent() {
+export function LatestContent({ language = 'en', optimized = false }: { language?: 'en' | 'tr'; optimized?: boolean }) {
+  const tr = language === 'tr';
   const groups = [
-    { id: 'latest-articles', title: 'Latest articles', items: articles, href: '/blog/', link: 'All articles', video: false },
-    { id: 'latest-videos', title: 'Latest videos', items: videos, href: `${youtubeUrl}/videos`, link: 'YouTube channel', video: true },
+    { id: 'latest-articles', title: tr ? 'Son makaleler' : 'Latest articles', items: articles, href: blogPaths[language], link: tr ? 'Tüm makaleler' : 'All articles', video: false },
+    { id: 'latest-videos', title: tr ? 'Son videolar' : 'Latest videos', items: videos, href: `${youtubeUrl}/videos`, link: tr ? 'YouTube kanalı' : 'YouTube channel', video: true },
   ];
 
   return (
     <section id="latest" tabIndex={-1} aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-6xl">
-        <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Latest from Gallipoli</h2>
+        <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{tr ? 'Gelibolu’da son günlerde ne yaptık?' : 'What we’ve been up to at Gallipoli'}</h2>
         <div className="grid gap-10 md:grid-cols-2 md:gap-7">
           {groups.map(({ id, title, items, href, link, video }) => (
             <section key={id} aria-labelledby={id} className="grid min-w-0 content-start gap-3 md:grid-rows-subgrid md:row-span-4">
@@ -113,12 +119,28 @@ export function LatestContent() {
                 </a>
               </div>
               <ul className="grid gap-2.5 md:row-span-3 md:grid-rows-subgrid">
-                {items.map((item, index) => <ReleaseItem key={item.href} item={item} video={video} lead={index === 0} />)}
+                {items.map((item, index) => <ReleaseItem key={item.href} item={item} language={language} optimized={optimized} video={video} lead={index === 0} />)}
               </ul>
             </section>
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+export function RecentCommunityVideos({ language = 'en' }: { language?: keyof typeof sitePaths.events }): React.ReactElement {
+  return (
+    <section className="my-7 rounded-xl border border-line bg-panel p-4 sm:p-5">
+      <h2 className="text-xl font-semibold">{language === 'tr' ? 'Gelibolu’dan son videolar' : 'Recent Gallipoli videos'}</h2>
+      <ul className="mt-3 space-y-3">
+        {videos.map(({ title, href, publishedAt }) => (
+          <li key={href} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <a href={href} className="text-brand underline" data-track="content_next" data-placement="events_channel">{title}</a>
+            <time className="shrink-0 text-xs text-muted" dateTime={publishedAt}>{dateFormat.format(new Date(publishedAt))}</time>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
