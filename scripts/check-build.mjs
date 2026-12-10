@@ -35,6 +35,10 @@ for (const [pathname, locale, guide, watch, contact] of [
     assert.ok(footer.includes(`href="${href}"`), `Missing footer link ${href} on ${pathname}`);
     if (href.startsWith('/') && href.endsWith('/')) assert.ok(canonicalPaths.has(href), `Non-canonical footer link ${href}`);
   }
+  assert.equal((footer.match(/href="https:\/\/www\.zeroknowledges\.com\/"/g) ?? []).length, 1, 'Expected one supporter link');
+  assert.match(footer, locale === 'tr'
+    ? />Zero Knowledge Security<\/a> desteğiyle/
+    : /Supported by <a[^>]*>Zero Knowledge Security<\/a>/);
   assert.ok(page.includes('id="top"'), 'Missing visible top anchor');
 }
 
