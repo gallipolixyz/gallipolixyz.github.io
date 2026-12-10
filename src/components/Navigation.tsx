@@ -80,9 +80,9 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
       ].join(' ')}
     >
       <div className="flex h-[54px] md:h-[60px] items-center justify-between gap-2 pl-3 pr-2 sm:pl-4 md:pl-[22px] md:pr-[10px]">
-        <Link to={tr ? "/tr/" : "/"} className="group flex shrink-0 items-center gap-1.5">
+        <Link to={tr ? "/tr/" : "/"} aria-label={tr ? "Gelibolu ana sayfası" : "Gallipoli home"} className="group flex shrink-0 items-center gap-1.5">
           <img src="/assets/gallipoli-mark-dark.png" alt="" width={28} height={28} className="h-[26px] md:h-7 w-auto" />
-          <span className="text-[13px] md:text-sm font-bold tracking-[0.09em] text-ink transition-colors group-hover:text-brand">
+          <span className="hidden min-[360px]:inline text-[13px] md:text-sm font-bold tracking-[0.09em] text-ink transition-colors group-hover:text-brand">
             {tr ? 'GELİBOLU' : 'GALLIPOLI'}
           </span>
         </Link>

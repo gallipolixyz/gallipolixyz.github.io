@@ -84,7 +84,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                 to={tab.id === 'contact' ? path : `${path}#${tab.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 style={accentStyle(tab.accent)}
-                className={`flex flex-col items-center justify-center py-4 px-3 sm:px-6 rounded-xl font-mono text-xs sm:text-base transition-all duration-300 relative group border ${
+                className={`flex flex-col items-center justify-center py-4 px-1 sm:px-6 rounded-xl text-xs sm:font-mono sm:text-base transition-all duration-300 relative group border ${
                   isActive
                     ? 'border-accent bg-panel text-accent'
                     : 'border-line bg-panel text-zinc-400 hover:text-accent hover:border-control hover:bg-accent/5'
@@ -96,7 +96,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                     isActive ? 'text-accent' : 'text-accent/70'
                   }`}
                 />
-                <span className="text-center font-medium sm:tracking-wide">{tab.label}</span>
+                <span className="break-words text-center font-medium sm:tracking-wide">{tab.label}</span>
               </Link>
             );
           })}
