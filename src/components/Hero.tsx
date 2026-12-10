@@ -1,5 +1,5 @@
 import React, { useState, useCallback, Suspense, useEffect } from 'react';
-import { Terminal, Code2, Cpu } from 'lucide-react';
+import { Terminal, Code2, Cpu, ArrowDown } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 function LoadingText() {
@@ -95,7 +95,7 @@ export function Hero() {
   };
 
   return (
-    <section id="hero" className="relative h-[70svh] min-h-[420px] w-full overflow-hidden sm:h-[74svh]">
+    <section id="hero" className="relative h-[calc(100svh-4rem)] min-h-[420px] w-full overflow-hidden">
       <div className="absolute inset-0 w-full h-full">
         <AnimatePresence mode="wait">
           <Suspense fallback={
@@ -111,7 +111,7 @@ export function Hero() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5 }}
               >
-                {[Terminal, Code2, Cpu].map((Icon, index) => (
+                {[Terminal, Code2, Cpu, ArrowDown].map((Icon, index) => (
                   <motion.div
                     key={index}
                     initial={{ scale: 0 }}
@@ -165,7 +165,7 @@ export function Hero() {
       </div>
 
       <motion.div
-        className="relative z-10 h-full flex items-center justify-center bg-black/[0.65] px-4"
+        className="relative z-10 h-full flex items-center justify-center bg-black/[0.65] px-4 pb-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
@@ -213,6 +213,10 @@ export function Hero() {
             Join Gallipoli_
           </motion.a>
         </div>
+        <a href="#latest" className="hero-latest-link">
+          Latest from Gallipoli
+          <ArrowDown aria-hidden="true" size={16} />
+        </a>
       </motion.div>
     </section>
   );

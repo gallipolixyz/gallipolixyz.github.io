@@ -99,7 +99,7 @@ export function LatestContent() {
   ];
 
   return (
-    <section id="latest" aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
+    <section id="latest" tabIndex={-1} aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-6xl">
         <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Latest from Gallipoli</h2>
         <div className="grid gap-10 md:grid-cols-2 md:gap-7">
