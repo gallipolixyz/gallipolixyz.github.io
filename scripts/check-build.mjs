@@ -99,6 +99,11 @@ const missingPage = await readOutput('404.html');
 assert.match(missingPage, /name="robots" content="noindex"/);
 assert.doesNotMatch(missingPage, /rel="canonical"|sessionStorage\.redirect|\/src\/main\.tsx/);
 
+const youtubeViews = JSON.parse(await readOutput('youtube-views.json'));
+assert.ok(Number.isSafeInteger(youtubeViews.views) && youtubeViews.views >= 0);
+assert.ok(Number.isFinite(Date.parse(youtubeViews.updatedAt)));
+assert.ok((await readPage('/about/')).includes(`${new Intl.NumberFormat('en-US').format(youtubeViews.views)} Total Views`));
+
 const robots = await readOutput('robots.txt');
 for (const sitemapName of ['sitemap.xml', 'video-sitemap.xml']) {
   assert.ok(robots.includes(`Sitemap: ${origin}/${sitemapName}`));

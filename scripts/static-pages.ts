@@ -1,3 +1,4 @@
+import { youtubeViews } from '../src/data/youtubeViews';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
@@ -92,6 +93,7 @@ export function staticPages(): Plugin {
 
       await Promise.all([
         writeFile(resolve(out, 'sitemap.xml'), renderSitemap(paths)),
+        writeFile(resolve(out, 'youtube-views.json'), `${JSON.stringify(youtubeViews, null, 2)}\n`),
         writeFile(resolve(out, 'video-sitemap.xml'), renderVideoSitemap()),
         writeFile(resolve(out, 'llms.txt'), renderLlmIndex()),
         writeFile(resolve(out, blogFeedPath.slice(1)), renderBlogFeed()),
