@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { careerApplicationLink, contactEmail } from '../data/career';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -12,8 +13,6 @@ import {
   MessageSquare,
   ExternalLink,
   ChevronRight,
-  ShieldCheck,
-  Video,
   Radio
 } from 'lucide-react';
 
@@ -21,53 +20,26 @@ type TabType = 'contact' | 'career' | 'guest';
 
 export function Contact() {
   const [activeTab, setActiveTab] = useState<TabType>('contact');
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
-  const emailAddress = 'contact@gallipoli.xyz';
-  const careerGoogleFormUrl =
-    'https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true';
+  const emailAddress = contactEmail;
   const guestGoogleFormUrl =
     'https://docs.google.com/forms/d/e/1FAIpQLScobBPi-s6uG5f2KZGH_9dLlxrKCESxYqzy4G4gr1xXlvq58w/viewform';
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-  };
-
-  const openEmailSmart = (subjectText = '', bodyText = '') => {
-    const isMobile =
-      typeof navigator !== 'undefined' &&
-      /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      const params: string[] = [];
-      if (subjectText) params.push(`subject=${encodeURIComponent(subjectText)}`);
-      if (bodyText) params.push(`body=${encodeURIComponent(bodyText)}`);
-      const queryString = params.length > 0 ? `?${params.join('&')}` : '';
-      window.location.href = `mailto:${emailAddress}${queryString}`;
-    } else {
-      let url = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
-      if (subjectText) url += `&su=${encodeURIComponent(subjectText)}`;
-      if (bodyText) url += `&body=${encodeURIComponent(bodyText)}`;
-      window.open(url, '_blank');
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
     }
   };
 
-  const handleSpeakerPitchEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openEmailSmart(
-      '[Speaker Proposal] Guest Session Submission',
-      `Hi Gallipoli Team,\n\nI would like to propose a guest session / workshop for the Gallipoli community:\n\n- Topic / Title: \n- Target Audience (Beginner / Intermediate / Advanced): \n- Format (Workshop / Live CTF / Presentation): \n- Speaker Bio / Prior Work: \n\nLooking forward to hearing from you!`
-    );
-  };
-
-  const handleGeneralEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openEmailSmart();
-  };
+  const guestEmailLink = `mailto:${emailAddress}?subject=${encodeURIComponent(
+    '[Speaker Proposal] Guest Session Submission'
+  )}&body=${encodeURIComponent(
+    'Hello Gallipoli team,\n\nI would like to propose a guest session.\n\nTopic:\nIntended audience:\nFormat:\nSpeaker bio or prior work:\n\nThank you.'
+  )}`;
 
   const tabs = [
     { id: 'contact' as TabType, label: 'Contact', icon: Mail },
@@ -107,6 +79,8 @@ export function Contact() {
             return (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center justify-center py-4 px-3 sm:px-6 rounded-xl font-mono text-sm sm:text-base transition-all duration-300 relative group border ${
                   isActive
@@ -163,14 +137,13 @@ export function Contact() {
                     EMAIL ADDRESS
                   </span>
 
-                  <div className="text-xl sm:text-2xl md:text-3xl font-mono font-semibold text-custom-cyan tracking-wider mb-6 selection:bg-custom-cyan selection:text-black">
+                  <div className="break-all text-base sm:text-2xl md:text-3xl font-mono font-semibold text-custom-cyan tracking-wider mb-6 selection:bg-custom-cyan selection:text-black">
                     {emailAddress}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center gap-4">
                     <a
                       href={`mailto:${emailAddress}`}
-                      onClick={handleGeneralEmail}
                       className="px-7 py-3.5 rounded-lg border border-custom-cyan bg-custom-cyan/20 text-white hover:border-white hover:bg-custom-cyan/35 hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300 shadow-[0_0_15px_rgba(0,255,255,0.25)]"
                     >
                       <Send size={18} />
@@ -178,10 +151,11 @@ export function Contact() {
                     </a>
 
                     <button
+                      type="button"
                       onClick={handleCopyEmail}
                       className="px-7 py-3.5 rounded-lg border border-custom-cyan/30 bg-black/40 text-custom-cyan/90 hover:border-custom-cyan hover:bg-custom-cyan/10 hover:text-custom-cyan font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300 hover:shadow-[0_0_12px_rgba(0,255,255,0.25)]"
                     >
-                      {copied ? (
+                      {copyStatus === 'copied' ? (
                         <>
                           <Check size={18} className="text-custom-cyan animate-pulse" />
                           <span>Copied!</span>
@@ -194,6 +168,10 @@ export function Contact() {
                       )}
                     </button>
                   </div>
+                  <span role="status" className={copyStatus === 'failed' ? 'mt-3 block text-sm text-white' : 'sr-only'}>
+                    {copyStatus === 'copied' && 'Email address copied.'}
+                    {copyStatus === 'failed' && 'Copy failed. Select the address above to copy it manually.'}
+                  </span>
                 </div>
 
                 {/* Sub Cards Grid */}
@@ -275,7 +253,7 @@ export function Contact() {
 
                 {/* How It Works Container */}
                 <div className="rounded-xl border border-custom-cyan/25 bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,255,0.06),rgba(2,19,25,0.7)_60%)] p-6 sm:p-7">
-                  <span className="block text-xs font-mono tracking-widest text-custom-cyan/60 uppercase mb-4">
+                  <span className="block text-xs font-mono tracking-widest text-custom-cyan/80 uppercase mb-4">
                     HOW IT WORKS
                   </span>
 
@@ -284,7 +262,7 @@ export function Contact() {
                       <span className="w-5 h-5 rounded-full border border-custom-cyan/40 text-custom-cyan text-xs flex items-center justify-center shrink-0 mt-0.5">
                         1
                       </span>
-                      <span>Fill out the official Career application form</span>
+                      <span>Send a Career Matching Program application by email</span>
                     </div>
 
                     <div className="flex items-start gap-3">
@@ -313,13 +291,11 @@ export function Contact() {
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <a
-                    href={careerGoogleFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={careerApplicationLink}
                     className="px-7 py-3.5 rounded-lg border border-custom-cyan bg-custom-cyan/20 text-white hover:border-white hover:bg-custom-cyan/35 hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300 shadow-[0_0_15px_rgba(0,255,255,0.25)]"
                   >
                     <ExternalLink size={18} />
-                    <span>Apply via Google Form</span>
+                    <span>Apply by email</span>
                   </a>
 
                   <Link
@@ -380,7 +356,7 @@ export function Contact() {
 
                 {/* How It Works Container */}
                 <div className="rounded-xl border border-custom-cyan/25 bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,255,0.06),rgba(2,19,25,0.7)_60%)] p-6 sm:p-7">
-                  <span className="block text-xs font-mono tracking-widest text-custom-cyan/60 uppercase mb-4">
+                  <span className="block text-xs font-mono tracking-widest text-custom-cyan/80 uppercase mb-4">
                     HOW IT WORKS
                   </span>
 
@@ -428,8 +404,7 @@ export function Contact() {
                   </a>
 
                   <a
-                    href={`mailto:${emailAddress}?subject=${encodeURIComponent('[Speaker Proposal] Guest Session Submission')}`}
-                    onClick={handleSpeakerPitchEmail}
+                    href={guestEmailLink}
                     className="px-7 py-3.5 rounded-lg border border-custom-cyan/30 bg-black/40 text-custom-cyan/90 hover:border-custom-cyan hover:bg-custom-cyan/10 hover:text-custom-cyan font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300 hover:shadow-[0_0_12px_rgba(0,255,255,0.25)]"
                   >
                     <Mail size={18} />

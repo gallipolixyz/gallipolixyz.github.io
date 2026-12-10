@@ -1,13 +1,14 @@
+import { staticPages } from './scripts/static-pages';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { imagetools } from 'vite-imagetools';
 import viteCompression from 'vite-plugin-compression';
 
-export default defineConfig({
+export default defineConfig(({ isPreview }) => ({
+  appType: isPreview ? 'mpa' : 'spa',
   base: '/',
   plugins: [
     react(),
-    imagetools(),
+    staticPages(),
     viteCompression({
       algorithm: 'gzip',
       ext: '.gz',
@@ -24,9 +25,7 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           animations: ['framer-motion'],
-          spline: ['@splinetool/runtime', '@splinetool/react-spline'],
-          icons: ['lucide-react'],
-          virtualization: ['react-virtualized']
+          icons: ['lucide-react']
         }
       }
     },
@@ -51,9 +50,7 @@ export default defineConfig({
       'react-dom',
       'react-router-dom',
       'framer-motion',
-      '@splinetool/runtime',
-      'lucide-react',
-      'react-virtualized'
+      'lucide-react'
     ]
   }
-});
+}));

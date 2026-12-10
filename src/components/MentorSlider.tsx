@@ -39,6 +39,8 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                 {/* Navigation Arrows */}
                 <div className="absolute left-2 md:-left-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
+                        type="button"
+                        aria-label="Previous mentors"
                         onClick={() => scroll('left')}
                         className="bg-black/80 hover:bg-cyan-700/80 transition-all duration-300 p-2 md:p-3 rounded-full border border-cyan-400/50 hover:border-cyan-400 shadow-lg hover:shadow-cyan-500/25"
                     >
@@ -48,6 +50,8 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
 
                 <div className="absolute right-2 md:-right-16 top-1/2 transform -translate-y-1/2 z-10">
                     <button
+                        type="button"
+                        aria-label="Next mentors"
                         onClick={() => scroll('right')}
                         className="bg-black/80 hover:bg-cyan-700/80 transition-all duration-300 p-2 md:p-3 rounded-full border border-cyan-400/50 hover:border-cyan-400 shadow-lg hover:shadow-cyan-500/25"
                     >
@@ -75,11 +79,12 @@ export const MentorSlider: React.FC<Props> = ({ mentors }) => {
                             <p className="text-xs md:text-sm font-mono text-custom-cyan/80 text-center mb-3 md:mb-4 line-clamp-3 md:line-clamp-4">{mentor.bio}</p>
                             <a
                                 href={mentor.link}
+                                aria-label={`View LinkedIn profile for ${mentor.name}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-1 text-custom-cyan hover:text-white transition font-mono text-sm md:text-md"
                             >
-                                Go to Program
+                                View LinkedIn profile
                                 <span className="text-sm md:text-base">↗</span>
                             </a>
                         </motion.div>

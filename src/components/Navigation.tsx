@@ -21,7 +21,7 @@ const linkBase =
 const linkState = (isActive: boolean) =>
   isActive
     ? 'bg-custom-cyan/[0.12] text-white'
-    : 'text-custom-cyan/60 hover:bg-custom-cyan/[0.07] hover:text-white';
+    : 'text-custom-cyan/80 hover:bg-custom-cyan/[0.07] hover:text-white';
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -43,10 +43,12 @@ export function Navigation() {
     ? 'top-3 md:top-[18px] border-custom-cyan/30 bg-[rgba(4,10,12,0.95)] shadow-[0_14px_44px_-12px_rgba(0,0,0,0.9)]'
     : scrolled
       ? 'top-3 border-custom-cyan/30 bg-[rgba(4,10,12,0.82)] shadow-[0_14px_44px_-12px_rgba(0,0,0,0.9),0_0_24px_-10px_rgba(0,255,255,0.35)]'
-      : 'top-3 md:top-[18px] border-custom-cyan/20 bg-[rgba(6,14,16,0.55)] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]';
+      : 'top-3 md:top-[18px] border-custom-cyan/20 bg-[rgba(6,14,16,0.96)] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]';
 
   return (
     <motion.nav
+      lang="en"
+      aria-label="Main navigation"
       initial={{ opacity: 0, x: '-50%', y: -12 }}
       animate={{ opacity: 1, x: '-50%', y: 0 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
@@ -61,13 +63,13 @@ export function Navigation() {
     >
       <div className="flex h-[54px] md:h-[60px] items-center justify-between gap-4 pl-4 pr-2 md:pl-[22px] md:pr-[10px]">
         <Link to="/" className="group flex shrink-0 items-center gap-2.5">
-          <img src="/assets/GallipoliLogo.png" alt="Gallipoli Logo" className="h-[26px] md:h-7 w-auto" />
+          <img src="/assets/GallipoliLogo-nav.webp" width={96} height={96} alt="" className="h-[26px] md:h-7 w-auto" />
           <span className="text-[13px] md:text-sm font-bold tracking-[0.22em] text-custom-cyan transition-colors group-hover:text-white">
             GALLIPOLI
           </span>
         </Link>
 
-        <div className="hidden md:flex flex-1 items-center justify-center gap-0.5">
+        <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
@@ -93,7 +95,7 @@ export function Navigation() {
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
-            className="md:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-custom-cyan/25 text-custom-cyan transition-colors hover:border-custom-cyan/50 hover:text-white"
+            className="lg:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-custom-cyan/25 text-custom-cyan transition-colors hover:border-custom-cyan/50 hover:text-white"
           >
             <motion.div animate={{ rotate: isMenuOpen ? 90 : 0 }} transition={{ duration: 0.2 }}>
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -110,7 +112,7 @@ export function Navigation() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden"
+            className="lg:hidden overflow-hidden"
           >
             <div className="mx-4 mb-3.5 max-h-[calc(100vh-110px)] overflow-y-auto border-t border-custom-cyan/10 pt-1">
               {navItems.map((item, i) => (
@@ -126,7 +128,7 @@ export function Navigation() {
                     end={item.path === '/'}
                     className={({ isActive }) =>
                       `block rounded-[14px] px-3.5 py-[11px] text-sm tracking-[0.06em] transition-colors ${
-                        isActive ? 'bg-custom-cyan/[0.12] text-white' : 'text-custom-cyan/70 hover:text-white'
+                        isActive ? 'bg-custom-cyan/[0.12] text-white' : 'text-custom-cyan hover:text-white'
                       }`
                     }
                   >

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useInView, useAnimation } from 'framer-motion';
+import { motion, useInView, useAnimation, useReducedMotion } from 'framer-motion';
 
 interface ScrollAnimationProps {
   children: React.ReactNode;
@@ -21,6 +21,7 @@ export function ScrollAnimation({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
   const controls = useAnimation();
+  const reducedMotion = useReducedMotion();
 
   const getInitialPosition = () => {
     switch (direction) {
@@ -37,10 +38,10 @@ export function ScrollAnimation({
   };
 
   useEffect(() => {
-    if (isInView) {
+    if (isInView && !reducedMotion) {
       controls.start(getFinalPosition());
     }
-  }, [isInView, controls]);
+  }, [isInView, controls, reducedMotion]);
 
   const textVariants = {
     initial: { opacity: 0, y: 20 },
@@ -54,6 +55,8 @@ export function ScrollAnimation({
       }
     }
   };
+
+  if (reducedMotion) return <div className={className}>{children}</div>;
 
   if (isText) {
     return (

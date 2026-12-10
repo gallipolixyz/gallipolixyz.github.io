@@ -1,6 +1,6 @@
 # Gallipoli Website
 
-The official website for the Gallipoli cybersecurity community.
+The official website for the Gallipoli cybersecurity community. Browse articles, events and learning programs at [gallipoli.xyz](https://gallipoli.xyz/). Join the community on [Telegram](https://t.me/gallipolixyz) or watch sessions on [YouTube](https://www.youtube.com/@gallipolixyz).
 
 ## Development
 
@@ -11,8 +11,9 @@ npm install
 # Start development server
 npm run dev
 
-# Build for production
+# Build for production and validate the generated routes
 npm run build
+npm run check:build
 
 # Preview production build
 npm run preview
@@ -21,6 +22,12 @@ npm run preview
 ## Deployment
 
 The website is automatically deployed to GitHub Pages when changes are pushed to the main branch.
+
+Enable **Enforce HTTPS** in the repository’s GitHub Pages settings to redirect HTTP traffic. The build includes the custom domain, static HTML for each content route, a sitemap, and the 404 page.
+
+Add blog metadata to `src/data/blogs.ts` and write the article in `public/blogs/<slug>.md`. Articles default to Turkish. Set `language: 'en'` for English articles.
+
+Add confirmed event details in `src/data/events.ts` when publishing announcements. Use local Türkiye time for the advertised date and time. Set the official recording URL after the broadcast. The site links to LinkedIn for additional announcements.
 
 ### Manual Deployment
 

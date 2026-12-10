@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import { Navigation } from './components/Navigation';
 import { Home } from './pages/Home';
@@ -7,24 +7,37 @@ import { Programs } from './pages/Programs';
 import { About } from './pages/About';
 import { Events } from './pages/Events';
 import BlogList from './components/Blogs';
-import BlogDetails from './components/BlogDetails';
 import { EventDetails } from './components/EventDetails';
 import { useGoogleAnalytics } from './hooks/useGoogleAnalytics';
 import CoreTeam from './components/CoreTeam';
 import ComingSoon from './pages/ComingSoon';
+import { NotFound } from './pages/NotFound';
+import { PageMetadata } from './components/PageMetadata';
 import { Contact } from './pages/Contact';
+
+const BlogDetails = lazy(() => import('./components/BlogDetails'));
 
 function App() {
   useGoogleAnalytics();
 
   return (
     <div className="min-h-screen bg-black text-custom-cyan">
+      <nav aria-label="Skip links">
+        <a href="#main-content" className="sr-only z-[60] rounded bg-black p-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
+      </nav>
+      <PageMetadata />
       <Navigation />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/blog" element={<BlogList />} />
-        <Route path="/blog/:slug" element={<BlogDetails />} />
+        <Route path="/blog/:slug" element={
+          <Suspense fallback={<main id="main-content" tabIndex={-1} className="px-6 pt-28"><p role="status">Loading article…</p></main>}>
+            <BlogDetails />
+          </Suspense>
+        } />
         <Route path="/programs" element={<Programs />} />
         <Route path="/about" element={<About />} />
         <Route path="/career" element={<Navigate to="/programs#career" replace />} />
@@ -35,6 +48,7 @@ function App() {
         <Route path="/teams" element={<CoreTeam />} />
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

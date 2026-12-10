@@ -30,8 +30,8 @@ const timelineData: TimelineEvent[] = [
   {
     date: "May 2025",
     title: "Community Growth",
-    description: "Our YouTube channel surpassed 2,800 subscribers, our Telegram community grew to more than 900 members, and our LinkedIn page reached 2,000+ followers.",
-    metric: "5,700+ Community Members & Followers"
+    description: "Our community grew across YouTube, Telegram and LinkedIn as we continued sharing live sessions and articles.",
+    metric: "Growth across platforms"
   },
   {
     date: "January 2026",

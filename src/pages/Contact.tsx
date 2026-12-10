@@ -5,7 +5,7 @@ import { PageTransition } from '../components/PageTransition';
 export function Contact() {
   return (
     <PageTransition>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <ContactComponent />
         <SocialSection />
       </main>

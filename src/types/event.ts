@@ -4,7 +4,9 @@ export interface Event {
   description: string;
   date: Date;
   time: string;
-  duration: string;
+  duration?: string;
+  language?: 'en' | 'tr';
+  announcementLink?: string;
   type: 'training' | 'webinar' | 'ctf' | 'meetup' | 'conference';
   difficulty: 'beginner' | 'intermediate' | 'advanced';
   instructor: string; // Etkinliği sunan kişinin ismi

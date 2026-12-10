@@ -1,4 +1,3 @@
-import React from 'react';
 import { CoreTeam } from '../components/CoreTeam';
 import { PageTransition } from '../components/PageTransition';
 

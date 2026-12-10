@@ -1,5 +1,4 @@
-import React from 'react';
-import { Bug, Globe, Brain, Terminal, Target, Play, Users, BookOpen, ArrowRight, ShieldCheckIcon, Code, Activity, Cpu, ShieldAlert } from 'lucide-react';
+import { Bug, Globe, Brain, Terminal, Target, Play, Users, BookOpen, ArrowRight, ShieldCheckIcon, Code, ShieldAlert } from 'lucide-react';
 import { ScrollAnimation } from './ScrollAnimation';
 
 const learningTracks = [
@@ -52,45 +51,22 @@ const learningTracks = [
   }
 ];
 
-const TrackCard = ({ track, index }: { track: typeof learningTracks[0], index: number }) => (
-  <ScrollAnimation
-    direction={index % 2 === 0 ? 'left' : 'right'}
-    delay={0.10 * (index + 1)}
-  >
-    <div
-      className="bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg p-6 backdrop-blur-sm hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 click-ripple interactive-hover"
-      onClick={(e) => {
-        const element = e.currentTarget;
-        const ripple = document.createElement('span');
-        const rect = element.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
-
-        ripple.style.width = ripple.style.height = `${size}px`;
-        ripple.style.left = `${x}px`;
-        ripple.style.top = `${y}px`;
-        ripple.className = 'ripple';
-
-        element.appendChild(ripple);
-        ripple.addEventListener('animationend', () => ripple.remove());
-      }}
-    >
-      <div className="flex items-center mb-4">
-        <track.icon className="w-8 h-8 text-custom-cyan mr-3" />
-        <h3 className="text-xl font-bold">{track.title}</h3>
-      </div>
-      <p className="font-mono text-custom-cyan/80 mb-4">{track.description}</p>
-      <div className="grid grid-cols-2 gap-2">
-        {track.topics.map((topic, topicIndex) => (
-          <div key={topicIndex} className="flex items-center text-sm">
-            <Play className="w-3 h-3 text-custom-cyan mr-2" />
-            <span className="font-mono text-custom-cyan/70">{topic}</span>
-          </div>
-        ))}
-      </div>
+const TrackCard = ({ track }: { track: typeof learningTracks[0] }) => (
+  <article className="rounded-lg border border-custom-cyan/30 bg-custom-cyan/5 p-6">
+    <div className="mb-4 flex items-center">
+      <track.icon className="mr-3 h-8 w-8 text-custom-cyan" />
+      <h3 className="text-xl font-bold">{track.title}</h3>
     </div>
-  </ScrollAnimation>
+    <p className="mb-4 font-mono text-custom-cyan/80">{track.description}</p>
+    <ul className="grid gap-2 sm:grid-cols-2">
+      {track.topics.map((topic) => (
+        <li key={topic} className="flex items-center text-sm">
+          <Play className="mr-2 h-3 w-3 shrink-0 text-custom-cyan" />
+          <span className="font-mono text-custom-cyan/80">{topic}</span>
+        </li>
+      ))}
+    </ul>
+  </article>
 );
 
 export function Programs() {
@@ -113,8 +89,8 @@ export function Programs() {
             <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Learning Tracks_</h2>
           </ScrollAnimation>
           <div className="grid gap-8 overflow-hidden">
-            {learningTracks.map((track, index) => (
-              <TrackCard key={index} track={track} index={index} />
+            {learningTracks.map((track) => (
+              <TrackCard key={track.title} track={track} />
             ))}
           </div>
         </section>

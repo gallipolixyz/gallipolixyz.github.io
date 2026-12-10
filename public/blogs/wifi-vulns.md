@@ -36,7 +36,7 @@ Ağların bir de MAC adresi denen bir hikayesi var. Kısaca, her ağ cihazına f
 
 Ayrıca, çoğu modern telefon ve dizüstü, MAC adresini rastgeleleştirebilir. Yani her bağlandığında, farklı bir adresle görünür. Bu da takip edilmeni çok zorlaştırır.
 
-![](/blogs/img/wifi-vulns/wireshark1.jpg)
+![](/blogs/img/wifi-vulns/wireshark1.jpeg)
 
 ## 4. Paket analizi — “Wireshark” ve gerçekler
 
@@ -91,7 +91,7 @@ Genel tablo şöyle: Hedef IP adresin, bağlantı zamanların ve trafiğin kabac
 
 Ama üstveri önemli. Hangi servise, ne zaman, ne sıklıkla bağlandığını görebilen biri, bunu başka bilgilerle birleştirip ciddi mahremiyet sıkıntısına yol açabilir.
 
-![](/blogs/img/wifi-vulns/public_wifi.jpg)
+![Herkese açık Wi-Fi bağlantısı](/blogs/img/wifi-vulns/public_wifi.jpeg)
 
 ## 11. Ortak Wi-Fi ağlarında asıl risk nerede?
 
