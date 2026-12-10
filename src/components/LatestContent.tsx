@@ -1,0 +1,124 @@
+import React from 'react';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { blogs } from '../data/blogs';
+import { youtubeUrl } from '../data/communityChannels';
+import { articlePath } from '../data/routes';
+import youtubeReleases from '../data/youtube-releases.json';
+
+interface Release {
+  title: string;
+  href: string;
+  image: string;
+  publishedAt: string;
+  author?: string;
+  excerpt?: string;
+  language?: string;
+}
+
+const itemCount = 3;
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+type PublishedBlog = (typeof blogs)[number] & { publishedAt: string };
+const articles: Release[] = blogs
+  .filter((blog): blog is PublishedBlog => Boolean(blog.publishedAt && Number.isFinite(Date.parse(blog.publishedAt))))
+  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+  .slice(0, itemCount)
+  .map((blog) => ({
+    ...blog,
+    href: articlePath(blog.slug),
+    language: blog.language ?? 'tr',
+  }));
+
+const videos: Release[] = youtubeReleases.slice(0, itemCount).map(({ id, title, publishedAt }) => ({
+  title,
+  publishedAt,
+  href: `https://www.youtube.com/watch?v=${id}`,
+  image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+}));
+
+function ReleaseItem({ item, video, lead }: { item: Release; video: boolean; lead: boolean }) {
+  const ImageIcon = video ? ArrowUpRight : ArrowRight;
+
+  return (
+    <li>
+      <a
+        href={item.href}
+        className={lead
+          ? 'group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel transition-colors hover:border-control'
+          : 'group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-line bg-panel p-2.5 transition-colors hover:border-control sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:gap-4'}
+      >
+        <div className={`relative overflow-hidden bg-canvas ${lead ? 'aspect-video' : 'aspect-video rounded-md'}`}>
+          <img
+            src={item.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={480}
+            height={270}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          {video && lead && (
+            <span className="absolute bottom-4 left-4 grid h-11 w-11 place-items-center rounded-full bg-canvas/95 text-ink">
+              <Play aria-hidden="true" size={18} fill="currentColor" />
+            </span>
+          )}
+        </div>
+        <div className={lead ? 'flex min-h-44 flex-1 flex-col p-5 sm:p-6' : 'min-w-0'}>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <time dateTime={item.publishedAt}>{dateFormat.format(new Date(item.publishedAt))}</time>
+            {lead && item.author && <React.Fragment><span aria-hidden="true">·</span><span>{item.author}</span></React.Fragment>}
+          </p>
+          <h4 lang={item.language} className={lead
+            ? 'mt-2 text-pretty text-lg font-semibold leading-snug text-ink group-hover:text-brand sm:text-xl'
+            : 'mt-1 break-words text-sm font-medium leading-snug text-ink group-hover:text-brand'}>
+            {item.title}
+          </h4>
+          {lead && item.excerpt && <p lang={item.language} className="mt-2 text-sm leading-relaxed text-muted">{item.excerpt}</p>}
+          {lead && (
+            <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-brand">
+              {video ? 'Watch on YouTube' : 'Read article'}
+              <ImageIcon aria-hidden="true" size={16} />
+            </span>
+          )}
+        </div>
+        {!lead && <ImageIcon aria-hidden="true" size={16} className="text-muted group-hover:text-brand" />}
+      </a>
+    </li>
+  );
+}
+
+export function LatestContent() {
+  const groups = [
+    { id: 'latest-articles', title: 'Latest articles', items: articles, href: '/blog/', link: 'All articles', video: false },
+    { id: 'latest-videos', title: 'Latest videos', items: videos, href: `${youtubeUrl}/videos`, link: 'YouTube channel', video: true },
+  ];
+
+  return (
+    <section id="latest" aria-labelledby="latest-title" className="scroll-mt-24 border-t border-line bg-canvas px-4 pb-20 pt-9 sm:px-8 sm:pt-12">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="latest-title" className="mb-7 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Latest from Gallipoli</h2>
+        <div className="grid gap-10 md:grid-cols-2 md:gap-7">
+          {groups.map(({ id, title, items, href, link, video }) => (
+            <section key={id} aria-labelledby={id} className="grid min-w-0 content-start gap-3 md:grid-rows-subgrid md:row-span-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 id={id} className="text-lg font-semibold text-ink">{title}</h3>
+                <a href={href} className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-brand hover:underline">
+                  {link}
+                  {video ? <ArrowUpRight aria-hidden="true" size={15} /> : <ArrowRight aria-hidden="true" size={15} />}
+                </a>
+              </div>
+              <ul className="grid gap-2.5 md:row-span-3 md:grid-rows-subgrid">
+                {items.map((item, index) => <ReleaseItem key={item.href} item={item} video={video} lead={index === 0} />)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

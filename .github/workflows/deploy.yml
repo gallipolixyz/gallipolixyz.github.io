@@ -38,15 +38,17 @@ jobs:
       - name: Test application Worker
         run: node --test workers/applications/index.test.mjs
 
-      - name: Refresh YouTube channel views
+      - name: Refresh YouTube channel views and uploads
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
-          snapshot=$(mktemp)
+          snapshot_dir=$(mktemp -d)
           if git fetch --no-tags --depth=1 origin gh-pages; then
-            git show FETCH_HEAD:youtube-views.json > "$snapshot" 2>/dev/null || true
+            git show FETCH_HEAD:youtube-views.json > "$snapshot_dir/views.json" 2>/dev/null || true
+            git show FETCH_HEAD:youtube-releases.json > "$snapshot_dir/releases.json" 2>/dev/null || true
           fi
-          node scripts/update-youtube-views.mjs "$snapshot"
+          node scripts/update-youtube-views.mjs "$snapshot_dir/views.json"
+          node scripts/update-youtube-releases.mjs "$snapshot_dir/releases.json"
 
       - name: Build
         run: npm run build

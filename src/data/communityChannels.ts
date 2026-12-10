@@ -1,8 +1,10 @@
 export const telegramUrl = 'https://t.me/gallipolixyz';
 
+export const youtubeUrl = 'https://www.youtube.com/@gallipolixyz';
+
 export const communityChannels = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/company/gallipolixyz/' },
-  { name: 'YouTube', url: 'https://www.youtube.com/@gallipolixyz' },
+  { name: 'YouTube', url: youtubeUrl },
   { name: 'Instagram', url: 'https://www.instagram.com/gallipolixyz/' },
   { name: 'X', url: 'https://x.com/Gallipolixyz' },
   { name: 'Telegram', url: telegramUrl },
