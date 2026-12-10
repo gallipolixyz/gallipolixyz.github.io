@@ -1,3 +1,4 @@
+import { beginnerGuide, beginnerSectionForArticle } from '../data/beginnerGuide';
 import { isValidElement, useEffect, useState, type ComponentProps, type FC } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import ReactMarkdown, { type Components } from 'react-markdown';
@@ -91,6 +92,7 @@ function readInitialArticle(slug: string | null): ArticleResult | null {
 
 export const BlogDetails: FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const guideSection = beginnerSectionForArticle(slug);
   const { hash } = useLocation();
   const safeSlug = slug && isValidSlug(slug) ? slug : null;
   const [result, setResult] = useState<ArticleResult | null>(() => readInitialArticle(safeSlug));
@@ -198,6 +200,13 @@ export const BlogDetails: FC = () => {
           </article>
         </div>
 
+        {guideSection && (
+          <p className="mt-8 text-center">
+            <Link to={`${beginnerGuide.path}#${guideSection}`} lang="tr" className="underline">
+              Bu yazının öğrenme rotası · {beginnerGuide.title}
+            </Link>
+          </p>
+        )}
         <ScrollAnimation direction="up" delay={0.3}>
           <div className="mt-8 sm:mt-12 md:mt-16 text-center">
             <Link to="/blog/" className="inline-block mt-6 px-8 py-3 border-2 border-sky-400/50 rounded-lg font-mono text-lg hover:bg-sky-500/20 hover:border-white hover:text-white transition duration-300 cursor-pointer">← Back to Blog List</Link>

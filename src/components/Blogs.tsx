@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, Filter } from 'lucide-react';
 
+import { articlePath } from '../data/routes';
+import { beginnerGuide } from '../data/beginnerGuide';
 import { blogs } from '../data/blogs';
+import { normalizeSearch } from '../utils/search';
 
 export const BlogList: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -13,13 +16,9 @@ export const BlogList: React.FC = () => {
   const authors = ['All Authors', ...Array.from(new Set(blogs.map((b) => b.author)))];
   const tags = ['All Tags', ...Array.from(new Set(blogs.flatMap((b) => b.tags || [])))];
 
+  const query = normalizeSearch(searchTerm);
   const filteredBlogs = blogs.filter((blog) => {
-    const query = searchTerm.toLowerCase();
-    const matchesSearch =
-      blog.title.toLowerCase().includes(query) ||
-      blog.excerpt.toLowerCase().includes(query) ||
-      blog.author.toLowerCase().includes(query) ||
-      (blog.tags && blog.tags.some(t => t.toLowerCase().includes(query)));
+    const matchesSearch = normalizeSearch([blog.title, blog.excerpt, blog.author, ...blog.tags].join('\n')).includes(query);
 
     const matchesAuthor =
       selectedAuthor === 'All Authors' || blog.author === selectedAuthor;
@@ -31,13 +30,16 @@ export const BlogList: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Blog</h1>
           <p className="text-center max-w-3xl mx-auto mb-12 text-lg font-mono text-custom-cyan/90 leading-relaxed">
             Welcome to Gallipoli's blog section — your gateway to practical insights, tips, and
             stories from the world of cybersecurity.
+          </p>
+          <p className="mb-8 text-center">
+            <Link to={beginnerGuide.path} lang="tr" hrefLang="tr" className="underline">{beginnerGuide.title}</Link>
           </p>
         </motion.div>
 
@@ -49,7 +51,8 @@ export const BlogList: React.FC = () => {
                 <Search size={18} />
               </span>
               <input
-                type="text"
+                type="search"
+                aria-label="Search articles"
                 placeholder="Search blogs..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -62,6 +65,7 @@ export const BlogList: React.FC = () => {
                 <Filter size={15} />
               </span>
               <select
+                aria-label="Filter by topic"
                 value={selectedTag}
                 onChange={(e) => setSelectedTag(e.target.value)}
                 className="w-full bg-black border border-custom-cyan/30 text-custom-cyan rounded-lg pl-9 pr-6 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
@@ -79,6 +83,7 @@ export const BlogList: React.FC = () => {
                 <Filter size={15} />
               </span>
               <select
+                aria-label="Filter by author"
                 value={selectedAuthor}
                 onChange={(e) => setSelectedAuthor(e.target.value)}
                 className="w-full bg-black border border-custom-cyan/30 text-custom-cyan rounded-lg pl-9 pr-6 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
@@ -109,7 +114,7 @@ export const BlogList: React.FC = () => {
                 transition={{ duration: 0.3, delay: index * 0.05 }}
               >
                 <Link
-                  to={`/blog/${blog.slug}`}
+                  to={articlePath(blog.slug)}
                   className="w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
                   style={{ textDecoration: 'none' }}
                 >
@@ -181,7 +186,7 @@ export const BlogList: React.FC = () => {
         </motion.section>
 
       </div>
-    </div>
+    </main>
   );
 };
 

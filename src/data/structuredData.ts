@@ -1,3 +1,4 @@
+import { beginnerGuide, beginnerGuideSections } from './beginnerGuide';
 import { getPageMeta } from './pages';
 import { getEventById } from './events';
 import { pageKey, siteOrigin } from './routes';
@@ -96,9 +97,21 @@ export function getStructuredData(pathname: string) {
     } : {}),
     ...(video ? { subjectOf: { '@id': video['@id'] } } : {}),
   } : undefined;
-  const mainEntity = article ?? eventEntity ?? (path === '/' || path === '/about' || path === '/tr' ? organization : undefined);
+  const isBeginnerGuide = path === pageKey(beginnerGuide.path);
+  const guideList = isBeginnerGuide ? {
+    '@type': 'ItemList',
+    '@id': `${canonical}#okuma-listesi`,
+    name: beginnerGuide.title,
+    itemListElement: beginnerGuideSections.flatMap(({ resources }) => resources).map(({ path, title }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: title,
+      url: new URL(path, siteOrigin).href,
+    })),
+  } : undefined;
+  const mainEntity = article ?? eventEntity ?? guideList ?? (path === '/' || path === '/about' || path === '/tr' ? organization : undefined);
   const webPage = {
-    '@type': path === '/blog' || path === '/events' ? 'CollectionPage'
+    '@type': path === '/blog' || path === '/events' || isBeginnerGuide ? 'CollectionPage'
       : path === '/about' || path === '/tr' ? 'AboutPage'
       : path === '/contact' ? 'ContactPage'
       : 'WebPage',
@@ -120,6 +133,7 @@ export function getStructuredData(pathname: string) {
       ...(article ? [article] : []),
       ...(eventEntity ? [eventEntity] : []),
       ...(video ? [video] : []),
+      ...(guideList ? [guideList] : []),
     ],
   };
 }

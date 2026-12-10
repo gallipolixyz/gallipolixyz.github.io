@@ -31,7 +31,7 @@ Add confirmed event details in `src/data/events.ts` when publishing announcement
 
 ### Search and feed discovery
 
-The build generates complete HTML for public routes, JSON-LD, both XML sitemaps, `robots.txt`, a short `llms.txt` directory and the blog RSS feed at `/feed.xml`. Keep the English and Turkish community profiles aligned in `src/data/community.ts`. Use the source article and event records for names, links, languages and dates.
+The build generates complete HTML for public routes, JSON-LD, both XML sitemaps, `robots.txt`, a short `llms.txt` directory and the blog RSS feed at `/feed.xml`. Update the Turkish beginner guide in `src/data/beginnerGuide.ts`. Keep its reading order tied to the published articles. The guide and its article links are included in both browser navigation and built HTML.
 
 The wildcard in `robots.txt` keeps the public site crawlable. OpenAI and Anthropic document separate crawlers for search and model training. Check their current rules before changing crawler access. [OpenAI crawlers](https://developers.openai.com/api/docs/bots) · [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
 
