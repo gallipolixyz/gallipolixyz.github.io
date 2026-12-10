@@ -4,29 +4,10 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import { ScrollAnimation } from './ScrollAnimation';
 import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism-async-light';
 import { Copy, Check } from 'lucide-react';
-import { articlePath } from '../data/routes';
-import { blogs, formatArticleDate, getRelatedArticles } from '../data/blogs';
+import oneDark from 'react-syntax-highlighter/dist/esm/styles/prism/one-dark';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../utils/articleMarkdown';
-import { Breadcrumbs } from './Breadcrumbs';
 
 const isValidSlug = (slug: string) => /^[a-z0-9-]{1,100}$/.test(slug);
-
-const syntaxStyle = {
-  'pre[class*="language-"]': { background: '#111827', color: '#e2e8f0' },
-  'code[class*="language-"]': { color: '#e2e8f0' },
-  comment: { color: '#aab4c3', fontStyle: 'italic' },
-  prolog: { color: '#aab4c3' },
-  cdata: { color: '#aab4c3' },
-  keyword: { color: '#e9b5ff' },
-  string: { color: '#bbf7d0' },
-  number: { color: '#fde68a' },
-  boolean: { color: '#fde68a' },
-  function: { color: '#a5f3fc' },
-  property: { color: '#bfdbfe' },
-  operator: { color: '#bfdbfe' },
-  deleted: { color: '#fda4af' },
-  inserted: { color: '#bbf7d0' },
-};
 
 function MarkdownPre({ children }: ComponentProps<'pre'>) {
   if (isValidElement<{ className?: string; children?: string }>(children)) {
@@ -43,11 +24,13 @@ function CodeBlock({ language, value }: { language: string; value: string }) {
 
   return (
     <div className="relative my-6 max-w-full overflow-x-auto rounded-lg border border-cyan-900/40 bg-[#181c24]">
-      <div className="flex items-center justify-end gap-3 border-b border-cyan-900/20 px-3 py-2">
+      <div className="rounded-t-lg border-b border-cyan-900/20 bg-[#10141a] px-3 py-3">
         <span className="text-sm text-white" role="status">{copyStatus}</span>
         <button
           type="button"
-          className="rounded border border-cyan-300 px-2 py-1 text-sm text-white hover:bg-cyan-900"
+          aria-label="Copy code"
+          title="Copy"
+          className="absolute right-0 top-0 m-1 rounded-md bg-cyan-600 p-1 text-white hover:bg-cyan-500"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(value);
@@ -58,12 +41,11 @@ function CodeBlock({ language, value }: { language: string; value: string }) {
           }}
         >
           {copyStatus === 'Copied' ? <Check className="mr-1 inline h-3 w-3" /> : <Copy className="mr-1 inline h-3 w-3" />}
-          Copy code
         </button>
       </div>
       <SyntaxHighlighter
         language={language}
-        style={syntaxStyle}
+        style={oneDark}
         tabIndex={0}
         aria-label="Code example"
         customStyle={{ margin: 0, padding: '1rem' }}
@@ -94,7 +76,7 @@ const scrollToHash = (hash: string, behavior: ScrollBehavior = 'smooth') => {
   return true;
 };
 
-type ArticleResult = { slug: string; content?: string; headingId?: string; error?: string };
+type ArticleResult = { slug: string; content?: string; headingId?: string; sourceTitle?: string; error?: string };
 
 function readInitialArticle(slug: string | null): ArticleResult | null {
   const payload = document.getElementById('initial-article')?.textContent;
@@ -110,8 +92,6 @@ function readInitialArticle(slug: string | null): ArticleResult | null {
 export const BlogDetails: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { hash } = useLocation();
-  const blog = blogs.find((entry) => entry.slug === slug);
-  const related = blog ? getRelatedArticles(blog) : [];
   const safeSlug = slug && isValidSlug(slug) ? slug : null;
   const [result, setResult] = useState<ArticleResult | null>(() => readInitialArticle(safeSlug));
   const [zoom, setZoom] = useState<{ slug: string; src: string } | null>(null);
@@ -119,7 +99,7 @@ export const BlogDetails: FC = () => {
   const loading = !!safeSlug && !current;
   const error = !safeSlug ? 'Invalid article identifier.' : current?.error;
   const content = current?.content;
-  const heading = blog?.title ?? safeSlug?.replace(/-/g, ' ') ?? 'Article not found';
+  const heading = current?.sourceTitle ?? safeSlug?.replace(/-/g, ' ') ?? 'Article not found';
 
   useEffect(() => {
     if (!safeSlug) return;
@@ -158,21 +138,12 @@ export const BlogDetails: FC = () => {
       <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: '0 0 200px 100px rgba(14, 116, 144, 0.3), 0 0 400px 200px rgba(14, 116, 144, 0.15)', filter: 'blur(80px)', zIndex: 0 }} />
 
       <div className="container mx-auto max-w-7xl relative z-10">
-        <Breadcrumbs />
         <ScrollAnimation direction="up" delay={0.1}>
           <h1 id={current?.headingId} className="scroll-mt-24 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-4 leading-tight tracking-wide ">
             <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-sky-400 text-transparent bg-clip-text drop-shadow-lg">
               {heading}
             </span>
           </h1>
-          {blog && (
-            <p className="mb-6 text-center text-sky-200">
-              {blog.author}
-              {blog.publishedAt && (
-                <> · <time dateTime={blog.publishedAt}>{formatArticleDate(blog.publishedAt, blog.language ?? 'tr')}</time></>
-              )}
-            </p>
-          )}
         </ScrollAnimation>
 
         {/* Makale çok uzun olduğu için ScrollAnimation ile sarmalanmıyor:
@@ -213,7 +184,7 @@ export const BlogDetails: FC = () => {
                         aria-label={alt ? `Zoom image: ${alt}` : 'Zoom image'}
                         aria-pressed={isZoomed}
                         onClick={() => setZoom(isZoomed ? null : { slug: safeSlug, src })}
-                        className={`my-4 inline-block max-w-full align-middle transition-transform ${isZoomed ? 'relative z-10 scale-125' : ''}`}
+                        className={`my-4 inline-block max-w-full align-middle transition-transform ${isZoomed ? 'relative z-10 scale-150' : ''}`}
                       >
                         <img src={src} alt={alt ?? ''} title={title} className="m-0 h-auto max-w-full rounded-md shadow-md" loading="lazy" decoding="async" />
                       </button>
@@ -226,19 +197,6 @@ export const BlogDetails: FC = () => {
             )}
           </article>
         </div>
-
-        {!!related.length && (
-          <section aria-labelledby="related-articles" className="mx-auto mt-10 max-w-3xl">
-            <h2 id="related-articles" className="text-xl font-semibold">
-              {blog?.language === 'en' ? 'Related articles' : 'İlgili yazılar'}
-            </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-6">
-              {related.map(({ slug, title }) => (
-                <li key={slug}><Link className="underline" to={articlePath(slug)}>{title}</Link></li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <ScrollAnimation direction="up" delay={0.3}>
           <div className="mt-8 sm:mt-12 md:mt-16 text-center">

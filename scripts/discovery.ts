@@ -5,7 +5,6 @@ import { escapeHtml } from './html';
 
 const communityLinks = [
   ['About Gallipoli', '/about/', 'English community profile and mission.'],
-  ['Gallipoli Siber Güvenlik Topluluğu', '/tr/', 'Türkçe topluluk profili ve katılım bilgileri.'],
   ...communityGuide.en.map(({ label, path, text }) => [label, path, text]),
   ['Team and mentors', '/teams/', 'The people behind the community.'],
   ['Contact and official profiles', '/contact/', 'Community email and links to the official Gallipoli profiles.'],

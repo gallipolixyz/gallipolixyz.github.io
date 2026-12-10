@@ -5,6 +5,7 @@ export const routeAliases = {
   '/career': '/programs/#career',
   '/timeline': '/about/#timeline',
   '/social': '/contact/#social',
+  '/tr': '/about/',
 } as const;
 
 export function pageKey(pathname: string) {

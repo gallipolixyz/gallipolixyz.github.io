@@ -37,7 +37,7 @@ export const ComingSoon: React.FC = () => {
   ];
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-custom-cyan flex flex-col items-center justify-center relative overflow-hidden py-20">
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-custom-cyan flex flex-col items-center justify-center relative overflow-hidden py-20">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,255,255,0.1),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(0,255,255,0.05),transparent_50%)]"></div>
@@ -191,7 +191,7 @@ export const ComingSoon: React.FC = () => {
       <div className="absolute bottom-40 left-20 w-1 h-1 bg-custom-cyan/30 rounded-full animate-ping"></div>
       <div className="absolute top-1/2 left-10 w-1 h-1 bg-custom-cyan/40 rounded-full animate-pulse"></div>
       <div className="absolute bottom-20 right-40 w-2 h-2 bg-custom-cyan/60 rounded-full animate-ping"></div>
-    </main>
+    </div>
   );
 };
 

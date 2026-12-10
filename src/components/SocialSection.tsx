@@ -1,14 +1,12 @@
-import { Twitter, Github, Linkedin, Youtube, Instagram, Send, Video } from 'lucide-react';
+import { Twitter, Github, Linkedin, Youtube, Instagram } from 'lucide-react';
 
 export function SocialSection() {
   const socialLinks = [
-    { icon: Twitter, href: 'https://x.com/Gallipolixyz', label: 'Follow us on X' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/company/gallipolixyz', label: 'Connect on LinkedIn' },
-    { icon: Youtube, href: 'https://www.youtube.com/@gallipolixyz', label: 'Watch on YouTube' },
+    { icon: Twitter, href: 'https://twitter.com/gallipolixyz', label: 'Follow us on X' },
+    { icon: Linkedin, href: 'https://linkedin.com/company/gallipolixyz', label: 'Connect on LinkedIn' },
+    { icon: Youtube, href: 'https://youtube.com/@gallipolixyz', label: 'Watch on YouTube' },
     { icon: Github, href: 'https://github.com/gallipolixyz', label: 'Fork on GitHub' },
-    { icon: Instagram, href: 'https://www.instagram.com/gallipolixyz', label: 'Follow on Instagram' },
-    { icon: Send, href: 'https://t.me/gallipolixyz', label: 'Join on Telegram' },
-    { icon: Video, href: 'https://kick.com/gallipolixyz', label: 'Past broadcasts on Kick' },
+    { icon: Instagram, href: 'https://instagram.com/gallipolixyz', label: 'Follow on Instagram' },
   ];
 
   return (
@@ -18,7 +16,7 @@ export function SocialSection() {
         <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-custom-cyan/90 font-mono">
           Join our community across platforms
         </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl mx-auto">
           {socialLinks.map((social, index) => (
             <a
               key={index}
@@ -30,7 +28,7 @@ export function SocialSection() {
             >
               <social.icon className="w-8 h-8 mb-3 text-custom-cyan group-hover:text-white transition-colors" />
               <span className="font-mono text-sm text-custom-cyan group-hover:text-white transition-colors">
-                {social.label}
+                {social.label.split(' ').pop()}
               </span>
             </a>
           ))}

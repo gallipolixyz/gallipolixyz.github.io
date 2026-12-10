@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import { getLanguageAlternates, getMetadataTags, getPageMeta, pages } from '../src/data/pages';
+import { getMetadataTags, getPageMeta, pages } from '../src/data/pages';
 import { blogFeedPath, pageKey, pagePath, siteOrigin } from '../src/data/routes';
 import { getStructuredData, serializeStructuredData } from '../src/data/structuredData';
 import { renderBlogFeed, renderLlmIndex } from './discovery';
@@ -63,9 +63,6 @@ export function staticPages(): Plugin {
         const metadata = getMetadataTags(page).flatMap(({ attribute, key, value }) =>
           value ? [`<meta ${attribute}="${key}" content="${escapeHtml(value)}">`] : []
         );
-        for (const { language, url } of getLanguageAlternates(path)) {
-          metadata.push(`<link rel="alternate" hreflang="${language}" href="${escapeHtml(url)}">`);
-        }
         if (page.indexable) {
           metadata.push(`<link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="${blogFeedPath}">`);
         }

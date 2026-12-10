@@ -25,6 +25,7 @@ export function parseArticleMarkdown(source: string) {
   const firstHeading = body.match(/^# ([^\n]+)(?:\n|$)/);
   return {
     content: firstHeading ? body.slice(firstHeading[0].length) : body,
+    sourceTitle: firstHeading?.[1].trim(),
     headingId: firstHeading ? headingSlug(firstHeading[1].trim()) : undefined,
   };
 }

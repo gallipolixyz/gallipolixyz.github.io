@@ -68,7 +68,7 @@ git push -u origin main
 
 Creating a branch (`git checkout -b feature-branch`) lets you build new features or test bug fixes without impacting anyone else. Once the work is tested and complete, you bring those changes back into the main timeline by merging the branch (`git merge feature-branch`). Instead of making risky changes directly to your stable code (usually the main branch), you create an isolated environment.
 
-![Diagram of a repository: a main timeline with commits c1, c2 and c3, and a feature branch with commits c2a and c2b that merges back into c3, with HEAD pointing to the current commit](/blogs/img/Version_control_git_github/Image3.webp)
+![Diagram of a repository: a main timeline with commits c1, c2 and c3, and a feature branch with commits c2a and c2b that merges back into c3, with HEAD pointing to the current commit](/blogs/img/Version_control_git_github/Image3.png)
 
 ---
 
@@ -76,7 +76,7 @@ Creating a branch (`git checkout -b feature-branch`) lets you build new features
 
 A Remote Repository is a version-controlled project repository hosted on another computer or server, usually accessible over a network. In simple terms: Your local repository is stored on your computer, whereas a remote repository is stored somewhere else, such as GitHub.
 
-![Local repository on your computer and GitHub repository in the cloud, connected by git push and git pull arrows](/blogs/img/Version_control_git_github/Image1.webp)
+![Local repository on your computer and GitHub repository in the cloud, connected by git push and git pull arrows](/blogs/img/Version_control_git_github/Image1.png)
 
 **1. Clone a remote repository**
 
@@ -118,7 +118,7 @@ Conflict Resolution is the process of identifying and resolving incompatible cha
 
 In Git, this commonly happens when two developers modify the same lines of a file and Git cannot automatically determine which change should be retained.
 
-![Git merge conflicts: Branch A sets color = blue, Branch B sets color = red, producing conflict markers in the merged file](/blogs/img/Version_control_git_github/Image2.webp)
+![Git merge conflicts: Branch A sets color = blue, Branch B sets color = red, producing conflict markers in the merged file](/blogs/img/Version_control_git_github/Image2.png)
 
 For Example : two developers are working on the same application.
 

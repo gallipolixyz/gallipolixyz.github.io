@@ -63,13 +63,8 @@ await Promise.all(sitemap.map(async (url) => {
     assert.ok(article?.author?.name && article.headline && article.url === url.href, `Incomplete Article schema: ${pathname}`);
     if (article.datePublished) {
       assert.ok(Number.isFinite(Date.parse(article.datePublished)), `Invalid article publication date: ${pathname}`);
-      assert.ok(html.includes(`<time datetime="${article.datePublished}">`), `Missing visible article date: ${pathname}`);
       assert.ok(html.includes(`property="article:published_time" content="${article.datePublished}"`), `Missing share date: ${pathname}`);
     }
-  }
-  if (/^\/(blog|events)\/[^/]+\/$/.test(pathname)) {
-    assert.ok(graph.some((node) => node['@type'] === 'BreadcrumbList' && node.itemListElement.length === 3));
-    assert.match(html, /aria-label="Breadcrumb"/);
   }
   if (/^\/events\/[^/]+\/$/.test(pathname)) {
     const event = graph.find((node) => node['@type'] === 'EducationEvent');
@@ -109,21 +104,12 @@ for (const sitemapName of ['sitemap.xml', 'video-sitemap.xml']) {
   assert.ok(robots.includes(`Sitemap: ${origin}/${sitemapName}`));
 }
 
-const profiles = [['/about/', 'en'], ['/tr/', 'tr']];
-for (const [pathname, language] of profiles) {
-  assert.ok(canonicalPaths.has(pathname), `Community profile missing from sitemap: ${pathname}`);
-  const html = await readPage(pathname);
-  assert.ok(html.includes(`<html lang="${language}">`), `Incorrect profile language: ${pathname}`);
-  for (const [targetPath, targetLanguage] of profiles) {
-    assert.ok(html.includes(`rel="alternate" hreflang="${targetLanguage}" href="${origin}${targetPath}"`));
-  }
-}
-assert.match(await readPage('/'), /<a [^>]+href="\/tr\/"/);
+assert.ok(!canonicalPaths.has('/tr/'));
+assert.match(await readPage('/tr/'), /http-equiv="refresh" content="0;url=\/about\/"/);
 
 const llmIndex = await readOutput('llms.txt');
 assert.match(llmIndex, /^# Gallipoli\n\n> Gallipoli/);
 const llmLinks = [...llmIndex.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(([, link]) => new URL(link));
-assert.ok(llmLinks.some((url) => url.pathname === '/tr/'), 'LLM index needs a Turkish profile link');
 for (const url of llmLinks.filter((url) => url.origin === origin)) {
   if (canonicalPaths.has(url.pathname)) continue;
   assert.ok(['/sitemap.xml', '/feed.xml'].includes(url.pathname), `Non-canonical ${url.href} in llms.txt`);
