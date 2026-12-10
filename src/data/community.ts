@@ -14,14 +14,14 @@ export const communityDescription = {
 export const communityPurpose = {
   tr: {
     heading: 'Gelibolu’yu neden kurduk?',
-    mission: 'Yapay zekâyla birlikte gündem iyice hızlandı. Bir gelişmeyi daha anlamaya çalışırken yenisi çıkıyor. Gelibolu’yu, bu akışın içinde siber güvenlikte neyin değiştiğini ve neye zaman ayırmaya değer olduğunu beraber konuşmak için kurduk.',
+    mission: 'Her gün siber güvenlikte yeni bir şey oluyor. Yapay zekâyla birlikte bu tempo iyice arttı. Hepsine yetişmek zorunda değilsin. Gelibolu’da herkes kendi alanında takip ettiklerini getiriyor, neye vakit ayırmaya değer beraber konuşuyoruz.',
     people: 'Aramızda yazılım geliştirenler, üniversitede ders verenler, bug bounty ile uğraşanlar ve sosyal medyada içerik üretenler var. Herkes kendi alanında takip ettiği şeyleri masaya getiriyor. Online buluşmalarda bunları konuşuyor, araştırmalarımızı ve makalelerimizi Türkçe ve İngilizce yayımlıyoruz.',
     visionHeading: 'Nereye varmak istiyoruz?',
     vision: 'Hepimiz aynı gündemi tek başımıza takip etmek zorunda kalmadan ilerleyebilelim istiyoruz. Önceliğimiz siber güvenlik. Buradan başlayıp yapay zekâ ve yazılımdaki değişimlerin işimizi, kariyerimizi ve bundan sonra ne öğreneceğimizi nasıl etkilediğini birlikte anlamaya çalışıyoruz.',
   },
   en: {
     heading: 'Why we started Gallipoli',
-    mission: 'Since AI picked up pace, it’s been harder to keep up. By the time you’ve made sense of one change, another has landed. We started Gallipoli to talk through what’s changing in cybersecurity and figure out together what’s worth our time.',
+    mission: 'Something new happens in cybersecurity every day, and AI has only made things move faster. You don’t have to keep up with it all. At Gallipoli, we bring what we’ve been following in our own fields and talk through what’s worth our time.',
     people: 'Some of us build software, teach at universities, work on bug bounties or make content for social media. We each bring what we’ve been following in our own field. We talk it through at online meetups and publish our research and articles in Turkish and English.',
     visionHeading: 'Where we want to go',
     vision: 'We want to make it easier for people to keep learning without having to follow every development on their own. Cybersecurity comes first. From there, we look at how changes in AI and software affect our work, our careers and what we choose to learn next.',

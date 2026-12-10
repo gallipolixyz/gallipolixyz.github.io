@@ -29,7 +29,7 @@ export function Hero({ language = 'en' }: { language?: 'tr' | 'en' }): React.Rea
         <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
           {tr ? 'Siber güvenliği beraber öğreniyoruz.' : 'Let’s learn cybersecurity together.'}
         </h1>
-        <p className="mb-5 mt-4 max-w-xl leading-relaxed text-ink sm:text-lg">{tr ? 'Siber güvenliğe meraklıysan bu kadar hızlı değişen gündemi tek başına takip etmek zorunda değilsin. Gelibolu’da neye zaman ayırmaya değer, beraber konuşuyoruz.' : 'Into cybersecurity? You don’t have to keep up with every change on your own. At Gallipoli, we talk through what’s worth our time.'}</p>
+        <p className="mb-5 mt-4 max-w-xl leading-relaxed text-ink sm:text-lg">{tr ? 'Siber güvenlikte kafana takılan bir şey varsa, gel beraber bakalım. Biz de böyle öğreniyoruz. Biri bir soru soruyor, biri denediğini anlatıyor, derken hepimiz bir şey öğreniyoruz.' : 'Got a cybersecurity question? Let’s look at it together. That’s how we learn here. Someone asks a question, someone shares what they tried, and we all learn something.'}</p>
         <div className="flex flex-wrap gap-2">
           <a className="brand-action inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-semibold" href={telegramUrl} data-track="join_click" data-placement="hero">
             {tr ? 'Telegram’da bize katıl' : 'Come join us on Telegram'}
