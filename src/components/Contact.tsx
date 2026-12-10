@@ -1,11 +1,10 @@
 import { pageCopy } from '../data/siteCopy';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { ApplicationForm } from './ApplicationForm';
-import { applicationEndpoint } from '../data/applicationConfig';
 import { careerApplicationLink, careerInquiryLink, contactEmail } from '../data/career';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Mail,
   Briefcase,
@@ -20,14 +19,17 @@ import {
 } from 'lucide-react';
 import { accentStyle, type Accent } from '../utils/accent';
 
-type TabType = 'contact' | 'career' | 'guest';
+export type ContactTab = 'contact' | 'career' | 'guest';
 
-export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
+export function Contact({ language = 'en', activeTab = 'contact', endpoint, staticView = false }: {
+  language?: SiteLanguage;
+  activeTab?: ContactTab;
+  endpoint?: string;
+  staticView?: boolean;
+}): React.ReactElement {
   const tr = language === 'tr';
   const copy = pageCopy[language].contact;
   const path = sitePaths.contact[language];
-  const { hash } = useLocation();
-  const activeTab = hash === '#career' ? 'career' : hash === '#guest' ? 'guest' : 'contact';
   const [copyStatus, setCopyStatus] = useState('');
   const copiedLabel = tr ? 'Adres kopyalandı.' : 'Email copied.';
   const copied = copyStatus === copiedLabel;
@@ -43,7 +45,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
     }
   }
 
-  const tabs: { id: TabType; label: string; icon: typeof Mail; accent: Accent }[] = [
+  const tabs: { id: ContactTab; label: string; icon: typeof Mail; accent: Accent }[] = [
     { id: 'contact', label: tr ? 'Bize e-postadan ulaşabilirsin' : 'Contact', icon: Mail, accent: 'cyan' },
     { id: 'career', label: tr ? 'Kariyer' : 'Career', icon: Briefcase, accent: 'amber' },
     { id: 'guest', label: tr ? 'Konuşma önerisi' : 'Be a Guest', icon: Mic, accent: 'violet' },
@@ -51,12 +53,12 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
   const activeAccent = tabs.find((tab) => tab.id === activeTab)?.accent ?? 'cyan';
 
   return (
-    <div className="min-h-screen bg-canvas text-ink pt-28 pb-20 px-4">
+    <div className="min-h-screen bg-canvas text-ink pt-28 pb-20 px-4" data-static-contact={staticView ? "" : undefined}>
       <div className="max-w-4xl mx-auto">
         {/* Header Section */}
         <header className="page-masthead mb-8">
           <motion.h1
-            initial={{ opacity: 0, y: -10 }}
+            initial={staticView ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="text-4xl md:text-5xl font-bold font-mono tracking-tight text-ink mb-4"
@@ -64,7 +66,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
             {copy.title}
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={staticView ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-muted font-mono text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
@@ -81,8 +83,9 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
             return (
               <Link
                 key={tab.id}
-                to={tab.id === 'contact' ? path : `${path}#${tab.id}`}
-                aria-current={isActive ? 'location' : undefined}
+                to={tab.id === 'contact' && !staticView ? path : `${path}#${tab.id}`}
+                aria-current={isActive && !staticView ? 'location' : undefined}
+                data-contact-tab={tab.id}
                 style={accentStyle(tab.accent)}
                 className={`flex flex-col items-center justify-center py-4 px-1 sm:px-6 rounded-xl text-xs sm:font-mono sm:text-base transition-all duration-300 relative group border ${
                   isActive
@@ -108,12 +111,12 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-panel rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-panel rounded-full blur-3xl pointer-events-none" />
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={!staticView}>
             {/* TAB 1: CONTACT */}
-            {activeTab === 'contact' && (
+            {(staticView || activeTab === 'contact') && (
               <motion.div
-                key="contact-tab"
-                initial={{ opacity: 0, y: 15 }}
+                key="contact-tab" id="contact" data-contact-panel="contact" style={accentStyle("cyan")}
+                initial={staticView ? false : { opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3 }}
@@ -151,7 +154,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                       <span>{tr ? "E-posta gönder" : "Send an email"}</span>
                     </a>
 
-                    <button
+                    {!staticView && <button
                       onClick={handleCopyEmail}
                       className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300"
                     >
@@ -166,7 +169,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                           <span>{tr ? "Adresi kopyala" : "Copy email address"}</span>
                         </>
                       )}
-                    </button>
+                    </button>}
                   </div>
                 </div>
 
@@ -196,17 +199,17 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                 {/* Response Time Alert */}
                 <div className="rounded-xl border border-line bg-panel p-4 text-center">
                   <p className="text-zinc-400 font-mono text-xs sm:text-sm">
-                    {tr ? 'Belirli bir tarihe yetişmesi gereken bir konudan söz ediyorsan e-postanın başlığına yaz.' : 'If there’s a date we should know about, put it in the subject line.'}
+                    {tr ? 'Genelde 24–48 saat içinde dönüyoruz. Belirli bir tarihe yetişmesi gereken bir konuysa e-postanın başlığına yaz.' : 'We usually reply within 24–48 hours. If there’s a date we should know about, put it in the subject line.'}
                   </p>
                 </div>
               </motion.div>
             )}
 
             {/* TAB 2: CAREER */}
-            {activeTab === 'career' && (
+            {(staticView || activeTab === 'career') && (
               <motion.div
-                key="career-tab" id="career" style={{ scrollMarginTop: "7rem" }}
-                initial={{ opacity: 0, y: 15 }}
+                key="career-tab" id="career" data-contact-panel="career" style={{ ...accentStyle("amber"), scrollMarginTop: "7rem" }}
+                initial={staticView ? false : { opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3 }}
@@ -279,10 +282,10 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                   </div>
                 </div>
 
-                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="career" language={language} />}
+                {endpoint && <ApplicationForm endpoint={endpoint} type="career" language={language} />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  {!applicationEndpoint && <a
+                  {!endpoint && <a
                     href={tr ? `mailto:${emailAddress}?subject=${encodeURIComponent("Gelibolu kariyer başvurusu")}` : careerApplicationLink}
                     className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                   >
@@ -305,10 +308,10 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
             )}
 
             {/* TAB 3: BE A GUEST */}
-            {activeTab === 'guest' && (
+            {(staticView || activeTab === 'guest') && (
               <motion.div
-                key="guest-tab" id="guest" style={{ scrollMarginTop: "7rem" }}
-                initial={{ opacity: 0, y: 15 }}
+                key="guest-tab" id="guest" data-contact-panel="guest" style={{ ...accentStyle("violet"), scrollMarginTop: "7rem" }}
+                initial={staticView ? false : { opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3 }}
@@ -383,7 +386,7 @@ export function Contact({ language = 'en' }: { language?: SiteLanguage }) {
                   </div>
                 </div>
 
-                {applicationEndpoint && <ApplicationForm endpoint={applicationEndpoint} type="guest" language={language} />}
+                {endpoint && <ApplicationForm endpoint={endpoint} type="guest" language={language} />}
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <a

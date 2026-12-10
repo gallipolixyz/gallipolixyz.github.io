@@ -1,3 +1,6 @@
+import { MemoryRouter } from 'react-router-dom';
+import { Contact } from '../src/components/Contact';
+import { SocialSection } from '../src/components/SocialSection';
 import { sitePaths } from '../src/data/siteLanguage';
 import { About } from '../src/components/About';
 import { blogCopy, blogPaths } from '../src/data/blogCopy';
@@ -23,7 +26,7 @@ import { careerApplicationLink, careerInquiryLink, contactEmail } from '../src/d
 import { getAllEvents, getEventById, getPastEvents, getUpcomingEvents } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
 import { articlePath, eventPath, pageKey } from '../src/data/routes';
-import { communityChannels, telegramUrl } from '../src/data/communityChannels';
+import { telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
 import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
 import { escapeHtml as e } from './html';
@@ -58,13 +61,13 @@ function section(id: string, title: string, body: string) {
   return `<section class="mt-8" id="${e(id)}"><h2 class="text-2xl font-bold">${e(title)}</h2>${body}</section>`;
 }
 
-function shell(body: string, language: 'tr' | 'en' = 'en', landing = false) {
+function shell(body: string, language: 'tr' | 'en' = 'en', landing = false, fixedHeader = false) {
   const links = language === 'tr'
     ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['English', '/']]
     : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : navItems;
   const label = language === 'tr' ? 'Ana menü' : 'Main navigation';
-  const mainClass = landing ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';
-  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
+  const mainClass = landing || fixedHeader ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';
+  return `<div class="min-h-screen bg-canvas text-ink"><nav aria-label="${label}" lang="${language}" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4${fixedHeader ? ' fixed inset-x-3 top-3 z-50 rounded-xl border border-line bg-canvas/95' : ''}">${links.map(([text, url]) => link(text, url)).join('')}</nav><main id="main-content" class="${mainClass}">${body}</main>${renderToStaticMarkup(createElement(CommunityFooter, { language }))}</div>`;
 }
 
 export async function readStaticArticle(path: string, outputDir: string) {
@@ -121,10 +124,8 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     return shell(`${title}<p>${link('Get event announcements on Telegram', telegramUrl)}</p>${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
   }
 
-  const careerForm = endpoint && (path.endsWith('/programs') || path.endsWith('/contact'))
+  const careerForm = endpoint && path.endsWith('/programs')
     ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'career', language: page.language })) : '';
-  const guestForm = endpoint && path.endsWith('/contact')
-    ? renderToStaticMarkup(createElement(ApplicationForm, { endpoint, type: 'guest', language: page.language })) : '';
   const help = tr ? 'Başvuruyla ilgili bize yaz' : 'Email the team about applying';
   const email = `mailto:${contactEmail}`;
   const careerEntry = careerForm || `<p>${link(tr ? 'Başvuruna e-postayla başla' : 'Start application by email', tr ? `${email}?subject=Gelibolu%20kariyer%20başvurusu` : careerApplicationLink)}</p>`;
@@ -176,7 +177,9 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
       return shell(`${masthead}${section('team', tr ? 'Ekibimiz' : 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · <span lang="en">${e(member.role)}</span></li>`).join('')}</ul>`)}${section('mentors', tr ? 'Mentorlarımız' : 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · <span lang="en">${e(mentor.role)}</span></li>`).join('')}</ul>`)}`, page.language);
     case '/contact':
     case '/tr/contact':
-      return shell(`${masthead}<p>${link(contactEmail, email)}</p>${section('career', careerTitle, `${careerEntry}<p>${link(help, careerInquiryLink)}</p>`)}${section('guest', tr ? 'Bizimle ne konuşmak isterdin?' : 'Have an idea for a talk?', guestForm || `<p>${link(tr ? 'Fikrini e-postayla gönder' : 'Send us your talk idea by email', email)}</p>`)}${section('application-data', tr ? 'Başvuru bilgilerini nasıl kullanıyoruz?' : 'How we use application information', `<p>${tr ? 'Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz.' : 'We use your details to review your application and get back to you.'}</p>`)}${section('social', tr ? 'Bizi başka nerede bulabilirsin?' : 'Find us elsewhere', `<ul>${communityChannels.map(({ name, url }) => `<li>${link(name, url)}</li>`).join('')}</ul>`)}`, page.language);
+      return shell(renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [sitePaths.contact[page.language]] },
+        createElement(Contact, { language: page.language, endpoint, staticView: true })))
+        + renderToStaticMarkup(createElement(SocialSection, { language: page.language })), page.language, false, true);
     default:
       return shell(intro);
   }

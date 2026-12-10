@@ -305,3 +305,25 @@ html::-webkit-scrollbar-thumb:hover {
   -ms-overflow-style: none;  /* IE ve Edge */
   scrollbar-width: none;     /* Firefox */
 }
+
+[data-static-contact] [data-contact-panel]:not([data-contact-panel="contact"]) {
+  display: none;
+}
+
+[data-static-contact]:has(#career:target, #guest:target) [data-contact-panel="contact"] {
+  display: none;
+}
+
+[data-static-contact] [data-contact-panel]:target {
+  display: block;
+}
+
+[data-static-contact]:has(#career:target, #guest:target) [data-contact-tab="contact"] {
+  @apply border-line text-zinc-400;
+}
+
+[data-static-contact]:has(#career:target) [data-contact-tab="career"],
+[data-static-contact]:has(#guest:target) [data-contact-tab="guest"] {
+  border-color: rgb(var(--accent));
+  color: rgb(var(--accent));
+}

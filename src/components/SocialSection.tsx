@@ -1,19 +1,20 @@
+import React from 'react';
 import type { SiteLanguage } from '../data/siteLanguage';
 import { communityChannels } from '../data/communityChannels';
 import { Twitter, Github, Linkedin, Youtube, Instagram, Send, Video } from 'lucide-react';
 import { accentStyle, type Accent } from '../utils/accent';
 
-export function SocialSection({ language = 'en' }: { language?: SiteLanguage }) {
+export function SocialSection({ language = 'en' }: { language?: SiteLanguage }): React.ReactElement {
   const tr = language === 'tr';
 
   const socialLinks: { icon: typeof Twitter; name: (typeof communityChannels)[number]['name']; label: string; accent: Accent }[] = [
-    { icon: Send, name: 'Telegram', label: 'Join the Telegram group', accent: 'cyan' },
-    { icon: Video, name: 'Kick', label: 'Watch live on Kick', accent: 'emerald' },
     { icon: Twitter, name: 'X', label: 'Follow us on X', accent: 'white' },
     { icon: Linkedin, name: 'LinkedIn', label: 'Connect on LinkedIn', accent: 'sky' },
     { icon: Youtube, name: 'YouTube', label: 'Watch on YouTube', accent: 'red' },
     { icon: Github, name: 'GitHub', label: 'Fork on GitHub', accent: 'white' },
     { icon: Instagram, name: 'Instagram', label: 'Follow on Instagram', accent: 'fuchsia' },
+    { icon: Send, name: 'Telegram', label: 'Join the Telegram group', accent: 'cyan' },
+    { icon: Video, name: 'Kick', label: 'Watch live on Kick', accent: 'emerald' },
   ];
 
   return (
@@ -23,7 +24,7 @@ export function SocialSection({ language = 'en' }: { language?: SiteLanguage }) 
         <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-zinc-300 font-mono">
           {tr ? "Telegram’da sohbet edebilir, YouTube’da bir kayıt izleyebilir ya da GitHub’da ne yaptığımıza bakabilirsin." : "Come talk on Telegram, watch a recording on YouTube or see what we’re building on GitHub."}
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl mx-auto">
           {socialLinks.map((social, index) => (
             <a
               key={index}

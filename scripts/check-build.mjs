@@ -147,6 +147,16 @@ for (const path of ['programs', 'events', 'teams', 'contact']) {
   assert.ok((await readPage(`/${path}/`)).includes(`hreflang="tr" href="${origin}/tr/${path}/"`));
 }
 
+for (const path of ['/contact/', '/tr/contact/']) {
+  const html = await readPage(path);
+  assert.match(html, /data-static-contact=""/, `Missing first-load contact layout: ${path}`);
+  for (const tab of ['contact', 'career', 'guest']) {
+    assert.ok(html.includes(`data-contact-tab="${tab}"`), `Missing contact tab: ${tab}`);
+    assert.ok(html.includes(`data-contact-panel="${tab}"`), `Missing contact panel: ${tab}`);
+  }
+  assert.ok(html.includes('id="social"'), `Missing social cards: ${path}`);
+}
+
 const endpoint = process.env.VITE_APPLICATION_ENDPOINT;
 if (endpoint) {
   const action = `action="${endpoint}" method="post"`;
