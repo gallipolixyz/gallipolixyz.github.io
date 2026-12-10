@@ -1,3 +1,4 @@
+import { careerFormHelpText, careerFormUrl, careerInquiryLink } from '../data/career';
 
 export function Career() {
   return (
@@ -113,7 +114,7 @@ export function Career() {
 
     <div className="flex justify-center">
       <a
-        href="https://docs.google.com/forms/d/1XJPbnDmhhoLHa19oPkcCG4J9TFbk77PB5F-KFV0axFc/viewform?ts=69873a71&edit_requested=true"
+        href={careerFormUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="click-ripple interactive-hover px-8 py-4 bg-custom-cyan/10 border border-custom-cyan/50 rounded-lg font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
@@ -123,7 +124,7 @@ export function Career() {
     </div>
 
     <p className="mt-4 text-sm text-custom-cyan/70">
-      The form will open in a new tab. Your CV will be securely uploaded to our system.
+      {careerFormHelpText} <a href={careerInquiryLink} className="text-custom-cyan underline">Email the team</a>.
     </p>
   </div>
 </section>

@@ -99,6 +99,10 @@ const missingPage = await readOutput('404.html');
 assert.match(missingPage, /name="robots" content="noindex"/);
 assert.doesNotMatch(missingPage, /rel="canonical"|sessionStorage\.redirect|\/src\/main\.tsx/);
 
+for (const path of ['/programs/', '/contact/']) {
+  assert.match(await readPage(path), /mailto:contact@gallipoli\.xyz\?subject=Career%20Matching%20Program%20application%20access/);
+}
+
 const youtubeViews = JSON.parse(await readOutput('youtube-views.json'));
 assert.ok(Number.isSafeInteger(youtubeViews.views) && youtubeViews.views >= 0);
 assert.ok(Number.isFinite(Date.parse(youtubeViews.updatedAt)));
