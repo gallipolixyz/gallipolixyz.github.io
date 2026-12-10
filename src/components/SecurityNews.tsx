@@ -1,5 +1,5 @@
 import React from 'react';
-import { cyberWatchPath } from '../data/cyberWatch';
+import { cyberWatchPaths } from '../data/cyberWatch';
 import { ArrowUpRight } from 'lucide-react';
 import { alert, articles, updatedAt } from '../data/security-news.json';
 
@@ -30,8 +30,8 @@ export function SecurityNews({ language = 'en' }: { language?: 'en' | 'tr' }) {
           <p className="text-xs text-muted">
             {tr ? 'Güncellendi' : 'Updated'} <time dateTime={updatedAt}>{dateFormat.format(new Date(updatedAt))}</time>
           </p>
-          <a href={cyberWatchPath} hrefLang="en" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
-            {tr ? 'Cyber Watch (İngilizce)' : 'Open Cyber Watch'} <ArrowUpRight aria-hidden="true" size={14} />
+          <a href={cyberWatchPaths[language]} hrefLang={language} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
+            {tr ? 'Cyber Watch’u aç' : 'Open Cyber Watch'} <ArrowUpRight aria-hidden="true" size={14} />
           </a>
         </div>
       </div>

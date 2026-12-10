@@ -1,4 +1,4 @@
-import { cyberWatchPath } from './data/cyberWatch';
+import { cyberWatchPaths } from './data/cyberWatch';
 import { pairedPage, sitePaths } from './data/siteLanguage';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
@@ -66,9 +66,9 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path={cyberWatchPath} element={
-          <Suspense fallback={<main id="main-content" lang="en" className="mx-auto max-w-6xl px-4 pt-28"><h1 className="text-4xl font-bold">Cyber Watch</h1><p role="status">Loading updates…</p></main>}>
-            <CyberWatch />
+        <Route path={cyberWatchPaths[language]} element={
+          <Suspense fallback={<main id="main-content" lang={language} className="mx-auto max-w-6xl px-4 pt-28"><h1 className="text-4xl font-bold">Cyber Watch</h1><p role="status">{language === "tr" ? "Güncellemeler yükleniyor…" : "Loading updates…"}</p></main>}>
+            <CyberWatch language={language} />
           </Suspense>
         } />
         <Route path="/blog" element={<BlogList />} />

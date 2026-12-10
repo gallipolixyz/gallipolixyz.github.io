@@ -1,4 +1,4 @@
-export const cyberWatchPath = '/cyber-watch/';
+export const cyberWatchPaths = { en: '/cyber-watch/', tr: '/tr/cyber-watch/' } as const;
 export const cyberWatchDataPath = '/cyber-watch-data.json';
 export const cyberWatchArchivePath = '/cyber-watch-archive.json';
 

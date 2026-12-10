@@ -1,4 +1,5 @@
-import { cyberWatchPath } from './cyberWatch';
+import { cyberWatchCopy } from './cyberWatchCopy';
+import { cyberWatchPaths } from './cyberWatch';
 import { languagePairs, sitePaths } from './siteLanguage';
 import { pageCopy } from './siteCopy';
 import { blogCopy, blogPaths } from './blogCopy';
@@ -41,7 +42,8 @@ interface PageMeta {
 }
 
 export const pages: Record<string, PageMeta> = {
-  [pageKey(cyberWatchPath)]: { title: 'Cyber Watch', description: 'Track current security advisories, patches, confirmed exploitation and service incidents with Gallipoli.' },
+  [pageKey(cyberWatchPaths.en)]: { title: cyberWatchCopy.en.title, description: cyberWatchCopy.en.description, language: 'en' },
+  [pageKey(cyberWatchPaths.tr)]: { title: cyberWatchCopy.tr.title, description: cyberWatchCopy.tr.description, language: 'tr' },
   '/': { title: 'Gallipoli | Volunteer Cybersecurity Community', description: communityDescription.en },
   [pageKey(aboutPaths.tr)]: { title: 'Gelibolu hakkında', description: 'Gelibolu’da siber güvenliği nasıl beraber öğrendiğimizi ve nasıl bir topluluk olmak istediğimizi anlatıyoruz.', language: 'tr' },
   '/about': { title: 'About Gallipoli', description: 'Meet our volunteer cybersecurity community and discover its mission and history.' },

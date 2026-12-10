@@ -1,3 +1,4 @@
+import { cyberWatchPaths } from './cyberWatch';
 import { blogPaths } from './blogCopy';
 import { aboutPaths } from './community';
 import { pageKey } from './routes';
@@ -13,6 +14,7 @@ export const sitePaths = {
 
 export const languagePairs = [
   { en: '/', tr: '/tr/' },
+  cyberWatchPaths,
   { en: '/community/', tr: '/topluluk/' },
   blogPaths,
   aboutPaths,
