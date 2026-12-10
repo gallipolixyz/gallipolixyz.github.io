@@ -41,15 +41,15 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-DkJnMu3i.js"></script>
+  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-d8GoCoI0.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-5TYtcXB1.css">
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/community/">Community</a><a class="underline" href="/tr/">Türkçe</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="insecure-direct-object-reference-idor">Insecure Direct Object Reference (IDOR)</h1><p>Matjaz Madon · <time datetime="2026-03-19T17:06:04Z">March 19, 2026</time></p></header><p>So here&#x27;s the thing—IDOR isn&#x27;t flashy. It&#x27;s just… a missing check.</p>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/">Home</a><a class="underline" href="/cyber-watch/">Cyber Watch</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/community/">Community</a><a class="underline" href="/tr/">Türkçe</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="insecure-direct-object-reference-idor">Insecure Direct Object Reference (IDOR)</h1><p>Matjaz Madon · <time datetime="2026-03-19T17:06:04Z">March 19, 2026</time></p></header><p>So here&#x27;s the thing—IDOR isn&#x27;t flashy. It&#x27;s just… a missing check.</p>
 <p>You change a number in a URL, hit enter, and suddenly you&#x27;re looking at someone else&#x27;s data. That&#x27;s it. That&#x27;s the bug.</p>
 <p><img src="/blogs/img/idor/idor.png" alt="IDOR diagram" loading="lazy" decoding="async"/></p>
 <p>In simple terms, <strong>Insecure Direct Object Reference</strong> happens when an application exposes internal identifiers (like user IDs or file names) and doesn&#x27;t verify whether the requester should actually have access.</p>

@@ -41,15 +41,15 @@
 
     gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
   </script>
-  <script type="module" crossorigin src="/assets/index-DkJnMu3i.js"></script>
+  <script type="module" crossorigin src="/assets/index-CJoFfdgI.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cbv5qDf7.js">
   <link rel="modulepreload" crossorigin href="/assets/icons-D3y5TCb-.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-d8GoCoI0.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-5TYtcXB1.css">
 </head>
 
 <body>
-  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/">Home</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/community/">Community</a><a class="underline" href="/tr/">Türkçe</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="five-bounties-one-bug-exploiting-the-same-ssrf-via-five-unique-techniques">Five Bounties, One Bug: Exploiting the Same SSRF via Five Unique Techniques</h1><p>Kayra Oksuz · <time datetime="2025-05-30T19:37:13Z">May 30, 2025</time></p></header><h2 id="introduction"><strong>Introduction</strong></h2>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink"><nav aria-label="Main navigation" lang="en" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/">Home</a><a class="underline" href="/cyber-watch/">Cyber Watch</a><a class="underline" href="/about/">About</a><a class="underline" href="/programs/">Programs</a><a class="underline" href="/events/">Events</a><a class="underline" href="/blog/">Blog</a><a class="underline" href="/community/">Community</a><a class="underline" href="/tr/">Türkçe</a><a class="underline" href="/teams/">Team</a><a class="underline" href="/contact/">Contact</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="five-bounties-one-bug-exploiting-the-same-ssrf-via-five-unique-techniques">Five Bounties, One Bug: Exploiting the Same SSRF via Five Unique Techniques</h1><p>Kayra Oksuz · <time datetime="2025-05-30T19:37:13Z">May 30, 2025</time></p></header><h2 id="introduction"><strong>Introduction</strong></h2>
 <p>Gallipoli is a cybersecurity community that blends hacker culture with strategic thinking, placing technical production and knowledge sharing at its core. Our goal is to cultivate individuals with deep technical expertise while fostering a collaborative learning culture that drives collective growth.</p>
 <p>As the leader of this community, I strive to support security research, red team simulations, and open-source development under the Gallipoli umbrella.</p>
 <p>In this article, I&#x27;ll walk through a server-side request forgery (SSRF) vulnerability I discovered during my individual research - demonstrating how I was able to exploit it using five different techniques. For each bypass, I&#x27;ll share the logic behind the attack, the reward it led to, and how the corresponding defensive fix fell short.</p>
