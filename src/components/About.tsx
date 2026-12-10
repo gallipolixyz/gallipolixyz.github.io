@@ -21,7 +21,7 @@ export function About() {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-custom-cyan py-20">
+    <div className="min-h-screen bg-canvas text-ink py-20">
       <div className="container mx-auto px-4">
         {/* Introduction */}
         <section className="mb-20">
@@ -44,7 +44,7 @@ export function About() {
 
 
         {/* Video Gallery */}
-        <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+        <section className="mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
           <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
             What Experts Say About Gallipoli_
           </h2>
@@ -57,7 +57,7 @@ export function About() {
             ].map((id) => (
               <div
                 key={id}
-                className="relative w-full rounded-xl overflow-hidden border border-custom-cyan/30"
+                className="relative w-full rounded-xl overflow-hidden border border-line"
                 style={{ paddingTop: "56.25%" }}
               >
                 <iframe
@@ -74,8 +74,7 @@ export function About() {
         </section>
 
         {/* Our Story */}
-        <section className="relative overflow-hidden mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent" />
+        <section className="relative overflow-hidden mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our Story_</h2>
           <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
                         <p className="mb-6">
@@ -92,7 +91,7 @@ export function About() {
 
         {/* Our Impact */}
         <section className="relative mb-20 overflow-hidden rounded-2xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.08),rgba(0,0,0,0)_58%)]" />
+
           <div className="relative max-w-6xl mx-auto">
             <div className="mb-10 text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Impact_</h2>
@@ -101,10 +100,10 @@ export function About() {
               </p>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-custom-cyan/20 bg-custom-cyan/[0.03] p-5 md:p-7 backdrop-blur-sm">
-              <div className="absolute inset-x-0 top-0 h-px bg-custom-cyan/35" />
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-brand/[0.03] p-5 md:p-7 backdrop-blur-sm">
+              <div className="absolute inset-x-0 top-0 h-px bg-brand/35" />
               <div className="relative z-10 mb-6">
-                <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-custom-cyan mb-2">
+                <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-ink mb-2">
                   Featured Impact Metrics
                 </h3>
                 <p className="font-mono text-sm text-zinc-400">
@@ -117,7 +116,7 @@ export function About() {
                   <div
                     key={index}
                     style={accentStyle(stat.accent)}
-                    className="relative overflow-hidden rounded-2xl border border-accent/30 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.15),rgb(var(--accent)/0.045)_48%,rgba(0,0,0,0)_84%)] p-8 md:p-10 text-center backdrop-blur-sm flex flex-col items-center justify-center shadow-[0_0_22px_rgb(var(--accent)/0.08)] transition-all duration-300 hover:scale-[1.02] hover:border-accent/50 hover:bg-accent/10 hover:shadow-[0_0_24px_rgb(var(--accent)/0.18)]"
+                    className="relative overflow-hidden rounded-2xl border border-line bg-panel p-8 md:p-10 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-control hover:bg-accent/10"
                   >
                     <span className="text-5xl md:text-6xl font-bold text-accent mb-3">
                       {stat.value}
@@ -131,9 +130,9 @@ export function About() {
             </div>
 
             <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-              <div style={accentStyle('violet')} className="relative overflow-hidden rounded-2xl border border-accent/20 bg-accent/[0.03] p-5 md:p-7 backdrop-blur-sm">
-                <div className="absolute inset-x-0 top-0 h-px bg-accent/50" />
-                <div className="relative z-10 mb-6 rounded-xl border border-accent/15 bg-black/20 px-4 py-3">
+              <div style={accentStyle('violet')} className="relative overflow-hidden rounded-2xl border border-line bg-panel p-5 md:p-7 backdrop-blur-sm">
+                <div className="absolute inset-x-0 top-0 h-px bg-panel" />
+                <div className="relative z-10 mb-6 rounded-xl border border-line bg-black/20 px-4 py-3">
                   <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-accent mb-2">
                     Reach & Activity
                   </h3>
@@ -146,7 +145,7 @@ export function About() {
                   {reachStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="relative overflow-hidden rounded-xl border border-accent/25 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.12),rgb(var(--accent)/0.045)_48%,rgba(0,0,0,0)_82%)] p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-accent/45 hover:bg-accent/10 hover:shadow-[0_0_22px_rgb(var(--accent)/0.16)]"
+                      className="relative overflow-hidden rounded-xl border border-line bg-panel p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-control hover:bg-accent/10"
                     >
                       <span className="text-3xl md:text-4xl font-bold text-accent mb-2">
                         {stat.value}
@@ -159,9 +158,9 @@ export function About() {
                 </div>
               </div>
 
-              <div style={accentStyle('amber')} className="relative overflow-hidden rounded-2xl border border-accent/20 bg-accent/[0.03] p-5 md:p-7 backdrop-blur-sm">
-                <div className="absolute inset-x-0 top-0 h-px bg-accent/50" />
-                <div className="relative z-10 mb-6 rounded-xl border border-accent/15 bg-black/20 px-4 py-3">
+              <div style={accentStyle('amber')} className="relative overflow-hidden rounded-2xl border border-line bg-panel p-5 md:p-7 backdrop-blur-sm">
+                <div className="absolute inset-x-0 top-0 h-px bg-panel" />
+                <div className="relative z-10 mb-6 rounded-xl border border-line bg-black/20 px-4 py-3">
                   <h3 className="text-sm md:text-base uppercase tracking-widest font-mono text-accent mb-2">
                     Content & Knowledge
                   </h3>
@@ -174,7 +173,7 @@ export function About() {
                   {productionStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="relative overflow-hidden rounded-xl border border-accent/25 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.12),rgb(var(--accent)/0.045)_48%,rgba(0,0,0,0)_82%)] p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-accent/45 hover:bg-accent/10 hover:shadow-[0_0_22px_rgb(var(--accent)/0.16)]"
+                      className="relative overflow-hidden rounded-xl border border-line bg-panel p-6 md:p-7 text-center backdrop-blur-sm flex flex-col items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:border-control hover:bg-accent/10"
                     >
                       <span className="text-3xl md:text-4xl font-bold text-accent mb-2">
                         {stat.value}
@@ -223,13 +222,13 @@ export function About() {
               <div
                 key={index}
                 style={accentStyle(principle.accent)}
-                className="border border-accent/20 bg-accent/5 p-6 rounded-lg backdrop-blur-sm hover:bg-accent/10 hover:border-accent/50 transition-all duration-300 click-ripple interactive-hover"
+                className="border border-line bg-panel p-6 rounded-lg backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300 click-ripple interactive-hover"
               >
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-accent/70" />
-                <div className="mb-4 inline-flex rounded-xl border border-accent/30 bg-accent/10 p-3">
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-panel" />
+                <div className="mb-4 inline-flex rounded-xl border border-line bg-panel p-3">
                   <principle.icon className="w-8 h-8 text-accent" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-white">{principle.title}</h3>
+                <h3 className="text-xl font-bold mb-3 text-ink">{principle.title}</h3>
                 <p className="font-mono text-zinc-300">{principle.description}</p>
               </div>
             ))}
@@ -237,8 +236,7 @@ export function About() {
         </section>
 
         {/* Our Mission */}
-        <section className="relative overflow-hidden mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-400/70 to-transparent" />
+        <section className="relative overflow-hidden mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our Mission_</h2>
           <div className="max-w-3xl mx-auto text-lg font-mono text-zinc-300">
             <p className="mb-6">
@@ -257,7 +255,7 @@ export function About() {
 
 export function JoinUs() {
   return (
-    <div className="bg-black text-custom-cyan pb-20 pt-10">
+    <div className="bg-canvas text-ink pb-20 pt-10">
       <div className="container mx-auto px-4">
         <section className="text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-8">Join Us_</h2>
@@ -270,7 +268,7 @@ export function JoinUs() {
                 href="https://t.me/gallipolixyz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="click-ripple interactive-hover px-6 py-3 bg-custom-cyan/10 border border-custom-cyan/50 rounded-lg font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
+                className="click-ripple interactive-hover px-6 py-3 bg-brand/10 border border-line rounded-lg font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
               >
                 Join Our Community_
               </a>

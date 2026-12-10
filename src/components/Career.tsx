@@ -3,7 +3,7 @@ import { accentStyle, type Accent } from '../utils/accent';
 
 export function Career() {
   return (
-    <div className="min-h-screen bg-black text-custom-cyan py-20">
+    <div className="min-h-screen bg-canvas text-ink py-20">
       <div className="container mx-auto px-4">
 
         {/* Introduction */}
@@ -26,7 +26,7 @@ export function Career() {
         </section>
 
         {/* Purpose of the Program */}
-        <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+        <section className="mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
             Purpose of the Program_
           </h2>
@@ -79,9 +79,9 @@ export function Career() {
               <div
                 key={index}
                 style={accentStyle(item.accent)}
-                className="border border-accent/20 bg-accent/5 p-6 rounded-lg backdrop-blur-sm hover:bg-accent/10 hover:border-accent/50 transition-all duration-300 click-ripple interactive-hover"
+                className="border border-line bg-panel p-6 rounded-lg backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300 click-ripple interactive-hover"
               >
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-accent/70" />
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-panel" />
                 <h3 className="text-xl font-bold mb-3 text-accent">{item.title}</h3>
                 <p className="font-mono text-zinc-300">{item.description}</p>
               </div>
@@ -90,7 +90,7 @@ export function Career() {
         </section>
 
         {/* How It Works */}
-        <section className="mb-20 bg-custom-cyan/5 rounded-xl p-8 backdrop-blur-sm">
+        <section className="mb-20 bg-panel rounded-xl p-8 backdrop-blur-sm">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
             How Does the Process Work?_
           </h2>
@@ -124,14 +124,14 @@ export function Career() {
         href={careerFormUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="click-ripple interactive-hover px-8 py-4 bg-custom-cyan/10 border border-custom-cyan/50 rounded-lg font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
+        className="click-ripple interactive-hover px-8 py-4 bg-brand/10 border border-line rounded-lg font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
       >
         Apply via Google Form_
       </a>
     </div>
 
     <p className="mt-4 text-sm text-zinc-400">
-      {careerFormHelpText} <a href={careerInquiryLink} className="text-custom-cyan underline">Email the team</a>.
+      {careerFormHelpText} <a href={careerInquiryLink} className="text-brand underline">Email the team</a>.
     </p>
   </div>
 </section>

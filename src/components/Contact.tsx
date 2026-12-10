@@ -75,7 +75,7 @@ export function Contact() {
   const activeAccent = tabs.find((tab) => tab.id === activeTab)?.accent ?? 'cyan';
 
   return (
-    <div className="min-h-screen bg-black text-custom-cyan pt-24 pb-20 px-4">
+    <div className="min-h-screen bg-canvas text-ink pt-24 pb-20 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-10">
@@ -83,7 +83,7 @@ export function Contact() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold font-mono tracking-tight text-custom-cyan mb-4"
+            className="text-4xl md:text-5xl font-bold font-mono tracking-tight text-brand mb-4"
           >
             Contact Us_
           </motion.h1>
@@ -110,8 +110,8 @@ export function Contact() {
                 style={accentStyle(tab.accent)}
                 className={`flex flex-col items-center justify-center py-4 px-3 sm:px-6 rounded-xl font-mono text-sm sm:text-base transition-all duration-300 relative group border ${
                   isActive
-                    ? 'border-accent bg-accent/10 text-accent shadow-[0_0_20px_rgb(var(--accent)/0.2)]'
-                    : 'border-accent/20 bg-[#030d11]/80 text-zinc-400 hover:text-accent hover:border-accent/50 hover:bg-accent/5'
+                    ? 'border-accent bg-panel text-accent'
+                    : 'border-line bg-panel text-zinc-400 hover:text-accent hover:border-control hover:bg-accent/5'
                 }`}
               >
                 <Icon
@@ -127,10 +127,10 @@ export function Contact() {
         </div>
 
         {/* Main Content Card */}
-        <div style={accentStyle(activeAccent)} className="rounded-2xl border border-accent/30 bg-[radial-gradient(ellipse_at_top,rgb(var(--accent)/0.1),rgba(2,16,22,0.95)_55%,rgba(0,0,0,0.98)_100%)] backdrop-blur-md p-6 sm:p-10 shadow-[0_0_40px_rgb(var(--accent)/0.1)] relative overflow-hidden">
+        <div style={accentStyle(activeAccent)} className="rounded-2xl border border-line bg-panel backdrop-blur-md p-6 sm:p-10 relative overflow-hidden">
           {/* Subtle Ambient Background Glow */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-panel rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-panel rounded-full blur-3xl pointer-events-none" />
 
           <AnimatePresence mode="wait">
             {/* TAB 1: CONTACT */}
@@ -154,8 +154,8 @@ export function Contact() {
                 </div>
 
                 {/* Email Box Card */}
-                <div className="rounded-2xl border border-accent/35 bg-[radial-gradient(circle_at_top,rgb(var(--accent)/0.12),rgba(2,19,25,0.85)_50%,rgba(1,10,14,0.95)_100%)] p-8 sm:p-10 text-center relative overflow-hidden group hover:border-accent/55 hover:shadow-[0_0_30px_rgb(var(--accent)/0.15)] transition-all duration-300">
-                  <div className="w-14 h-14 rounded-full border border-accent/50 bg-accent/10 flex items-center justify-center mx-auto mb-4 text-accent shadow-[0_0_15px_rgb(var(--accent)/0.25)] group-hover:scale-105 transition-transform duration-300">
+                <div className="rounded-2xl border border-line bg-panel p-8 sm:p-10 text-center relative overflow-hidden group hover:border-control transition-all duration-300">
+                  <div className="w-14 h-14 rounded-full border border-line bg-panel flex items-center justify-center mx-auto mb-4 text-accent group-hover:scale-105 transition-transform duration-300">
                     <Mail size={24} className="text-accent" />
                   </div>
 
@@ -171,7 +171,7 @@ export function Contact() {
                     <a
                       href={`mailto:${emailAddress}`}
                       onClick={handleGeneralEmail}
-                      className="px-7 py-3.5 rounded-lg border border-accent bg-accent/20 text-white hover:border-white hover:bg-accent/35 hover:shadow-[0_0_25px_rgb(var(--accent)/0.5)] font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300 shadow-[0_0_15px_rgb(var(--accent)/0.25)]"
+                      className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                     >
                       <Send size={18} />
                       <span>Send Email</span>
@@ -179,7 +179,7 @@ export function Contact() {
 
                     <button
                       onClick={handleCopyEmail}
-                      className="px-7 py-3.5 rounded-lg border border-accent/30 bg-black/40 text-accent/90 hover:border-accent hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300 hover:shadow-[0_0_12px_rgb(var(--accent)/0.25)]"
+                      className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300"
                     >
                       {copied ? (
                         <>
@@ -198,7 +198,7 @@ export function Contact() {
 
                 {/* Sub Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="rounded-xl border border-accent/20 bg-[#021820]/60 p-5 hover:border-accent/40 transition-colors">
+                  <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-semibold text-base">
                       <Sparkles size={18} className="text-accent" />
                       <span>Partnerships & Events</span>
@@ -208,7 +208,7 @@ export function Contact() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-accent/20 bg-[#021820]/60 p-5 hover:border-accent/40 transition-colors">
+                  <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-semibold text-base">
                       <MessageSquare size={18} className="text-accent" />
                       <span>General Questions</span>
@@ -220,7 +220,7 @@ export function Contact() {
                 </div>
 
                 {/* Response Time Alert */}
-                <div className="rounded-xl border border-accent/20 bg-[#021820]/40 p-4 text-center">
+                <div className="rounded-xl border border-line bg-panel p-4 text-center">
                   <p className="text-zinc-400 font-mono text-xs sm:text-sm">
                     We typically respond within{' '}
                     <span className="text-accent font-bold">24–48 hours</span>. For urgent
@@ -252,7 +252,7 @@ export function Contact() {
 
                 {/* Candidate & Companies Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-accent/20 bg-[#021820]/60 p-5 hover:border-accent/40 transition-colors">
+                  <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <h3 className="text-accent font-mono font-bold text-base mb-2">
                       For Candidates
                     </h3>
@@ -262,7 +262,7 @@ export function Contact() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-accent/20 bg-[#021820]/60 p-5 hover:border-accent/40 transition-colors">
+                  <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <h3 className="text-accent font-mono font-bold text-base mb-2">
                       For Companies
                     </h3>
@@ -274,35 +274,35 @@ export function Contact() {
                 </div>
 
                 {/* How It Works Container */}
-                <div className="rounded-xl border border-accent/25 bg-[radial-gradient(ellipse_at_top_left,rgb(var(--accent)/0.06),rgba(2,19,25,0.7)_60%)] p-6 sm:p-7">
+                <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
                   <span className="block text-xs font-mono tracking-widest text-accent/60 uppercase mb-4">
                     HOW IT WORKS
                   </span>
 
                   <div className="space-y-3 font-mono text-sm text-zinc-300">
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         1
                       </span>
                       <span>Fill out the official Career application form</span>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         2
                       </span>
                       <span>Our team reviews your profile, technical focus, and interests</span>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         3
                       </span>
                       <span>Profiles are aligned with partner company opportunities</span>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         4
                       </span>
                       <span>You get directly contacted when a suitable match is identified</span>
@@ -316,7 +316,7 @@ export function Contact() {
                     href={careerFormUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-7 py-3.5 rounded-lg border border-accent bg-accent/20 text-white hover:border-white hover:bg-accent/35 hover:shadow-[0_0_25px_rgb(var(--accent)/0.5)] font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300 shadow-[0_0_15px_rgb(var(--accent)/0.25)]"
+                    className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                   >
                     <ExternalLink size={18} />
                     <span>Apply via Google Form</span>
@@ -324,7 +324,7 @@ export function Contact() {
 
                   <Link
                     to="/programs/#career"
-                    className="px-7 py-3.5 rounded-lg border border-accent/30 bg-black/40 text-accent/90 hover:border-accent hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-1.5 transition-all duration-300 hover:shadow-[0_0_12px_rgb(var(--accent)/0.25)]"
+                    className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-1.5 transition-all duration-300"
                   >
                     <span>Learn More</span>
                     <ChevronRight size={18} />
@@ -358,7 +358,7 @@ export function Contact() {
 
                 {/* Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-accent/20 bg-[#021820]/60 p-5 hover:border-accent/40 transition-colors">
+                  <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-bold text-base">
                       <Radio size={18} className="text-accent" />
                       <span>Share Your Expertise</span>
@@ -369,7 +369,7 @@ export function Contact() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-accent/20 bg-[#021820]/60 p-5 hover:border-accent/40 transition-colors">
+                  <div className="rounded-xl border border-line bg-panel p-5 hover:border-control transition-colors">
                     <div className="flex items-center gap-2 mb-2 text-accent font-mono font-bold text-base">
                       <Mic size={18} className="text-accent" />
                       <span>Reach the Community</span>
@@ -382,35 +382,35 @@ export function Contact() {
                 </div>
 
                 {/* How It Works Container */}
-                <div className="rounded-xl border border-accent/25 bg-[radial-gradient(ellipse_at_top_left,rgb(var(--accent)/0.06),rgba(2,19,25,0.7)_60%)] p-6 sm:p-7">
+                <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
                   <span className="block text-xs font-mono tracking-widest text-accent/60 uppercase mb-4">
                     HOW IT WORKS
                   </span>
 
                   <div className="space-y-3 font-mono text-sm text-zinc-300">
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         1
                       </span>
                       <span>Fill out the Speaker application form with your topic and background</span>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         2
                       </span>
                       <span>Our content team reviews your proposal and checks topic relevance</span>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         3
                       </span>
                       <span>We coordinate date, broadcast platform, and a brief tech check</span>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full border border-accent/40 text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">
                         4
                       </span>
                       <span>Go live and deliver your session to the Gallipoli audience</span>
@@ -424,7 +424,7 @@ export function Contact() {
                     href={guestGoogleFormUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-7 py-3.5 rounded-lg border border-accent bg-accent/20 text-white hover:border-white hover:bg-accent/35 hover:shadow-[0_0_25px_rgb(var(--accent)/0.5)] font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300 shadow-[0_0_15px_rgb(var(--accent)/0.25)]"
+                    className="px-7 py-3.5 rounded-lg border border-accent bg-panel text-ink hover:border-white hover:bg-accent/35 font-mono text-sm sm:text-base font-semibold flex items-center gap-2.5 transition-all duration-300"
                   >
                     <ExternalLink size={18} />
                     <span>Apply via Google Form</span>
@@ -433,7 +433,7 @@ export function Contact() {
                   <a
                     href={`mailto:${emailAddress}?subject=${encodeURIComponent('[Speaker Proposal] Guest Session Submission')}`}
                     onClick={handleSpeakerPitchEmail}
-                    className="px-7 py-3.5 rounded-lg border border-accent/30 bg-black/40 text-accent/90 hover:border-accent hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300 hover:shadow-[0_0_12px_rgb(var(--accent)/0.25)]"
+                    className="px-7 py-3.5 rounded-lg border border-line bg-black/40 text-accent/90 hover:border-control hover:bg-accent/10 hover:text-accent font-mono text-sm sm:text-base font-medium flex items-center gap-2.5 transition-all duration-300"
                   >
                     <Mail size={18} />
                     <span>Pitch via Email</span>

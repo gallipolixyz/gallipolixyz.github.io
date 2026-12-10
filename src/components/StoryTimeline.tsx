@@ -43,18 +43,18 @@ const timelineData: TimelineEvent[] = [
 
 export const StoryTimeline: React.FC = () => {
   return (
-    <section className="py-20 bg-black text-white relative overflow-hidden">
+    <section className="py-20 bg-canvas text-ink relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-6 relative">
         
         {/* Başlık */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl font-bold text-custom-cyan mb-4 uppercase tracking-wider">
+          <h2 className="text-4xl font-bold text-ink mb-4 uppercase tracking-wider">
             Our Journey_
           </h2>
         </div>
 
         {/* Dikey Çizgi (Hem Mobilde Hem PC'de Tam Ortada) */}
-        <div className="absolute left-1/2 transform -translate-x-1/2 top-44 bottom-16 w-0.5 bg-gradient-to-b from-custom-cyan via-purple-600 to-zinc-900 opacity-40" />
+        <div className="absolute left-1/2 transform -translate-x-1/2 top-44 bottom-16 w-0.5 bg-line" />
 
         <div className="space-y-16 relative">
           {timelineData.map((item, index) => {
@@ -72,21 +72,20 @@ export const StoryTimeline: React.FC = () => {
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
                 {/* Bağlantı Noktaları (Hem mobilde hem PC'de çizgi üzerinde parlayacak) */}
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-black border-2 border-custom-cyan shadow-[0_0_12px_#00ffff] z-10" />
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-canvas border-2 border-brand z-10" />
 
                 {/* İçerik Kutusu */}
                 <div className="w-full md:w-[45%] mt-8 md:mt-0 text-center md:text-left">
                   <motion.div 
-                    whileHover={{ scale: 1.02, borderColor: 'rgba(0, 255, 255, 0.4)' }}
-                    className="p-6 bg-zinc-900/70 border border-zinc-800 rounded-lg shadow-2xl backdrop-blur-md transition-all duration-300 relative overflow-hidden group border-t-2 border-t-custom-cyan"
+                    whileHover={{ scale: 1.02, borderColor: '#757D77' }}
+                    className="p-6 bg-zinc-900/70 border border-zinc-800 rounded-lg shadow-2xl backdrop-blur-md transition-all duration-300 relative overflow-hidden group border-t-2 border-t-brand"
                   >
                     {/* Hover Parlama Efekti */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-custom-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     
-                    <span className="text-xs font-semibold text-custom-cyan tracking-wider uppercase block mb-2 font-mono">
+                    <span className="text-xs font-semibold text-brand tracking-wider uppercase block mb-2 font-mono">
                       {item.date}
                     </span>
-                    <h3 className="text-xl font-bold mb-3 text-white group-hover:text-custom-cyan transition-colors duration-300">
+                    <h3 className="text-xl font-bold mb-3 text-ink group-hover:text-ink transition-colors duration-300">
                       {item.title}
                     </h3>
                     <p className="text-gray-400 text-sm leading-relaxed mb-4 text-justify md:text-left">
@@ -95,7 +94,7 @@ export const StoryTimeline: React.FC = () => {
                     
                     {/* Metrik Göstergesi */}
                     {item.metric && (
-                      <span className="inline-block bg-custom-cyan/5 text-custom-cyan text-xs px-3 py-1 rounded font-mono border border-custom-cyan/20 shadow-[0_0_8px_rgba(0,255,255,0.05)]">
+                      <span className="inline-block bg-panel text-brand text-xs px-3 py-1 rounded font-mono border border-line">
                         {item.metric}
                       </span>
                     )}

@@ -42,7 +42,7 @@ export function Events() {
   }, [currentEvents, searchTerm, selectedType, selectedDifficulty, selectedTag]);
 
   return (
-    <div className="min-h-screen bg-black text-custom-cyan py-12">
+    <div className="min-h-screen bg-canvas text-ink py-12">
       <div className="container mx-auto px-4 max-w-6xl">
         
         {/* İstatistik Paneli */}
@@ -53,30 +53,30 @@ export function Events() {
         >
           <div className="bg-emerald-400/5 border border-emerald-400/30 rounded-lg p-6 text-center backdrop-blur-sm">
             <TrendingUp className="w-8 h-8 mx-auto mb-2 text-emerald-400" />
-            <div className="text-3xl font-bold text-white">{upcomingEvents.length}</div>
+            <div className="text-3xl font-bold text-ink">{upcomingEvents.length}</div>
             <div className="text-sm font-mono text-emerald-400/80 mt-1">Upcoming Events</div>
           </div>
           <div className="bg-violet-400/5 border border-violet-400/30 rounded-lg p-6 text-center backdrop-blur-sm">
             <Clock className="w-8 h-8 mx-auto mb-2 text-violet-400" />
-            <div className="text-3xl font-bold text-white">{pastEvents.length}</div>
+            <div className="text-3xl font-bold text-ink">{pastEvents.length}</div>
             <div className="text-sm font-mono text-violet-400/80 mt-1">Past Events</div>
           </div>
-          <div className="bg-black/40 border border-custom-cyan/30 rounded-lg p-6 text-center backdrop-blur-sm">
-            <Calendar className="w-8 h-8 mx-auto mb-2 text-custom-cyan" />
-            <div className="text-3xl font-bold text-white">{allEvents.length}</div>
-            <div className="text-sm font-mono text-custom-cyan/70 mt-1">Total Events</div>
+          <div className="bg-black/40 border border-line rounded-lg p-6 text-center backdrop-blur-sm">
+            <Calendar className="w-8 h-8 mx-auto mb-2 text-brand" />
+            <div className="text-3xl font-bold text-ink">{allEvents.length}</div>
+            <div className="text-sm font-mono text-muted mt-1">Total Events</div>
           </div>
         </motion.div>
 
         {/* Sekme Yapısı */}
         <div className="flex justify-center mb-8">
-          <div className="bg-black/60 border border-custom-cyan/30 p-1 rounded-lg flex gap-2 backdrop-blur-sm">
+          <div className="bg-black/60 border border-line p-1 rounded-lg flex gap-2 backdrop-blur-sm">
             <button
               onClick={() => setActiveTab('all')}
               className={`px-6 py-2 rounded font-mono text-sm transition-all ${
                 activeTab === 'all'
-                  ? 'bg-custom-cyan/20 border border-custom-cyan/50 text-white'
-                  : 'text-custom-cyan/60 hover:text-white'
+                  ? 'bg-brand/20 border border-line text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               All ({allEvents.length})
@@ -85,8 +85,8 @@ export function Events() {
               onClick={() => setActiveTab('upcoming')}
               className={`px-6 py-2 rounded font-mono text-sm transition-all ${
                 activeTab === 'upcoming'
-                  ? 'bg-emerald-400/15 border border-emerald-400/50 text-white'
-                  : 'text-custom-cyan/60 hover:text-white'
+                  ? 'bg-emerald-400/15 border border-emerald-400/50 text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Upcoming ({upcomingEvents.length})
@@ -95,8 +95,8 @@ export function Events() {
               onClick={() => setActiveTab('past')}
               className={`px-6 py-2 rounded font-mono text-sm transition-all ${
                 activeTab === 'past'
-                  ? 'bg-violet-400/15 border border-violet-400/50 text-white'
-                  : 'text-custom-cyan/60 hover:text-white'
+                  ? 'bg-violet-400/15 border border-violet-400/50 text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Past ({pastEvents.length})
@@ -108,26 +108,26 @@ export function Events() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
           {/* Arama Çubuğu */}
           <div className="relative">
-            <Search className="absolute left-3 top-3.5 w-4 h-4 text-custom-cyan/50" />
+            <Search className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
             <input
               type="text"
               placeholder="Search events..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-black/40 border border-custom-cyan/30 rounded font-mono text-sm text-white placeholder-custom-cyan/40 focus:outline-none focus:border-custom-cyan transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink placeholder-muted focus:border-brand transition-colors"
             />
           </div>
 
           {/* Tag Filtresi */}
           <div className="relative">
-            <Filter className="absolute left-3 top-3.5 w-4 h-4 text-custom-cyan/50" />
+            <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
             <select
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
-              className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-custom-cyan/30 rounded font-mono text-sm text-white focus:outline-none focus:border-custom-cyan transition-colors appearance-none cursor-pointer truncate"
+              className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
               {tags.map((tag, index) => (
-                <option key={index} value={tag} className="bg-black text-custom-cyan">
+                <option key={index} value={tag} className="bg-canvas text-ink">
                   {tag === 'All Tags' ? tag : `#${tag}`}
                 </option>
               ))}
@@ -136,11 +136,11 @@ export function Events() {
 
           {/* Tür Filtresi */}
           <div className="relative">
-            <Filter className="absolute left-3 top-3.5 w-4 h-4 text-custom-cyan/50" />
+            <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value as Event['type'] | 'all')}
-              className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-custom-cyan/30 rounded font-mono text-sm text-white focus:outline-none focus:border-custom-cyan transition-colors appearance-none cursor-pointer truncate"
+              className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
               <option value="all">All Types</option>
               <option value="training">Training</option>
@@ -153,11 +153,11 @@ export function Events() {
 
           {/* Zorluk / Seviye Filtresi */}
           <div className="relative">
-            <Filter className="absolute left-3 top-3.5 w-4 h-4 text-custom-cyan/50" />
+            <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
             <select
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value as Event['difficulty'] | 'all')}
-              className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-custom-cyan/30 rounded font-mono text-sm text-white focus:outline-none focus:border-custom-cyan transition-colors appearance-none cursor-pointer truncate"
+              className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
             >
               <option value="all">All Levels</option>
               <option value="beginner">Beginner</option>
@@ -174,10 +174,10 @@ export function Events() {
               <EventCard key={event.id} event={event} index={index} />
             ))
           ) : (
-            <div className="col-span-1 md:col-span-2 text-center py-20 bg-black/20 border border-custom-cyan/10 rounded-lg">
-              <Calendar className="w-16 h-16 mx-auto mb-4 text-custom-cyan/30" />
-              <h3 className="text-xl font-bold text-white mb-2">No Events Found</h3>
-              <p className="font-mono text-custom-cyan/60">
+            <div className="col-span-1 md:col-span-2 text-center py-20 bg-black/20 border border-line rounded-lg">
+              <Calendar className="w-16 h-16 mx-auto mb-4 text-brand/30" />
+              <h3 className="text-xl font-bold text-ink mb-2">No Events Found</h3>
+              <p className="font-mono text-muted">
                 No events match your current filter criteria.
               </p>
             </div>

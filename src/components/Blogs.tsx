@@ -30,7 +30,7 @@ export const BlogList: React.FC = () => {
   });
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-black text-custom-cyan pt-28 pb-20">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-canvas text-ink pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Blog</h1>
@@ -50,7 +50,7 @@ export const BlogList: React.FC = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
           <div className="max-w-4xl mx-auto mb-16 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="relative md:col-span-6">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-custom-cyan">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-brand">
                 <Search size={18} />
               </span>
               <input
@@ -59,22 +59,22 @@ export const BlogList: React.FC = () => {
                 placeholder="Search blogs..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-custom-cyan/5 border border-custom-cyan/30 text-custom-cyan placeholder-custom-cyan/40 rounded-lg pl-11 pr-4 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-sm"
+                className="w-full bg-panel border border-control text-ink placeholder-muted rounded-lg pl-11 pr-4 py-2.5 focus:border-brand transition-colors font-mono text-sm"
               />
             </div>
 
             <div className="relative md:col-span-3">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-custom-cyan">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-brand">
                 <Filter size={15} />
               </span>
               <select
                 aria-label="Filter by topic"
                 value={selectedTag}
                 onChange={(e) => setSelectedTag(e.target.value)}
-                className="w-full bg-black border border-custom-cyan/30 text-custom-cyan rounded-lg pl-9 pr-6 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
+                className="w-full bg-canvas border border-control text-brand rounded-lg pl-9 pr-6 py-2.5 focus:border-brand transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
               >
                 {tags.map((tag, index) => (
-                  <option key={index} value={tag} className="bg-black text-custom-cyan">
+                  <option key={index} value={tag} className="bg-canvas text-ink">
                     {tag === 'All Tags' ? tag : `#${tag}`}
                   </option>
                 ))}
@@ -82,17 +82,17 @@ export const BlogList: React.FC = () => {
             </div>
 
             <div className="relative md:col-span-3">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-custom-cyan">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-brand">
                 <Filter size={15} />
               </span>
               <select
                 aria-label="Filter by author"
                 value={selectedAuthor}
                 onChange={(e) => setSelectedAuthor(e.target.value)}
-                className="w-full bg-black border border-custom-cyan/30 text-custom-cyan rounded-lg pl-9 pr-6 py-2.5 focus:outline-none focus:border-custom-cyan transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
+                className="w-full bg-canvas border border-control text-brand rounded-lg pl-9 pr-6 py-2.5 focus:border-brand transition-colors font-mono text-xs appearance-none cursor-pointer truncate"
               >
                 {authors.map((author, index) => (
-                  <option key={index} value={author} className="bg-black text-custom-cyan">
+                  <option key={index} value={author} className="bg-canvas text-ink">
                     {author}
                   </option>
                 ))}
@@ -118,11 +118,11 @@ export const BlogList: React.FC = () => {
               >
                 <Link
                   to={articlePath(blog.slug)}
-                  className="group w-full flex flex-col justify-between bg-custom-cyan/5 border border-custom-cyan/30 rounded-lg overflow-hidden hover:bg-custom-cyan/10 hover:border-custom-cyan/50 transition-all duration-300 cursor-pointer"
+                  className="group w-full flex flex-col justify-between bg-panel border border-line rounded-lg overflow-hidden hover:bg-ink/5 hover:border-control transition-all duration-300 cursor-pointer"
                   style={{ textDecoration: 'none' }}
                 >
                   {/* Blog Görseli (Kapsayıcı sabit yükseklikte ve object-cover ile taşma engellendi) */}
-                  <div className="relative w-full h-52 overflow-hidden border-b border-custom-cyan/20 bg-black/40">
+                  <div className="relative w-full h-52 overflow-hidden border-b border-line bg-black/40">
                     <img
                       src={blog.image}
                       alt={blog.title}
@@ -132,7 +132,7 @@ export const BlogList: React.FC = () => {
 
                   <div className="flex flex-col flex-grow justify-between p-6">
                     <div>
-                      <h2 className="text-2xl font-bold mb-3 text-white group-hover:text-custom-cyan transition-colors leading-snug">{blog.title}</h2>
+                      <h2 className="text-2xl font-bold mb-3 text-ink group-hover:text-brand transition-colors leading-snug">{blog.title}</h2>
                       <p className="text-zinc-400 font-mono text-sm mb-6 leading-relaxed">{blog.excerpt}</p>
                     </div>
 
@@ -144,15 +144,15 @@ export const BlogList: React.FC = () => {
                               key={tIndex}
                               className="text-xs font-mono px-2.5 py-1 rounded border border-zinc-700 text-zinc-300 bg-zinc-900"
                             >
-                              <span className="text-custom-cyan">#</span>{tag}
+                              <span className="text-brand">#</span>{tag}
                             </span>
                           ))}
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between pt-3 border-t border-custom-cyan/10">
+                      <div className="flex items-center justify-between pt-3 border-t border-line">
                         <p className="text-xs text-zinc-500 font-mono">Author: <span className="text-zinc-300">{blog.author}</span></p>
-                        <span className="inline-flex items-center text-custom-cyan font-mono text-xs hover:text-white transition">
+                        <span className="inline-flex items-center text-brand font-mono text-xs hover:text-ink transition">
                           Read More
                           <motion.span whileHover={{ x: 5 }} className="ml-1">
                             →
@@ -165,7 +165,7 @@ export const BlogList: React.FC = () => {
               </motion.div>
             ))
           ) : (
-            <div className="col-span-full text-center py-16 text-custom-cyan/60 font-mono text-lg">
+            <div className="col-span-full text-center py-16 text-muted font-mono text-lg">
               No matching blogs found.
             </div>
           )}
@@ -181,7 +181,7 @@ export const BlogList: React.FC = () => {
             href="https://t.me/gallipolixyz"
             target="_blank"
             rel="noopener noreferrer"
-            className="click-ripple interactive-hover group inline-flex items-center px-8 py-4 bg-custom-cyan/10 border-2 border-custom-cyan/50 rounded-lg font-mono text-lg text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all duration-300"
+            className="click-ripple interactive-hover group inline-flex items-center px-8 py-4 bg-brand/10 border-2 border-line rounded-lg font-mono text-lg text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all duration-300"
           >
             Share Your Article
             <span className="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>

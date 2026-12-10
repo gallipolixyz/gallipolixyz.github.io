@@ -13,8 +13,8 @@ function LoadingText() {
   }, []);
 
   return (
-    <div className="font-mono text-custom-cyan/90">
-      <span className="text-custom-cyan">&gt;</span> Initializing secure connection{dots}
+    <div className="font-mono text-ink">
+      <span className="text-brand">&gt;</span> Initializing secure connection{dots}
     </div>
   );
 }
@@ -52,7 +52,6 @@ export function Hero() {
   const [splineError, setSplineError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [showTerminalText, setShowTerminalText] = useState(false);
-  const [showTitleGlow, setShowTitleGlow] = useState(false);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -66,8 +65,6 @@ export function Hero() {
   const handleSplineLoad = useCallback(() => {
     setIsLoading(false);
     setSplineError(false);
-    setShowTitleGlow(true);
-    setTimeout(() => setShowTitleGlow(false), 2000);
     setTimeout(() => setShowTerminalText(true), 500);
   }, []);
 
@@ -75,7 +72,6 @@ export function Hero() {
     setIsLoading(true);
     setSplineError(false);
     setShowTerminalText(false);
-    setShowTitleGlow(false);
   }, []);
 
   const createRipple = (event: React.MouseEvent<HTMLElement>) => {
@@ -107,7 +103,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="w-full h-full bg-black flex flex-col items-center justify-center gap-8"
+              className="w-full h-full bg-canvas flex flex-col items-center justify-center gap-8"
             >
               <motion.div
                 className="grid grid-cols-3 gap-4"
@@ -126,9 +122,9 @@ export function Hero() {
                       damping: 20,
                       delay: index * 0.1
                     }}
-                    className="w-16 h-16 bg-custom-cyan/10 rounded-lg flex items-center justify-center"
+                    className="w-16 h-16 bg-brand/10 rounded-lg flex items-center justify-center"
                   >
-                    <Icon className="w-8 h-8 text-custom-cyan animate-pulse" />
+                    <Icon className="w-8 h-8 text-brand animate-pulse" />
                   </motion.div>
                 ))}
               </motion.div>
@@ -158,7 +154,7 @@ export function Hero() {
                 <p className="text-red-400 font-mono">Failed to load 3D scene</p>
                 <button
                   onClick={handleRetry}
-                  className="click-ripple interactive-hover px-4 py-2 bg-custom-cyan/10 border border-custom-cyan/50 rounded font-mono text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white transition-all"
+                  className="click-ripple interactive-hover px-4 py-2 bg-brand/10 border border-line rounded font-mono text-brand hover:bg-ink/10 hover:border-white hover:text-ink transition-all"
                 >
                   Retry Loading Scene_
                 </button>
@@ -169,21 +165,21 @@ export function Hero() {
       </div>
 
       <motion.div
-        className="relative z-10 h-full flex items-center justify-center bg-black/40"
+        className="relative z-10 h-full flex items-center justify-center bg-black/[0.65] px-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
       >
         <div className="glitch-container text-center">
           <motion.h1
-            className={`text-6xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-custom-cyan via-white to-custom-cyan ${showTitleGlow ? 'title-glow' : ''}`}
+            className="text-5xl sm:text-6xl md:text-8xl font-bold text-ink"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
             GALLIPOLI
           </motion.h1>
-          <div className="mt-6 text-xl md:text-2xl text-custom-cyan/90 font-mono max-w-2xl mx-auto">
+          <div className="mt-6 text-base sm:text-xl md:text-2xl text-ink font-mono max-w-2xl mx-auto">
             {isLoading ? (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -208,7 +204,7 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={createRipple}
-            className={`click-ripple interactive-hover mt-12 inline-block px-8 py-4 bg-custom-cyan/10 border-2 border-custom-cyan/50 rounded-lg font-mono text-lg text-custom-cyan hover:bg-custom-cyan/20 hover:border-white hover:text-white hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(0,255,255,0.1)] hover:shadow-[0_0_25px_rgba(0,255,255,0.2)] ${showTerminalText ? 'animate-fade-in' : 'opacity-0'
+            className={`brand-action click-ripple mt-12 inline-block px-8 py-4 rounded-lg font-mono text-lg ${showTerminalText ? 'animate-fade-in' : 'opacity-0'
               }`}
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: showTerminalText ? 1 : 0 }}

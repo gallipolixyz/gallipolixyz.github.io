@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    color-scheme: dark;
+    --canvas-rgb: 18 20 19;
+    --brand-rgb: 143 180 154;
+    --brand-color: rgb(var(--brand-rgb));
+  }
+
+  body {
+    @apply bg-canvas text-ink;
+  }
+
+  :focus-visible,
+  :is(input, select, textarea):focus {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .brand-action {
+    @apply bg-action text-canvas font-semibold transition-colors hover:bg-ink;
+  }
+}
+
 html {
   overflow-x: hidden;
   overflow-y: auto;
@@ -26,57 +51,39 @@ body {
 /* Base animations */
 @keyframes glitch {
   0% {
-    text-shadow: 0.05em 0 0 rgba(0, 255, 255, 0.75),
+    text-shadow: 0.05em 0 0 rgb(143 180 154 / 0.35),
                 -0.025em -0.05em 0 rgba(255, 255, 255, 0.75),
-                0.025em 0.05em 0 rgba(0, 255, 255, 0.75);
+                0.025em 0.05em 0 rgb(143 180 154 / 0.35);
   }
   14% {
-    text-shadow: 0.05em 0 0 rgba(0, 255, 255, 0.75),
+    text-shadow: 0.05em 0 0 rgb(143 180 154 / 0.35),
                 -0.025em -0.05em 0 rgba(255, 255, 255, 0.75),
-                0.025em 0.05em 0 rgba(0, 255, 255, 0.75);
+                0.025em 0.05em 0 rgb(143 180 154 / 0.35);
   }
   15% {
-    text-shadow: -0.05em -0.025em 0 rgba(0, 255, 255, 0.75),
+    text-shadow: -0.05em -0.025em 0 rgb(143 180 154 / 0.35),
                 0.025em 0.025em 0 rgba(255, 255, 255, 0.75),
-                -0.05em -0.05em 0 rgba(0, 255, 255, 0.75);
+                -0.05em -0.05em 0 rgb(143 180 154 / 0.35);
   }
   49% {
-    text-shadow: -0.05em -0.025em 0 rgba(0, 255, 255, 0.75),
+    text-shadow: -0.05em -0.025em 0 rgb(143 180 154 / 0.35),
                 0.025em 0.025em 0 rgba(255, 255, 255, 0.75),
-                -0.05em -0.05em 0 rgba(0, 255, 255, 0.75);
+                -0.05em -0.05em 0 rgb(143 180 154 / 0.35);
   }
   50% {
-    text-shadow: 0.025em 0.05em 0 rgba(0, 255, 255, 0.75),
+    text-shadow: 0.025em 0.05em 0 rgb(143 180 154 / 0.35),
                 0.05em 0 0 rgba(255, 255, 255, 0.75),
-                0 -0.05em 0 rgba(0, 255, 255, 0.75);
+                0 -0.05em 0 rgb(143 180 154 / 0.35);
   }
   99% {
-    text-shadow: 0.025em 0.05em 0 rgba(0, 255, 255, 0.75),
+    text-shadow: 0.025em 0.05em 0 rgb(143 180 154 / 0.35),
                 0.05em 0 0 rgba(255, 255, 255, 0.75),
-                0 -0.05em 0 rgba(0, 255, 255, 0.75);
+                0 -0.05em 0 rgb(143 180 154 / 0.35);
   }
   100% {
-    text-shadow: -0.025em 0 0 rgba(0, 255, 255, 0.75),
+    text-shadow: -0.025em 0 0 rgb(143 180 154 / 0.35),
                 -0.025em -0.025em 0 rgba(255, 255, 255, 0.75),
-                -0.025em -0.05em 0 rgba(0, 255, 255, 0.75);
-  }
-}
-
-@keyframes glow {
-  0% {
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8),
-                 0 0 20px rgba(0, 255, 255, 0.8),
-                 0 0 30px rgba(0, 255, 255, 0.8);
-  }
-  50% {
-    text-shadow: 0 0 20px rgba(0, 255, 255, 1),
-                 0 0 40px rgba(0, 255, 255, 1),
-                 0 0 60px rgba(0, 255, 255, 1);
-  }
-  100% {
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8),
-                 0 0 20px rgba(0, 255, 255, 0.8),
-                 0 0 30px rgba(0, 255, 255, 0.8);
+                -0.025em -0.05em 0 rgb(143 180 154 / 0.35);
   }
 }
 
@@ -133,7 +140,7 @@ body {
 
 .hacker-heading::before {
   content: '';
-  @apply absolute inset-0 bg-custom-cyan/5 pointer-events-none;
+  @apply absolute inset-0 bg-panel pointer-events-none;
   animation: scanline 2s linear infinite;
 }
 
@@ -157,15 +164,10 @@ body {
 }
 
 .terminal-text.animate-terminal {
-  border-right: 2px solid #00FFFF;
+  border-right: 2px solid var(--brand-color);
   animation: 
     typing 3.5s steps(40, end),
     blink 1s step-end infinite;
-}
-
-/* Initial glow animation for title */
-.title-glow {
-  animation: glow 2s ease-in-out;
 }
 
 /* Custom scrollbar - strictly scoped to main window */
@@ -175,16 +177,16 @@ html::-webkit-scrollbar {
 }
 
 html::-webkit-scrollbar-track {
-  background: #000000;
+  background: rgb(var(--canvas-rgb));
 }
 
 html::-webkit-scrollbar-thumb {
-  background: #00FFFF;
+  background: #757D77;
   border-radius: 4px;
 }
 
 html::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 255, 0.8);
+  background: #9BA29C;
 }
 
 /* Globally disable any horizontal scrollbar */
@@ -203,7 +205,7 @@ html::-webkit-scrollbar-thumb:hover {
 .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgb(var(--accent, 0 255 255) / 0.4);
+  background: rgb(236 238 234 / 0.18);
   transform: scale(0);
   animation: ripple 0.6s linear;
   pointer-events: none;
@@ -216,7 +218,6 @@ html::-webkit-scrollbar-thumb:hover {
 
 .interactive-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 15px rgb(var(--accent, 0 255 255) / 0.3);
 }
 
 .interactive-hover:active {
@@ -235,14 +236,13 @@ html::-webkit-scrollbar-thumb:hover {
   .hacker-heading,
   .hacker-paragraph,
   .terminal-text,
-  .animate-terminal,
-  .title-glow {
+  .animate-terminal {
     animation: none !important;
   }
 }
 .blog-meta {
   font-size: 0.9rem;
-  color: gray;
+  @apply text-muted;
   margin-bottom: 1rem;
 }
 
