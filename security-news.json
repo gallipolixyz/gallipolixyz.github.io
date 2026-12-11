@@ -1,35 +1,35 @@
 {
-  "updatedAt": "2026-12-10T21:54:35.176881+00:00",
+  "updatedAt": "2026-12-11T11:37:20.457961+00:00",
   "articles": [
     {
-      "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
-      "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
-      "publishedAt": "2026-12-10T21:38:10+00:00"
+      "title": "GitHub says hackers breached 4,300 internal repos in May incident",
+      "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+      "publishedAt": "2026-12-11T10:58:58+00:00"
     },
     {
-      "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
-      "publishedAt": "2026-12-10T20:18:19+00:00"
+      "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+      "publishedAt": "2026-12-11T09:34:17+00:00"
     },
     {
-      "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
-      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
-      "publishedAt": "2026-12-10T19:51:39+00:00"
+      "title": "Update on the May 2026 GitHub security incident",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "publishedAt": "2026-12-11T08:28:11+00:00"
     },
     {
-      "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
-      "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
-      "publishedAt": "2026-12-10T16:16:55+00:00"
+      "title": "Breaking HDCP 2.x - Keys in the Firmware",
+      "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+      "publishedAt": "2026-12-11T06:28:21+00:00"
     },
     {
-      "title": "Cross-Tenant Escape in Neoclouds: From One GPU to 164 TB of Data in Runpod",
-      "url": "https://lava.security/blog/runpod-security-vulnerability",
-      "publishedAt": "2026-12-10T15:22:32+00:00"
+      "title": "GitLab Pushes a Prompt Injection to Every Instance",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "publishedAt": "2026-12-11T04:04:41+00:00"
     },
     {
-      "title": "libexpat and Sorona.xyz are not on the same team",
-      "url": "https://blog.hartwork.org/posts/libexpat-and-soronaxyz-are-not-on-the-same-team/",
-      "publishedAt": "2026-12-10T13:45:45+00:00"
+      "title": "Blue Collar Security in the Quantum Age",
+      "url": "https://fly.io/blog/post-quantum-blue-collar-security/",
+      "publishedAt": "2026-12-10T22:56:40+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,26 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Update on the May 2026 GitHub security incident",
+        "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+        "publishedAt": "2026-12-11T08:28:11+00:00"
+      },
+      {
+        "title": "Breaking HDCP 2.x - Keys in the Firmware",
+        "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+        "publishedAt": "2026-12-11T06:28:21+00:00"
+      },
+      {
+        "title": "GitLab Pushes a Prompt Injection to Every Instance",
+        "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+        "publishedAt": "2026-12-11T04:04:41+00:00"
+      },
+      {
+        "title": "Blue Collar Security in the Quantum Age",
+        "url": "https://fly.io/blog/post-quantum-blue-collar-security/",
+        "publishedAt": "2026-12-10T22:56:40+00:00"
+      },
       {
         "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
         "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
@@ -138,29 +158,34 @@
         "title": "age and post-quantum cryptography",
         "url": "https://age-encryption.org/pq-warning",
         "publishedAt": "2026-12-01T14:56:05+00:00"
-      },
-      {
-        "title": "Advent of CVE - 24 daily security puzzles on a 100% static site",
-        "url": "https://adventofcve.com/",
-        "publishedAt": "2026-12-01T09:14:30+00:00"
-      },
-      {
-        "title": "usb2shell: Root on Linux from a USB Plug-In",
-        "url": "https://www.usb2shell.com/",
-        "publishedAt": "2026-11-30T17:34:10+00:00"
-      },
-      {
-        "title": "How Immutable is Your Immutable Root of Trust?",
-        "url": "https://danielmangum.com/posts/how-immutable-rot/",
-        "publishedAt": "2026-11-30T17:21:22+00:00"
-      },
-      {
-        "title": "Memory Tagging Extension (MTE) exploit mitigation for Mastodon",
-        "url": "https://yawn.net/blog/mte-for-mastodon/",
-        "publishedAt": "2026-11-28T19:57:07+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "GitHub says hackers breached 4,300 internal repos in May incident",
+        "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+        "publishedAt": "2026-12-11T10:58:58+00:00"
+      },
+      {
+        "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+        "publishedAt": "2026-12-11T09:34:17+00:00"
+      },
+      {
+        "title": "Hackers reportedly breach US Cyber Command, target Pentagon",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
+        "publishedAt": "2026-12-11T07:04:46+00:00"
+      },
+      {
+        "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
+        "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+        "publishedAt": "2026-12-10T23:15:51+00:00"
+      },
+      {
+        "title": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/",
+        "publishedAt": "2026-12-10T22:37:40+00:00"
+      },
       {
         "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
         "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
@@ -190,31 +215,6 @@
         "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
         "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
         "publishedAt": "2026-12-10T09:44:22+00:00"
-      },
-      {
-        "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
-        "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
-        "publishedAt": "2026-12-10T08:01:11+00:00"
-      },
-      {
-        "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
-        "publishedAt": "2026-12-10T07:35:31+00:00"
-      },
-      {
-        "title": "HashiCorp confirms Terraform cloud breach, suspends services",
-        "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
-        "publishedAt": "2026-12-09T23:05:10+00:00"
-      },
-      {
-        "title": "Bare metal host Latitude.sh breach led to customer server hacks",
-        "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
-        "publishedAt": "2026-12-09T20:57:15+00:00"
-      },
-      {
-        "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
-        "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
-        "publishedAt": "2026-12-09T20:11:08+00:00"
       }
     ],
     "trailofbits": [
@@ -424,19 +424,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-10T21:54:35.176881+00:00",
+      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-10T21:54:35.176881+00:00",
+      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-10T21:54:35.176881+00:00",
+      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-10T21:54:35.176881+00:00",
+      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
       "ok": true
     }
   }
