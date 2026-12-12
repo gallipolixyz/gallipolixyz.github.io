@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-12T13:52:53.713409+00:00",
+  "updatedAt": "2026-12-12T22:27:11.407363+00:00",
   "articles": [
     {
-      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
-      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-      "publishedAt": "2026-12-11T20:16:48+00:00"
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "publishedAt": "2026-12-12T17:50:56+00:00"
     },
     {
-      "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
-      "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
-      "publishedAt": "2026-12-11T19:28:28+00:00"
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "publishedAt": "2026-12-12T15:16:54+00:00"
     },
     {
       "title": "Sony's Camera BootROM Backdoor",
@@ -162,6 +162,16 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "EVE Online data breach exposes players' real-world identities",
+        "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+        "publishedAt": "2026-12-12T17:50:56+00:00"
+      },
+      {
+        "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+        "publishedAt": "2026-12-12T15:16:54+00:00"
+      },
+      {
         "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
         "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
         "publishedAt": "2026-12-11T20:16:48+00:00"
@@ -210,21 +220,6 @@
         "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
         "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
         "publishedAt": "2026-12-10T23:15:51+00:00"
-      },
-      {
-        "title": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/",
-        "publishedAt": "2026-12-10T22:37:40+00:00"
-      },
-      {
-        "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
-        "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
-        "publishedAt": "2026-12-10T21:38:10+00:00"
-      },
-      {
-        "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
-        "publishedAt": "2026-12-10T20:18:19+00:00"
       }
     ],
     "trailofbits": [
@@ -434,19 +429,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-12T13:52:53.713409+00:00",
+      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-12T13:52:53.713409+00:00",
+      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-12T13:52:53.713409+00:00",
+      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-12T13:52:53.713409+00:00",
+      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
       "ok": true
     }
   }
