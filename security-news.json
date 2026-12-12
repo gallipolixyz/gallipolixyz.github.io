@@ -1,15 +1,20 @@
 {
-  "updatedAt": "2026-12-11T11:37:20.457961+00:00",
+  "updatedAt": "2026-12-12T05:58:00.136930+00:00",
   "articles": [
     {
-      "title": "GitHub says hackers breached 4,300 internal repos in May incident",
-      "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-      "publishedAt": "2026-12-11T10:58:58+00:00"
+      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+      "publishedAt": "2026-12-11T20:16:48+00:00"
     },
     {
-      "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-      "publishedAt": "2026-12-11T09:34:17+00:00"
+      "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
+      "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+      "publishedAt": "2026-12-11T19:28:28+00:00"
+    },
+    {
+      "title": "Sony's Camera BootROM Backdoor",
+      "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+      "publishedAt": "2026-12-11T16:46:39+00:00"
     },
     {
       "title": "Update on the May 2026 GitHub security incident",
@@ -25,20 +30,20 @@
       "title": "GitLab Pushes a Prompt Injection to Every Instance",
       "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
       "publishedAt": "2026-12-11T04:04:41+00:00"
-    },
-    {
-      "title": "Blue Collar Security in the Quantum Age",
-      "url": "https://fly.io/blog/post-quantum-blue-collar-security/",
-      "publishedAt": "2026-12-10T22:56:40+00:00"
     }
   ],
   "alert": {
-    "title": "JetBrains TeamCity · CVE-2026-136858",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-136858",
-    "dateAdded": "2026-12-10"
+    "title": "Vite Vite · CVE-2026-140097",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-140097",
+    "dateAdded": "2026-12-11"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Sony's Camera BootROM Backdoor",
+        "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+        "publishedAt": "2026-12-11T16:46:39+00:00"
+      },
       {
         "title": "Update on the May 2026 GitHub security incident",
         "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
@@ -153,14 +158,39 @@
         "title": "Advent of Sysadmin 2026",
         "url": "https://sadservers.com/advent2026",
         "publishedAt": "2026-12-02T00:02:31+00:00"
-      },
-      {
-        "title": "age and post-quantum cryptography",
-        "url": "https://age-encryption.org/pq-warning",
-        "publishedAt": "2026-12-01T14:56:05+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+        "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+        "publishedAt": "2026-12-11T20:16:48+00:00"
+      },
+      {
+        "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
+        "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+        "publishedAt": "2026-12-11T19:28:28+00:00"
+      },
+      {
+        "title": "Czech government shuts down IT systems to contain cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+        "publishedAt": "2026-12-11T18:20:25+00:00"
+      },
+      {
+        "title": "Unpatched critical orjson Python library flaws allow code execution",
+        "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+        "publishedAt": "2026-12-11T17:48:35+00:00"
+      },
+      {
+        "title": "FL Studio tells users 'please update' to fix code execution flaw",
+        "url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+        "publishedAt": "2026-12-11T17:30:58+00:00"
+      },
+      {
+        "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+        "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+        "publishedAt": "2026-12-11T17:09:20+00:00"
+      },
       {
         "title": "GitHub says hackers breached 4,300 internal repos in May incident",
         "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
@@ -195,26 +225,6 @@
         "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
         "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
         "publishedAt": "2026-12-10T20:18:19+00:00"
-      },
-      {
-        "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
-        "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
-        "publishedAt": "2026-12-10T19:39:59+00:00"
-      },
-      {
-        "title": "Fortinet warns of critical FortiManager flaw exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
-        "publishedAt": "2026-12-10T17:14:11+00:00"
-      },
-      {
-        "title": "Nestlé confirms cyberattack impacting customer, partner data",
-        "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
-        "publishedAt": "2026-12-10T14:04:41+00:00"
-      },
-      {
-        "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
-        "publishedAt": "2026-12-10T09:44:22+00:00"
       }
     ],
     "trailofbits": [
@@ -366,13 +376,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -411,32 +421,32 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "Executive Summary: Defending against China-nexus covert networks of compromised devices",
-        "url": "https://www.ncsc.gov.uk/news/executive-summary-defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "title": "NCSC: Leave passwords in the past - passkeys are the future",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       },
       {
-        "title": "Defending against China-nexus covert networks of compromised devices",
-        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "title": "International cyber agencies share fresh advice to defend against China-linked covert networks",
+        "url": "https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       }
     ]
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
+      "lastSuccessAt": "2026-12-12T05:58:00.136930+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
+      "lastSuccessAt": "2026-12-12T05:58:00.136930+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
+      "lastSuccessAt": "2026-12-12T05:58:00.136930+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-11T11:37:20.457961+00:00",
+      "lastSuccessAt": "2026-12-12T05:58:00.136930+00:00",
       "ok": true
     }
   }
