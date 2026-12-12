@@ -49,7 +49,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
   }
 
   const tabs: { id: ContactTab; label: string; icon: typeof Mail; accent: Accent }[] = [
-    { id: 'contact', label: tr ? 'Bize e-postadan ulaşabilirsin' : 'Contact', icon: Mail, accent: 'cyan' },
+    { id: 'contact', label: tr ? 'İletişim' : 'Contact', icon: Mail, accent: 'cyan' },
     { id: 'career', label: tr ? 'Kariyer' : 'Career', icon: Briefcase, accent: 'amber' },
     { id: 'guest', label: tr ? 'Konuşma önerisi' : 'Be a Guest', icon: Mic, accent: 'violet' },
   ];
@@ -202,7 +202,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
                 {/* Response Time Alert */}
                 <div className="rounded-xl border border-line bg-panel p-4 text-center">
                   <p className="text-zinc-400 font-mono text-xs sm:text-sm">
-                    {tr ? 'Genelde 24–48 saat içinde dönüyoruz. Belirli bir tarihe yetişmesi gereken bir konuysa e-postanın başlığına yaz.' : 'We usually reply within 24–48 hours. If there’s a date we should know about, put it in the subject line.'}
+                    {tr ? 'Genelde 24–48 saat içinde dönüyoruz. Belirli bir tarihe yetişmesi gereken bir konuysa e-postanın konu satırına yaz.' : 'We usually reply within 24–48 hours. If there’s a date we should know about, put it in the subject line.'}
                   </p>
                 </div>
               </motion.div>
@@ -220,7 +220,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
               >
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-bold font-mono text-accent mb-2">
-                    {tr ? "Kariyer eşleştirme programı" : "Career Matching Program"}
+                    {tr ? "Kariyer Eşleştirme Programı" : "Career Matching Program"}
                   </h2>
                   <p className="text-zinc-300 font-mono text-sm sm:text-base leading-relaxed">
                     {tr ? "Siber güvenlikte ne yapmak istediğini anlat. Ekibimiz başvurunu okur, uygun bir rol bulursak sana e-postayla ulaşırız." : "Tell us what you’d like to do in cybersecurity. We read your application and email you if we find a role that fits."}
@@ -407,7 +407,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
         <p role="status" className="mt-4 text-sm text-muted">{copyStatus}</p>
         <section id="application-data" className="mt-10 scroll-mt-24 text-sm text-muted">
           <h2 className="mb-2 text-lg font-semibold text-ink">{tr ? "Başvuru bilgilerini nasıl kullanıyoruz?" : "How we use application information"}</h2>
-          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Bir sorun varsa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={teamEmailLink()}>{tr ? "bize yaz" : "email the team"}</a>.</p>
+          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Aklına takılan bir şey olursa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={teamEmailLink()}>{tr ? "bize yaz" : "email the team"}</a>.</p>
         </section>
       </div>
     </div>

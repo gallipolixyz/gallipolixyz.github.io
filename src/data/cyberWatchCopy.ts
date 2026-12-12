@@ -23,15 +23,15 @@ const en = {
 };
 
 const tr: typeof en = {
-  title: 'Cyber Watch', description: 'Güvenlik duyurularını, yamaları, doğrulanmış istismarları ve servis olaylarını takip et.',
+  title: 'Cyber Watch', description: 'Güvenlik duyurularını, yamaları, doğrulanmış istismarları ve hizmet kesintilerini takip et.',
   snapshot: 'Son güncelleme', sources: 'Kaynak durumu', priority: 'Öncelikli gelişmeler', known: 'Bilinen istismar',
   changes: 'Neler değişti?', timeline: 'Zaman çizelgesi', products: 'Etkilenen ürünler', versions: 'Sürüm ayrıntıları',
   first: 'İlk kayıt', follow: 'Takip et', search: 'Ara', placeholder: 'Ürün, CVE veya başlık',
   range: 'Zaman aralığı', today: 'Son 24 saat', week: 'Son 7 gün', month: 'Son 30 gün',
   visit: 'Son ziyaretimden beri', topic: 'Konu', allTopics: 'Tüm konular', evidence: 'Doğrulama durumu',
   allUpdates: 'Tüm güncellemeler', confirmed: 'İstismar doğrulandı', patch: 'Yama mevcut',
-  withdrawn: 'Geri çekildi', withdrawnFilter: 'Geri çekilen duyurular', ongoing: 'Devam eden servis olayı',
-  incident: 'Servis olayı', advisory: 'Duyuru yayımlandı', reported: 'Bildirildi',
+  withdrawn: 'Geri çekildi', withdrawnFilter: 'Geri çekilen duyurular', ongoing: 'Devam eden hizmet kesintisi',
+  incident: 'Hizmet kesintisi', advisory: 'Duyuru yayımlandı', reported: 'Bildirildi',
   noVisit: 'Önceki ziyaret kayıtlı değil. Son 24 saat gösteriliyor.', watchlist: 'Takip listesi',
   watchHelp: 'Bir ürünü takip etmek için sonuçtaki ürün etiketini seç. Listen bu tarayıcıda saklanır.',
   followedOnly: 'Yalnızca takip edilen ürünler', remove: 'Kaldır', retryArchive: 'Arşivi yeniden yükle',
@@ -40,8 +40,8 @@ const tr: typeof en = {
   more: 'Daha fazla güncelleme göster', checked: 'Kontrol edildi', delayed: 'Gecikmeli', unavailable: 'Erişilemiyor',
   loadError: 'Veriler yüklenemedi.', loading: 'Son veriler yükleniyor…', retry: 'Yeniden dene',
   resultCount: (count) => `${count} sonuç`,
-  delayedCount: (count) => `${count} kaynak gecikti veya erişilemiyor`,
-  topics: { advisory: 'Açıklar ve yamalar', service: 'Servis olayları', news: 'Haberler', research: 'Araştırma' },
+  delayedCount: (count) => `${count} kaynak gecikmeli ya da erişilemiyor`,
+  topics: { advisory: 'Açıklar ve yamalar', service: 'Hizmet kesintileri', news: 'Haberler', research: 'Araştırma' },
   updates: {
     Published: 'Yayımlandı', 'Added to KEV': 'KEV listesine eklendi', 'Advisory withdrawn': 'Duyuru geri çekildi',
     'Advisory published': 'Duyuru yayımlandı', 'Advisory updated': 'Duyuru güncellendi',

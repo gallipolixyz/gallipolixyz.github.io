@@ -56,7 +56,7 @@ export function ApplicationForm({ endpoint, type, language = 'en' }: { endpoint:
       if (response.status === 202 && result.reference) {
         recordEngagement('application_success', type);
         form.reset();
-        setStatus(tr ? `Başvurunu kaydettik. Başvuru numaran: ${result.reference}` : `${result.error} Application number: ${result.reference}`);
+        setStatus(tr ? `Başvurun ekibe ulaştı. Başvurularım sayfasında henüz görünmüyorsa bize yaz. Başvuru numaran: ${result.reference}` : `${result.error} Application number: ${result.reference}`);
         return;
       }
       if (!response.ok || !result.ok) {

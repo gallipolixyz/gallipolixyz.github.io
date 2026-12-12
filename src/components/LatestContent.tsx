@@ -116,8 +116,8 @@ export function LatestContent({ language = 'en', optimized = false }: { language
   const articleSelection = useHomeRotation(articles, 'articles', itemCount);
   const videoSelection = useHomeRotation(videoArchive, 'videos', itemCount);
   const groups = [
-    { id: 'latest-articles', title: tr ? 'Seçili makaleler' : 'Featured articles', items: articleSelection, href: blogPaths[language], link: tr ? 'Tüm makaleler' : 'All articles', video: false },
-    { id: 'latest-videos', title: tr ? 'Seçili videolar' : 'Featured videos', items: videoSelection, href: `${youtubeUrl}/videos`, link: tr ? 'YouTube kanalı' : 'YouTube channel', video: true },
+    { id: 'latest-articles', title: tr ? 'Öne çıkan makaleler' : 'Featured articles', items: articleSelection, href: blogPaths[language], link: tr ? 'Tüm makaleler' : 'All articles', video: false },
+    { id: 'latest-videos', title: tr ? 'Öne çıkan videolar' : 'Featured videos', items: videoSelection, href: `${youtubeUrl}/videos`, link: tr ? 'YouTube kanalı' : 'YouTube channel', video: true },
   ];
 
   return (

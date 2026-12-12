@@ -192,7 +192,7 @@ export function EventDetails() {
                       <h1 lang={event.language ?? "en"} className="text-xl sm:text-2xl md:text-4xl font-bold text-ink mb-1 sm:mb-2 break-words min-w-0">{event.title}</h1>
                       <div className="my-3 flex flex-wrap gap-3 text-sm">
                         {!isUpcoming && event.youtubeUrl && <a className="text-brand underline" href={event.youtubeUrl} data-track="content_next" data-placement="event">{tr ? "Kaydı izle" : "Watch the recording"}</a>}
-                        {!isUpcoming && !event.youtubeUrl && <span className="text-muted">{tr ? "Bu etkinlik için bir kayıt yok." : "No recording is listed."}</span>}
+                        {!isUpcoming && !event.youtubeUrl && <span className="text-muted">{tr ? "Bu etkinliğin video kaydı yok." : "No recording is listed."}</span>}
                         <a className="text-brand underline" href={telegramUrl} data-track="join_click" data-placement="event">{tr ? "Etkinlik duyurularını takip et" : "Get event announcements"}</a>
                       </div>
                     </div>

@@ -37,11 +37,11 @@ export function TurkishGuideContent({ Link = 'a' }: {
         </section>
       ))}
       <section className="space-y-4 border-t border-line pt-8">
-        <h2 className="text-2xl font-semibold text-ink">Birlikte öğrenmeye devam edin</h2>
+        <h2 className="text-2xl font-semibold text-ink">Birlikte öğrenmeye devam et</h2>
         <p>Gelibolu’da beraber öğreniyoruz. Aklına takılan bir şeyi Telegram’da sorabilir ya da kaçırdığın bir yayının kaydını izleyebilirsin.</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
-          <li><a href={telegramUrl} className={linkStyle} data-track="join_click" data-placement="guide">Telegram topluluğuna katılın</a></li>
-          <li><Link href={sitePaths.events.tr} className={linkStyle}>Etkinlik kayıtlarını inceleyin</Link></li>
+          <li><a href={telegramUrl} className={linkStyle} data-track="join_click" data-placement="guide">Telegram topluluğuna katıl</a></li>
+          <li><Link href={sitePaths.events.tr} className={linkStyle}>Etkinlik kayıtlarını incele</Link></li>
           <li><Link href={sitePaths.programs.tr} className={linkStyle}>Gelibolu’nun programlarına göz at</Link></li>
         </ul>
       </section>

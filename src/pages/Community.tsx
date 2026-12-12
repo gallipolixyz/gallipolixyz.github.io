@@ -24,7 +24,7 @@ const copy = {
     opportunities: [
       ['Makale öner', 'Araştırırken öğrendiğin bir şey varsa bize anlat. Aklında sadece bir konu varsa oradan da başlayabiliriz.', teamEmailLink('Gelibolu makale önerisi'), 'article'],
       ['Bizimle ne konuşmak isterdin?', 'Yeni öğrendiğin bir şey ya da uzun zamandır kafana takılan bir konu varsa bize anlat. Aklında bir fikir olması yeter.', `${sitePaths.contact.tr}#guest`, 'guest'],
-      ['Projeye katkı ver', 'GitHub’da üzerinde çalıştığımız işlere bak. Eksik gördüğün ya da beraber geliştirmek istediğin bir şey olursa bize yaz.', github, 'github'],
+      ['Projelerimize katkı ver', 'GitHub’da üzerinde çalıştığımız işlere bak. Eksik gördüğün ya da beraber geliştirmek istediğin bir şey olursa bize yaz.', github, 'github'],
       ['Bize destek olmak ister misin?', 'Bir yazıyı beraber gözden geçirebilir, yayın hazırlığına yardım edebilir ya da sohbete yeni gelenlere merhaba diyebilirsin. Hangisi sana yakınsa oradan başlayalım.', teamEmailLink('Gelibolu gönüllülük'), 'volunteer'],
     ],
     guidelines: 'Topluluk kuralları',

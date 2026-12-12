@@ -104,7 +104,7 @@ export function Programs({ language = 'en' }: { language?: SiteLanguage }) {
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-ink">{tr ? "Vaktin olduğunda dene" : "Try it at your own pace"}</h3>
                   <p className="font-mono text-zinc-300">
-                    {tr ? "Bir makale oku, bir kayıt izle ya da yetkili bir eğitim ortamında bir alıştırmayı dene." : "Read an article, watch a workshop or try an exercise in an authorized lab whenever you have time."}
+                    {tr ? "Bir makale oku, bir kayıt izle ya da izinli bir eğitim ortamında bir alıştırmayı dene." : "Read an article, watch a workshop or try an exercise in an authorized lab whenever you have time."}
                   </p>
                 </div>
               </div>

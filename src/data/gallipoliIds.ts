@@ -289,10 +289,10 @@ export function roleAccent(role: string): Accent {
 
 const roleTranslations: Record<string, string> = {
   Founder: 'Kurucu',
-  'Community Leader': 'Topluluk sorumlusu',
-  'Beta Team Lead': 'Beta ekibi sorumlusu',
-  'Alpha Team Lead': 'Alpha ekibi sorumlusu',
-  'Champions Team Member': 'Champions ekibi',
+  'Community Leader': 'Topluluk Lideri',
+  'Beta Team Lead': 'Beta Ekibi Lideri',
+  'Alpha Team Lead': 'Alpha Ekibi Lideri',
+  'Champions Team Member': 'Champions Ekibi',
 };
 
 export function roleLabel(role: string, language: SiteLanguage) {
@@ -306,6 +306,6 @@ export const evidenceTypeLabels: Record<EvidenceType, Record<SiteLanguage, strin
   challenge: { en: 'Challenge', tr: 'Görev' },
   ctf: { en: 'CTF', tr: 'CTF' },
   session: { en: 'Session', tr: 'Oturum' },
-  publication: { en: 'Publication', tr: 'Yayın' },
+  publication: { en: 'Publication', tr: 'Yazı' },
   community: { en: 'Community', tr: 'Topluluk' },
 };

@@ -8,7 +8,7 @@ export function Career({ language = 'en', endpoint }: { language?: SiteLanguage;
   const tr = language === 'tr';
   return (
     <div className="mx-auto max-w-5xl space-y-5 border-t border-line px-5 py-12 sm:px-8">
-      <h2 className="text-3xl font-semibold">{tr ? 'Kariyer eşleştirme programı' : 'Career Matching Program'}</h2>
+      <h2 className="text-3xl font-semibold">{tr ? 'Kariyer Eşleştirme Programı' : 'Career Matching Program'}</h2>
       <p className="max-w-prose text-muted">
         {tr ? 'Siber güvenlikte iş arıyorsan bize neler yaptığını ve sırada ne yapmak istediğini anlat. O alanda ekip kuran bir şirketle tanışmana yardımcı olabiliriz.' : 'Looking for cybersecurity work? Tell us what you’ve done and what you’d like to do next. We may be able to introduce you to a company building a team in that area.'}
       </p>
@@ -38,7 +38,7 @@ export function Career({ language = 'en', endpoint }: { language?: SiteLanguage;
       <p className="flex flex-wrap gap-4 text-sm">
         <a className="text-brand underline" href={careerInquiryLink}>{tr ? 'Başvuruyla ilgili bize yaz' : 'Email the team about applying'}</a>
         <Link className="text-brand underline" to={tr ? '/topluluk/' : '/community/'}>{tr ? 'Topluluğu tanı' : 'Meet the community'}</Link>
-        <Link className="text-brand underline" to={`${sitePaths.contact[language]}#career`}>{tr ? 'Kariyer iletişimi' : 'Career contact'}</Link>
+        <Link className="text-brand underline" to={`${sitePaths.contact[language]}#career`}>{tr ? 'Kariyer için bize ulaş' : 'Career contact'}</Link>
       </p>
     </div>
   );

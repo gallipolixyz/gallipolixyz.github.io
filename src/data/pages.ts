@@ -128,7 +128,7 @@ export function getPageMeta(pathname: string) {
   const standardizedImage = shareImage === defaultShareImage || shareImage.startsWith('/assets/social/v2/articles/');
   return {
     headline,
-    title: path === '/' || path === '/tr' ? headline : `${headline} | ${path === '/topluluk' || path === pageKey(aboutPaths.tr) || path === pageKey(blogPaths.tr) || path === pageKey(turkishGuide.path) ? 'Gelibolu' : communityName}`,
+    title: path === '/' || path === '/tr' ? headline : `${headline} | ${path === pageKey(turkishGuide.path) || languagePairs.some(({ tr }) => pageKey(tr) === path) ? 'Gelibolu' : communityName}`,
     description,
     language,
     locale: language === 'tr' ? 'tr_TR' : 'en_US',
