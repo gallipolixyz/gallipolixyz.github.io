@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T09:55:26.742074+00:00",
+  "updatedAt": "2026-12-12T10:03:17.779280+00:00",
   "articles": [
     {
       "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
@@ -434,19 +434,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-12T09:55:26.742074+00:00",
+      "lastSuccessAt": "2026-12-12T10:03:17.779280+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-12T09:55:26.742074+00:00",
+      "lastSuccessAt": "2026-12-12T10:03:17.779280+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-12T09:55:26.742074+00:00",
+      "lastSuccessAt": "2026-12-12T10:03:17.779280+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-12T09:55:26.742074+00:00",
+      "lastSuccessAt": "2026-12-12T10:03:17.779280+00:00",
       "ok": true
     }
   }
