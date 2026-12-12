@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ApplicationForm } from './ApplicationForm';
-import { careerApplicationLink, careerInquiryLink, contactEmail } from '../data/career';
+import { careerApplicationLink, careerInquiryLink, teamEmailLink } from '../data/career';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 
 export function Career({ language = 'en', endpoint }: { language?: SiteLanguage; endpoint?: string }): React.ReactElement {
@@ -34,7 +34,7 @@ export function Career({ language = 'en', endpoint }: { language?: SiteLanguage;
       </ol>
       <p className="text-sm text-muted">{tr ? 'Eşleşme, açık pozisyonlara bağlı.' : 'Matching depends on which roles are open.'}</p>
       {endpoint ? <ApplicationForm endpoint={endpoint} type="career" language={language} />
-        : <a className="brand-action inline-flex rounded-lg px-4 py-2" href={tr ? `mailto:${contactEmail}?subject=Gelibolu%20kariyer%20başvurusu` : careerApplicationLink}>{tr ? 'Başvuruna e-postayla başla' : 'Start application by email'}</a>}
+        : <a className="brand-action inline-flex rounded-lg px-4 py-2" href={tr ? teamEmailLink('Gelibolu kariyer başvurusu') : careerApplicationLink}>{tr ? 'Başvuruna e-postayla başla' : 'Start application by email'}</a>}
       <p className="flex flex-wrap gap-4 text-sm">
         <a className="text-brand underline" href={careerInquiryLink}>{tr ? 'Başvuruyla ilgili bize yaz' : 'Email the team about applying'}</a>
         <Link className="text-brand underline" to={tr ? '/topluluk/' : '/community/'}>{tr ? 'Topluluğu tanı' : 'Meet the community'}</Link>
