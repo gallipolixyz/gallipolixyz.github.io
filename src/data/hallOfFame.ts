@@ -103,6 +103,8 @@ export interface HallOfFamePerson {
   linkedin?: string;
 }
 
+// Mentors lead the list, then speakers, then everyone else; each group runs by first contribution.
+const listGroup = (entry: HallOfFamePerson) => (entry.mentor ? 0 : entry.talks.length ? 1 : 2);
 const key = (value: string) => normalizeSearch(value).replace(/\s+/g, ' ');
 const cleanName = (value: string) => value.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}️‍]/gu, '').replace(/\s+/g, ' ').trim();
 const day = (value: Date | string) => (typeof value === 'string' ? value : value.toISOString()).slice(0, 10);
@@ -196,7 +198,9 @@ function build(): HallOfFamePerson[] {
       // Outside the core team, a card carries the byline the person publishes under most often.
       return { ...entry, name: entry.core ? entry.name : byline ?? entry.name, articles, talks: entry.talks.sort((a, b) => a.date.localeCompare(b.date)) };
     })
-    .sort((a, b) => (a.first && b.first ? a.first.localeCompare(b.first) : a.first ? -1 : b.first ? 1 : 0) || a.name.localeCompare(b.name, 'tr'));
+    .sort((a, b) => listGroup(a) - listGroup(b)
+      || (a.first && b.first ? a.first.localeCompare(b.first) : a.first ? -1 : b.first ? 1 : 0)
+      || a.name.localeCompare(b.name, 'tr'));
 }
 
 export const hallOfFame = build();
