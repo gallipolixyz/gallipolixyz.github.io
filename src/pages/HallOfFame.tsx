@@ -15,7 +15,7 @@ const copy = {
   tr: {
     eyebrow: 'Gelibolu’ya emek verenler',
     title: 'Onur Listesi',
-    intro: 'Gelibolu gönüllülerin emeğiyle büyüyor. Makale yazan, yayında bildiğini paylaşan, koda katkı veren, mentorluk yapan ve topluluğu ayakta tutan herkese teşekkür ederiz. Liste ilk katkı tarihine göre sıralı.',
+    intro: 'Gelibolu gönüllülerin emeğiyle büyüyor. Makale yazan, yayında bildiğini paylaşan, koda katkı veren, mentorluk yapan ve topluluğu ayakta tutan herkese teşekkür ederiz.',
     stats: ['kişi', 'makale', 'yayın', 'commit'],
     filter: 'Katkı türüne göre filtrele',
     all: 'Tümü',
@@ -40,7 +40,7 @@ const copy = {
   en: {
     eyebrow: 'The people behind Gallipoli',
     title: 'Hall of Fame',
-    intro: 'Gallipoli grows through volunteers. Thank you to everyone who wrote an article, shared what they know in a live session, contributed code, mentored others or keeps the community running. People are listed by the date of their first contribution.',
+    intro: 'Gallipoli grows through volunteers. Thank you to everyone who wrote an article, shared what they know in a live session, contributed code, mentored others or keeps the community running.',
     stats: ['people', 'articles', 'live sessions', 'commits'],
     filter: 'Filter by contribution',
     all: 'Everyone',

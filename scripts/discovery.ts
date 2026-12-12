@@ -10,7 +10,7 @@ const communityLinks = [
   ['About Gallipoli', '/about/', 'English community profile and mission.'],
   ...communityGuide.en.map(({ label, path, text }) => [label, path, text]),
   ['Team and mentors', '/teams/', 'The people behind the community.'],
-  ['Hall of Fame', hallOfFamePaths.en, 'Everyone who has contributed articles, talks, code, mentoring or volunteer work, by first contribution.'],
+  ['Hall of Fame', hallOfFamePaths.en, 'Everyone who has contributed articles, talks, code, mentoring or volunteer work.'],
   ['Contact and official profiles', '/contact/', 'Community email and links to the official Gallipoli profiles.'],
 ];
 
