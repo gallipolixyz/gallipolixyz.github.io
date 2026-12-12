@@ -1,7 +1,7 @@
 import { pageCopy } from '../data/siteCopy';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { turkishGuide } from '../data/turkishGuide';
-import { learningTracks } from '../data/programs';
+import { learningTracks, trackId } from '../data/programs';
 import { Link } from 'react-router-dom';
 import { beginnerGuide } from '../data/beginnerGuide';
 import { Bug, Globe, Brain, Terminal, Target, Play, Users, BookOpen, ArrowRight, ShieldCheckIcon, Code, ShieldAlert } from 'lucide-react';
@@ -20,8 +20,9 @@ const TrackCard = ({ track, index, language }: { track: (typeof learningTracks)[
     delay={0.10 * (index + 1)}
   >
     <div
+      id={trackId(track)}
       style={accentStyle(track.accent)}
-      className="bg-panel border border-line rounded-lg p-6 pl-7 backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300"
+      className="scroll-mt-28 bg-panel border border-line rounded-lg p-6 pl-7 backdrop-blur-sm hover:bg-accent/10 hover:border-control transition-all duration-300"
 
     >
       <span className="absolute inset-y-0 left-0 w-1 bg-panel" />

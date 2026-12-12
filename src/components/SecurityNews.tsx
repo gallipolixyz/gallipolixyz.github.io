@@ -31,7 +31,7 @@ export function SecurityNews({ language = 'en' }: { language?: 'en' | 'tr' }) {
             {tr ? 'Güncellendi' : 'Updated'} <time dateTime={updatedAt}>{dateFormat.format(new Date(updatedAt))}</time>
           </p>
           <a href={cyberWatchPaths[language]} hrefLang={language} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
-            {tr ? 'Cyber Watch’u aç' : 'Open Cyber Watch'} <ArrowUpRight aria-hidden="true" size={14} />
+            {tr ? 'Siber Olaylar’ı aç' : 'Open Cyber Watch'} <ArrowUpRight aria-hidden="true" size={14} />
           </a>
         </div>
       </div>

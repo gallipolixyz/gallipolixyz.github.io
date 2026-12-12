@@ -9,7 +9,7 @@ import type { Plugin } from 'vite';
 import { getMetadataTags, getPageMeta, pages, languageAlternates } from '../src/data/pages';
 import { blogFeedPath, pageKey, pagePath, siteOrigin } from '../src/data/routes';
 import { getStructuredData, serializeStructuredData } from '../src/data/structuredData';
-import { renderBlogFeed, renderLlmIndex } from './discovery';
+import { renderBlogFeed, renderLlmIndex, renderSecurityTxt, securityTxtPath } from './discovery';
 import { writeArticleShareImages } from './share-images';
 import { escapeHtml, preservePublicEmail } from './html';
 import { readStaticArticle, renderStaticContent } from './static-content';
@@ -145,6 +145,8 @@ export function staticPages(applicationEndpoint?: string): Plugin {
         writeFile(resolve(out, 'video-sitemap.xml'), renderVideoSitemap()),
         writeFile(resolve(out, 'llms.txt'), renderLlmIndex()),
         writeFile(resolve(out, blogFeedPath.slice(1)), renderBlogFeed()),
+        mkdir(resolve(out, '.well-known'), { recursive: true })
+          .then(() => writeFile(resolve(out, securityTxtPath.slice(1)), renderSecurityTxt())),
         writeFile(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\nSitemap: ${siteOrigin}/video-sitemap.xml\n`),
       ]);
     },

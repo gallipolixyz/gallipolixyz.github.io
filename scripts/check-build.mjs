@@ -393,4 +393,12 @@ for (const url of articleLinks) {
   assert.ok(canonicalPaths.has(url.pathname), `RSS item missing from sitemap: ${url.pathname}`);
 }
 
+const securityTxt = await readOutput('.well-known/security.txt');
+const securityField = (name) => [...securityTxt.matchAll(new RegExp(`^${name}: (.+)$`, 'gm'))].map((match) => match[1]);
+assert.deepEqual(securityField('Contact'), ['mailto:contact@gallipoli.xyz'], 'security.txt needs exactly one contact');
+assert.equal(securityField('Expires').length, 1, 'security.txt needs exactly one Expires field');
+const securityExpires = Date.parse(securityField('Expires')[0]);
+assert.ok(securityExpires > Date.now() + 30 * 86_400_000 && securityExpires < Date.now() + 365 * 86_400_000, 'security.txt must expire between one month and one year from now');
+assert.deepEqual(securityField('Canonical'), ['https://gallipoli.xyz/.well-known/security.txt']);
+
 console.log(`Validated ${sitemap.length} canonical pages, ${articleCount} complete article pages and ${videoSitemap.length} video pages. Checked both sitemaps, redirects, metadata and 404.`);

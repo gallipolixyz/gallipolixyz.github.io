@@ -58,7 +58,7 @@ export function CommunityFooter({ language }: { language: SiteLanguage }) {
     {
       title: copy.learn,
       links: [[copy.guide, tr ? turkishGuide.path : beginnerGuide.path], [copy.articles, blogPaths[language]],
-        [copy.events, sitePaths.events[language]], ['Cyber Watch', cyberWatchPaths[language]]],
+        [copy.events, sitePaths.events[language]], [tr ? 'Siber Olaylar' : 'Cyber Watch', cyberWatchPaths[language]]],
     },
     {
       title: copy.community,
