@@ -11,7 +11,7 @@
 - [Explore learning tracks and career support](https://gallipoli.xyz/programs/): Gallipoli lists learning tracks for beginners and experienced practitioners. You can apply to the Career Matching Program by email.
 - [Join on Telegram](https://t.me/gallipolixyz): Join the community on Telegram or write to contact@gallipoli.xyz about participation, event proposals or collaboration.
 - [Team and mentors](https://gallipoli.xyz/teams/): The people behind the community.
-- [Hall of Fame](https://gallipoli.xyz/hall-of-fame/): Everyone who has contributed articles, talks, code, mentoring or volunteer work, by first contribution.
+- [Hall of Fame](https://gallipoli.xyz/hall-of-fame/): Everyone who has contributed articles, talks, code, mentoring or volunteer work.
 - [Contact and official profiles](https://gallipoli.xyz/contact/): Community email and links to the official Gallipoli profiles.
 
 ## Starter articles

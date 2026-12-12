@@ -1,5 +1,5 @@
 Contact: mailto:contact@gallipoli.xyz
-Expires: 2027-03-12T13:46:01Z
+Expires: 2027-03-12T13:53:29Z
 Preferred-Languages: tr, en
 Canonical: https://gallipoli.xyz/.well-known/security.txt
 Acknowledgments: https://gallipoli.xyz/hall-of-fame/#security
