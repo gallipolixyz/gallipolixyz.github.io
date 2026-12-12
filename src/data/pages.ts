@@ -10,7 +10,7 @@ import { blogs } from './blogs';
 import { getAllEvents } from './events';
 import { getRecording } from './videoMetadata';
 import { gallipoliProfiles, getVerifiedEvidence, profileDescription } from './gallipoliIds';
-import { articlePath, eventPath, pageKey, pagePath, profilePath, routeAliases, siteOrigin } from './routes';
+import { articlePath, eventPath, hallOfFamePaths, pageKey, pagePath, profilePath, routeAliases, siteOrigin } from './routes';
 
 import { articleShareImage, defaultShareImage, shareImageHeight, shareImageWidth } from './shareImages';
 
@@ -63,6 +63,8 @@ export const pages: Record<string, PageMeta> = {
   [pageKey(sitePaths.team.tr)]: { title: pageCopy.tr.team.title, description: pageCopy.tr.team.intro, language: 'tr' },
   [pageKey(sitePaths.contact.en)]: { title: pageCopy.en.contact.title, description: pageCopy.en.contact.intro },
   [pageKey(sitePaths.contact.tr)]: { title: pageCopy.tr.contact.title, description: pageCopy.tr.contact.intro, language: 'tr' },
+  [pageKey(hallOfFamePaths.en)]: { title: 'Hall of Fame', description: 'Everyone who has contributed to Gallipoli with articles, live sessions, code, mentoring and volunteer work, in order of their first contribution.' },
+  [pageKey(hallOfFamePaths.tr)]: { title: 'Onur Listesi', description: 'Gelibolu’ya makale, yayın, kod, mentorluk ve gönüllü emeğiyle katkı veren herkes, ilk katkı tarihine göre.', language: 'tr' },
   '/coming-soon': { title: 'Coming Soon', description: 'Find out what Gallipoli is working on.', noindex: true },
   '/career': { title: 'Career Matching Program', description: 'Find out how to apply to the Gallipoli Career Matching Program.', redirectTo: routeAliases['/career'] },
   '/timeline': { title: 'Gallipoli Timeline', description: 'Discover the history of the Gallipoli community.', redirectTo: routeAliases['/timeline'] },

@@ -28,9 +28,10 @@ import { learningTracks } from '../src/data/programs';
 import { mentors } from '../src/data/team';
 import { gallipoliProfiles, getProfileByUsername, roleLabel } from '../src/data/gallipoliIds';
 import { GallipoliIdContent } from '../src/pages/GallipoliId';
+import { HallOfFameContent } from '../src/pages/HallOfFame';
 import { getAllEvents, getEventById, getPastEvents, getUpcomingEvents } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
-import { articlePath, eventPath, pageKey, profilePath } from '../src/data/routes';
+import { articlePath, eventPath, hallOfFamePaths, pageKey, profilePath } from '../src/data/routes';
 import { telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
 import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
@@ -147,6 +148,10 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
       return shell(renderToStaticMarkup(createElement(BeginnerGuideContent)));
     case pageKey(turkishGuide.path):
       return shell(renderToStaticMarkup(createElement(TurkishGuideContent)), 'tr');
+    case pageKey(hallOfFamePaths.en):
+    case pageKey(hallOfFamePaths.tr):
+      return shell(renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [hallOfFamePaths[page.language ?? 'en']] },
+        createElement(HallOfFameContent, { language: page.language }))), page.language);
     case '/community':
     case '/topluluk':
       return shell(renderToStaticMarkup(createElement(CommunityContent, { language: page.language })), page.language);

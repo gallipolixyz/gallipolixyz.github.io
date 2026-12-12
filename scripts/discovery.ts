@@ -2,7 +2,7 @@ import { beginnerGuide } from '../src/data/beginnerGuide';
 import { contactEmail } from '../src/data/career';
 import { blogs } from '../src/data/blogs';
 import { communityDescription, communityGuide, communityName, getStarterArticles } from '../src/data/community';
-import { articlePath, blogFeedPath, siteOrigin } from '../src/data/routes';
+import { articlePath, blogFeedPath, hallOfFamePaths, siteOrigin } from '../src/data/routes';
 import { escapeHtml } from './html';
 
 const communityLinks = [
@@ -10,6 +10,7 @@ const communityLinks = [
   ['About Gallipoli', '/about/', 'English community profile and mission.'],
   ...communityGuide.en.map(({ label, path, text }) => [label, path, text]),
   ['Team and mentors', '/teams/', 'The people behind the community.'],
+  ['Hall of Fame', hallOfFamePaths.en, 'Everyone who has contributed articles, talks, code, mentoring or volunteer work, by first contribution.'],
   ['Contact and official profiles', '/contact/', 'Community email and links to the official Gallipoli profiles.'],
 ];
 
@@ -26,6 +27,7 @@ export function renderSecurityTxt(now = new Date()) {
     `Expires: ${expires}`,
     'Preferred-Languages: tr, en',
     `Canonical: ${siteOrigin}${securityTxtPath}`,
+    `Acknowledgments: ${siteOrigin}${hallOfFamePaths.en}#security`,
     '',
   ].join('\n');
 }

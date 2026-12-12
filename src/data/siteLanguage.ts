@@ -1,7 +1,7 @@
 import { cyberWatchPaths } from './cyberWatch';
 import { blogPaths } from './blogCopy';
 import { aboutPaths } from './community';
-import { pageKey } from './routes';
+import { hallOfFamePaths, pageKey } from './routes';
 
 export type SiteLanguage = 'en' | 'tr';
 
@@ -18,6 +18,7 @@ export const languagePairs = [
   { en: '/community/', tr: '/topluluk/' },
   blogPaths,
   aboutPaths,
+  hallOfFamePaths,
   ...Object.values(sitePaths),
 ];
 
