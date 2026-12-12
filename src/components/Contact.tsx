@@ -407,7 +407,7 @@ export function Contact({ language = 'en', activeTab = 'contact', endpoint, stat
         <p role="status" className="mt-4 text-sm text-muted">{copyStatus}</p>
         <section id="application-data" className="mt-10 scroll-mt-24 text-sm text-muted">
           <h2 className="mb-2 text-lg font-semibold text-ink">{tr ? "Başvuru bilgilerini nasıl kullanıyoruz?" : "How we use application information"}</h2>
-          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Bir sorun varsa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={teamEmailLink()}>{tr ? "bize yaz" : "email the team"}</a>.</p>
+          <p>{tr ? "Bilgilerini başvurunu değerlendirmek ve sana dönmek için kullanıyoruz. Aklına takılan bir şey olursa" : "We use your details to review your application and get back to you. If you have a question,"} <a className="text-brand underline" href={teamEmailLink()}>{tr ? "bize yaz" : "email the team"}</a>.</p>
         </section>
       </div>
     </div>
