@@ -79,3 +79,8 @@ export const learningTracks = [
     topics: ["SIEM usage", "Log analysis", "Incident response", "Alert triage"]
   }
 ] as const;
+
+/** Anchor of a track's card on the programs page, from its English title. */
+export function trackId(track: { title: string }) {
+  return track.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
