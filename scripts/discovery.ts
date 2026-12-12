@@ -1,4 +1,5 @@
 import { beginnerGuide } from '../src/data/beginnerGuide';
+import { contactEmail } from '../src/data/career';
 import { blogs } from '../src/data/blogs';
 import { communityDescription, communityGuide, communityName, getStarterArticles } from '../src/data/community';
 import { articlePath, blogFeedPath, siteOrigin } from '../src/data/routes';
@@ -11,6 +12,23 @@ const communityLinks = [
   ['Team and mentors', '/teams/', 'The people behind the community.'],
   ['Contact and official profiles', '/contact/', 'Community email and links to the official Gallipoli profiles.'],
 ];
+
+export const securityTxtPath = '/.well-known/security.txt';
+
+/**
+ * RFC 9116 contact file. The site is rebuilt every two hours, so Expires stays about
+ * 90 days ahead; if deploys stop, the file expires and tells researchers it may be stale.
+ */
+export function renderSecurityTxt(now = new Date()) {
+  const expires = new Date(now.getTime() + 90 * 86_400_000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  return [
+    `Contact: mailto:${contactEmail}`,
+    `Expires: ${expires}`,
+    'Preferred-Languages: tr, en',
+    `Canonical: ${siteOrigin}${securityTxtPath}`,
+    '',
+  ].join('\n');
+}
 
 export function renderLlmIndex() {
   const entries = communityLinks.map(([label, path, description]) =>
