@@ -2,12 +2,12 @@
 
 <!-- Open this template with ?template=gallipoli-id.md on the compare URL. -->
 
-- **Gallipoli ID:** `GID-0000XX`
+- **Gallipoli ID:** `GID-XX` (the next free number, no leading zeros)
 - **Profile:** `https://gallipoli.xyz/id/<username>/`
 - **Change:** [ ] Profile details  [ ] New evidence
 
 ### Checklist
-- [ ] I followed the reference profile `k4yra` (GID-000002) in `src/data/gallipoliIds.ts`.
+- [ ] I followed the reference profile `k4yra` (GID-2) in `src/data/gallipoliIds.ts`.
 - [ ] I changed only my own profile (and my photo in `public/img/` if needed).
 - [ ] I added my GitHub username to `github` (without @ or URL), so my GitHub and Gallipoli contributions links appear.
 - [ ] Every evidence item links to public proof: a Gallipoli article or event page, or an `https://` link anyone can open.

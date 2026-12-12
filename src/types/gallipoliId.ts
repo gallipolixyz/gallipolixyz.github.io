@@ -48,7 +48,7 @@ export interface EvidenceItem {
 }
 
 export interface GallipoliProfile {
-  /** GID-000001 */
+  /** GID-1: the next free number, without leading zeros */
   gid: string;
   /** Lowercase handle used in /id/<username>/. */
   username: string;
