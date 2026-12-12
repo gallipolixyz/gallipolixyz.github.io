@@ -22,10 +22,10 @@ function articleEvidence(slug: string, skills: AllowedSkill[]): EvidenceItem {
   };
 }
 
-// To add yourself, copy the k4yra profile (GID-000002): it is the reference for every field.
+// To add yourself, copy the k4yra profile (GID-2): it is the reference for every field.
 const rawProfiles: GallipoliProfile[] = [
   {
-    gid: 'GID-000001',
+    gid: 'GID-1',
     username: 'mgogebakan',
     displayName: 'MG',
     role: 'Founder',
@@ -35,7 +35,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/mgogebakan/' },
   },
   {
-    gid: 'GID-000002',
+    gid: 'GID-2',
     username: 'k4yra',
     displayName: 'k4yra',
     authorName: 'Kayra Oksuz',
@@ -52,7 +52,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/kayra-öksüz-ab061a1ba' },
   },
   {
-    gid: 'GID-000003',
+    gid: 'GID-3',
     username: 'ss',
     displayName: 'ss',
     role: 'Beta Team Lead',
@@ -62,7 +62,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/güven-emre-keskin-553160294/' },
   },
   {
-    gid: 'GID-000004',
+    gid: 'GID-4',
     username: 'simi',
     displayName: 'simi',
     role: 'Alpha Team Lead',
@@ -72,7 +72,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/simge-yigit-simiv/' },
   },
   {
-    gid: 'GID-000005',
+    gid: 'GID-5',
     username: 'meryem',
     displayName: 'Meryem',
     role: 'Champions Team Member',
@@ -82,7 +82,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/meryem-%C5%9Fahin-027a5a2a6/' },
   },
   {
-    gid: 'GID-000006',
+    gid: 'GID-6',
     username: 'bade',
     displayName: 'bade',
     role: 'Champions Team Member',
@@ -92,7 +92,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/bagdagul-caglar-' },
   },
   {
-    gid: 'GID-000007',
+    gid: 'GID-7',
     username: 'sebu',
     displayName: 'sebü',
     role: 'Champions Team Member',
@@ -102,7 +102,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/sebahat-k-929b45375' },
   },
   {
-    gid: 'GID-000008',
+    gid: 'GID-8',
     username: 'hinula',
     displayName: 'hinula',
     role: 'Champions Team Member',
@@ -112,7 +112,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/hiranurgemalmaz' },
   },
   {
-    gid: 'GID-000009',
+    gid: 'GID-9',
     username: 'griffin',
     displayName: 'Griffin',
     role: 'Champions Team Member',
@@ -122,7 +122,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/aymaan-balbale-4468b2336' },
   },
   {
-    gid: 'GID-000010',
+    gid: 'GID-10',
     username: 'lambert',
     displayName: 'lambert',
     role: 'Champions Team Member',
@@ -132,7 +132,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/kadirkayacan' },
   },
   {
-    gid: 'GID-000011',
+    gid: 'GID-11',
     username: 'burak',
     displayName: 'burak',
     role: 'Champions Team Member',
@@ -142,7 +142,7 @@ const rawProfiles: GallipoliProfile[] = [
     links: { linkedin: 'https://www.linkedin.com/in/burak-kira%C3%A7-51b80a386' },
   },
   {
-    gid: 'GID-000012',
+    gid: 'GID-12',
     username: 'onur',
     displayName: 'onur',
     role: 'Champions Team Member',
@@ -233,7 +233,7 @@ function validateProfiles(profiles: GallipoliProfile[]) {
     const fail = (message: string): never => {
       throw new Error(`[Gallipoli ID] ${profile.gid} (${profile.username}): ${message}`);
     };
-    if (!/^GID-\d{6}$/.test(profile.gid)) fail('gid must look like GID-000001');
+    if (!/^GID-[1-9]\d*$/.test(profile.gid)) fail('gid must look like GID-1');
     if (!/^[a-z0-9][a-z0-9-]*$/.test(profile.username)) fail('username must use lowercase letters, digits and hyphens');
     if (gids.has(profile.gid)) fail('duplicate gid');
     if (usernames.has(profile.username)) fail('duplicate username');

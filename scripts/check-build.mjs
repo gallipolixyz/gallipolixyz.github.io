@@ -284,7 +284,7 @@ assert.ok(profilePaths.every((path) => turkishTeamPage.includes(`href="${path}"`
 let indexedProfiles = 0;
 for (const path of profilePaths) {
   const html = await readPage(path);
-  const gid = html.match(/Gallipoli ID · (GID-\d{6})/)?.[1];
+  const gid = html.match(/Gallipoli ID · (GID-[1-9]\d*)/)?.[1];
   assert.ok(gid && teamPage.includes(gid), `Missing Gallipoli ID on ${path}`);
   assert.match(html, /<meta property="og:type" content="profile">/, `Missing profile share type: ${path}`);
   if (!canonicalPaths.has(path)) {
