@@ -145,7 +145,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-control text-ink hover:border-ink hover:bg-panel sm:w-auto sm:gap-2 sm:px-3"
           >
             <Send size={16} aria-hidden="true" />
-            <span className="hidden text-xs font-semibold sm:inline">{tr ? 'Bize katıl' : 'Join Telegram'}</span>
+            <span className="hidden text-xs font-semibold sm:inline">{tr ? 'Bize katıl' : 'Join us'}</span>
           </a>
           <label className="relative inline-flex h-10 shrink-0 items-center rounded-full border border-control bg-panel text-ink focus-within:border-brand">
             <Globe2 size={16} aria-hidden="true" className="pointer-events-none absolute left-2.5 text-brand" />
