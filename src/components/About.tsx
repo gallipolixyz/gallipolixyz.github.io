@@ -41,7 +41,7 @@ export function About({ language = 'en' }: { language?: 'en' | 'tr' }): React.Re
       <section className="space-y-3">
         <h2 className="text-2xl font-semibold">{tr ? 'Adımız nereden geliyor?' : 'Where our name comes from'}</h2>
         <p className="max-w-prose text-muted">
-          {tr ? 'Adımızı, Gelibolu’nun tarihindeki dayanışmadan aldık. Bugün bu fikir bize şunu hatırlatıyor. Herkes aynı şeyi bilmek zorunda değil. Birimizin bildiği, öbürümüzün tam da ihtiyacı olan şey olabilir.' : 'We took our name from the solidarity we see in the history of Gallipoli. It reminds us that what one of us knows might be exactly what someone else needs.'}
+          {tr ? 'Adımızı, Gelibolu’nun tarihindeki dayanışmadan aldık. Bugün bu fikir bize şunu hatırlatıyor: Herkes aynı şeyi bilmek zorunda değil. Birimizin bildiği, öbürümüzün tam da ihtiyacı olan şey olabilir.' : 'We took our name from the solidarity we see in the history of Gallipoli. It reminds us that what one of us knows might be exactly what someone else needs.'}
         </p>
       </section>
 
@@ -64,7 +64,7 @@ export function About({ language = 'en' }: { language?: 'en' | 'tr' }): React.Re
             { Icon: Shield, accent: 'emerald', title: tr ? 'İzinle çalışırız' : 'Work with permission', text: tr ? 'Bir sistemi inceleyeceksek onu ya biz kurmuşuzdur ya da sahibinden izin almışızdır.' : 'When we test a system, we own it or have permission from its owner.' },
             { Icon: Brain, accent: 'amber', title: tr ? 'Bildiğimizi paylaşırız' : 'Share what we know', text: tr ? 'Bir şey öğrendiğimizde onu bir makalede, yayında ya da sohbette anlatırız.' : 'When we learn something, we talk it through in an article, a live session or the chat.' },
             { Icon: Target, accent: 'rose', title: tr ? 'Deneyerek öğreniriz' : 'Learn by trying', text: tr ? 'Bir fikri izinli bir ortamda dener, neyin işe yaradığını ve nerede takıldığımızı konuşuruz.' : 'We try ideas in authorized environments and share what worked and where we got stuck.' },
-            { Icon: Heart, accent: 'fuchsia', title: tr ? 'Birbirimizi kollarız' : 'Look out for one another', text: tr ? 'İlk sorunu da yıllardır uğraştığın bir konuyu da burada anlatabilirsin.' : 'Bring your first question or something you’ve been working on for years.' },
+            { Icon: Heart, accent: 'fuchsia', title: tr ? 'Birbirimizi kollarız' : 'Look out for one another', text: tr ? 'İlk sorunu sormaya da yıllardır uğraştığın bir konuyu anlatmaya da gelebilirsin.' : 'Bring your first question or something you’ve been working on for years.' },
           ].map(({ Icon, accent, title, text }) => (
             <article key={title} style={accentStyle(accent as 'emerald' | 'amber' | 'rose' | 'fuchsia')} className="rounded-lg border border-line bg-panel p-5">
               <Icon className="mb-3 text-accent" aria-hidden="true" size={24} />

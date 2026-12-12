@@ -43,7 +43,7 @@ const footerCopy = {
     team: 'Ekibimiz',
     contact: 'İletişim',
     rss: 'RSS akışı',
-    top: 'Yukarı çık',
+    top: 'Başa dön',
     navigation: 'Alt menü',
   },
 } as const;

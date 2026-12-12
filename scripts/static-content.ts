@@ -170,7 +170,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     case '/tr/events': {
       const recording = getPastEvents().find(({ youtubeUrl }) => youtubeUrl);
       const watch = recording ? `<p>${link(tr ? 'Son etkinlik kaydını izle' : 'Watch the latest event recording', eventPath(recording.id))}</p>` : '';
-      const empty = tr ? 'Yeni etkinliğin tarihi henüz belli değil.' : 'We haven’t announced the next event yet.';
+      const empty = tr ? 'Sıradaki etkinliğin tarihi henüz belli değil.' : 'We haven’t announced the next event yet.';
       return shell(`${masthead}<p>${link(tr ? 'Duyuruları Telegram’da takip et' : 'Get event announcements on Telegram', telegramUrl)}</p>${getUpcomingEvents().length ? '' : `<p>${empty}</p>`}${watch}${renderToStaticMarkup(createElement(RecentCommunityVideos, { language: page.language }))}${eventList(getAllEvents())}`, page.language);
     }
     case '/about':
@@ -180,7 +180,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     case '/tr/programs': {
       const tracks = learningTracks.map((track) => {
         const content = tr ? track.tr : track;
-        return `<li><h3>${e(content.title)}</h3><p>${e(content.description)}</p><p>${e(content.outcome)}</p><p>${link(tr ? 'İlgili kaynaklara bak' : 'Start with these resources', `${beginnerGuide.path}#${track.section}`)}</p></li>`;
+        return `<li><h3>${e(content.title)}</h3><p>${e(content.description)}</p><p>${e(content.outcome)}</p><p>${link(tr ? 'Bu kaynaklarla başla' : 'Start with these resources', `${beginnerGuide.path}#${track.section}`)}</p></li>`;
       }).join('');
       const career = `<section id="career" class="scroll-mt-24">${renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [sitePaths.programs[page.language]] }, createElement(Career, { language: page.language, endpoint })))}</section>`;
       return shell(`${masthead}${guideLink}${section('learning-tracks', tr ? 'Bir konu seç' : 'Pick a topic', `<ul class="space-y-4">${tracks}</ul>`)}${career}`, page.language);

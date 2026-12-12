@@ -68,7 +68,7 @@ export function Events({ language = 'en' }: { language?: SiteLanguage }) {
             <a href={telegramUrl} className="brand-action rounded-lg px-4 py-2" data-track="join_click" data-placement="events">{tr ? "Duyuruları Telegram’da takip et" : "Get event announcements on Telegram"}</a>
             {recentRecording && <Link className="text-brand underline px-2 py-2" to={eventPath(recentRecording.id)} data-track="content_next" data-placement="events">{tr ? "Son etkinlik kaydını izle" : "Watch the latest event recording"}</Link>}
           </div>
-          {upcomingEvents.length === 0 && <p className="mt-4 text-sm text-muted">{tr ? "Yeni etkinliğin tarihi henüz belli değil." : "We haven’t announced the next event yet."}</p>}
+          {upcomingEvents.length === 0 && <p className="mt-4 text-sm text-muted">{tr ? "Sıradaki etkinliğin tarihi henüz belli değil." : "We haven’t announced the next event yet."}</p>}
         </header>
 
         <RecentCommunityVideos language={language} />
@@ -152,7 +152,7 @@ export function Events({ language = 'en' }: { language?: SiteLanguage }) {
           {/* Tag Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select aria-label={tr ? "Etikete göre süz" : "Filter by event topic"}
+            <select aria-label={tr ? "Etikete göre filtrele" : "Filter by event topic"}
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
@@ -168,7 +168,7 @@ export function Events({ language = 'en' }: { language?: SiteLanguage }) {
           {/* Tür Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select aria-label={tr ? "Türe göre süz" : "Filter by event type"}
+            <select aria-label={tr ? "Türe göre filtrele" : "Filter by event type"}
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value as Event['type'] | 'all')}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
@@ -183,7 +183,7 @@ export function Events({ language = 'en' }: { language?: SiteLanguage }) {
           {/* Zorluk / Seviye Filtresi */}
           <div className="relative">
             <Filter className="absolute left-3 top-3.5 w-4 h-4 text-brand/50" />
-            <select aria-label={tr ? "Seviyeye göre süz" : "Filter by event level"}
+            <select aria-label={tr ? "Seviyeye göre filtrele" : "Filter by event level"}
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value as Event['difficulty'] | 'all')}
               className="w-full pl-10 pr-6 py-2.5 bg-black/40 border border-control rounded font-mono text-sm text-ink focus:border-brand transition-colors appearance-none cursor-pointer truncate"
@@ -205,7 +205,7 @@ export function Events({ language = 'en' }: { language?: SiteLanguage }) {
           ) : (
             <div className="col-span-1 md:col-span-2 text-center py-20 bg-black/20 border border-line rounded-lg">
               <Calendar className="w-16 h-16 mx-auto mb-4 text-brand/30" />
-              <h2 className="text-xl font-bold text-ink mb-2">{activeTab === 'upcoming' && !upcomingEvents.length ? (tr ? 'Yeni etkinliğin tarihi henüz belli değil' : 'We haven’t announced the next event yet') : (tr ? 'Bu aramayla bir etkinlik bulamadık' : 'We didn’t find any events with these filters')}</h2>
+              <h2 className="text-xl font-bold text-ink mb-2">{activeTab === 'upcoming' && !upcomingEvents.length ? (tr ? 'Sıradaki etkinliğin tarihi henüz belli değil' : 'We haven’t announced the next event yet') : (tr ? 'Bu aramayla bir etkinlik bulamadık' : 'We didn’t find any events with these filters')}</h2>
               {activeTab === 'upcoming' && !upcomingEvents.length
                 ? <button className="text-brand underline" onClick={() => setActiveTab('past')}>{tr ? "Geçmiş etkinliklere bak" : "Browse past events"}</button>
                 : <button className="text-brand underline" onClick={() => { setSearchTerm(''); setSelectedType('all'); setSelectedDifficulty('all'); setSelectedTag('All Tags'); }}>{tr ? "Filtreleri temizle" : "Clear filters"}</button>}
