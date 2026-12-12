@@ -9,7 +9,8 @@ import { aboutPaths, communityDescription, communityName } from './community';
 import { blogs } from './blogs';
 import { getAllEvents } from './events';
 import { getRecording } from './videoMetadata';
-import { articlePath, eventPath, pageKey, pagePath, routeAliases, siteOrigin } from './routes';
+import { gallipoliProfiles, getVerifiedEvidence, profileDescription } from './gallipoliIds';
+import { articlePath, eventPath, pageKey, pagePath, profilePath, routeAliases, siteOrigin } from './routes';
 
 import { articleShareImage, defaultShareImage, shareImageHeight, shareImageWidth } from './shareImages';
 
@@ -38,7 +39,7 @@ interface PageMeta {
   publishedAt?: string;
   redirectTo?: string;
   noindex?: boolean;
-  kind?: 'article' | 'event';
+  kind?: 'article' | 'event' | 'profile';
 }
 
 export const pages: Record<string, PageMeta> = {
@@ -92,6 +93,18 @@ for (const event of getAllEvents()) {
     language: event.language,
     tags: event.tags,
     kind: 'event',
+  };
+}
+
+// A profile is indexed once it has verified evidence; until then it stays reachable but out of search.
+for (const profile of gallipoliProfiles) {
+  pages[pageKey(profilePath(profile.username))] = {
+    title: `${profile.displayName} · Gallipoli ID`,
+    description: profileDescription(profile),
+    image: profile.image,
+    shareImage: defaultShareImage,
+    kind: 'profile',
+    noindex: getVerifiedEvidence(profile).length === 0,
   };
 }
 
@@ -154,7 +167,7 @@ export function getMetadataTags(page: ReturnType<typeof getPageMeta>) {
     { attribute: 'property', key: 'og:image:width', value: page.share.imageWidth },
     { attribute: 'property', key: 'og:image:height', value: page.share.imageHeight },
     { attribute: 'property', key: 'og:image:alt', value: page.share.imageAlt },
-    { attribute: 'property', key: 'og:type', value: page.kind === 'article' ? 'article' : 'website' },
+    { attribute: 'property', key: 'og:type', value: page.kind === 'article' ? 'article' : page.kind === 'profile' ? 'profile' : 'website' },
     { attribute: 'property', key: 'og:url', value: page.canonical },
     { attribute: 'property', key: 'article:published_time', value: page.publishedAt },
     { attribute: 'name', key: 'twitter:card', value: 'summary_large_image' },
@@ -171,7 +184,7 @@ export function detailBreadcrumbs(pathname: string) {
   if (!kind || !canonical) return [];
   return [
     { title: 'Home', path: '/' },
-    kind === 'article' ? { title: 'Blog', path: '/blog/' } : { title: 'Events', path: '/events/' },
+    kind === 'article' ? { title: 'Blog', path: '/blog/' } : kind === 'profile' ? { title: 'Team', path: '/teams/' } : { title: 'Events', path: '/events/' },
     { title: headline, path: new URL(canonical).pathname },
   ];
 }

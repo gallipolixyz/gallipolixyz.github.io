@@ -8,7 +8,10 @@ import { ScrollAnimation } from '../components/ScrollAnimation';
 import { MentorSlider } from '../components/MentorSlider';
 import '../index.css';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { accentStyle, type Accent } from '../utils/accent';
+import { gallipoliProfiles, roleAccent, roleLabel } from '../data/gallipoliIds';
+import { profilePath } from '../data/routes';
 
 const mentors = [
   {
@@ -63,114 +66,6 @@ const mentors = [
   },
 ];
 
-interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-  image: string;
-  linkedin?: string;
-}
-
-// Founders amber, team leads violet, everyone else in the brand cyan.
-const roleAccent = (role: string): Accent => {
-  if (role === 'Founder' || role === 'Community Leader') return 'amber';
-  if (role.endsWith('Team Lead')) return 'violet';
-  return 'cyan';
-};
-
-const team: TeamMember[] = [
-  {
-    name: 'MG',
-    role: 'Founder',
-    bio: '',
-    image: '/img/mg.jpg',
-    linkedin: 'https://www.linkedin.com/in/mgogebakan/',
-  },
-  {
-    name: 'k4yra',
-    role: 'Community Leader',
-    bio: '',
-    image: '/img/pp2.jpeg',
-    linkedin: 'https://www.linkedin.com/in/kayra-öksüz-ab061a1ba',
-  },
-  {
-    name: 'ss',
-    role: 'Beta Team Lead',
-    bio: '',
-    image: '/img/emre.jpg',
-    linkedin: 'https://www.linkedin.com/in/güven-emre-keskin-553160294/',
-  },
-  {
-    name: 'simi',
-    role: 'Alpha Team Lead',
-    bio: '',
-    image: '/img/simi.jpg',
-    linkedin: 'https://www.linkedin.com/in/simge-yigit-simiv/',
-  },
-  {
-    name: 'Meryem',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/meryem.png',
-    linkedin: 'https://www.linkedin.com/in/meryem-%C5%9Fahin-027a5a2a6/'
-  },
-  {
-    name: 'bade',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/Bade.jpg',
-    linkedin: 'https://www.linkedin.com/in/bagdagul-caglar-'
-  },
-  {
-    name: 'sebü',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/Sebu.jpeg',
-    linkedin: 'https://www.linkedin.com/in/sebahat-k-929b45375'
-  },
-  {
-    name: 'hinula',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/hinula.jpg',
-    linkedin: 'https://www.linkedin.com/in/hiranurgemalmaz',
-  },
-    {
-    name: 'Griffin',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/ayman-balbale.jpg',
-    linkedin: 'https://www.linkedin.com/in/aymaan-balbale-4468b2336',
-  },
-    {
-    name: 'lambert',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/kadir-kayacan.jpg',
-    linkedin: 'https://www.linkedin.com/in/kadirkayacan',
-  },
-    {
-    name: 'burak',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/burak.jpg',
-    linkedin: 'https://www.linkedin.com/in/burak-kira%C3%A7-51b80a386',
-  },
-    {
-    name: 'onur',
-    role: 'Champions Team Member',
-    bio: '',
-    image: '/img/onur.jpg',
-    linkedin: 'https://www.linkedin.com/in/onurkutuk',
-  }
-
-];
-
-const roleTranslations: Record<string, string> = {
-  Founder: 'Kurucu', 'Community Leader': 'Topluluk sorumlusu', 'Beta Team Lead': 'Beta ekibi sorumlusu',
-  'Alpha Team Lead': 'Alpha ekibi sorumlusu', 'Champions Team Member': 'Champions ekibi',
-};
-
 export const CoreTeam: React.FC<{ language?: SiteLanguage }> = ({ language = 'en' }) => {
   const tr = language === 'tr';
   const copy = pageCopy[language].team;
@@ -206,11 +101,11 @@ export const CoreTeam: React.FC<{ language?: SiteLanguage }> = ({ language = 'en
           initial="hidden"
           animate="show"
         >
-          {team.map((member, index) => (
-            <CardAnimation key={member.name} index={index}>
+          {gallipoliProfiles.map((member, index) => (
+            <CardAnimation key={member.gid} index={index}>
               <motion.div
                 style={accentStyle(roleAccent(member.role))}
-                className="bg-canvas border-2 border-line rounded-xl overflow-hidden transition-all duration-300 hover:border-control flex flex-col items-center p-6 min-h-56"
+                className="relative bg-canvas border-2 border-line rounded-xl overflow-hidden transition-all duration-300 hover:border-control focus-within:border-control flex flex-col items-center p-6 min-h-56"
               >
                 <div className="w-20 h-20 aspect-square rounded-full overflow-hidden border-4 border-line mb-5 shadow-md bg-canvas shrink-0">
                   <img
@@ -218,12 +113,23 @@ export const CoreTeam: React.FC<{ language?: SiteLanguage }> = ({ language = 'en
                     alt=""
                     className="w-full h-full object-cover rounded-full"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + member.name + '&background=000&color=0ff';
+                      (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(member.displayName) + '&background=000&color=0ff';
                     }}
                   />
                 </div>
-                <h2 className="text-lg font-bold mb-2 text-center font-mono text-ink drop-shadow">{member.name}</h2>
-                <p className="mb-3 rounded-full border border-line bg-panel px-3 py-0.5 text-center font-mono text-xs text-accent">{tr ? (roleTranslations[member.role] ?? member.role) : member.role}</p>
+                <h2 className="text-lg font-bold mb-1 text-center font-mono text-ink">
+                  {/* The link covers the whole card; the LinkedIn icon sits above it.
+                      No filter or transform on the heading or link: either would trap the overlay inside them. */}
+                  <Link
+                    to={profilePath(member.username)}
+                    className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-brand"
+                    aria-label={tr ? `${member.displayName} · Gallipoli ID profili` : `Gallipoli ID profile for ${member.displayName}`}
+                  >
+                    <span className="drop-shadow">{member.displayName}</span>
+                  </Link>
+                </h2>
+                <p className="mb-2 font-mono text-[11px] tracking-wider text-muted">{member.gid}</p>
+                <p className="mb-3 rounded-full border border-line bg-panel px-3 py-0.5 text-center font-mono text-xs text-accent">{roleLabel(member.role, language)}</p>
                 <p
                   className="text-zinc-400 text-center font-mono text-sm mb-4 flex-1"
                   style={{
@@ -236,9 +142,9 @@ export const CoreTeam: React.FC<{ language?: SiteLanguage }> = ({ language = 'en
                 >
                   {member.bio}
                 </p>
-                <div className="flex gap-3 mt-auto">
-                  {member.linkedin && (
-                    <a aria-label={tr ? `${member.name} · LinkedIn profili` : `LinkedIn profile for ${member.name}`} href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-lg">
+                <div className="relative z-10 flex gap-3 mt-auto">
+                  {member.links.linkedin && (
+                    <a aria-label={tr ? `${member.displayName} · LinkedIn profili` : `LinkedIn profile for ${member.displayName}`} href={member.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink transition text-lg">
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.79-1.75-1.76s.784-1.76 1.75-1.76 1.75.79 1.75 1.76-.784 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v5.61z" /></svg>
                     </a>
                   )}

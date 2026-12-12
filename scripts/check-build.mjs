@@ -261,6 +261,33 @@ for (const path of ['/contact/', '/tr/contact/']) {
   assert.ok(html.includes('id="social"'), `Missing social cards: ${path}`);
 }
 
+const teamPage = await readPage('/teams/');
+const profilePaths = [...new Set([...teamPage.matchAll(/href="(\/id\/[a-z0-9-]+\/)"/g)].map(([, href]) => href))];
+assert.ok(profilePaths.length > 0, 'The team page must link to Gallipoli ID profiles');
+const turkishTeamPage = await readPage('/tr/teams/');
+assert.ok(profilePaths.every((path) => turkishTeamPage.includes(`href="${path}"`)), 'The Turkish team page must link to every profile');
+let indexedProfiles = 0;
+for (const path of profilePaths) {
+  const html = await readPage(path);
+  const gid = html.match(/Gallipoli ID · (GID-\d{6})/)?.[1];
+  assert.ok(gid && teamPage.includes(gid), `Missing Gallipoli ID on ${path}`);
+  assert.match(html, /<meta property="og:type" content="profile">/, `Missing profile share type: ${path}`);
+  if (!canonicalPaths.has(path)) {
+    assert.match(html, /<meta name="robots" content="noindex"/, `Profile without verified evidence must stay out of search: ${path}`);
+    continue;
+  }
+  indexedProfiles += 1;
+  const graph = JSON.parse(html.match(/<script id="page-structured-data" type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const person = graph.find((node) => node['@type'] === 'Person');
+  assert.equal(person?.identifier, gid, `Incomplete Person schema: ${path}`);
+  assert.ok(person.knowsAbout.length > 0, `Indexed profile without verified skills: ${path}`);
+  assert.equal(graph.find((node) => node['@type'] === 'ProfilePage')?.mainEntity['@id'], person['@id']);
+  for (const [, proof] of html.matchAll(/href="(\/(?:blog|events)\/[^"/]+\/)"/g)) {
+    assert.ok(canonicalPaths.has(proof), `Evidence links to a missing page: ${proof} on ${path}`);
+  }
+}
+assert.ok(indexedProfiles > 0, 'Expected at least one indexed Gallipoli ID profile');
+
 const endpoint = process.env.VITE_APPLICATION_ENDPOINT;
 if (endpoint) {
   const action = `action="${endpoint}" method="post"`;
