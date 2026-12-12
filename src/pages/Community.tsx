@@ -6,6 +6,7 @@ import { telegramUrl, youtubeUrl } from '../data/communityChannels';
 import { teamEmailLink } from '../data/career';
 import { turkishGuide } from '../data/turkishGuide';
 import { beginnerGuide } from '../data/beginnerGuide';
+import { hallOfFamePaths } from '../data/routes';
 
 const github = 'https://github.com/gallipolixyz';
 const email = teamEmailLink();
@@ -21,6 +22,7 @@ const copy = {
     third: 'Takıldığın bir noktayı ya da öğrendiğin bir şeyi Telegram’da paylaş.',
     videos: 'YouTube kayıtları',
     contribute: 'Bize nasıl destek olabilirsin?',
+    thanks: ['Katkı veren herkesi ', 'Onur Listesi', '’nde anıyoruz.'],
     opportunities: [
       ['Makale öner', 'Araştırırken öğrendiğin bir şey varsa bize anlat. Aklında sadece bir konu varsa oradan da başlayabiliriz.', teamEmailLink('Gelibolu makale önerisi'), 'article'],
       ['Bizimle ne konuşmak isterdin?', 'Yeni öğrendiğin bir şey ya da uzun zamandır kafana takılan bir konu varsa bize anlat. Aklında bir fikir olması yeter.', `${sitePaths.contact.tr}#guest`, 'guest'],
@@ -44,6 +46,7 @@ const copy = {
     third: 'Share a question or something you learned in the Telegram group.',
     videos: 'YouTube recordings',
     contribute: 'How can you help?',
+    thanks: ['We thank everyone who contributes in our ', 'Hall of Fame', '.'],
     opportunities: [
       ['Pitch an article', 'Found something worth sharing while working through a problem? Bring us the idea, even if you haven’t written it yet.', teamEmailLink('Gallipoli article pitch'), 'article'],
       ['What would you like to talk about?', 'Tell us about something you’ve just learned or a question you keep coming back to. An idea is enough to get started.', `${sitePaths.contact.en}#guest`, 'guest'],
@@ -100,6 +103,7 @@ export function CommunityContent({ language = 'en' }: { language?: 'en' | 'tr' }
             </section>
           ))}
         </div>
+        <p className="mt-4 text-sm text-muted">{c.thanks[0]}<a href={hallOfFamePaths[language]} className="text-brand underline">{c.thanks[1]}</a>{c.thanks[2]}</p>
       </section>
       <section id="guidelines" className="scroll-mt-24">
         <h2 className="mb-3 text-2xl font-semibold">{c.guidelines}</h2>

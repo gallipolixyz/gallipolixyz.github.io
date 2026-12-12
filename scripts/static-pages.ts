@@ -2,6 +2,7 @@ import { contactEmail } from '../src/data/career';
 import { cyberWatchArchivePath, cyberWatchDataPath, type CyberWatchData } from '../src/data/cyberWatch';
 import securityNews from '../src/data/security-news.json';
 import youtubeReleases from '../src/data/youtube-releases.json';
+import githubContributors from '../src/data/github-contributors.json';
 import { youtubeViews } from '../src/data/youtubeViews';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -141,6 +142,7 @@ export function staticPages(applicationEndpoint?: string): Plugin {
         writeFile(resolve(out, 'sitemap.xml'), renderSitemap(paths)),
         writeFile(resolve(out, 'security-news.json'), `${JSON.stringify(securityNews, null, 2)}\n`),
         writeFile(resolve(out, 'youtube-releases.json'), `${JSON.stringify(youtubeReleases, null, 2)}\n`),
+        writeFile(resolve(out, 'github-contributors.json'), `${JSON.stringify(githubContributors, null, 2)}\n`),
         writeFile(resolve(out, 'youtube-views.json'), `${JSON.stringify(youtubeViews, null, 2)}\n`),
         writeFile(resolve(out, 'video-sitemap.xml'), renderVideoSitemap()),
         writeFile(resolve(out, 'llms.txt'), renderLlmIndex()),

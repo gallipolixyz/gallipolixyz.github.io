@@ -22,8 +22,9 @@ import { BeginnerGuideContent } from './pages/BeginnerGuide';
 import { TurkishGuideContent } from './pages/TurkishGuide';
 import { turkishGuide } from './data/turkishGuide';
 import { CommunityContent } from './pages/Community';
+import { HallOfFameContent } from './pages/HallOfFame';
 import { CommunityFooter } from './components/CommunityFooter';
-import { pageKey } from './data/routes';
+import { hallOfFamePaths, pageKey } from './data/routes';
 import { SiteLanguageContext, useLanguagePreference } from './hooks/useSiteLanguage';
 import { routeAliases } from './data/routes';
 
@@ -101,6 +102,8 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
         <Route path={sitePaths.team.en} element={<CoreTeam />} />
         <Route path={sitePaths.team.tr} element={<CoreTeam language="tr" />} />
         <Route path="/id/:username" element={<GallipoliIdPage />} />
+        <Route path={hallOfFamePaths.en} element={<main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-20 pt-28"><HallOfFameContent /></main>} />
+        <Route path={hallOfFamePaths.tr} element={<main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-20 pt-28"><HallOfFameContent language="tr" /></main>} />
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path={sitePaths.contact.en} element={<Contact />} />
         <Route path={sitePaths.contact.tr} element={<Contact language="tr" />} />

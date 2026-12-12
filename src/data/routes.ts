@@ -1,5 +1,6 @@
 export const siteOrigin = 'https://gallipoli.xyz';
 export const blogFeedPath = '/feed.xml';
+export const hallOfFamePaths = { en: '/hall-of-fame/', tr: '/tr/hall-of-fame/' } as const;
 
 export const routeAliases = {
   '/career': '/programs/#career',

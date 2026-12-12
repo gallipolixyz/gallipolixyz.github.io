@@ -7,7 +7,7 @@ import { cyberWatchPaths } from './cyberWatch';
 import { getAllEvents } from './events';
 import { getPageMeta } from './pages';
 import { learningTracks, trackId } from './programs';
-import { articlePath, eventPath } from './routes';
+import { articlePath, eventPath, hallOfFamePaths } from './routes';
 import { sitePaths, type SiteLanguage } from './siteLanguage';
 import { turkishGuide } from './turkishGuide';
 
@@ -29,12 +29,12 @@ const pageLinks: Record<SiteLanguage, [string, string][]> = {
   tr: [
     ['Başlangıç rehberi', turkishGuide.path], ['Programlar', sitePaths.programs.tr], ['Etkinlikler', sitePaths.events.tr],
     ['Makaleler', blogPaths.tr], ['Siber Olaylar', cyberWatchPaths.tr], ['Topluluk', '/topluluk/'],
-    ['Hakkında', aboutPaths.tr], ['Ekip', sitePaths.team.tr], ['İletişim', sitePaths.contact.tr],
+    ['Hakkında', aboutPaths.tr], ['Ekip', sitePaths.team.tr], ['Onur Listesi', hallOfFamePaths.tr], ['İletişim', sitePaths.contact.tr],
   ],
   en: [
     ['Start here', beginnerGuide.path], ['Programs', sitePaths.programs.en], ['Events', sitePaths.events.en],
     ['Blog', blogPaths.en], ['Cyber Watch', cyberWatchPaths.en], ['Community', '/community/'],
-    ['About', aboutPaths.en], ['Team', sitePaths.team.en], ['Contact', sitePaths.contact.en],
+    ['About', aboutPaths.en], ['Team', sitePaths.team.en], ['Hall of Fame', hallOfFamePaths.en], ['Contact', sitePaths.contact.en],
   ],
 };
 

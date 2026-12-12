@@ -5,7 +5,7 @@ import { blogPaths } from '../data/blogCopy';
 import { aboutPaths } from '../data/community';
 import { communityChannels, telegramUrl, youtubeUrl } from '../data/communityChannels';
 import { cyberWatchPaths } from '../data/cyberWatch';
-import { blogFeedPath } from '../data/routes';
+import { blogFeedPath, hallOfFamePaths } from '../data/routes';
 import { sitePaths, type SiteLanguage } from '../data/siteLanguage';
 import { turkishGuide } from '../data/turkishGuide';
 
@@ -21,6 +21,7 @@ const footerCopy = {
     events: 'Events and recordings',
     guidelines: 'Community and guidelines',
     contribute: 'Contribute',
+    hallOfFame: 'Hall of Fame',
     about: 'About Gallipoli',
     team: 'Meet the team',
     contact: 'Contact',
@@ -39,6 +40,7 @@ const footerCopy = {
     events: 'Etkinlikler ve kayıtlar',
     guidelines: 'Topluluk ve kurallar',
     contribute: 'Katkıda bulun',
+    hallOfFame: 'Onur Listesi',
     about: 'Gelibolu hakkında',
     team: 'Ekibimiz',
     contact: 'İletişim',
@@ -63,7 +65,7 @@ export function CommunityFooter({ language }: { language: SiteLanguage }) {
     {
       title: copy.community,
       links: [[copy.about, aboutPaths[language]], [copy.team, sitePaths.team[language]],
-        [copy.guidelines, community], [copy.contribute, `${community}#contribute`], [copy.contact, sitePaths.contact[language]]],
+        [copy.guidelines, community], [copy.contribute, `${community}#contribute`], [copy.hallOfFame, hallOfFamePaths[language]], [copy.contact, sitePaths.contact[language]]],
     },
   ];
   const channels = [

@@ -400,5 +400,22 @@ assert.equal(securityField('Expires').length, 1, 'security.txt needs exactly one
 const securityExpires = Date.parse(securityField('Expires')[0]);
 assert.ok(securityExpires > Date.now() + 30 * 86_400_000 && securityExpires < Date.now() + 365 * 86_400_000, 'security.txt must expire between one month and one year from now');
 assert.deepEqual(securityField('Canonical'), ['https://gallipoli.xyz/.well-known/security.txt']);
+assert.deepEqual(securityField('Acknowledgments'), ['https://gallipoli.xyz/hall-of-fame/#security']);
+
+const hallOfFame = { en: await readPage('/hall-of-fame/'), tr: await readPage('/tr/hall-of-fame/') };
+assert.match(hallOfFame.en, /<h1[^>]*>Hall of Fame<\/h1>/);
+assert.match(hallOfFame.tr, /<h1[^>]*>Onur Listesi<\/h1>/);
+assert.match(hallOfFame.tr, /<html lang="tr">/);
+for (const [language, html] of Object.entries(hallOfFame)) {
+  assert.ok(canonicalPaths.has(language === 'tr' ? '/tr/hall-of-fame/' : '/hall-of-fame/'), `Hall of Fame (${language}) must appear in the sitemap`);
+  assert.match(html, /id="security"/, `Hall of Fame (${language}) needs the security section security.txt points to`);
+  assert.match(html, /href="\/id\/[a-z]+\/"/, `Hall of Fame (${language}) must link core team members to their Gallipoli ID`);
+  for (const host of ['k4yra', 'mgogebakan']) assert.ok(!html.includes(`href="/id/${host}/"`), `Hall of Fame (${language}) must not list ${host}, who hosts it`);
+  assert.doesNotMatch(html, /×\d/, `Hall of Fame (${language}) names contribution types without counts`);
+  assert.ok(html.includes('Ozan İsmail Çolhak'), `Hall of Fame (${language}) must list article authors`);
+  assert.ok(!html.includes('>Simge Yiğit<'), `Hall of Fame (${language}) must merge core team members' bylines into their own card`);
+}
+const githubContributors = JSON.parse(await readOutput('github-contributors.json'));
+assert.ok(githubContributors.contributors.length > 0, 'The contributor snapshot must not be empty');
 
 console.log(`Validated ${sitemap.length} canonical pages, ${articleCount} complete article pages and ${videoSitemap.length} video pages. Checked both sitemaps, redirects, metadata and 404.`);
