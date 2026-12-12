@@ -3,13 +3,12 @@ import { communityPurpose } from '../data/community';
 import React from 'react';
 
 import { telegramUrl, youtubeUrl } from '../data/communityChannels';
-import { contactEmail } from '../data/career';
+import { teamEmailLink } from '../data/career';
 import { turkishGuide } from '../data/turkishGuide';
 import { beginnerGuide } from '../data/beginnerGuide';
 
 const github = 'https://github.com/gallipolixyz';
-const email = `mailto:${contactEmail}`;
-const proposal = (subject: string) => `${email}?subject=${encodeURIComponent(subject)}`;
+const email = teamEmailLink();
 
 const copy = {
   tr: {
@@ -23,10 +22,10 @@ const copy = {
     videos: 'YouTube kayıtları',
     contribute: 'Bize nasıl destek olabilirsin?',
     opportunities: [
-      ['Makale öner', 'Araştırırken öğrendiğin bir şey varsa bize anlat. Aklında sadece bir konu varsa oradan da başlayabiliriz.', proposal('Gelibolu makale önerisi'), 'article'],
+      ['Makale öner', 'Araştırırken öğrendiğin bir şey varsa bize anlat. Aklında sadece bir konu varsa oradan da başlayabiliriz.', teamEmailLink('Gelibolu makale önerisi'), 'article'],
       ['Bizimle ne konuşmak isterdin?', 'Yeni öğrendiğin bir şey ya da uzun zamandır kafana takılan bir konu varsa bize anlat. Aklında bir fikir olması yeter.', `${sitePaths.contact.tr}#guest`, 'guest'],
       ['Projelerimize katkı ver', 'GitHub’da üzerinde çalıştığımız işlere bak. Eksik gördüğün ya da beraber geliştirmek istediğin bir şey olursa bize yaz.', github, 'github'],
-      ['Bize destek olmak ister misin?', 'Bir yazıyı beraber gözden geçirebilir, yayın hazırlığına yardım edebilir ya da sohbete yeni gelenlere merhaba diyebilirsin. Hangisi sana yakınsa oradan başlayalım.', proposal('Gelibolu gönüllülük'), 'volunteer'],
+      ['Bize destek olmak ister misin?', 'Bir yazıyı beraber gözden geçirebilir, yayın hazırlığına yardım edebilir ya da sohbete yeni gelenlere merhaba diyebilirsin. Hangisi sana yakınsa oradan başlayalım.', teamEmailLink('Gelibolu gönüllülük'), 'volunteer'],
     ],
     guidelines: 'Topluluk kuralları',
     respect: 'Farklı deneyim seviyelerine saygı göster. Taciz, ayrımcılık ve kişisel bilgilerin izinsiz paylaşımından kaçın.',
@@ -46,10 +45,10 @@ const copy = {
     videos: 'YouTube recordings',
     contribute: 'How can you help?',
     opportunities: [
-      ['Pitch an article', 'Found something worth sharing while working through a problem? Bring us the idea, even if you haven’t written it yet.', proposal('Gallipoli article pitch'), 'article'],
+      ['Pitch an article', 'Found something worth sharing while working through a problem? Bring us the idea, even if you haven’t written it yet.', teamEmailLink('Gallipoli article pitch'), 'article'],
       ['What would you like to talk about?', 'Tell us about something you’ve just learned or a question you keep coming back to. An idea is enough to get started.', `${sitePaths.contact.en}#guest`, 'guest'],
       ['Contribute to a project', 'See what we’re building on GitHub. If you spot something we could improve together, tell us.', github, 'github'],
-      ['Want to lend a hand?', 'You could read a draft with us, help set up a live session or say hello to someone new in the chat. Start wherever you feel at home.', proposal('Gallipoli volunteering'), 'volunteer'],
+      ['Want to lend a hand?', 'You could read a draft with us, help set up a live session or say hello to someone new in the chat. Start wherever you feel at home.', teamEmailLink('Gallipoli volunteering'), 'volunteer'],
     ],
     guidelines: 'Community guidelines',
     respect: 'Respect people at every experience level. Avoid harassment, discrimination and sharing personal information without permission.',
