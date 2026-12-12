@@ -25,10 +25,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import { blogs, formatArticleDate } from '../src/data/blogs';
 import { learningTracks } from '../src/data/programs';
-import { mentors, team } from '../src/data/team';
+import { mentors } from '../src/data/team';
+import { gallipoliProfiles, getProfileByUsername, roleLabel } from '../src/data/gallipoliIds';
+import { GallipoliIdContent } from '../src/pages/GallipoliId';
 import { getAllEvents, getEventById, getPastEvents, getUpcomingEvents } from '../src/data/events';
 import { getPageMeta } from '../src/data/pages';
-import { articlePath, eventPath, pageKey } from '../src/data/routes';
+import { articlePath, eventPath, pageKey, profilePath } from '../src/data/routes';
 import { telegramUrl } from '../src/data/communityChannels';
 import { articleMarkdownOptions, articleUrlTransform, parseArticleMarkdown } from '../src/utils/articleMarkdown';
 import { youtubeEmbedUrl, youtubeVideoId } from '../src/utils/youtube';
@@ -127,6 +129,13 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     return shell(`${title}<p>${link('Get event announcements on Telegram', telegramUrl)}</p>${player}<p>${eventDate(event)} · ${e(event.instructor)}</p>${description}${agenda}<p class="mt-6">${link('All events', '/events/')}</p>`);
   }
 
+  if (page.kind === 'profile') {
+    const profile = getProfileByUsername(path.slice('/id/'.length));
+    if (!profile) throw new Error(`Missing Gallipoli ID: ${path}`);
+    return shell(renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [profilePath(profile.username)] },
+      createElement(GallipoliIdContent, { profile, language: page.language }))), page.language);
+  }
+
   const guideLink = `<p class="mb-5">${link(tr ? turkishGuide.title : beginnerGuide.title, tr ? turkishGuide.path : beginnerGuide.path)}</p>`;
   switch (path) {
     case pageKey(cyberWatchPaths.en):
@@ -178,7 +187,7 @@ export function renderStaticContent(path: string, article?: Awaited<ReturnType<t
     }
     case '/teams':
     case '/tr/teams':
-      return shell(`${masthead}${section('team', tr ? 'Ekibimiz' : 'Core team', `<ul>${team.map((member) => `<li>${e(member.name)} · <span lang="en">${e(member.role)}</span></li>`).join('')}</ul>`)}${section('mentors', tr ? 'Mentorlarımız' : 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · <span lang="en">${e(mentor.role)}</span></li>`).join('')}</ul>`)}`, page.language);
+      return shell(`${masthead}${section('team', tr ? 'Ekibimiz' : 'Core team', `<ul>${gallipoliProfiles.map((member) => `<li>${link(member.displayName, profilePath(member.username))} · ${e(roleLabel(member.role, page.language))} · <span lang="en">${e(member.gid)}</span></li>`).join('')}</ul>`)}${section('mentors', tr ? 'Mentorlarımız' : 'Mentors', `<ul>${mentors.map((mentor) => `<li>${e(mentor.name)} · <span lang="en">${e(mentor.role)}</span></li>`).join('')}</ul>`)}`, page.language);
     case '/contact':
     case '/tr/contact':
       return shell(renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [sitePaths.contact[page.language]] },

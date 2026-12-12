@@ -12,6 +12,7 @@ import BlogList from './components/Blogs';
 import { EventDetails } from './components/EventDetails';
 import { useGoogleAnalytics } from './hooks/useGoogleAnalytics';
 import CoreTeam from './components/CoreTeam';
+import { GallipoliIdPage } from './pages/GallipoliId';
 import ComingSoon from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 import { PageMetadata } from './components/PageMetadata';
@@ -99,6 +100,7 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
         <Route path="/events/:id" element={<main id="main-content" tabIndex={-1}><EventDetails /></main>} />
         <Route path={sitePaths.team.en} element={<CoreTeam />} />
         <Route path={sitePaths.team.tr} element={<CoreTeam language="tr" />} />
+        <Route path="/id/:username" element={<GallipoliIdPage />} />
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path={sitePaths.contact.en} element={<Contact />} />
         <Route path={sitePaths.contact.tr} element={<Contact language="tr" />} />

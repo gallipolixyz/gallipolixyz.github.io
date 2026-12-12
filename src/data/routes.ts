@@ -23,3 +23,7 @@ export function articlePath(slug: string) {
 export function eventPath(id: string) {
   return `/events/${id}/`;
 }
+
+export function profilePath(username: string) {
+  return `/id/${username}/`;
+}

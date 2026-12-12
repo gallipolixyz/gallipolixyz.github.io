@@ -1,6 +1,7 @@
 import { beginnerGuide, beginnerGuideSections } from './beginnerGuide';
 import { getPageMeta } from './pages';
 import { getEventById } from './events';
+import { getProfileByUsername, getVerifiedSkills, githubProfileUrl } from './gallipoliIds';
 import { pageKey, siteOrigin } from './routes';
 import { getRecording } from './videoMetadata';
 import { communityDescription, communityName, communityTagline } from './community';
@@ -97,6 +98,19 @@ export function getStructuredData(pathname: string) {
     } : {}),
     ...(video ? { subjectOf: { '@id': video['@id'] } } : {}),
   } : undefined;
+  const profile = page.kind === 'profile' ? getProfileByUsername(path.slice('/id/'.length)) : undefined;
+  const person = profile ? {
+    '@type': 'Person',
+    '@id': `${canonical}#person`,
+    name: profile.displayName,
+    identifier: profile.gid,
+    jobTitle: profile.role,
+    image: new URL(profile.image, siteOrigin).href,
+    url: canonical,
+    memberOf: { '@id': organizationId },
+    knowsAbout: getVerifiedSkills(profile),
+    sameAs: [...(profile.github ? [githubProfileUrl(profile.github)] : []), ...Object.values(profile.links).filter(Boolean)],
+  } : undefined;
   const isBeginnerGuide = path === pageKey(beginnerGuide.path);
   const guideList = isBeginnerGuide ? {
     '@type': 'ItemList',
@@ -109,9 +123,10 @@ export function getStructuredData(pathname: string) {
       url: new URL(path, siteOrigin).href,
     })),
   } : undefined;
-  const mainEntity = article ?? eventEntity ?? guideList ?? (path === '/' || path === '/about' || path === '/tr' ? organization : undefined);
+  const mainEntity = article ?? eventEntity ?? person ?? guideList ?? (path === '/' || path === '/about' || path === '/tr' ? organization : undefined);
   const webPage = {
-    '@type': path === '/blog' || path === '/events' || isBeginnerGuide ? 'CollectionPage'
+    '@type': person ? 'ProfilePage'
+      : path === '/blog' || path === '/events' || isBeginnerGuide ? 'CollectionPage'
       : path === '/about' || path === '/tr' ? 'AboutPage'
       : path === '/contact' ? 'ContactPage'
       : 'WebPage',
@@ -132,6 +147,7 @@ export function getStructuredData(pathname: string) {
       webPage,
       ...(article ? [article] : []),
       ...(eventEntity ? [eventEntity] : []),
+      ...(person ? [person] : []),
       ...(video ? [video] : []),
       ...(guideList ? [guideList] : []),
     ],
