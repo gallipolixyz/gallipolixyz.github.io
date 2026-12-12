@@ -68,7 +68,7 @@ function App({ initialArticle }: { initialArticle?: ComponentType }) {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path={cyberWatchPaths[language]} element={
-          <Suspense fallback={<main id="main-content" lang={language} className="mx-auto max-w-6xl px-4 pt-28"><h1 className="text-4xl font-bold">Cyber Watch</h1><p role="status">{language === "tr" ? "Güncellemeler yükleniyor…" : "Loading updates…"}</p></main>}>
+          <Suspense fallback={<main id="main-content" lang={language} className="mx-auto max-w-6xl px-4 pt-28"><h1 className="text-4xl font-bold">{language === "tr" ? "Siber Olaylar" : "Cyber Watch"}</h1><p role="status">{language === "tr" ? "Güncellemeler yükleniyor…" : "Loading updates…"}</p></main>}>
             <CyberWatch language={language} />
           </Suspense>
         } />

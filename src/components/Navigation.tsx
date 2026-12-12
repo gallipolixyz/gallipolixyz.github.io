@@ -23,7 +23,7 @@ const englishItems = [
 
 
 const linkBase =
-  'relative flex items-center whitespace-nowrap rounded-full px-[13px] py-2 font-mono text-[13px] tracking-[0.04em] transition-colors duration-200';
+  'relative flex items-center whitespace-nowrap rounded-full px-[9px] py-2 font-mono text-[13px] tracking-[0.04em] transition-colors duration-200';
 
 const linkState = (isActive: boolean) =>
   isActive
@@ -38,9 +38,9 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
   const tr = language === 'tr';
   const navItems = tr ? [
     { path: '/tr/', label: 'Ana sayfa' }, { path: turkishGuide.path, label: 'Başlangıç' },
-    { path: blogPaths.tr, label: 'Makaleler' }, { path: sitePaths.events.tr, label: 'Etkinlikler' },
-    { path: sitePaths.programs.tr, label: 'Programlar' }, { path: '/topluluk/', label: 'Topluluk' },
-    { path: cyberWatchPaths.tr, label: 'Cyber Watch' },
+    { path: sitePaths.programs.tr, label: 'Programlar' }, { path: sitePaths.events.tr, label: 'Etkinlikler' },
+    { path: blogPaths.tr, label: 'Makaleler' }, { path: cyberWatchPaths.tr, label: 'Siber Olaylar' },
+    { path: '/topluluk/', label: 'Topluluk' }, { path: sitePaths.contact.tr, label: 'İletişim' },
   ] : englishItems;
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
           </span>
         </Link>
 
-        <div className="hidden min-[1120px]:flex flex-1 items-center justify-center gap-0.5">
+        <div className="hidden min-[1280px]:flex flex-1 items-center justify-center">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
@@ -133,7 +133,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? (tr ? 'Menüyü kapat' : 'Close menu') : (tr ? 'Menüyü aç' : 'Open menu')}
             aria-expanded={isMenuOpen}
-            className="min-[1120px]:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-control hover:text-ink"
+            className="min-[1280px]:hidden flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-control hover:text-ink"
           >
             <motion.div animate={{ rotate: isMenuOpen ? 90 : 0 }} transition={{ duration: 0.2 }}>
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -151,7 +151,7 @@ export function Navigation({ language, onLanguageChange }: { language: SiteLangu
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="min-[1120px]:hidden overflow-hidden"
+            className="min-[1280px]:hidden overflow-hidden"
           >
             <div className="mx-4 mb-3.5 max-h-[calc(100vh-110px)] overflow-y-auto border-t border-line pt-1">
               {navItems.map((item, i) => (

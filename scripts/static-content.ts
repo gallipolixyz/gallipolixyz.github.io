@@ -68,7 +68,7 @@ function section(id: string, title: string, body: string) {
 
 function shell(body: string, language: 'tr' | 'en' = 'en', landing = false, fixedHeader = false, alternate?: string) {
   const links = language === 'tr'
-    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['Cyber Watch', cyberWatchPaths.tr], ['English', alternate ?? '/']]
+    ? [['Makaleler', blogPaths.tr], ['Etkinlikler', sitePaths.events.tr], ['Topluluk', '/topluluk/'], ['Siber Olaylar', cyberWatchPaths.tr], ['English', alternate ?? '/']]
     : landing ? [['Blog', '/blog/'], ['Events', '/events/'], ['Community', '/community/'], ['Türkçe', '/tr/']] : alternate ? [...navItems.filter(([label]) => label !== 'Türkçe'), ['Türkçe', alternate]] : navItems;
   const label = language === 'tr' ? 'Ana menü' : 'Main navigation';
   const mainClass = landing || fixedHeader ? 'w-full' : 'mx-auto w-full max-w-5xl px-5 py-10';

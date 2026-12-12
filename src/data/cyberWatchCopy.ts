@@ -23,7 +23,7 @@ const en = {
 };
 
 const tr: typeof en = {
-  title: 'Cyber Watch', description: 'Güvenlik duyurularını, yamaları, doğrulanmış istismarları ve hizmet kesintilerini takip et.',
+  title: 'Siber Olaylar', description: 'Güvenlik duyurularını, yamaları, doğrulanmış istismarları ve hizmet kesintilerini takip et.',
   snapshot: 'Son güncelleme', sources: 'Kaynak durumu', priority: 'Öncelikli gelişmeler', known: 'Bilinen istismar',
   changes: 'Neler değişti?', timeline: 'Zaman çizelgesi', products: 'Etkilenen ürünler', versions: 'Sürüm ayrıntıları',
   first: 'İlk kayıt', follow: 'Takip et', search: 'Ara', placeholder: 'Ürün, CVE veya başlık',
