@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-12T22:27:11.407363+00:00",
+  "updatedAt": "2026-12-13T13:35:53.843919+00:00",
   "articles": [
+    {
+      "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "publishedAt": "2026-12-13T07:51:39+00:00"
+    },
+    {
+      "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
+      "url": "https://subjective.work/blog/saenguine/en.html",
+      "publishedAt": "2026-12-12T23:29:40+00:00"
+    },
     {
       "title": "EVE Online data breach exposes players' real-world identities",
       "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
@@ -20,16 +30,6 @@
       "title": "Update on the May 2026 GitHub security incident",
       "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
       "publishedAt": "2026-12-11T08:28:11+00:00"
-    },
-    {
-      "title": "Breaking HDCP 2.x - Keys in the Firmware",
-      "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
-      "publishedAt": "2026-12-11T06:28:21+00:00"
-    },
-    {
-      "title": "GitLab Pushes a Prompt Injection to Every Instance",
-      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-      "publishedAt": "2026-12-11T04:04:41+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,16 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+        "publishedAt": "2026-12-13T07:51:39+00:00"
+      },
+      {
+        "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
+        "url": "https://subjective.work/blog/saenguine/en.html",
+        "publishedAt": "2026-12-12T23:29:40+00:00"
+      },
       {
         "title": "Sony's Camera BootROM Backdoor",
         "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
@@ -148,16 +158,6 @@
         "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
         "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
         "publishedAt": "2026-12-02T22:25:01+00:00"
-      },
-      {
-        "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security",
-        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-        "publishedAt": "2026-12-02T16:29:47+00:00"
-      },
-      {
-        "title": "Advent of Sysadmin 2026",
-        "url": "https://sadservers.com/advent2026",
-        "publishedAt": "2026-12-02T00:02:31+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -429,19 +429,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
+      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
+      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
+      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-12T22:27:11.407363+00:00",
+      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
       "ok": true
     }
   }
