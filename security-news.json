@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-13T13:35:53.843919+00:00",
+  "updatedAt": "2026-12-14T05:09:19.998278+00:00",
   "articles": [
+    {
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "publishedAt": "2026-12-13T15:26:13+00:00"
+    },
     {
       "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
       "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
@@ -15,11 +20,6 @@
       "title": "EVE Online data breach exposes players' real-world identities",
       "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
       "publishedAt": "2026-12-12T17:50:56+00:00"
-    },
-    {
-      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-      "publishedAt": "2026-12-12T15:16:54+00:00"
     },
     {
       "title": "Sony's Camera BootROM Backdoor",
@@ -162,6 +162,11 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+        "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+        "publishedAt": "2026-12-13T15:26:13+00:00"
+      },
+      {
         "title": "EVE Online data breach exposes players' real-world identities",
         "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
         "publishedAt": "2026-12-12T17:50:56+00:00"
@@ -215,11 +220,6 @@
         "title": "Hackers reportedly breach US Cyber Command, target Pentagon",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
         "publishedAt": "2026-12-11T07:04:46+00:00"
-      },
-      {
-        "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
-        "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
-        "publishedAt": "2026-12-10T23:15:51+00:00"
       }
     ],
     "trailofbits": [
@@ -429,19 +429,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
+      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
+      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
+      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-13T13:35:53.843919+00:00",
+      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
       "ok": true
     }
   }
