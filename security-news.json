@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:20:38.223469+00:00",
+  "updatedAt": "2026-12-14T19:26:42.765555+00:00",
   "articles": [
     {
       "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
@@ -419,19 +419,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
+      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
+      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
+      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
+      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
       "ok": true
     }
   }
