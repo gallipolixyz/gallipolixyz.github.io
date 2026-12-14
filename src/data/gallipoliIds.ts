@@ -254,7 +254,7 @@ function validateProfiles(profiles: GallipoliProfile[]) {
     }
   }
 
-  return [...profiles].sort((first, second) => first.gid.localeCompare(second.gid));
+  return [...profiles].sort((first, second) => first.gid.localeCompare(second.gid, 'en', { numeric: true }));
 }
 
 export const gallipoliProfiles: GallipoliProfile[] = validateProfiles(rawProfiles);
