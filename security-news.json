@@ -1,10 +1,15 @@
 {
-  "updatedAt": "2026-12-14T05:09:19.998278+00:00",
+  "updatedAt": "2026-12-14T19:20:38.223469+00:00",
   "articles": [
     {
-      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
-      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
-      "publishedAt": "2026-12-13T15:26:13+00:00"
+      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "publishedAt": "2026-12-14T16:36:17+00:00"
+    },
+    {
+      "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+      "publishedAt": "2026-12-14T14:04:56+00:00"
     },
     {
       "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
@@ -15,11 +20,6 @@
       "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
       "url": "https://subjective.work/blog/saenguine/en.html",
       "publishedAt": "2026-12-12T23:29:40+00:00"
-    },
-    {
-      "title": "EVE Online data breach exposes players' real-world identities",
-      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
-      "publishedAt": "2026-12-12T17:50:56+00:00"
     },
     {
       "title": "Sony's Camera BootROM Backdoor",
@@ -162,6 +162,21 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+        "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+        "publishedAt": "2026-12-14T16:36:17+00:00"
+      },
+      {
+        "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+        "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+        "publishedAt": "2026-12-14T14:04:56+00:00"
+      },
+      {
+        "title": "Deloitte discloses data breach affecting employee payroll info",
+        "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+        "publishedAt": "2026-12-14T10:40:07+00:00"
+      },
+      {
         "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
         "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
         "publishedAt": "2026-12-13T15:26:13+00:00"
@@ -195,31 +210,6 @@
         "title": "Unpatched critical orjson Python library flaws allow code execution",
         "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
         "publishedAt": "2026-12-11T17:48:35+00:00"
-      },
-      {
-        "title": "FL Studio tells users 'please update' to fix code execution flaw",
-        "url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
-        "publishedAt": "2026-12-11T17:30:58+00:00"
-      },
-      {
-        "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
-        "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
-        "publishedAt": "2026-12-11T17:09:20+00:00"
-      },
-      {
-        "title": "GitHub says hackers breached 4,300 internal repos in May incident",
-        "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-        "publishedAt": "2026-12-11T10:58:58+00:00"
-      },
-      {
-        "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-        "publishedAt": "2026-12-11T09:34:17+00:00"
-      },
-      {
-        "title": "Hackers reportedly breach US Cyber Command, target Pentagon",
-        "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
-        "publishedAt": "2026-12-11T07:04:46+00:00"
       }
     ],
     "trailofbits": [
@@ -429,19 +419,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
+      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
+      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
+      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-14T05:09:19.998278+00:00",
+      "lastSuccessAt": "2026-12-14T19:20:38.223469+00:00",
       "ok": true
     }
   }
