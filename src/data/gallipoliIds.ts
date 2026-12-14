@@ -151,6 +151,20 @@ const rawProfiles: GallipoliProfile[] = [
     evidences: [],
     links: { linkedin: 'https://www.linkedin.com/in/onurkutuk' },
   },
+  {
+    gid: 'GID-13',
+    username: 'sercan',
+    displayName: 'sercan',
+    authorName: 'Yusuf Sercan İşci',
+    github: 'yusufsercan',
+    role: 'Champions Team Member',
+    domains: ['Offensive Security', 'Web Application Security', 'Network Security'],
+    image: '/img/sercan.jpg',
+    evidences: [
+      articleEvidence('google-dorking-arama-motorlariyla-osint', ['OSINT', 'Technical Writing']),
+    ],
+    links: { linkedin: 'https://www.linkedin.com/in/yusuf-sercan-i%C5%9Fci-498742387/' },
+  },
 ];
 
 // Official CVE records only. GitHub advisories are matched by path below.
