@@ -1,15 +1,25 @@
 {
-  "updatedAt": "2026-12-14T19:26:42.765555+00:00",
+  "updatedAt": "2026-12-15T02:07:11.416526+00:00",
   "articles": [
     {
-      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
-      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-      "publishedAt": "2026-12-14T16:36:17+00:00"
+      "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
+      "publishedAt": "2026-12-14T23:01:42+00:00"
     },
     {
-      "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
-      "publishedAt": "2026-12-14T14:04:56+00:00"
+      "title": "Kill Your Darlings: Your Network Edge Needs to Go",
+      "url": "https://taggart-tech.com/edge/",
+      "publishedAt": "2026-12-14T22:52:24+00:00"
+    },
+    {
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "publishedAt": "2026-12-14T21:56:54+00:00"
+    },
+    {
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "publishedAt": "2026-12-14T20:59:49+00:00"
     },
     {
       "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
@@ -20,16 +30,6 @@
       "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
       "url": "https://subjective.work/blog/saenguine/en.html",
       "publishedAt": "2026-12-12T23:29:40+00:00"
-    },
-    {
-      "title": "Sony's Camera BootROM Backdoor",
-      "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
-      "publishedAt": "2026-12-11T16:46:39+00:00"
-    },
-    {
-      "title": "Update on the May 2026 GitHub security incident",
-      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-      "publishedAt": "2026-12-11T08:28:11+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,16 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
+        "publishedAt": "2026-12-14T23:01:42+00:00"
+      },
+      {
+        "title": "Kill Your Darlings: Your Network Edge Needs to Go",
+        "url": "https://taggart-tech.com/edge/",
+        "publishedAt": "2026-12-14T22:52:24+00:00"
+      },
       {
         "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
         "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
@@ -83,11 +93,6 @@
         "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
         "publishedAt": "2026-12-10T16:16:55+00:00"
-      },
-      {
-        "title": "Cross-Tenant Escape in Neoclouds: From One GPU to 164 TB of Data in Runpod",
-        "url": "https://lava.security/blog/runpod-security-vulnerability",
-        "publishedAt": "2026-12-10T15:22:32+00:00"
       },
       {
         "title": "Unpatched critical vulnerabilities in orjson",
@@ -153,14 +158,24 @@
         "title": "Easy Anti-Cheat for Linux v2 Brings Fortnite to Linux in Beta",
         "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
         "publishedAt": "2026-12-04T21:30:04+00:00"
-      },
-      {
-        "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-        "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-        "publishedAt": "2026-12-02T22:25:01+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+        "publishedAt": "2026-12-14T21:56:54+00:00"
+      },
+      {
+        "title": "Official Windows Mailbird installer compromised to push malware",
+        "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+        "publishedAt": "2026-12-14T20:59:49+00:00"
+      },
+      {
+        "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+        "publishedAt": "2026-12-14T19:32:22+00:00"
+      },
       {
         "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
         "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
@@ -195,21 +210,6 @@
         "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
         "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
         "publishedAt": "2026-12-11T20:16:48+00:00"
-      },
-      {
-        "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
-        "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
-        "publishedAt": "2026-12-11T19:28:28+00:00"
-      },
-      {
-        "title": "Czech government shuts down IT systems to contain cyberattack",
-        "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
-        "publishedAt": "2026-12-11T18:20:25+00:00"
-      },
-      {
-        "title": "Unpatched critical orjson Python library flaws allow code execution",
-        "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
-        "publishedAt": "2026-12-11T17:48:35+00:00"
       }
     ],
     "trailofbits": [
@@ -419,19 +419,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
+      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
+      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
+      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-14T19:26:42.765555+00:00",
+      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
       "ok": true
     }
   }
