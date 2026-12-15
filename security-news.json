@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-15T02:07:11.416526+00:00",
+  "updatedAt": "2026-12-15T21:49:56.845587+00:00",
   "articles": [
+    {
+      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+      "publishedAt": "2026-12-15T20:53:52+00:00"
+    },
+    {
+      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+      "publishedAt": "2026-12-15T20:00:03+00:00"
+    },
+    {
+      "title": "PSA: Upcoming changes to default text format in Qt",
+      "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
+      "publishedAt": "2026-12-15T13:58:30+00:00"
+    },
     {
       "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
       "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
@@ -12,33 +27,23 @@
       "publishedAt": "2026-12-14T22:52:24+00:00"
     },
     {
-      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-      "publishedAt": "2026-12-14T21:56:54+00:00"
-    },
-    {
-      "title": "Official Windows Mailbird installer compromised to push malware",
-      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-      "publishedAt": "2026-12-14T20:59:49+00:00"
-    },
-    {
       "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
       "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
       "publishedAt": "2026-12-13T07:51:39+00:00"
-    },
-    {
-      "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
-      "url": "https://subjective.work/blog/saenguine/en.html",
-      "publishedAt": "2026-12-12T23:29:40+00:00"
     }
   ],
   "alert": {
-    "title": "Vite Vite · CVE-2026-140097",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-140097",
-    "dateAdded": "2026-12-11"
+    "title": "ONLYOFFICE Workspace · CVE-2026-142119",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+    "dateAdded": "2026-12-15"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "PSA: Upcoming changes to default text format in Qt",
+        "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
+        "publishedAt": "2026-12-15T13:58:30+00:00"
+      },
       {
         "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
         "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
@@ -153,14 +158,44 @@
         "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
         "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
         "publishedAt": "2026-12-05T13:59:52+00:00"
-      },
-      {
-        "title": "Easy Anti-Cheat for Linux v2 Brings Fortnite to Linux in Beta",
-        "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
-        "publishedAt": "2026-12-04T21:30:04+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+        "publishedAt": "2026-12-15T20:53:52+00:00"
+      },
+      {
+        "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+        "publishedAt": "2026-12-15T20:00:03+00:00"
+      },
+      {
+        "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
+        "publishedAt": "2026-12-15T16:18:25+00:00"
+      },
+      {
+        "title": "Trend Micro discloses data breach after NemesIIS attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+        "publishedAt": "2026-12-15T16:00:30+00:00"
+      },
+      {
+        "title": "Woolworths reports $180 million sales loss after cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+        "publishedAt": "2026-12-15T11:14:19+00:00"
+      },
+      {
+        "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+        "publishedAt": "2026-12-15T08:55:30+00:00"
+      },
+      {
+        "title": "Barnes & Noble discloses data breach exposing customer info",
+        "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+        "publishedAt": "2026-12-15T07:29:12+00:00"
+      },
       {
         "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
@@ -180,36 +215,6 @@
         "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
         "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
         "publishedAt": "2026-12-14T16:36:17+00:00"
-      },
-      {
-        "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
-        "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
-        "publishedAt": "2026-12-14T14:04:56+00:00"
-      },
-      {
-        "title": "Deloitte discloses data breach affecting employee payroll info",
-        "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
-        "publishedAt": "2026-12-14T10:40:07+00:00"
-      },
-      {
-        "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
-        "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
-        "publishedAt": "2026-12-13T15:26:13+00:00"
-      },
-      {
-        "title": "EVE Online data breach exposes players' real-world identities",
-        "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
-        "publishedAt": "2026-12-12T17:50:56+00:00"
-      },
-      {
-        "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-        "publishedAt": "2026-12-12T15:16:54+00:00"
-      },
-      {
-        "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
-        "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-        "publishedAt": "2026-12-11T20:16:48+00:00"
       }
     ],
     "trailofbits": [
@@ -361,13 +366,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -419,19 +424,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
+      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
+      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
+      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-15T02:07:11.416526+00:00",
+      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
       "ok": true
     }
   }
