@@ -165,7 +165,7 @@ const rawProfiles: GallipoliProfile[] = [
     ],
     links: { linkedin: 'https://www.linkedin.com/in/yusuf-sercan-i%C5%9Fci-498742387/' },
   },
-  {
+{
     gid: 'GID-14',
     username: 'proveteran',
     displayName: 'ProVeteran',
@@ -179,6 +179,7 @@ const rawProfiles: GallipoliProfile[] = [
       articleEvidence('oopsie', ['Pentest', 'Write-up',]),
     ],
     links: { linkedin: 'https://www.linkedin.com/in/beratocal7' },
+  },
 ];
 
 // Official CVE records only. GitHub advisories are matched by path below.
