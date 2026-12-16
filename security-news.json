@@ -1,15 +1,20 @@
 {
-  "updatedAt": "2026-12-15T21:49:56.845587+00:00",
+  "updatedAt": "2026-12-16T09:53:12.301941+00:00",
   "articles": [
     {
-      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-      "publishedAt": "2026-12-15T20:53:52+00:00"
+      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+      "publishedAt": "2026-12-16T09:34:00+00:00"
     },
     {
-      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
-      "publishedAt": "2026-12-15T20:00:03+00:00"
+      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+      "publishedAt": "2026-12-16T08:29:14+00:00"
+    },
+    {
+      "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
+      "url": "https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html",
+      "publishedAt": "2026-12-16T01:24:12+00:00"
     },
     {
       "title": "PSA: Upcoming changes to default text format in Qt",
@@ -25,11 +30,6 @@
       "title": "Kill Your Darlings: Your Network Edge Needs to Go",
       "url": "https://taggart-tech.com/edge/",
       "publishedAt": "2026-12-14T22:52:24+00:00"
-    },
-    {
-      "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
-      "publishedAt": "2026-12-13T07:51:39+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
+        "url": "https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html",
+        "publishedAt": "2026-12-16T01:24:12+00:00"
+      },
       {
         "title": "PSA: Upcoming changes to default text format in Qt",
         "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
@@ -153,14 +158,24 @@
         "title": "A Wave of Data Leaks in Japan Comes From a Single Marketing Tool",
         "url": "https://unseen-japan.com/karte-data-leak-japan-banks/",
         "publishedAt": "2026-12-07T08:44:45+00:00"
-      },
-      {
-        "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
-        "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
-        "publishedAt": "2026-12-05T13:59:52+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+        "publishedAt": "2026-12-16T09:34:00+00:00"
+      },
+      {
+        "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+        "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+        "publishedAt": "2026-12-16T08:29:14+00:00"
+      },
+      {
+        "title": "Insurance giant MetLife discloses breach of groups benefits portals",
+        "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+        "publishedAt": "2026-12-16T07:19:18+00:00"
+      },
       {
         "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
@@ -173,7 +188,7 @@
       },
       {
         "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
+        "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
         "publishedAt": "2026-12-15T16:18:25+00:00"
       },
       {
@@ -205,16 +220,6 @@
         "title": "Official Windows Mailbird installer compromised to push malware",
         "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
         "publishedAt": "2026-12-14T20:59:49+00:00"
-      },
-      {
-        "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-        "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-        "publishedAt": "2026-12-14T19:32:22+00:00"
-      },
-      {
-        "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
-        "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-        "publishedAt": "2026-12-14T16:36:17+00:00"
       }
     ],
     "trailofbits": [
@@ -411,32 +416,32 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "NCSC: Leave passwords in the past - passkeys are the future",
-        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
+        "title": "Executive Summary: Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/executive-summary-defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       },
       {
-        "title": "International cyber agencies share fresh advice to defend against China-linked covert networks",
-        "url": "https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks",
+        "title": "Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       }
     ]
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
+      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
+      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
+      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-15T21:49:56.845587+00:00",
+      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
       "ok": true
     }
   }
