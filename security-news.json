@@ -1,15 +1,25 @@
 {
-  "updatedAt": "2026-12-16T09:53:12.301941+00:00",
+  "updatedAt": "2026-12-16T19:57:26.449201+00:00",
   "articles": [
     {
-      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-      "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-      "publishedAt": "2026-12-16T09:34:00+00:00"
+      "title": "Own Your Phone initiative",
+      "url": "https://www.ownyourphone.org/",
+      "publishedAt": "2026-12-16T19:08:26+00:00"
     },
     {
-      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-      "publishedAt": "2026-12-16T08:29:14+00:00"
+      "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+      "publishedAt": "2026-12-16T19:04:36+00:00"
+    },
+    {
+      "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
+      "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
+      "publishedAt": "2026-12-16T18:15:05+00:00"
+    },
+    {
+      "title": "Fund for Project Maintainers to Make Security Patches",
+      "url": "https://www.herodevs.com/sustainability-fund",
+      "publishedAt": "2026-12-16T15:15:11+00:00"
     },
     {
       "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
@@ -20,25 +30,25 @@
       "title": "PSA: Upcoming changes to default text format in Qt",
       "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
       "publishedAt": "2026-12-15T13:58:30+00:00"
-    },
-    {
-      "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
-      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
-      "publishedAt": "2026-12-14T23:01:42+00:00"
-    },
-    {
-      "title": "Kill Your Darlings: Your Network Edge Needs to Go",
-      "url": "https://taggart-tech.com/edge/",
-      "publishedAt": "2026-12-14T22:52:24+00:00"
     }
   ],
   "alert": {
-    "title": "ONLYOFFICE Workspace · CVE-2026-142119",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
-    "dateAdded": "2026-12-15"
+    "title": "Apple Multiple Products · CVE-2022-32793",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
+    "dateAdded": "2026-12-16"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Own Your Phone initiative",
+        "url": "https://www.ownyourphone.org/",
+        "publishedAt": "2026-12-16T19:08:26+00:00"
+      },
+      {
+        "title": "Fund for Project Maintainers to Make Security Patches",
+        "url": "https://www.herodevs.com/sustainability-fund",
+        "publishedAt": "2026-12-16T15:15:11+00:00"
+      },
       {
         "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
         "url": "https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html",
@@ -148,19 +158,34 @@
         "title": "Security incident follow-up",
         "url": "https://hex.pm/blog/security-incident-follow-up",
         "publishedAt": "2026-12-07T16:25:49+00:00"
-      },
-      {
-        "title": "How I Found an RCE on www.google.com",
-        "url": "https://simonkoeck.com/writeups/google-formbox-django-template-rce",
-        "publishedAt": "2026-12-07T11:58:00+00:00"
-      },
-      {
-        "title": "A Wave of Data Leaks in Japan Comes From a Single Marketing Tool",
-        "url": "https://unseen-japan.com/karte-data-leak-japan-banks/",
-        "publishedAt": "2026-12-07T08:44:45+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+        "publishedAt": "2026-12-16T19:04:36+00:00"
+      },
+      {
+        "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
+        "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
+        "publishedAt": "2026-12-16T18:15:05+00:00"
+      },
+      {
+        "title": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
+        "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
+        "publishedAt": "2026-12-16T16:46:07+00:00"
+      },
+      {
+        "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
+        "publishedAt": "2026-12-16T15:28:51+00:00"
+      },
+      {
+        "title": "Webinar: How browser-based attacks bypass traditional security defenses",
+        "url": "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/",
+        "publishedAt": "2026-12-16T13:01:09+00:00"
+      },
       {
         "title": "Allstate blames service disruptions on AI-driven cyberattacks",
         "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
@@ -195,31 +220,6 @@
         "title": "Trend Micro discloses data breach after NemesIIS attacks",
         "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
         "publishedAt": "2026-12-15T16:00:30+00:00"
-      },
-      {
-        "title": "Woolworths reports $180 million sales loss after cyberattacks",
-        "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
-        "publishedAt": "2026-12-15T11:14:19+00:00"
-      },
-      {
-        "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
-        "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-        "publishedAt": "2026-12-15T08:55:30+00:00"
-      },
-      {
-        "title": "Barnes & Noble discloses data breach exposing customer info",
-        "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
-        "publishedAt": "2026-12-15T07:29:12+00:00"
-      },
-      {
-        "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-        "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-        "publishedAt": "2026-12-14T21:56:54+00:00"
-      },
-      {
-        "title": "Official Windows Mailbird installer compromised to push malware",
-        "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-        "publishedAt": "2026-12-14T20:59:49+00:00"
       }
     ],
     "trailofbits": [
@@ -429,19 +429,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
+      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
+      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
+      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-16T09:53:12.301941+00:00",
+      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
       "ok": true
     }
   }
