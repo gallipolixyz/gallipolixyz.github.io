@@ -175,7 +175,7 @@ const rawProfiles: GallipoliProfile[] = [
     domains: ['Purple Team', 'Ai Security'],
     image: '/img/proveteran.jpeg',
     evidences: [
-      articleEvidence('agentic-security-owasp-top-10-2026', ['Ai Security', 'Agentic Security', 'Technical Writing',]),
+      articleEvidence('agentic-security-owasp-top-10-2026', ['AI Security', 'Agentic Security', 'Technical Writing',]),
       articleEvidence('oopsie', ['Pentest', 'Write-up',]),
     ],
     links: { linkedin: 'https://www.linkedin.com/in/beratocal7' },
