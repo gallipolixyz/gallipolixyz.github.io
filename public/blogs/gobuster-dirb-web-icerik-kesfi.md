@@ -99,7 +99,7 @@ Siber güvenlik araştırmalarında kullanılan bilgi toplama yöntemleri genel 
 
 **Pasif bilgi toplama (Passive Reconnaissance)**, araştırılan sisteme doğrudan keşif trafiği göndermeden mevcut kaynaklar üzerinden bilgi edinmeyi amaçlar. Arama motoru sonuçları, kamuya açık dokümantasyon, Certificate Transparency kayıtları ve internette yayımlanmış teknik bilgiler buna örnektir.
 
-Daha önce ele aldığımız **[Google Dorking](/blog/google-dorking-arama-motorlariyla-osint/)**, bu yaklaşımın örneklerinden biridir. Google Dorking sırasında arama motorunun sunduğu sonuçlar belirli operatörlerle incelenir.
+Daha önce ele aldığımız **[Google Dorking](https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/)**, bu yaklaşımın örneklerinden biridir. Google Dorking sırasında arama motorunun sunduğu sonuçlar belirli operatörlerle incelenir.
 
 **Aktif bilgi toplama (Active Reconnaissance)** ise araştırılan sisteme doğrudan ağ istekleri gönderilmesini içerir. Gobuster ve DIRB web sunucusuna belirli URL yolları için HTTP istekleri gönderdiğinden aktif keşif araçlarıdır.
 
