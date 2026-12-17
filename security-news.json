@@ -1,35 +1,35 @@
 {
-  "updatedAt": "2026-12-16T19:57:26.449201+00:00",
+  "updatedAt": "2026-12-17T01:27:39.286602+00:00",
   "articles": [
+    {
+      "title": "Upcoming Critical PHP Security Release",
+      "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
+      "publishedAt": "2026-12-16T23:51:47+00:00"
+    },
+    {
+      "title": "MariaDB Post-Auth RCE",
+      "url": "https://brosu.dev/posts/mariadb-postauth-rce/",
+      "publishedAt": "2026-12-16T23:22:38+00:00"
+    },
+    {
+      "title": "CVE-2026-145930 \"Dirty Wrap\": Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "publishedAt": "2026-12-16T22:54:22+00:00"
+    },
+    {
+      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+      "publishedAt": "2026-12-16T22:32:21+00:00"
+    },
+    {
+      "title": "Hostelworld data breach exposes guest bookings, contact details",
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+      "publishedAt": "2026-12-16T21:37:40+00:00"
+    },
     {
       "title": "Own Your Phone initiative",
       "url": "https://www.ownyourphone.org/",
       "publishedAt": "2026-12-16T19:08:26+00:00"
-    },
-    {
-      "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-      "publishedAt": "2026-12-16T19:04:36+00:00"
-    },
-    {
-      "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
-      "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
-      "publishedAt": "2026-12-16T18:15:05+00:00"
-    },
-    {
-      "title": "Fund for Project Maintainers to Make Security Patches",
-      "url": "https://www.herodevs.com/sustainability-fund",
-      "publishedAt": "2026-12-16T15:15:11+00:00"
-    },
-    {
-      "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
-      "url": "https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html",
-      "publishedAt": "2026-12-16T01:24:12+00:00"
-    },
-    {
-      "title": "PSA: Upcoming changes to default text format in Qt",
-      "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
-      "publishedAt": "2026-12-15T13:58:30+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,21 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Upcoming Critical PHP Security Release",
+        "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
+        "publishedAt": "2026-12-16T23:51:47+00:00"
+      },
+      {
+        "title": "MariaDB Post-Auth RCE",
+        "url": "https://brosu.dev/posts/mariadb-postauth-rce/",
+        "publishedAt": "2026-12-16T23:22:38+00:00"
+      },
+      {
+        "title": "CVE-2026-145930 \"Dirty Wrap\": Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6",
+        "url": "https://seclists.org/oss-sec/2026/q4/1214",
+        "publishedAt": "2026-12-16T22:54:22+00:00"
+      },
       {
         "title": "Own Your Phone initiative",
         "url": "https://www.ownyourphone.org/",
@@ -143,24 +158,29 @@
         "title": "Finding a zero-day RCE in Zoom's custom video codec",
         "url": "https://mrbruh.com/zoom/",
         "publishedAt": "2026-12-08T01:29:41+00:00"
-      },
-      {
-        "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
-        "url": "https://agus.red/writeups/tcp-port-hijack/",
-        "publishedAt": "2026-12-07T22:03:33+00:00"
-      },
-      {
-        "title": "Exit Signs: a Deep Dive into the Backhaul Infrastructure of User-Installed Residential Proxies",
-        "url": "https://arxiv.org/abs/2612.07426",
-        "publishedAt": "2026-12-07T21:41:47+00:00"
-      },
-      {
-        "title": "Security incident follow-up",
-        "url": "https://hex.pm/blog/security-incident-follow-up",
-        "publishedAt": "2026-12-07T16:25:49+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+        "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+        "publishedAt": "2026-12-16T22:32:21+00:00"
+      },
+      {
+        "title": "Hostelworld data breach exposes guest bookings, contact details",
+        "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+        "publishedAt": "2026-12-16T21:37:40+00:00"
+      },
+      {
+        "title": "Resy dining reservation service taken offline after security incident",
+        "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+        "publishedAt": "2026-12-16T20:46:03+00:00"
+      },
+      {
+        "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+        "publishedAt": "2026-12-16T20:42:34+00:00"
+      },
       {
         "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
         "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
@@ -205,21 +225,6 @@
         "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
         "publishedAt": "2026-12-15T20:53:52+00:00"
-      },
-      {
-        "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
-        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
-        "publishedAt": "2026-12-15T20:00:03+00:00"
-      },
-      {
-        "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
-        "publishedAt": "2026-12-15T16:18:25+00:00"
-      },
-      {
-        "title": "Trend Micro discloses data breach after NemesIIS attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-        "publishedAt": "2026-12-15T16:00:30+00:00"
       }
     ],
     "trailofbits": [
@@ -429,19 +434,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
+      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
+      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
+      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-16T19:57:26.449201+00:00",
+      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
       "ok": true
     }
   }
