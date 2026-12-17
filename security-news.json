@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-17T01:27:39.286602+00:00",
+  "updatedAt": "2026-12-17T08:24:31.188178+00:00",
   "articles": [
+    {
+      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "publishedAt": "2026-12-17T01:34:34+00:00"
+    },
     {
       "title": "Upcoming Critical PHP Security Release",
       "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
@@ -20,11 +25,6 @@
       "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
       "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
       "publishedAt": "2026-12-16T22:32:21+00:00"
-    },
-    {
-      "title": "Hostelworld data breach exposes guest bookings, contact details",
-      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
-      "publishedAt": "2026-12-16T21:37:40+00:00"
     },
     {
       "title": "Own Your Phone initiative",
@@ -58,11 +58,6 @@
         "title": "Own Your Phone initiative",
         "url": "https://www.ownyourphone.org/",
         "publishedAt": "2026-12-16T19:08:26+00:00"
-      },
-      {
-        "title": "Fund for Project Maintainers to Make Security Patches",
-        "url": "https://www.herodevs.com/sustainability-fund",
-        "publishedAt": "2026-12-16T15:15:11+00:00"
       },
       {
         "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
@@ -158,9 +153,19 @@
         "title": "Finding a zero-day RCE in Zoom's custom video codec",
         "url": "https://mrbruh.com/zoom/",
         "publishedAt": "2026-12-08T01:29:41+00:00"
+      },
+      {
+        "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
+        "url": "https://agus.red/writeups/tcp-port-hijack/",
+        "publishedAt": "2026-12-07T22:03:33+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+        "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+        "publishedAt": "2026-12-17T01:34:34+00:00"
+      },
       {
         "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
         "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
@@ -220,11 +225,6 @@
         "title": "Insurance giant MetLife discloses breach of groups benefits portals",
         "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
         "publishedAt": "2026-12-16T07:19:18+00:00"
-      },
-      {
-        "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
-        "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-        "publishedAt": "2026-12-15T20:53:52+00:00"
       }
     ],
     "trailofbits": [
@@ -434,19 +434,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
+      "lastSuccessAt": "2026-12-17T08:24:31.188178+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
+      "lastSuccessAt": "2026-12-17T08:24:31.188178+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
+      "lastSuccessAt": "2026-12-17T08:24:31.188178+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-17T01:27:39.286602+00:00",
+      "lastSuccessAt": "2026-12-17T08:24:31.188178+00:00",
       "ok": true
     }
   }
