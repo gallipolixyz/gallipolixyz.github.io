@@ -809,7 +809,7 @@ User-agent: *
 Disallow: /images/
 ```
 
-Bu yönerge, kurallara uyan botlara `/images/` yolunun taranmaması gerektiğini bildirir. Ancak HTTP erişimini engelleyen bir yetkilendirme mekanizması değildir. Daha ayrıntılı açıklama için **[Google Dorking yazımızdaki robots.txt bölümüne](/blog/google-dorking-arama-motorlariyla-osint/)** bakılabilir.
+Bu yönerge, kurallara uyan botlara `/images/` yolunun taranmaması gerektiğini bildirir. Ancak HTTP erişimini engelleyen bir yetkilendirme mekanizması değildir. Daha ayrıntılı açıklama için **[Google Dorking yazımızdaki robots.txt bölümüne](https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/)** bakılabilir.
 
 ### 21. DIRB ile Karşılaştırmalı Analiz
 
