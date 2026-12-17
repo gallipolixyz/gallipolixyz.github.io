@@ -976,6 +976,6 @@ Web güvenliğinde önemli olan yalnızca URL bulmak değil, URL'nin ne sunduğu
 
 ---
 
-**Yazar:** Yusuf Sercan İşçi  
+**Yazar:** Yusuf Sercan İşci  
 **Konu:** Web Security · Content Discovery · Gobuster · DIRB  
 **Kapsam:** Web içerik keşfi, HTTP yanıt analizi, manuel doğrulama ve kontrollü laboratuvar uygulamaları.
