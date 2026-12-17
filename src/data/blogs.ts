@@ -14,6 +14,15 @@ export interface Blog {
 export const blogs: Blog[] = [
 
  {
+  slug: 'gobuster-dirb-web-icerik-kesfi',
+  publishedAt: '2026-12-17T09:00:00Z',
+  title: 'Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine',
+  excerpt: 'Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı teknik rehber.',
+  author: 'Yusuf Sercan İşci',
+  tags: ['Gobuster', 'DIRB', 'Web Security', 'Content Discovery'],
+  image: '/blogs/img/gobuster-dirb-web-icerik-kesfi/00-kapak.webp',
+ },
+ {
   slug: 'agentic-security-owasp-top-10-2026',
   publishedAt: '2026-12-10T07:40:01Z',
   title: 'Agentic Security’ye Giriş ve OWASP Top 10 Agentic AI 2026',
