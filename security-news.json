@@ -1,10 +1,20 @@
 {
-  "updatedAt": "2026-12-17T08:35:07.354235+00:00",
+  "updatedAt": "2026-12-17T16:41:08.674269+00:00",
   "articles": [
     {
-      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
-      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-      "publishedAt": "2026-12-17T01:34:34+00:00"
+      "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "publishedAt": "2026-12-17T16:38:25+00:00"
+    },
+    {
+      "title": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
+      "url": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
+      "publishedAt": "2026-12-17T15:29:51+00:00"
+    },
+    {
+      "title": "Oracle24Shell",
+      "url": "https://oracle24shell.com/",
+      "publishedAt": "2026-12-17T10:21:53+00:00"
     },
     {
       "title": "Upcoming Critical PHP Security Release",
@@ -20,16 +30,6 @@
       "title": "CVE-2026-145930 \"Dirty Wrap\": Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6",
       "url": "https://seclists.org/oss-sec/2026/q4/1214",
       "publishedAt": "2026-12-16T22:54:22+00:00"
-    },
-    {
-      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
-      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
-      "publishedAt": "2026-12-16T22:32:21+00:00"
-    },
-    {
-      "title": "Own Your Phone initiative",
-      "url": "https://www.ownyourphone.org/",
-      "publishedAt": "2026-12-16T19:08:26+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Oracle24Shell",
+        "url": "https://oracle24shell.com/",
+        "publishedAt": "2026-12-17T10:21:53+00:00"
+      },
       {
         "title": "Upcoming Critical PHP Security Release",
         "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
@@ -153,14 +158,39 @@
         "title": "Finding a zero-day RCE in Zoom's custom video codec",
         "url": "https://mrbruh.com/zoom/",
         "publishedAt": "2026-12-08T01:29:41+00:00"
-      },
-      {
-        "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
-        "url": "https://agus.red/writeups/tcp-port-hijack/",
-        "publishedAt": "2026-12-07T22:03:33+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+        "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+        "publishedAt": "2026-12-17T16:38:25+00:00"
+      },
+      {
+        "title": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
+        "url": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
+        "publishedAt": "2026-12-17T15:29:51+00:00"
+      },
+      {
+        "title": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
+        "publishedAt": "2026-12-17T14:27:54+00:00"
+      },
+      {
+        "title": "TikTok fined $2 bilion in Europe over addictive design",
+        "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
+        "publishedAt": "2026-12-17T13:24:48+00:00"
+      },
+      {
+        "title": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+        "publishedAt": "2026-12-17T11:19:46+00:00"
+      },
+      {
+        "title": "New GhostBroker Android malware uses 133 exploits to root devices",
+        "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
+        "publishedAt": "2026-12-17T10:00:00+00:00"
+      },
       {
         "title": "US Justice Department confirms cyberattack amid AI hacking wave",
         "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
@@ -195,36 +225,6 @@
         "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
         "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
         "publishedAt": "2026-12-16T18:15:05+00:00"
-      },
-      {
-        "title": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
-        "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
-        "publishedAt": "2026-12-16T16:46:07+00:00"
-      },
-      {
-        "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-        "publishedAt": "2026-12-16T15:28:51+00:00"
-      },
-      {
-        "title": "Webinar: How browser-based attacks bypass traditional security defenses",
-        "url": "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/",
-        "publishedAt": "2026-12-16T13:01:09+00:00"
-      },
-      {
-        "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-        "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-        "publishedAt": "2026-12-16T09:34:00+00:00"
-      },
-      {
-        "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
-        "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-        "publishedAt": "2026-12-16T08:29:14+00:00"
-      },
-      {
-        "title": "Insurance giant MetLife discloses breach of groups benefits portals",
-        "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
-        "publishedAt": "2026-12-16T07:19:18+00:00"
       }
     ],
     "trailofbits": [
@@ -434,19 +434,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-17T08:35:07.354235+00:00",
+      "lastSuccessAt": "2026-12-17T16:41:08.674269+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-17T08:35:07.354235+00:00",
+      "lastSuccessAt": "2026-12-17T16:41:08.674269+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-17T08:35:07.354235+00:00",
+      "lastSuccessAt": "2026-12-17T16:41:08.674269+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-17T08:35:07.354235+00:00",
+      "lastSuccessAt": "2026-12-17T16:41:08.674269+00:00",
       "ok": true
     }
   }
