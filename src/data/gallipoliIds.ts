@@ -165,6 +165,21 @@ const rawProfiles: GallipoliProfile[] = [
     ],
     links: { linkedin: 'https://www.linkedin.com/in/yusuf-sercan-i%C5%9Fci-498742387/' },
   },
+{
+    gid: 'GID-14',
+    username: 'proveteran',
+    displayName: 'ProVeteran',
+    authorName: 'Berat Öcal',
+    github: 'beratocal7',
+    role: 'Champions Team Member',
+    domains: ['Purple Team', 'Ai Security'],
+    image: '/img/proveteran.jpeg',
+    evidences: [
+      articleEvidence('agentic-security-owasp-top-10-2026', ['AI Security', 'Agentic Security', 'Technical Writing',]),
+      articleEvidence('oopsie', ['Pentest', 'Write-up',]),
+    ],
+    links: { linkedin: 'https://www.linkedin.com/in/beratocal7' },
+  },
 ];
 
 // Official CVE records only. GitHub advisories are matched by path below.
