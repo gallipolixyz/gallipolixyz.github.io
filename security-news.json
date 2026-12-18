@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-18T16:22:12.859714+00:00",
+  "updatedAt": "2026-12-18T20:39:09.911402+00:00",
   "articles": [
     {
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "publishedAt": "2026-12-18T11:24:48+00:00"
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "publishedAt": "2026-12-18T20:12:09+00:00"
+    },
+    {
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "publishedAt": "2026-12-18T19:54:51+00:00"
     },
     {
       "title": "Formally Verifying Signal's Security at the Machine-Code Level",
       "url": "https://arxiv.org/abs/2612.26424",
       "publishedAt": "2026-12-18T10:58:13+00:00"
-    },
-    {
-      "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-      "publishedAt": "2026-12-18T10:20:40+00:00"
     },
     {
       "title": "ObfusCache: Fast and Secure LLC Caches via Spatial Windows",
@@ -33,9 +33,9 @@
     }
   ],
   "alert": {
-    "title": "Barracuda Networks Email Security Gateway (ESG) · CVE-2026-151754",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754",
-    "dateAdded": "2026-12-17"
+    "title": "Acronis Acronis Backup · CVE-2026-152070",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070",
+    "dateAdded": "2026-12-18"
   },
   "feeds": {
     "lobsters": [
@@ -167,6 +167,16 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+        "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+        "publishedAt": "2026-12-18T20:12:09+00:00"
+      },
+      {
+        "title": "Side-channel attack could leak 1Password vault data to any site",
+        "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+        "publishedAt": "2026-12-18T19:54:51+00:00"
+      },
+      {
         "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
         "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
         "publishedAt": "2026-12-18T11:24:48+00:00"
@@ -220,11 +230,6 @@
         "title": "TikTok fined $2 bilion in Europe over addictive design",
         "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
         "publishedAt": "2026-12-17T13:24:48+00:00"
-      },
-      {
-        "title": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
-        "publishedAt": "2026-12-17T11:19:46+00:00"
       }
     ],
     "trailofbits": [
@@ -376,13 +381,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -421,32 +426,32 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "Defending against China-nexus covert networks of compromised devices",
-        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "title": "Executive Summary: Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/executive-summary-defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       },
       {
-        "title": "NCSC: Leave passwords in the past - passkeys are the future",
-        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
+        "title": "Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       }
     ]
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-18T16:22:12.859714+00:00",
+      "lastSuccessAt": "2026-12-18T20:39:09.911402+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-18T16:22:12.859714+00:00",
+      "lastSuccessAt": "2026-12-18T20:39:09.911402+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-18T16:22:12.859714+00:00",
+      "lastSuccessAt": "2026-12-18T20:39:09.911402+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-18T16:22:12.859714+00:00",
+      "lastSuccessAt": "2026-12-18T20:39:09.911402+00:00",
       "ok": true
     }
   }
