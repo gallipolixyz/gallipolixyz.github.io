@@ -16,6 +16,7 @@ export const blogs: Blog[] = [
  {
   slug: 'gobuster-dirb-web-icerik-kesfi',
   publishedAt: '2026-12-17T09:00:00Z',
+  language: 'tr',
   title: 'Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine',
   excerpt: 'Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı teknik rehber.',
   author: 'Yusuf Sercan İşci',
