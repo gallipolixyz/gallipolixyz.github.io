@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:14:15.635300+00:00",
+  "updatedAt": "2026-12-18T01:31:08.206318+00:00",
   "articles": [
     {
       "title": "macOS securityd hands the System keychain master key to any process",
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-17T22:14:15.635300+00:00",
+      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-17T22:14:15.635300+00:00",
+      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-17T22:14:15.635300+00:00",
+      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-17T22:14:15.635300+00:00",
+      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
       "ok": true
     }
   }
