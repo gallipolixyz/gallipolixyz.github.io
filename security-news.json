@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-18T01:31:08.206318+00:00",
+  "updatedAt": "2026-12-18T08:26:57.982207+00:00",
   "articles": [
+    {
+      "title": "1password links November security breach to fake job interview",
+      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+      "publishedAt": "2026-12-18T08:13:51+00:00"
+    },
+    {
+      "title": "ObfusCache: Fast and Secure LLC Caches via Spatial Windows",
+      "url": "https://gruss.cc/files/obfuscache.pdf",
+      "publishedAt": "2026-12-18T08:01:08+00:00"
+    },
     {
       "title": "macOS securityd hands the System keychain master key to any process",
       "url": "https://seriot.ch/security/macos_securityd_system.html",
@@ -17,19 +27,9 @@
       "publishedAt": "2026-12-17T20:19:23+00:00"
     },
     {
-      "title": "Redis suffers security breach exposing customer database backups",
-      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-      "publishedAt": "2026-12-17T19:24:00+00:00"
-    },
-    {
       "title": "Technical analysis of the November 2026 security incident",
       "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
       "publishedAt": "2026-12-17T17:29:52+00:00"
-    },
-    {
-      "title": "Oracle24Shell",
-      "url": "https://oracle24shell.com/",
-      "publishedAt": "2026-12-17T10:21:53+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "ObfusCache: Fast and Secure LLC Caches via Spatial Windows",
+        "url": "https://gruss.cc/files/obfuscache.pdf",
+        "publishedAt": "2026-12-18T08:01:08+00:00"
+      },
       {
         "title": "macOS securityd hands the System keychain master key to any process",
         "url": "https://seriot.ch/security/macos_securityd_system.html",
@@ -158,14 +163,14 @@
         "title": "Why UUIDs won't protect your secrets",
         "url": "https://alexsci.com/blog/uuids-and-idor/",
         "publishedAt": "2026-12-09T22:17:42+00:00"
-      },
-      {
-        "title": "Et tu .NET?",
-        "url": "https://www.the-independent.com/tech/security/microsoft-bug-vulnerability-urgent-update-warning-b3099817.html",
-        "publishedAt": "2026-12-09T20:45:37+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "1password links November security breach to fake job interview",
+        "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+        "publishedAt": "2026-12-18T08:13:51+00:00"
+      },
       {
         "title": "Booking.com warns of third-party breach exposing ID verification data",
         "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
@@ -225,11 +230,6 @@
         "title": "Hostelworld data breach exposes guest bookings, contact details",
         "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
         "publishedAt": "2026-12-16T21:37:40+00:00"
-      },
-      {
-        "title": "Resy dining reservation service taken offline after security incident",
-        "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
-        "publishedAt": "2026-12-16T20:46:03+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
+      "lastSuccessAt": "2026-12-18T08:26:57.982207+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
+      "lastSuccessAt": "2026-12-18T08:26:57.982207+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
+      "lastSuccessAt": "2026-12-18T08:26:57.982207+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-18T01:31:08.206318+00:00",
+      "lastSuccessAt": "2026-12-18T08:26:57.982207+00:00",
       "ok": true
     }
   }
