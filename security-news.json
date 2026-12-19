@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-19T19:07:55.185799+00:00",
+  "updatedAt": "2026-12-19T23:10:15.886065+00:00",
   "articles": [
+    {
+      "title": "Nitrokey is now FIDO Level 2 certified",
+      "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
+      "publishedAt": "2026-12-19T21:14:39+00:00"
+    },
     {
       "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
       "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
@@ -25,11 +30,6 @@
       "title": "OpenWrt: Changes to the Security Support Policy",
       "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
       "publishedAt": "2026-12-19T02:05:49+00:00"
-    },
-    {
-      "title": "Formally Verifying Signal's Security at the Machine-Code Level",
-      "url": "https://arxiv.org/abs/2612.26424",
-      "publishedAt": "2026-12-18T10:58:13+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Nitrokey is now FIDO Level 2 certified",
+        "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
+        "publishedAt": "2026-12-19T21:14:39+00:00"
+      },
       {
         "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
         "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
@@ -158,11 +163,6 @@
         "title": "GitLab Pushes a Prompt Injection to Every Instance",
         "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
         "publishedAt": "2026-12-11T04:04:41+00:00"
-      },
-      {
-        "title": "Blue Collar Security in the Quantum Age",
-        "url": "https://fly.io/blog/post-quantum-blue-collar-security/",
-        "publishedAt": "2026-12-10T22:56:40+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-19T19:07:55.185799+00:00",
+      "lastSuccessAt": "2026-12-19T23:10:15.886065+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-19T19:07:55.185799+00:00",
+      "lastSuccessAt": "2026-12-19T23:10:15.886065+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-19T19:07:55.185799+00:00",
+      "lastSuccessAt": "2026-12-19T23:10:15.886065+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-19T19:07:55.185799+00:00",
+      "lastSuccessAt": "2026-12-19T23:10:15.886065+00:00",
       "ok": true
     }
   }
