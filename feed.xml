@@ -6,6 +6,19 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>FristiLeaks 1.3 Writeup</title>
+    <link>https://gallipoli.xyz/blog/fristileaks/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/fristileaks/</guid>
+    <description>VulnHub üzerindeki FristiLeaks 1.3 makinesinde web keşfi, komut çalıştırma ve yetki yükseltme adımlarının uygulamalı incelemesi.</description>
+    <pubDate>Sat, 19 Dec 2026 18:00:00 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>VulnHub</category>
+    <category>Write-up</category>
+    <category>Privilege Escalation</category>
+    <category>Linux</category>
+  </item>
+  <item>
     <title>Görünmeyen Sunucuya Giden Yol: Port Forwarding, Tunneling ve Pivoting</title>
     <link>https://gallipoli.xyz/blog/pivoting-tunneling-port-forwarding/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/pivoting-tunneling-port-forwarding/</guid>
@@ -384,18 +397,6 @@
     <category>quishing</category>
     <category>social-engineering</category>
     <category>beginner</category>
-  </item>
-  <item>
-    <title>LLM Nasıl Çalışır?</title>
-    <link>https://gallipoli.xyz/blog/llm-nasil-calisir/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/llm-nasil-calisir/</guid>
-    <description>Büyük Dil Modellerinin (LLM) çalışma mantığı, mimarisi ve temel bileşenleri.</description>
-    <pubDate>Tue, 01 Sep 2026 10:51:49 GMT</pubDate>
-    <dc:creator>Sebahat Kuşcu</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>Yapay Zeka</category>
-    <category>LLM</category>
-    <category>Machine Learning</category>
   </item>
 </channel>
 </rss>
