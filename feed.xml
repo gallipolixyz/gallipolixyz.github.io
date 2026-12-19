@@ -6,6 +6,19 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Görünmeyen Sunucuya Giden Yol: Port Forwarding, Tunneling ve Pivoting</title>
+    <link>https://gallipoli.xyz/blog/pivoting-tunneling-port-forwarding/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/pivoting-tunneling-port-forwarding/</guid>
+    <description>IP, port ve paket mantığından başlayarak port forwarding, tunneling ve pivoting kavramlarının uygulamalı anlatımı.</description>
+    <pubDate>Sat, 19 Dec 2026 18:00:00 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Networking</category>
+    <category>Pivoting</category>
+    <category>Tunneling</category>
+    <category>Port Forwarding</category>
+  </item>
+  <item>
     <title>Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine</title>
     <link>https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/</guid>
@@ -383,17 +396,6 @@
     <category>Yapay Zeka</category>
     <category>LLM</category>
     <category>Machine Learning</category>
-  </item>
-  <item>
-    <title>Bulut Bilişim Güvenliği: Yapılandırma Hataları </title>
-    <link>https://gallipoli.xyz/blog/bulut-bilisim-yapilandirma-hatalari/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/bulut-bilisim-yapilandirma-hatalari/</guid>
-    <description>Bulut ortamlarındaki en kritik yapılandırma hatalarını ve bunlardan korunma yolları.</description>
-    <pubDate>Sun, 30 Aug 2026 21:21:45 GMT</pubDate>
-    <dc:creator>Hiranur Gemalmaz</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>bulut bilişim</category>
-    <category>AWS</category>
   </item>
 </channel>
 </rss>
