@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-19T14:18:50.002048+00:00",
+  "updatedAt": "2026-12-19T18:33:53.376889+00:00",
   "articles": [
+    {
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "publishedAt": "2026-12-19T15:26:32+00:00"
+    },
+    {
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "publishedAt": "2026-12-19T15:17:34+00:00"
+    },
     {
       "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
       "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
@@ -15,16 +25,6 @@
       "title": "OpenWrt: Changes to the Security Support Policy",
       "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
       "publishedAt": "2026-12-19T02:05:49+00:00"
-    },
-    {
-      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "publishedAt": "2026-12-18T22:41:27+00:00"
-    },
-    {
-      "title": "FreshBooks takes accounting platform offline after security threat",
-      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-      "publishedAt": "2026-12-18T21:11:31+00:00"
     },
     {
       "title": "Formally Verifying Signal's Security at the Machine-Code Level",
@@ -167,6 +167,16 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+        "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+        "publishedAt": "2026-12-19T15:26:32+00:00"
+      },
+      {
+        "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+        "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+        "publishedAt": "2026-12-19T15:17:34+00:00"
+      },
+      {
         "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
         "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
         "publishedAt": "2026-12-18T22:41:27+00:00"
@@ -225,11 +235,6 @@
         "title": "PHP fixes two critical RCE flaws in Apache mod_php",
         "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
         "publishedAt": "2026-12-17T16:38:25+00:00"
-      },
-      {
-        "title": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
-        "url": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
-        "publishedAt": "2026-12-17T15:29:51+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
+      "lastSuccessAt": "2026-12-19T18:33:53.376889+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
+      "lastSuccessAt": "2026-12-19T18:33:53.376889+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
+      "lastSuccessAt": "2026-12-19T18:33:53.376889+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
+      "lastSuccessAt": "2026-12-19T18:33:53.376889+00:00",
       "ok": true
     }
   }
