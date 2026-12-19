@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#121413" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="msvalidate.01" content="05EB4500567815E472CE55FE092E981B" />
+  <title>Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine | Gallipoli</title>
+  <meta name="description" content="Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı teknik rehber.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="Yusuf Sercan İşci">
+  <meta property="og:site_name" content="Gallipoli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine">
+  <meta property="og:description" content="Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı…">
+  <meta property="og:image" content="https://gallipoli.xyz/assets/social/v2/articles/gobuster-dirb-web-icerik-kesfi.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/">
+  <meta property="article:published_time" content="2026-12-17T09:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gallipolixyz">
+  <meta name="twitter:title" content="Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine">
+  <meta name="twitter:description" content="Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı…">
+  <meta name="twitter:image" content="https://gallipoli.xyz/assets/social/v2/articles/gobuster-dirb-web-icerik-kesfi.jpg">
+  <meta name="twitter:image:alt" content="Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine">
+  <link rel="alternate" type="application/rss+xml" title="Gallipoli Cybersecurity Blog" href="/feed.xml">
+  <link rel="canonical" href="https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/">
+  <script id="page-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gallipoli.xyz/#organization","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"description":[{"@value":"Gallipoli is a volunteer cybersecurity community. We share research and articles in Turkish and English, meet online and figure out what deserves our attention.","@language":"en"},{"@value":"Gelibolu’da siber güvenliği beraber öğreniyoruz. Türkçe ve İngilizce araştırmalar ve makaleler yayımlıyor, online etkinliklerimizde neye odaklanacağımızı konuşuyoruz.","@language":"tr"}],"slogan":"A hacker saved my life","email":"contact@gallipoli.xyz","url":"https://gallipoli.xyz/","logo":"https://gallipoli.xyz/assets/gallipoli-mark-dark.png","sameAs":["https://www.linkedin.com/company/gallipolixyz/","https://www.youtube.com/@gallipolixyz","https://www.instagram.com/gallipolixyz/","https://x.com/Gallipolixyz","https://t.me/gallipolixyz","https://github.com/gallipolixyz","https://kick.com/gallipolixyz"]},{"@type":"WebSite","@id":"https://gallipoli.xyz/#website","name":"Gallipoli","alternateName":["Gallipolixyz","gallipoli.xyz"],"url":"https://gallipoli.xyz/","publisher":{"@id":"https://gallipoli.xyz/#organization"},"inLanguage":["en","tr"]},{"@type":"WebPage","@id":"https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/#webpage","name":"Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine","description":"Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı teknik rehber.","url":"https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/","inLanguage":"tr","isPartOf":{"@id":"https://gallipoli.xyz/#website"},"mainEntity":{"@id":"https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/#article"}},{"@type":"BlogPosting","@id":"https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/#article","url":"https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/","headline":"Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine","description":"Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı teknik rehber.","inLanguage":"tr","image":"https://gallipoli.xyz/blogs/img/gobuster-dirb-web-icerik-kesfi/00-kapak.webp","keywords":["Gobuster","DIRB","Web Security","Content Discovery"],"datePublished":"2026-12-17T09:00:00Z","author":{"@type":"Person","name":"Yusuf Sercan İşci"},"publisher":{"@id":"https://gallipoli.xyz/#organization"},"mainEntityOfPage":{"@id":"https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/#webpage"}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWGSJB3DHZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-QWGSJB3DHZ', { send_page_view: false });
+  </script>
+  <script type="module" crossorigin src="/assets/index-qAC9I8oi.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/animations-CMSkjKsJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-DwjKGAvx.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-BFZIF2VS.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-KYorVTWB.css">
+</head>
+
+<body>
+  <div id="root"><div id="top" class="min-h-screen bg-canvas text-ink"><nav aria-label="Ana menü" lang="tr" class="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 py-4"><a class="underline" href="/tr/blog/">Makaleler</a><a class="underline" href="/tr/events/">Etkinlikler</a><a class="underline" href="/topluluk/">Topluluk</a><a class="underline" href="/tr/cyber-watch/">Siber Olaylar</a><a class="underline" href="/">English</a></nav><main id="main-content" class="mx-auto w-full max-w-5xl px-5 py-10"><article class="prose prose-invert prose-a:text-brand max-w-none break-words"><header><h1 id="gobuster-ve-dirb-web-i̇çerik-keşfinden-http-yanıt-analizine">Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine</h1><p>Yusuf Sercan İşci · <time datetime="2026-12-17T09:00:00Z">17 Aralık 2026</time></p></header><p><img src="/blogs/img/gobuster-dirb-web-icerik-kesfi/00-kapak.webp" alt="Gobuster ile web içerik keşfi — kapak görseli" loading="lazy" decoding="async"/></p>
+<p>Bir web sitesini ziyaret ettiğimizde karşımıza çıkan sayfalar, o uygulamanın sunduğu bütün içerikleri temsil eder mi? Ana sayfada bağlantısı bulunmayan bir dizine erişilebilir mi? Bir web sunucusundan <code>403 Forbidden</code> yanıtı almak, gerçekten gizli bir kaynak keşfettiğimiz anlamına gelir mi?</p>
+<p>Web güvenliği araştırmalarında bu soruların yanıtlarını bulmak için kullanılan yöntemlerden biri <strong>Web Content Discovery (Web İçerik Keşfi)</strong> olarak adlandırılır.</p>
+<p>Web içerik keşfi, bir web sunucusunun veya uygulamasının sunduğu URL yollarını, dosyaları ve diğer kaynakları sistematik biçimde araştırma sürecidir. Bu işlemler için kullanılan araçlar arasında <strong>Gobuster</strong> ve <strong>DIRB</strong> önemli bir yere sahiptir.</p>
+<p>Ancak bu araçları etkili kullanmak yalnızca terminalde birkaç komut çalıştırmaktan ibaret değildir. HTTP protokolünü, URL yapısını, wordlist mantığını ve sunucudan dönen yanıtların nasıl yorumlanacağını anlamak gerekir.</p>
+<p>Örneğin Gobuster ile <code>/admin/</code> yolunu keşfetmek, uygulamada bir yönetici hesabına erişilebileceğini göstermez. Benzer şekilde bir URL&#x27;nin <code>200 OK</code> yanıtı döndürmesi, ilgili adreste ayrı bir kaynak bulunduğunu her zaman kanıtlamaz.</p>
+<p>Bu yazıda önce web içerik keşfinin çalışma mantığını inceleyeceğiz. Ardından Gobuster ve DIRB&#x27;nin kullanımını, önemli parametrelerini, HTTP yanıtlarının analizini ve karşılaşılabilecek yanıltıcı sonuçları ele alacağız. Son bölümde ise <strong>kendi bilgisayarımızda oluşturacağımız kontrollü bir web laboratuvarı</strong> üzerinden öğrendiğimiz kavramları uygulayacağız.</p>
+<blockquote>
+<p><strong>Kapsam ve etik kullanım:</strong> Gobuster ve DIRB, web sunucularına doğrudan HTTP istekleri gönderen aktif keşif araçlarıdır. Bu yazıdaki işlemler yalnızca kişisel sistemlerde, eğitim laboratuvarlarında ve açıkça test izni verilmiş ortamlarda uygulanmalıdır.</p>
+</blockquote>
+<h2 id="i̇çindekiler">İçindekiler</h2>
+<ul>
+<li><strong><a href="#i-web-i%C3%A7erik-ke%C5%9Ffinin-temelleri">I. Web İçerik Keşfinin Temelleri</a></strong>
+<ul>
+<li><a href="#1-web-content-discovery-nedir">1. Web Content Discovery Nedir?</a></li>
+<li><a href="#2-aktif-ve-pasif-bilgi-toplama">2. Aktif ve Pasif Bilgi Toplama</a></li>
+<li><a href="#3-url-yap%C4%B1s%C4%B1-ve-fiziksel-dizin-ayr%C4%B1m%C4%B1">3. URL Yapısı ve Fiziksel Dizin Ayrımı</a></li>
+</ul>
+</li>
+<li><strong><a href="#ii-wordlist-ve-ke%C5%9Fif-mekanizmas%C4%B1">II. Wordlist ve Keşif Mekanizması</a></strong>
+<ul>
+<li><a href="#4-wordlist-nedir">4. Wordlist Nedir?</a></li>
+<li><a href="#5-wordlist-se%C3%A7imi-neden-%C3%B6nemlidir">5. Wordlist Seçimi Neden Önemlidir?</a></li>
+</ul>
+</li>
+<li><strong><a href="#iii-gobuster-ile-web-i%C3%A7erik-ke%C5%9Ffi">III. Gobuster ile Web İçerik Keşfi</a></strong>
+<ul>
+<li><a href="#6-gobuster-nedir">6. Gobuster Nedir?</a></li>
+<li><a href="#7-temel-komut-yap%C4%B1s%C4%B1-ve-parametreler">7. Temel Komut Yapısı ve Parametreler</a></li>
+<li><a href="#8-dosya-uzant%C4%B1lar%C4%B1-ve-alt-dizin-ke%C5%9Ffi">8. Dosya Uzantıları ve Alt Dizin Keşfi</a></li>
+<li><a href="#9-tarama-yo%C4%9Funlu%C4%9Fu-ve-sonu%C3%A7lar%C4%B1n-kaydedilmesi">9. Tarama Yoğunluğu ve Sonuçların Kaydedilmesi</a></li>
+</ul>
+</li>
+<li><strong><a href="#iv-dirb-ve-ara%C3%A7lar%C4%B1n-kar%C5%9F%C4%B1la%C5%9Ft%C4%B1r%C4%B1lmas%C4%B1">IV. DIRB ve Araçların Karşılaştırılması</a></strong>
+<ul>
+<li><a href="#10-dirb-nedir-ve-nas%C4%B1l-kullan%C4%B1l%C4%B1r">10. DIRB Nedir ve Nasıl Kullanılır?</a></li>
+<li><a href="#11-recursive-enumeration">11. Recursive Enumeration</a></li>
+<li><a href="#12-gobuster-ve-dirb-aras%C4%B1ndaki-farklar">12. Gobuster ve DIRB Arasındaki Farklar</a></li>
+</ul>
+</li>
+<li><strong><a href="#v-http-yan%C4%B1t-analizi">V. HTTP Yanıt Analizi</a></strong>
+<ul>
+<li><a href="#13-http-yan%C4%B1tlar%C4%B1-nas%C4%B1l-okunur">13. HTTP Yanıtları Nasıl Okunur?</a></li>
+<li><a href="#14-http-durum-kodlar%C4%B1n%C4%B1n-anlamlar%C4%B1">14. HTTP Durum Kodlarının Anlamları</a></li>
+<li><a href="#15-redirect-ve-location-ba%C5%9Fl%C4%B1%C4%9F%C4%B1">15. Redirect ve Location Başlığı</a></li>
+<li><a href="#16-soft-404-ve-wildcard-davran%C4%B1%C5%9F%C4%B1">16. Soft 404 ve Wildcard Davranışı</a></li>
+<li><a href="#17-yanl%C4%B1%C5%9F-pozitif-ve-yanl%C4%B1%C5%9F-negatif-sonu%C3%A7lar">17. Yanlış Pozitif ve Yanlış Negatif Sonuçlar</a></li>
+</ul>
+</li>
+<li><strong><a href="#vi-uygulamal%C4%B1-web-i%C3%A7erik-ke%C5%9Ffi-laboratuvar%C4%B1">VI. Uygulamalı Web İçerik Keşfi Laboratuvarı</a></strong>
+<ul>
+<li><a href="#18-laboratuvar-ortam%C4%B1n%C4%B1n-haz%C4%B1rlanmas%C4%B1">18. Laboratuvar Ortamının Hazırlanması</a></li>
+<li><a href="#19-gobuster-ile-ilk-ke%C5%9Fif">19. Gobuster ile İlk Keşif</a></li>
+<li><a href="#20-http-yan%C4%B1tlar%C4%B1n%C4%B1n-do%C4%9Frulanmas%C4%B1">20. HTTP Yanıtlarının Doğrulanması</a></li>
+<li><a href="#21-dirb-ile-kar%C5%9F%C4%B1la%C5%9Ft%C4%B1rmal%C4%B1-analiz">21. DIRB ile Karşılaştırmalı Analiz</a></li>
+</ul>
+</li>
+<li><strong><a href="#vii-hata-analizi-ve-savunma">VII. Hata Analizi ve Savunma</a></strong>
+<ul>
+<li><a href="#22-s%C4%B1k-kar%C5%9F%C4%B1la%C5%9F%C4%B1lan-hatalar">22. Sık Karşılaşılan Hatalar</a></li>
+<li><a href="#23-web-i%C3%A7erik-ke%C5%9Ffinin-g%C3%BCvenlik-a%C3%A7%C4%B1s%C4%B1ndan-de%C4%9Ferlendirilmesi">23. Web İçerik Keşfinin Güvenlik Açısından Değerlendirilmesi</a></li>
+</ul>
+</li>
+<li><strong><a href="#viii-sonu%C3%A7-ve-kaynaklar">VIII. Sonuç ve Kaynaklar</a></strong>
+<ul>
+<li><a href="#24-sonu%C3%A7">24. Sonuç</a></li>
+<li><a href="#kaynaklar">Kaynaklar</a></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="i-web-i̇çerik-keşfinin-temelleri">I. Web İçerik Keşfinin Temelleri</h2>
+<h3 id="1-web-content-discovery-nedir">1. Web Content Discovery Nedir?</h3>
+<p>Bir web sitesinin ana sayfasında genellikle kullanıcıların erişmesi istenen bağlantılar bulunur. Örneğin bir uygulamanın ana sayfasını ziyaret ettiğimizde aşağıdaki bağlantılarla karşılaşabiliriz:</p>
+<pre><code class="language-text">https://example.com/
+
+Home
+About
+Contact
+</code></pre>
+<p>Ancak bu bağlantılar, uygulamanın sunduğu bütün kaynakları temsil etmek zorunda değildir. Sunucu aynı zamanda aşağıdaki URL yollarını da sunuyor olabilir:</p>
+<pre><code class="language-text">https://example.com/docs/
+https://example.com/images/
+https://example.com/downloads/
+https://example.com/help/
+</code></pre>
+<p>Bu yollar kullanıcı arayüzünde gösterilmemelerine rağmen HTTP üzerinden erişilebilir durumda bulunabilir. <strong>Web Content Discovery</strong>, bu tür kaynakları araştırmak için kullanılan yöntemlerin genel adıdır.</p>
+<p>Burada önemli bir ayrım vardır: Bir URL yolunun kullanıcı arayüzünde görünmemesi, onun güvenlik açığı olduğu anlamına gelmez. Örneğin <code>/docs/</code> adresi herkese açık olması amaçlanan bir dokümantasyon sayfası olabilir. Bununla birlikte erişim kontrolü gerektiren bir kaynağın yanlışlıkla herkese açık bırakılması güvenlik riski oluşturabilir. Bu iki durum birbirinden ayrılmalıdır.</p>
+<h4 id="11-content-discovery-ve-vulnerability-discovery-farkı">1.1. Content Discovery ve Vulnerability Discovery farkı</h4>
+<p>Web güvenliğinde içerik keşfi ile güvenlik açığı keşfi zaman zaman birbirine karıştırılmaktadır.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Kavram</th><th>Amaç</th></tr></thead><tbody><tr><td>Content Discovery</td><td>Web uygulamasındaki kaynakları belirlemek</td></tr><tr><td>Vulnerability Discovery</td><td>Potansiyel güvenlik zayıflıklarını araştırmak</td></tr><tr><td>Vulnerability Validation</td><td>Belirlenen zayıflığın gerçek etkisini doğrulamak</td></tr></tbody></table></div>
+<p>Örneğin bir araç yardımıyla <code>/login/</code> sayfasını keşfettiğimizi düşünelim. Bu noktada yalnızca ilgili URL&#x27;nin bir HTTP yanıtı döndürdüğünü biliyoruz. Ancak giriş mekanizmasının güvenli olup olmadığı hakkında henüz yeterli bilgiye sahip değiliz. Dolayısıyla keşif sonucunu doğrudan doğrulanmış güvenlik açığı olarak değerlendiremeyiz.</p>
+<h3 id="2-aktif-ve-pasif-bilgi-toplama">2. Aktif ve Pasif Bilgi Toplama</h3>
+<p>Siber güvenlik araştırmalarında kullanılan bilgi toplama yöntemleri genel olarak <strong>aktif ve pasif keşif</strong> olmak üzere iki başlık altında incelenebilir.</p>
+<p><strong>Pasif bilgi toplama (Passive Reconnaissance)</strong>, araştırılan sisteme doğrudan keşif trafiği göndermeden mevcut kaynaklar üzerinden bilgi edinmeyi amaçlar. Arama motoru sonuçları, kamuya açık dokümantasyon, Certificate Transparency kayıtları ve internette yayımlanmış teknik bilgiler buna örnektir.</p>
+<p>Daha önce ele aldığımız <strong><a href="/blog/google-dorking-arama-motorlariyla-osint/">Google Dorking</a></strong>, bu yaklaşımın örneklerinden biridir. Google Dorking sırasında arama motorunun sunduğu sonuçlar belirli operatörlerle incelenir.</p>
+<p><strong>Aktif bilgi toplama (Active Reconnaissance)</strong> ise araştırılan sisteme doğrudan ağ istekleri gönderilmesini içerir. Gobuster ve DIRB web sunucusuna belirli URL yolları için HTTP istekleri gönderdiğinden aktif keşif araçlarıdır.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Özellik</th><th>Google Dorking</th><th>Gobuster ve DIRB</th></tr></thead><tbody><tr><td>Temel çalışma alanı</td><td>Arama motoru sonuçları</td><td>Hedef web sunucusu</td></tr><tr><td>Yöntem</td><td>Arama operatörleri</td><td>Wordlist tabanlı HTTP istekleri</td></tr><tr><td>Hedefe doğrudan keşif isteği</td><td>Genellikle gönderilmez</td><td>Gönderilir</td></tr><tr><td>Araştırılan kaynaklar</td><td>Arama motorunun bildiği içerikler</td><td>Wordlist ile oluşturulan aday URL&#x27;ler</td></tr><tr><td>Önemli sınırlama</td><td>Arama motorunun sonuç kapsamı</td><td>Wordlist, sunucu davranışı ve yetkili test kapsamı</td></tr></tbody></table></div>
+<p>Bu iki yöntem birbirinin doğrudan alternatifi değildir; farklı keşif aşamalarında birbirini tamamlayabilir. Ancak arama motorunda bir bilginin bulunması, o sistem üzerinde aktif güvenlik testi yapma yetkisi vermez.</p>
+<h3 id="3-url-yapısı-ve-fiziksel-dizin-ayrımı">3. URL Yapısı ve Fiziksel Dizin Ayrımı</h3>
+<p>Gobuster veya DIRB kullanmadan önce hedef URL&#x27;nin doğru belirlenmesi gerekir.</p>
+<pre><code class="language-text">https://lab.example:8443/docs/
+</code></pre>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Bileşen</th><th>Değer</th><th>Açıklama</th></tr></thead><tbody><tr><td>Scheme</td><td><code>https</code></td><td>Kullanılan protokol</td></tr><tr><td>Host</td><td><code>lab.example</code></td><td>Hedef alan adı</td></tr><tr><td>Port</td><td><code>8443</code></td><td>Bağlantı portu</td></tr><tr><td>Path</td><td><code>/docs/</code></td><td>İstenen kaynak yolu</td></tr></tbody></table></div>
+<p>HTTP&#x27;nin varsayılan portu 80, HTTPS&#x27;nin varsayılan portu ise 443&#x27;tür; ancak farklı portlarda da web uygulamaları bulunabilir. Örneğin aşağıdaki temsili Nmap sonucunda iki HTTP servisi görünmektedir:</p>
+<pre><code class="language-text">PORT      STATE SERVICE
+22/tcp    open  ssh
+80/tcp    open  http
+8080/tcp  open  http
+</code></pre>
+<p>80 ve 8080 numaralı portların aynı uygulamayı sunduğu varsayılamaz. Ayrıca aynı IP adresindeki farklı host adları, virtual host yapılandırmasına göre farklı içerikler döndürebilir.</p>
+<h4 id="31-her-url-fiziksel-bir-dizin-midir">3.1. Her URL fiziksel bir dizin midir?</h4>
+<p>Hayır. Örneğin sunucudaki <code>/var/www/html/about.html</code> dosyası <code>/about.html</code> URL&#x27;sinden sunulabilir. Ancak modern uygulamalarda:</p>
+<pre><code class="language-text">https://example.com/products/123
+</code></pre>
+<p>adresi, aynı isimde fiziksel bir dizine değil uygulamanın yönlendirme mekanizmasına karşılık gelebilir.</p>
+<pre><code class="language-text">HTTP Request
+     |
+     v
+Application Router
+     |
+     v
+Controller / Handler
+     |
+     v
+Database veya başka veri kaynağı
+     |
+     v
+HTTP Response
+</code></pre>
+<p>Bu nedenle Gobuster çıktısında bir URL yolunun bulunması, sunucuda aynı isimde fiziksel klasör bulunduğunu kanıtlamaz.</p>
+<hr/>
+<h2 id="ii-wordlist-ve-keşif-mekanizması">II. Wordlist ve Keşif Mekanizması</h2>
+<h3 id="4-wordlist-nedir">4. Wordlist Nedir?</h3>
+<p>Gobuster ve DIRB&#x27;nin temel çalışma mantığında <strong>wordlist</strong> bulunur. Wordlist, araştırılacak aday isimlerin satır satır yer aldığı metin dosyasıdır.</p>
+<p>Örneğin bir web içerik keşfi listesinde şu değerler bulunabilir:</p>
+<pre><code class="language-text">docs
+images
+admin
+backup
+login
+uploads
+config
+assets
+robots.txt
+sitemap.xml
+</code></pre>
+<p>Aşağıdaki fotoğraf, bu makale için Kali Linux terminalinde hazırlanan gerçek bir URL yolu aday listesini göstermektedir:</p>
+<p><img src="/blogs/img/gobuster-dirb-web-icerik-kesfi/01-web-paths-wordlist.webp" alt="Kali Linux terminalinde web-paths.txt içeriği — web URL yolu adaylarından oluşan wordlist" loading="lazy" decoding="async"/></p>
+<p><em>Şekil 2: Kali Linux terminalinde oluşturulmuş, Gobuster ve DIRB ile web içerik keşfinde kullanılabilecek URL yolu adaylarını içeren <code>web-paths.txt</code> dosyası.</em></p>
+<p>Araç, listeden okuduğu her adayı temel URL&#x27;ye ekleyerek HTTP isteği oluşturur. Temel adresin <code>http://127.0.0.1:8000/</code> olduğunu düşünelim:</p>
+<pre><code class="language-text">http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/images
+http://127.0.0.1:8000/admin
+http://127.0.0.1:8000/backup
+</code></pre>
+<p>Her URL için dönen HTTP yanıtları değerlendirilir. Örneğin:</p>
+<pre><code class="language-text">/docs      → 301
+/images    → 403
+/admin     → 200
+/backup    → 404
+</code></pre>
+<p>Araç, yanıt filtrelerine göre bazı sonuçları listeler. Wordlist&#x27;te yer almayan bir URL&#x27;nin bu işlemle bulunması beklenmez; dolayısıyla <strong>sonuç bulunmaması, sunucuda başka kaynak bulunmadığını göstermez</strong>.</p>
+<h4 id="41-wordlist-her-zaman-aynı-amaçla-mı-kullanılır">4.1. Wordlist her zaman aynı amaçla mı kullanılır?</h4>
+<p>Hayır. Wordlist, farklı araç ve amaçlar için aday değerler içerebilir. Parola aday listeleri ile web URL yolu aday listeleri aynı şey değildir. Gobuster ve DIRB&#x27;de kullanılacak listenin <code>docs</code>, <code>images</code>, <code>admin</code>, <code>help</code> gibi olası URL parçaları veya dosya isimleri içermesi beklenir.</p>
+<h3 id="5-wordlist-seçimi-neden-önemlidir">5. Wordlist Seçimi Neden Önemlidir?</h3>
+<p>Liste büyüdükçe araştırılabilecek aday sayısı artabilir; ancak daha fazla istek, daha uzun tarama ve sunucuda daha fazla yük anlamına gelir.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Wordlist türü</th><th>Kullanım amacı</th></tr></thead><tbody><tr><td>Küçük</td><td>Yaygın kaynakları az sayıda istekle araştırmak</td></tr><tr><td>Orta</td><td>Daha geniş aday kümesi</td></tr><tr><td>Büyük</td><td>Kapsamlı fakat daha yoğun keşif</td></tr><tr><td>Özel</td><td>Uygulamanın yapısıyla ilişkili adayları denemek</td></tr></tbody></table></div>
+<p>Kali Linux üzerinde sık kullanılan listeler çoğunlukla <code>/usr/share/wordlists/</code> altında bulunur. Örneğin DIRB kurulumlarında sık görülen bir yol şudur:</p>
+<pre><code class="language-text">/usr/share/wordlists/dirb/common.txt
+</code></pre>
+<p>Dosyayı kontrol etmek için:</p>
+<pre><code class="language-bash">ls -lh /usr/share/wordlists/dirb/common.txt
+head -n 10 /usr/share/wordlists/dirb/common.txt
+wc -l /usr/share/wordlists/dirb/common.txt
+</code></pre>
+<p>Dosya adında <code>dirb</code> yazması, listenin yalnızca DIRB ile kullanılabileceği anlamına gelmez: Gobuster da bu tür düz metin listelerini kullanabilir. <strong>Araç ile araçta kullanılan veri dosyası farklı şeylerdir.</strong></p>
+<hr/>
+<h2 id="iii-gobuster-ile-web-i̇çerik-keşfi">III. Gobuster ile Web İçerik Keşfi</h2>
+<h3 id="6-gobuster-nedir">6. Gobuster Nedir?</h3>
+<p>Gobuster, Go programlama diliyle geliştirilmiş, farklı keşif modları olan bir araçtır. Web içerik keşfinin yanı sıra DNS ve virtual host araştırmaları gibi amaçlarla da kullanılabilir.</p>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Mod</th><th>Temel kullanım</th></tr></thead><tbody><tr><td><code>dir</code></td><td>URL yolu ve dosya keşfi</td></tr><tr><td><code>dns</code></td><td>DNS isimlerinin araştırılması</td></tr><tr><td><code>vhost</code></td><td>Virtual host keşfi</td></tr><tr><td><code>fuzz</code></td><td>Belirlenen alanlara aday değerlerin uygulanması</td></tr></tbody></table></div>
+<p>Bu yazıda <strong><code>dir</code> modu</strong> üzerinde duracağız. Kali Linux üzerinde kurulum ve kontrol için:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install gobuster
+command -v gobuster
+gobuster version
+gobuster dir --help
+</code></pre>
+<p>Bazı parametrelerin isimleri veya varsayılan davranışları sürüme göre değişebildiğinden, komutlar kullanılmadan önce kurulu sürümün yardım ekranı kontrol edilmelidir.</p>
+<h3 id="7-temel-komut-yapısı-ve-parametreler">7. Temel Komut Yapısı ve Parametreler</h3>
+<p>Gobuster ile dizin ve dosya yolu keşfinin genel sözdizimi:</p>
+<pre><code class="language-bash">gobuster dir -u URL -w WORDLIST
+</code></pre>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Parça</th><th>İşlev</th></tr></thead><tbody><tr><td><code>gobuster</code></td><td>Aracı çalıştırır</td></tr><tr><td><code>dir</code></td><td>URL yolu keşfi modunu seçer</td></tr><tr><td><code>-u</code></td><td>Hedef URL&#x27;yi belirtir</td></tr><tr><td><code>-w</code></td><td>Wordlist dosyasını belirtir</td></tr></tbody></table></div>
+<p>Yerel laboratuvar örneği:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/ \
+  -w paths.txt
+</code></pre>
+<p>Linux kabuğunda satır sonundaki <code>\</code> karakteri komutun sonraki satırda devam etmesini sağlar. Komut tek satırda da çalıştırılabilir:</p>
+<pre><code class="language-bash">gobuster dir -u http://127.0.0.1:8000/ -w paths.txt
+</code></pre>
+<h4 id="71-gobuster-çıktısı-nasıl-yorumlanır">7.1. Gobuster çıktısı nasıl yorumlanır?</h4>
+<p>Aşağıdaki örnek çıktı temsilidir:</p>
+<pre><code class="language-text">/docs       (Status: 301) [Size: 182]
+/about.html (Status: 200) [Size: 1480]
+/images     (Status: 403) [Size: 153]
+</code></pre>
+<p><code>Status</code>, HTTP yanıt kodunu; <code>Size</code>, aracın raporladığı yanıt boyutunu gösterir. <code>/docs</code> için <code>301</code> yanıtı, sunucunun isteği başka bir adrese yönlendirdiğine işaret edebilir. <code>/images</code> için <code>403</code> yanıtı, isteğin reddedildiğini belirtir. Bu sonuçlar henüz güvenlik açığı tespiti değildir.</p>
+<h4 id="72-önemli-gobuster-parametreleri">7.2. Önemli Gobuster parametreleri</h4>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Parametre</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>-u</code></td><td>Hedef URL</td></tr><tr><td><code>-w</code></td><td>Wordlist</td></tr><tr><td><code>-x</code></td><td>Dosya uzantıları</td></tr><tr><td><code>-t</code></td><td>Eşzamanlı iş parçacığı sayısı</td></tr><tr><td><code>-o</code></td><td>Sonuç dosyası</td></tr><tr><td><code>-q</code></td><td>Daha sade çıktı</td></tr><tr><td><code>-r</code></td><td>HTTP yönlendirmelerini takip etme</td></tr><tr><td><code>--timeout</code></td><td>HTTP istek zaman aşımı</td></tr><tr><td><code>--delay</code></td><td>İstekler arasında bekleme</td></tr><tr><td><code>--exclude-length</code></td><td>Belirli yanıt uzunluklarını filtreleme</td></tr></tbody></table></div>
+<p>Her parametre her komutta gerekli değildir. Özellikle yönlendirme ve filtreleme seçenekleri çıktının yorumunu değiştirebilir. Örneğin yanlış bir uzunluk filtresi anlamlı bir sonucu gizleyebilir.</p>
+<h3 id="8-dosya-uzantıları-ve-alt-dizin-keşfi">8. Dosya Uzantıları ve Alt Dizin Keşfi</h3>
+<p>Web uygulamaları <code>/about.html</code>, <code>/documentation.txt</code> gibi uzantılı kaynaklar sunabilir. Gobuster&#x27;da <code>-x</code> ile adaylara uzantılar eklenebilir:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/ \
+  -w paths.txt \
+  -x html,txt
+</code></pre>
+<p>Wordlist&#x27;te <code>about</code> bulunduğunda araç <code>/about</code>, <code>/about.html</code> ve <code>/about.txt</code> gibi adayları değerlendirebilir. 1.000 kelimelik bir listenin iki uzantıyla kullanılması yaklaşık 3.000 temel aday isteğe karşılık gelebilir; gerçek sayı ön kontroller ve yönlendirmeler nedeniyle değişebilir.</p>
+<h4 id="81-alt-dizinleri-araştırmak">8.1. Alt dizinleri araştırmak</h4>
+<p>Aşağıdaki yapıyı düşünelim:</p>
+<pre><code class="language-text">/
+├── index.html
+├── images/
+└── docs/
+    ├── guide.txt
+    └── examples/
+        └── sample.html
+</code></pre>
+<p>Kök dizinde yapılan bir tarama <code>/docs/</code> yolunu keşfedebilir; ancak bu, <code>/docs/</code> altındaki bütün kaynakların otomatik olarak araştırıldığı anlamına gelmez. Alt dizini başlangıç URL&#x27;si yaparak adaylar bu yol altında denenebilir:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/docs/ \
+  -w paths.txt \
+  -x txt
+</code></pre>
+<p>Başlangıç URL&#x27;si değiştikçe oluşturulan aday adresler de değişir. Yeni bir alt dizini araştırmadan önce test kapsamının o yolu içerdiğinden emin olunmalıdır.</p>
+<h3 id="9-tarama-yoğunluğu-ve-sonuçların-kaydedilmesi">9. Tarama Yoğunluğu ve Sonuçların Kaydedilmesi</h3>
+<p>Gobuster&#x27;daki <code>-t</code> seçeneği eşzamanlı iş parçacığı sayısını belirler:</p>
+<pre><code class="language-bash">-t 2
+</code></pre>
+<p>Ancak iş parçacığı sayısı saniyedeki istek sayısıyla aynı şey değildir; sunucu yanıt süresi, ağ gecikmesi, bağlantı hataları, zaman aşımı ve bekleme ayarları gerçek hızı değiştirir. Yüksek eşzamanlılık gereksiz yük oluşturabileceği için yetki verilen hız sınırları gözetilmelidir.</p>
+<p>Sonuçların dosyaya kaydedilmesi, manuel doğrulama ve karşılaştırmayı kolaylaştırır:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/ \
+  -w paths.txt \
+  -t 2 \
+  -o gobuster-results.txt
+</code></pre>
+<hr/>
+<h2 id="iv-dirb-ve-araçların-karşılaştırılması">IV. DIRB ve Araçların Karşılaştırılması</h2>
+<h3 id="10-dirb-nedir-ve-nasıl-kullanılır">10. DIRB Nedir ve Nasıl Kullanılır?</h3>
+<p>DIRB, web sunucularında dosya ve URL yolu keşfi için kullanılan wordlist tabanlı araçlardan biridir. Gobuster ile amacı benzer olsa da komut yapısı, bazı seçenekleri ve recursive davranışı farklıdır.</p>
+<p>Kali Linux&#x27;ta kurulumu ve kılavuz kontrolü:</p>
+<pre><code class="language-bash">sudo apt install dirb
+command -v dirb
+man dirb
+</code></pre>
+<p>DIRB&#x27;nin genel sözdizimi şöyledir:</p>
+<pre><code class="language-bash">dirb URL WORDLIST
+</code></pre>
+<p>Yerel laboratuvar örneği:</p>
+<pre><code class="language-bash">dirb http://127.0.0.1:8000/ paths.txt
+</code></pre>
+<p>Gobuster&#x27;da URL ve wordlist sırasıyla <code>-u</code> ve <code>-w</code> ile belirtilirken, DIRB&#x27;de doğrudan konumsal argümanlardır.</p>
+<p>Aşağıdaki ekran görüntüsü Kali Linux üzerinde DIRB&#x27;nin bir test uygulaması için başlatılmasını göstermektedir:</p>
+<p><img src="/blogs/img/gobuster-dirb-web-icerik-kesfi/02-dirb-terminal.webp" alt="Kali Linux terminalinde DIRB komutunun çalıştırılması" loading="lazy" decoding="async"/></p>
+<p><em>Şekil 3: DIRB&#x27;nin laboratuvar hedefinde başlatılması. <code>URL_BASE</code> hedefi, <code>WORDLIST_FILES</code> ise kullanılan aday listesini gösterir. Görsel keşif sonuçlarını değil, taramanın başlangıcını göstermektedir.</em></p>
+<h4 id="101-örnek-dirb-çıktısı">10.1. Örnek DIRB çıktısı</h4>
+<p>Aşağıdaki çıktı temsilidir; makaledeki örnek <code>paths.txt</code> listesiyle uyumludur:</p>
+<pre><code class="language-text">URL_BASE: http://127.0.0.1:8000/
+WORDLIST_FILES: paths.txt
+
+---- Scanning URL ----
+
+==&gt; DIRECTORY: http://127.0.0.1:8000/docs/
+
++ http://127.0.0.1:8000/robots.txt
+  (CODE:200|SIZE:33)
+</code></pre>
+<p><code>DIRECTORY</code> ifadesi, aracın ilgili URL&#x27;yi dizin adayı olarak değerlendirdiğini gösterir; aynı isimde fiziksel klasör olduğunu tek başına kanıtlamaz. Farklı sürümler çıktıyı farklı biçimde gösterebilir.</p>
+<h3 id="11-recursive-enumeration">11. Recursive Enumeration</h3>
+<p><strong>Recursive Enumeration</strong>, keşfedilen dizinlerin altındaki URL adaylarının da araştırılmasıdır. Örneğin <code>/docs/</code> bulunduğunda bu yol altında <code>/examples/</code> gibi alt yollar denenebilir. Recursive çalışma istek sayısını artırabileceğinden kapsam ve yoğunluk dikkatli belirlenmelidir.</p>
+<p>DIRB&#x27;de <code>-r</code> seçeneği recursive taramayı kapatır:</p>
+<pre><code class="language-bash">dirb http://127.0.0.1:8000/ paths.txt -r
+</code></pre>
+<p>Bu örnek özellikle iki aracın parametrelerinin karıştırılmaması gerektiğini gösterir.</p>
+<h3 id="12-gobuster-ve-dirb-arasındaki-farklar">12. Gobuster ve DIRB Arasındaki Farklar</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Özellik</th><th>Gobuster</th><th>DIRB</th></tr></thead><tbody><tr><td>Temel kullanım</td><td>Web ve diğer keşif modları</td><td>Web içerik keşfi</td></tr><tr><td>URL belirtme</td><td><code>-u</code></td><td>Doğrudan</td></tr><tr><td>Wordlist belirtme</td><td><code>-w</code></td><td>Doğrudan</td></tr><tr><td>Uzantı belirtme</td><td><code>-x</code></td><td><code>-X</code></td></tr><tr><td>Sonuç kaydetme</td><td><code>-o</code></td><td><code>-o</code></td></tr><tr><td>Recursive araştırma</td><td>Alt URL&#x27;ler ayrıca araştırılabilir</td><td>Recursive tarama desteklenir</td></tr><tr><td><code>-r</code></td><td>Redirect takip etme</td><td>Recursive taramayı kapatma</td></tr></tbody></table></div>
+<p>Gobuster, farklı keşif modları ve çıktı filtreleriyle esnek kullanım sağlar. DIRB ise klasik web içerik keşfi ve recursive araştırmayı incelemek için kullanılabilir. Her ikisinde de sonucun anlamlandırılması, aracın adından daha önemlidir.</p>
+<hr/>
+<h2 id="v-http-yanıt-analizi">V. HTTP Yanıt Analizi</h2>
+<h3 id="13-http-yanıtları-nasıl-okunur">13. HTTP Yanıtları Nasıl Okunur?</h3>
+<p>Web içerik keşfi sırasında en önemli becerilerden biri sunucunun yanıtını yorumlamaktır. HTTP yanıtı yalnızca durum kodundan oluşmaz:</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 44
+
+&lt;html&gt;&lt;body&gt;Documentation page&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+<p>Bu örnek üç temel parçaya ayrılır: <strong>Status Line</strong> (yanıtın durumu), <strong>Response Headers</strong> (yanıtın başlıkları) ve <strong>Response Body</strong> (dönen içerik). <code>Content-Length</code> gövdenin bayt uzunluğudur; yukarıdaki örnekte 44 bayttır.</p>
+<p>Yalnızca duruma bakmak yerine yanıt gövdesi, boyut ve yönlendirmeler de değerlendirilmelidir.</p>
+<h3 id="14-http-durum-kodlarının-anlamları">14. HTTP Durum Kodlarının Anlamları</h3>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Kod</th><th>Anlamı</th><th>Değerlendirme</th></tr></thead><tbody><tr><td><code>200</code></td><td>OK</td><td>Başarılı yanıt; içerik ayrıca incelenmeli</td></tr><tr><td><code>301</code></td><td>Moved Permanently</td><td>Kalıcı yönlendirme</td></tr><tr><td><code>302</code></td><td>Found</td><td>Geçici yönlendirme</td></tr><tr><td><code>401</code></td><td>Unauthorized</td><td>Kimlik doğrulama gereksinimi</td></tr><tr><td><code>403</code></td><td>Forbidden</td><td>İstek yerine getirilmiyor</td></tr><tr><td><code>404</code></td><td>Not Found</td><td>Kaynak bulunamadı veya varlığı açıklanmıyor</td></tr><tr><td><code>429</code></td><td>Too Many Requests</td><td>İstek sınırlaması</td></tr><tr><td><code>500</code></td><td>Internal Server Error</td><td>Sunucu tarafında hata</td></tr></tbody></table></div>
+<p>Örneğin:</p>
+<pre><code class="language-text">/docs       → 301
+/about.html → 200
+/private    → 403
+/notfound   → 404
+</code></pre>
+<p>Özellikle <code>403</code>, tek başına gizli bir klasörün bulunduğunu kanıtlamaz. Aynı şekilde <code>200</code>, uygulamanın beklenen içeriği döndürdüğünü garanti etmez. Bunlar <strong>araştırma ipuçlarıdır</strong>.</p>
+<h3 id="15-redirect-ve-location-başlığı">15. Redirect ve Location Başlığı</h3>
+<p>Bir HTTP yönlendirmesi örneği:</p>
+<pre><code class="language-http">HTTP/1.1 301 Moved Permanently
+Location: /docs/
+</code></pre>
+<p>Burada <code>Location</code> başlığı, istemcinin yönlendirilmesi gereken adresi bildirir:</p>
+<pre><code class="language-text">/docs
+   |
+   | 301
+   v
+/docs/
+   |
+   | 200
+   v
+HTML Document
+</code></pre>
+<p>Yerel test sunucusunda ilk yanıtı incelemek için:</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8000/docs
+</code></pre>
+<p>Yönlendirmeyi izlemek için:</p>
+<pre><code class="language-bash">curl -L http://127.0.0.1:8000/docs
+</code></pre>
+<p>kullanılabilir. Yönlendirme hedefi test kapsamı dışındaysa otomatik olarak araştırılmamalıdır.</p>
+<h3 id="16-soft-404-ve-wildcard-davranışı">16. Soft 404 ve Wildcard Davranışı</h3>
+<p>Web keşfi sırasında yanıltıcı sonuçlara yol açabilen bir durum <strong>Soft 404</strong> davranışıdır.</p>
+<p>Normalde bulunmayan bir kaynak için:</p>
+<pre><code class="language-http">HTTP/1.1 404 Not Found
+
+Page not found
+</code></pre>
+<p>beklenebilir. Ancak bazı uygulamalar aynı hata mesajıyla <code>200 OK</code> döndürür:</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+
+Page not found
+</code></pre>
+<p>İkinci durumda HTTP düzeyinde istek başarılı görünse de gövde, sayfanın bulunamadığını söylemektedir. Çok sayıda adayın <code>200</code> dönmesi, aracın hepsini anlamlı kaynak gibi raporlamasına neden olabilir.</p>
+<h4 id="161-yanıltıcı-sonuçları-ayırt-etmek">16.1. Yanıltıcı sonuçları ayırt etmek</h4>
+<p>Böyle bir durumda yanıt gövdesini, sayfa başlığını, yönlendirmeyi ve yanıt uzunluğunu karşılaştırmak gerekir. Örneğin bilinçli olarak var olmayan bir URL isteği, genel yanıt davranışına ilişkin kontrol görevi görebilir.</p>
+<h4 id="162-wildcard-ve-catch-all-nedir">16.2. Wildcard ve Catch-all nedir?</h4>
+<p>Bazı uygulamalar çok sayıda URL&#x27;yi tek bir varsayılan sayfayla karşılar:</p>
+<pre><code class="language-text">/docs        → Documentation
+/about       → About
+Diğer yollar → Default Application Page
+</code></pre>
+<p>Özellikle Single Page Application (SPA) mimarisinde farklı URL&#x27;ler için aynı HTML başlangıç belgesi sunulabilir. Bu davranış her URL&#x27;nin ayrı dosya veya sayfa olduğunu göstermez. Gobuster&#x27;ın bazı sürümleri tarama öncesi rastgele URL&#x27;lerle bu tip yanıtları kontrol edebilir; çıkan uyarı görmezden gelinmemelidir.</p>
+<h4 id="163-yanıt-uzunluğu-neden-önemlidir">16.3. Yanıt uzunluğu neden önemlidir?</h4>
+<pre><code class="language-text">/docs           (Status: 200) [Size: 1840]
+/not-real-a     (Status: 200) [Size: 950]
+/not-real-b     (Status: 200) [Size: 950]
+</code></pre>
+<p>Son iki yanıtın eşit boyutta olması, aynı varsayılan sayfanın döndürüldüğüne işaret edebilir. Ancak eşit uzunluk, eşit içerik anlamına gelmez. <code>--exclude-length</code> gibi filtreler dikkatli kullanılmalıdır; yanlış filtre gerçek kaynakları da gizleyebilir.</p>
+<h3 id="17-yanlış-pozitif-ve-yanlış-negatif-sonuçlar">17. Yanlış Pozitif ve Yanlış Negatif Sonuçlar</h3>
+<p><strong>False Positive (Yanlış Pozitif):</strong> Gerçekte anlamlı kaynak bulunmadığı hâlde URL&#x27;nin bulgu adayı görünmesidir. Örneğin olmayan iki yolun da aynı hata sayfasıyla <code>200</code> dönmesi.</p>
+<p><strong>False Negative (Yanlış Negatif):</strong> Var olan bir kaynağın araştırma sonucunda görünmemesidir. Yanlış URL veya port, uygun olmayan wordlist, filtreleme, bağlantı sorunları ya da beklenmeyen HTTP davranışı buna neden olabilir.</p>
+<p>Bu nedenle otomatik çıktıların <strong>manuel doğrulamayla</strong> desteklenmesi gerekir.</p>
+<hr/>
+<h2 id="vi-uygulamalı-web-i̇çerik-keşfi-laboratuvarı">VI. Uygulamalı Web İçerik Keşfi Laboratuvarı</h2>
+<p>Artık kavramları kendi bilgisayarımızda çalışan kontrollü bir web uygulamasında gözlemleyelim. Amacımız yalnızca komut çalıştırmak değil, her sonucun neden oluştuğunu anlamaktır. Örnekler <code>127.0.0.1</code> adresini kullanır; üçüncü taraf sistemleri hedeflemez.</p>
+<h3 id="18-laboratuvar-ortamının-hazırlanması">18. Laboratuvar Ortamının Hazırlanması</h3>
+<p>Linux terminalinde çalışma dizinlerini oluşturalım:</p>
+<pre><code class="language-bash">mkdir -p ~/web-discovery-lab/site/docs
+mkdir -p ~/web-discovery-lab/site/images
+mkdir -p ~/web-discovery-lab/results
+</code></pre>
+<h4 id="181-örnek-sayfaları-oluşturalım">18.1. Örnek sayfaları oluşturalım</h4>
+<p>Ana sayfa:</p>
+<pre><code class="language-bash">printf &#x27;&lt;h1&gt;Local Web Discovery Lab&lt;/h1&gt;\n&#x27; \
+  &gt; ~/web-discovery-lab/site/index.html
+</code></pre>
+<p>Dokümantasyon dosyası:</p>
+<pre><code class="language-bash">printf &#x27;This is a test document.\n&#x27; \
+  &gt; ~/web-discovery-lab/site/docs/guide.txt
+</code></pre>
+<p>Başka bir HTML sayfası:</p>
+<pre><code class="language-bash">printf &#x27;&lt;h1&gt;About this test application&lt;/h1&gt;\n&#x27; \
+  &gt; ~/web-discovery-lab/site/about.html
+</code></pre>
+<p><code>robots.txt</code> dosyası:</p>
+<pre><code class="language-bash">printf &#x27;User-agent: *\nDisallow: /images/\n&#x27; \
+  &gt; ~/web-discovery-lab/site/robots.txt
+</code></pre>
+<p>Artık yapımız şu şekildedir:</p>
+<pre><code class="language-text">web-discovery-lab/
+├── site/
+│   ├── index.html
+│   ├── about.html
+│   ├── robots.txt
+│   ├── docs/
+│   │   └── guide.txt
+│   └── images/
+└── results/
+</code></pre>
+<h4 id="182-wordlist-oluşturalım">18.2. Wordlist oluşturalım</h4>
+<p>Test ortamında aranacak adayları içeren <code>paths.txt</code> dosyasını hazırlayalım:</p>
+<pre><code class="language-bash">cd ~/web-discovery-lab
+printf &#x27;%s\n&#x27; docs images about guide robots.txt nonexistent &gt; paths.txt
+cat paths.txt
+</code></pre>
+<p>Bu liste altı aday içermektedir. Makaledeki gerçek terminal fotoğrafında gösterilen <code>web-paths.txt</code> ise daha geniş bir örnek listedir; laboratuvarda sonuçları daha kolay yorumlamak için bu küçük <code>paths.txt</code> listesini kullanıyoruz.</p>
+<h4 id="183-python-http-sunucusunu-başlatalım">18.3. Python HTTP sunucusunu başlatalım</h4>
+<pre><code class="language-bash">python3 -m http.server 8000 \
+  --bind 127.0.0.1 \
+  --directory &quot;$HOME/web-discovery-lab/site&quot;
+</code></pre>
+<div tabindex="0" class="overflow-x-auto"><table><thead><tr><th>Parametre</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>python3</code></td><td>Python yorumlayıcısı</td></tr><tr><td><code>-m http.server</code></td><td>Basit HTTP sunucusu modülü</td></tr><tr><td><code>8000</code></td><td>Dinlenecek port</td></tr><tr><td><code>--bind 127.0.0.1</code></td><td>Yalnızca yerel bağlantılarda dinler</td></tr><tr><td><code>--directory</code></td><td>Sunulacak dosyaların klasörü</td></tr></tbody></table></div>
+<p>Sunucu çalışırken <strong>başka bir terminalde</strong> şu kontrolü yapabiliriz:</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8000/
+</code></pre>
+<p>Beklenen sonuç <code>200 OK</code> ve oluşturduğumuz ana sayfanın içeriğidir.</p>
+<h3 id="19-gobuster-ile-i̇lk-keşif">19. Gobuster ile İlk Keşif</h3>
+<p>İkinci terminalde:</p>
+<pre><code class="language-bash">cd ~/web-discovery-lab
+gobuster dir \
+  -u http://127.0.0.1:8000/ \
+  -w paths.txt \
+  -t 2
+</code></pre>
+<p>kullanalım. Sürüme göre biçimi değişebilmekle birlikte olası sonuçlar şunlardır:</p>
+<pre><code class="language-text">/docs       (Status: 301)
+/images     (Status: 301)
+/robots.txt (Status: 200)
+</code></pre>
+<h4 id="191-docs-neden-301-döndürdü">19.1. <code>/docs</code> neden 301 döndürdü?</h4>
+<p>Python&#x27;un basit HTTP sunucusu dizin adresini sonuna <code>/</code> ekleyerek yönlendirebilir:</p>
+<pre><code class="language-text">/docs  → 301 → /docs/
+</code></pre>
+<p>Bu yanıt <code>/docs</code> yolunun aynı isimde fiziksel bir klasöre karşılık geldiği bu <strong>özel test ortamında</strong> beklenir; her web uygulaması aynı şekilde çalışmak zorunda değildir.</p>
+<h4 id="192-images-neden-301-döndürdü">19.2. <code>/images</code> neden 301 döndürdü?</h4>
+<p>Laboratuvarda <code>images</code> adında boş bir dizin oluşturduk. Sunucu, içinde dosya olmasa da dizin yolunu sonuna <code>/</code> eklenmiş adrese yönlendirebilir. Bu sonuç, dizinde hassas dosyalar bulunduğunu göstermez.</p>
+<h4 id="193-abouthtml-neden-ilk-taramada-görünmedi">19.3. <code>/about.html</code> neden ilk taramada görünmedi?</h4>
+<p>Gerçek dosyamız <code>about.html</code> iken wordlist&#x27;te <code>about</code> bulunuyor. İlk taramada uzantı belirtmediğimiz için dosya adı denenmemiş olabilir. Şimdi uzantı ekleyelim:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/ \
+  -w paths.txt \
+  -x html,txt \
+  -t 2
+</code></pre>
+<p>Artık <code>/about.html</code> için <code>200</code> yanıtı beklenebilir. Bu fark, <strong>wordlist içeriği ve uzantı seçeneklerinin</strong> keşif sonucunu nasıl etkilediğini gösterir.</p>
+<h4 id="194-alt-dizindeki-dosyayı-bulalım">19.4. Alt dizindeki dosyayı bulalım</h4>
+<p>Başlangıç URL&#x27;sini <code>/docs/</code> ile değiştirelim:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/docs/ \
+  -w paths.txt \
+  -x txt \
+  -t 2
+</code></pre>
+<p>Wordlist&#x27;te <code>guide</code> bulunduğu için <code>/guide.txt</code> adayının değerlendirilmesi beklenir. Tam adres:</p>
+<pre><code class="language-text">http://127.0.0.1:8000/docs/guide.txt
+</code></pre>
+<p>olacaktır. Böylece kök dizin taramasıyla alt yol taraması arasındaki farkı gözlemleriz.</p>
+<h3 id="20-http-yanıtlarının-doğrulanması">20. HTTP Yanıtlarının Doğrulanması</h3>
+<h4 id="201-yönlendirme-davranışını-inceleyelim">20.1. Yönlendirme davranışını inceleyelim</h4>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8000/docs
+</code></pre>
+<p>Yanıtta aşağıdakine benzer başlıklar görülebilir:</p>
+<pre><code class="language-http">HTTP/1.0 301 Moved Permanently
+Location: /docs/
+</code></pre>
+<p>Böylece Gobuster&#x27;ın gördüğü <code>301</code> kodunun sebebini doğrulamış oluruz.</p>
+<h4 id="202-directory-listing-davranışını-inceleyelim">20.2. Directory Listing davranışını inceleyelim</h4>
+<pre><code class="language-bash">curl http://127.0.0.1:8000/docs/
+</code></pre>
+<p><code>docs</code> altında <code>index.html</code> bulunmadığından Python&#x27;un basit sunucusu dizin listeleme sayfası gösterebilir. Örneğin <code>guide.txt</code> bağlantısı görünür. <strong>Directory Listing</strong>, kendi başına güvenlik açığı değildir; sunulan içeriğin niteliği ve erişim gereksinimi önemlidir.</p>
+<h4 id="203-robotstxt-dosyasını-inceleyelim">20.3. robots.txt dosyasını inceleyelim</h4>
+<pre><code class="language-bash">curl http://127.0.0.1:8000/robots.txt
+</code></pre>
+<p>Beklenen içerik:</p>
+<pre><code class="language-text">User-agent: *
+Disallow: /images/
+</code></pre>
+<p>Bu yönerge, kurallara uyan botlara <code>/images/</code> yolunun taranmaması gerektiğini bildirir. Ancak HTTP erişimini engelleyen bir yetkilendirme mekanizması değildir. Daha ayrıntılı açıklama için <strong><a href="/blog/google-dorking-arama-motorlariyla-osint/">Google Dorking yazımızdaki robots.txt bölümüne</a></strong> bakılabilir.</p>
+<h3 id="21-dirb-ile-karşılaştırmalı-analiz">21. DIRB ile Karşılaştırmalı Analiz</h3>
+<p>Aynı test uygulamasını DIRB ile, recursive araştırmayı kapatarak inceleyelim:</p>
+<pre><code class="language-bash">dirb http://127.0.0.1:8000/ paths.txt -r
+</code></pre>
+<p>Çıktıdaki bulunan URL&#x27;leri, kodları, boyutları ve dizin gösterimini Gobuster ile karşılaştırabiliriz. Araçların varsayılan davranışları aynı olmayabileceği için farklı görünen sonuçlar otomatik olarak çelişki anlamına gelmez.</p>
+<h4 id="211-sonuçları-dosyaya-kaydetmek">21.1. Sonuçları dosyaya kaydetmek</h4>
+<p>Gobuster:</p>
+<pre><code class="language-bash">gobuster dir \
+  -u http://127.0.0.1:8000/ \
+  -w paths.txt \
+  -t 2 \
+  -o results/gobuster-root.txt
+</code></pre>
+<p>DIRB:</p>
+<pre><code class="language-bash">dirb http://127.0.0.1:8000/ paths.txt -r -o results/dirb-root.txt
+</code></pre>
+<p>Dosyaları kontrol edelim:</p>
+<pre><code class="language-bash">ls -lh results/
+</code></pre>
+<p>Sunucuyu çalıştıran terminalde <code>Ctrl+C</code> ile laboratuvarı durdurabiliriz.</p>
+<h4 id="212-bu-laboratuvarda-öğrendiklerimiz">21.2. Bu laboratuvarda öğrendiklerimiz</h4>
+<p>Bu uygulama; wordlist seçiminin, uzantıların ve başlangıç URL&#x27;sinin sonuçları nasıl değiştirdiğini; <code>301</code> yönlendirmesinin nasıl ortaya çıktığını; Directory Listing&#x27;in nasıl görüntülendiğini; Gobuster ve DIRB çıktılarının nasıl karşılaştırılacağını ve yanıtların neden ayrıca doğrulanması gerektiğini göstermiş oldu.</p>
+<hr/>
+<h2 id="vii-hata-analizi-ve-savunma">VII. Hata Analizi ve Savunma</h2>
+<h3 id="22-sık-karşılaşılan-hatalar">22. Sık Karşılaşılan Hatalar</h3>
+<p>Araçların oluşturduğu problemler her zaman Gobuster veya DIRB&#x27;den kaynaklanmaz. Hedef adres, ağ bağlantısı, port ve dosya yolu gibi unsurlar da kontrol edilmelidir.</p>
+<h4 id="221-command-not-found">22.1. Command Not Found</h4>
+<pre><code class="language-text">gobuster: command not found
+</code></pre>
+<p>Aracın kurulu olmadığını veya PATH içinde bulunmadığını gösterebilir. Kontrol için:</p>
+<pre><code class="language-bash">command -v gobuster
+</code></pre>
+<h4 id="222-wordlist-not-found">22.2. Wordlist Not Found</h4>
+<pre><code class="language-text">No such file or directory
+</code></pre>
+<p>Dosya yanlış yerde olabilir. Çalışma dizinini ve dosya yolunu kontrol edin:</p>
+<pre><code class="language-bash">pwd
+ls -lh
+ls -lh /usr/share/wordlists/dirb/common.txt
+</code></pre>
+<h4 id="223-connection-refused">22.3. Connection Refused</h4>
+<p>Yanlış port, çalışmayan servis veya farklı bir dinleme adresinden kaynaklanabilir. Yerel sistemde dinleyen servisleri görmek için:</p>
+<pre><code class="language-bash">ss -ltnp
+</code></pre>
+<h4 id="224-connection-timed-out">22.4. Connection Timed Out</h4>
+<p>Bağlantının ya da yanıtın belirlenen süre içinde tamamlanamadığını gösterir. Ağ bağlantısı, VPN, güvenlik duvarı, doğru protokol ve sunucu yanıt süresi incelenmelidir. Zaman aşımı değerini rastgele artırmak yerine nedeni araştırmak gerekir.</p>
+<h4 id="225-wildcard-uyarısı">22.5. Wildcard uyarısı</h4>
+<p>Bulunmayan URL&#x27;ler beklenmedik biçimde <code>200</code> gibi sonuçlar dönüyorsa, sunucunun Soft 404 veya Catch-all davranışı gösterip göstermediği kontrol edilmelidir. Uyarıyı doğrudan kapatmak yerine yanıtlar karşılaştırılmalıdır.</p>
+<h4 id="226-tarama-hiçbir-sonuç-vermiyorsa">22.6. Tarama hiçbir sonuç vermiyorsa</h4>
+<p>Sistematik biçimde şu sorular değerlendirilmelidir: URL, port ve protokol doğru mu? Wordlist var mı? Başlangıç yolu doğru mu? Sonuç filtreleri geçerli yanıtları gizliyor olabilir mi? Sunucunun genel yanıt davranışı nasıl?</p>
+<h3 id="23-web-i̇çerik-keşfinin-güvenlik-açısından-değerlendirilmesi">23. Web İçerik Keşfinin Güvenlik Açısından Değerlendirilmesi</h3>
+<p>Bir URL&#x27;nin <code>200 OK</code> döndürmesi tek başına güvenlik açığı değildir. Güvenlik etkisi değerlendirilirken kaynağın amacı, herkese açık olması gerekip gerekmediği, kimlik doğrulama ve yetkilendirme ihtiyacı, veri hassasiyeti ve doğrulanabilir erişim etkisi incelenmelidir.</p>
+<p>Örneğin <code>/docs/</code> yolundaki herkese açık teknik belge normal olabilir. Ancak özel kalması gereken belgeler doğru yetkilendirme olmadan sunuluyorsa bu farklı değerlendirilir.</p>
+<h4 id="231-security-through-obscurity">23.1. Security Through Obscurity</h4>
+<p>Bir sayfanın adresini tahmin edilmesi zor bir isimle değiştirmek güvenliği tek başına sağlamaz:</p>
+<pre><code class="language-text">/very-unusual-private-page/
+</code></pre>
+<p>Kaynağa erişim yalnızca URL&#x27;nin bilinmemesine dayanıyorsa sunucu tarafında gerekli yetkilendirme kontrolleri eksik olabilir. <strong>Gizlilik, erişim kontrolünün yerine geçmez.</strong></p>
+<h4 id="232-savunma-açısından-önlemler">23.2. Savunma açısından önlemler</h4>
+<ul>
+<li><strong>Erişim kontrolü:</strong> Hassas sayfalara yalnızca yetkili kullanıcılar ulaşabilmelidir.</li>
+<li><strong>Directory Listing:</strong> Gerekli olmayan otomatik listeleme kapatılmalıdır.</li>
+<li><strong>Dosya yönetimi:</strong> Yapılandırma, yedek ve özel belgeler gereksiz yere web üzerinden sunulmamalıdır.</li>
+<li><strong>Hata mesajları:</strong> İç sistem ayrıntıları gereksiz yere açıklanmamalıdır.</li>
+<li><strong>İstek sınırlama:</strong> Uygun rate limiting ve izleme mekanizmaları kullanılmalıdır.</li>
+<li><strong>Log analizi:</strong> Beklenmeyen istek davranışları incelenmelidir.</li>
+</ul>
+<p>Ancak çok sayıda URL isteği tek başına kötü niyet göstergesi değildir; yetkili güvenlik testleri ve normal tarayıcı botları da benzer trafik oluşturabilir. Bağlam gözetilmelidir.</p>
+<hr/>
+<h2 id="viii-sonuç-ve-kaynaklar">VIII. Sonuç ve Kaynaklar</h2>
+<h3 id="24-sonuç">24. Sonuç</h3>
+<p>Gobuster ve DIRB, web uygulamalarında URL yolu ve dosya keşfi gerçekleştirmek için kullanılan araçlardır. Ancak etkili bir web güvenliği araştırması yalnızca bu araçları çalıştırmaktan ibaret değildir.</p>
+<p>Öncelikle doğru web servisinin belirlenmesi; ardından uygun wordlist seçimi, parametrelerin anlaşılması ve HTTP yanıtlarının yorumlanması gerekir. <code>200 OK</code>, <code>301 Moved Permanently</code> ve <code>403 Forbidden</code> gibi durum kodları, Soft 404, Catch-all Route veya yanlış filtreleme nedeniyle yanıltıcı olabilir. Bu nedenle otomatik sonuçların manuel olarak doğrulanması önemlidir.</p>
+<p>Oluşturduğumuz yerel laboratuvarda temel URL&#x27;nin, wordlist&#x27;in ve uzantıların keşif sonuçlarını nasıl değiştirdiğini gözlemledik. Google Dorking ile arama motorlarının sunduğu sonuçları incelerken, Gobuster ve DIRB ile <strong>izin verilmiş web uygulamalarına doğrudan HTTP istekleri göndererek</strong> farklı bir keşif yaklaşımını ele aldık.</p>
+<p><strong>Güvenilir bir teknik sonuca ulaşmak, yalnızca bilgi toplamayı değil; elde edilen bilgileri doğru yorumlamayı ve doğrulamayı gerektirir.</strong></p>
+<p>Web güvenliğinde önemli olan yalnızca URL bulmak değil, URL&#x27;nin ne sunduğunu, nasıl çalıştığını ve güvenlik açısından ne anlama geldiğini anlayabilmektir.</p>
+<h2 id="kaynaklar">Kaynaklar</h2>
+<p><strong>Gobuster</strong></p>
+<ul>
+<li><a href="https://github.com/OJ/gobuster">Gobuster — Resmî GitHub Deposu</a></li>
+<li><a href="https://www.kali.org/tools/gobuster/">Gobuster — Kali Linux Tools</a></li>
+</ul>
+<p><strong>DIRB</strong></p>
+<ul>
+<li><a href="https://www.kali.org/tools/dirb/">DIRB — Kali Linux Tools</a></li>
+</ul>
+<p><strong>HTTP ve Web Temelleri</strong></p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110 — HTTP Semantics</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN — HTTP Response Status Codes</a></li>
+</ul>
+<p><strong>Web Güvenliği</strong></p>
+<ul>
+<li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309 — Robots Exclusion Protocol</a></li>
+</ul>
+<p><strong>Diğer Teknik Kaynaklar</strong></p>
+<ul>
+<li><a href="https://curl.se/docs/manpage.html">curl — Resmî Dokümantasyon</a></li>
+<li><a href="https://docs.python.org/3/library/http.server.html">Python — http.server</a></li>
+</ul>
+<hr/>
+<p><strong>Yazar:</strong> Yusuf Sercan İşci<br/>
+<strong>Konu:</strong> Web Security · Content Discovery · Gobuster · DIRB<br/>
+<strong>Kapsam:</strong> Web içerik keşfi, HTTP yanıt analizi, manuel doğrulama ve kontrollü laboratuvar uygulamaları.</p></article><section lang="tr" class="mx-auto mt-8 max-w-4xl rounded-xl border border-line bg-panel p-5 sm:p-8"><h2 class="text-xl font-semibold">Buradan devam edebilirsin</h2><ul class="mt-4 space-y-3"><li lang="tr"><a class="text-brand underline" href="/blog/oauth-201/" data-track="content_next" data-placement="article_related">OAuth/OIDC İstemci Tarafı Zafiyetleri: Laboratuvarda Adım Adım</a></li><li lang="tr"><a class="text-brand underline" href="/blog/csrf-ve-ssrf-farklari/" data-track="content_next" data-placement="article_related">Web Güvenliğinde İsim Benzerliği Kurbanları: CSRF ve SSRF Arasındaki Farklar</a></li><li lang="tr"><a class="text-brand underline" href="/blog/oauth-101/" data-track="content_next" data-placement="article_related">OAuth 2.0 ve OpenID Connect 101</a></li></ul><p class="mt-4 text-muted">Bir soru veya yorumun var mı? <a href="https://t.me/gallipolixyz" class="text-brand underline" data-track="join_click" data-placement="article">Gel, Telegram’da konuşalım</a>.</p></section><p class="mt-6"><a class="underline" href="/tr/blog/">← Makalelere dön</a></p></main><footer id="site-footer" lang="tr" class="relative isolate border-t border-line bg-panel/70"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-brand/[0.065] to-transparent"></div><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/55 to-transparent"></div><div class="mx-auto max-w-6xl px-5 pt-9 sm:px-8 sm:pt-12"><div class="grid gap-8 pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)] lg:gap-14 lg:pb-10"><div class="space-y-4"><a href="/tr/" class="inline-flex items-center gap-3 rounded-sm text-ink transition-colors hover:text-brand"><span class="grid h-12 w-12 place-items-center rounded-xl border border-brand/25 bg-canvas"><img src="/assets/gallipoli-mark-dark.png" alt="" width="28" height="28" class="h-7 w-7 object-contain"/></span><span class="font-mono text-lg font-bold tracking-widest">GELİBOLU</span></a><p class="max-w-[34ch] text-sm leading-relaxed text-muted">Gönüllü bir siber güvenlik topluluğuyuz. Makaleler, uygulamalı rehberler ve alanında çalışan konuklarla birlikte öğreniyoruz.</p></div><nav aria-label="Alt menü" class="grid min-w-0 grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6"><div class="min-w-0"><h2 class="mb-2 text-sm font-semibold tracking-wide text-ink">Keşfet</h2><ul><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/siber-guvenlige-baslangic/">Başlangıç rehberi</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/blog/">Makaleler</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/events/">Etkinlikler ve kayıtlar</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/cyber-watch/">Siber Olaylar</a></li></ul></div><div class="min-w-0"><h2 class="mb-2 text-sm font-semibold tracking-wide text-ink">Topluluk</h2><ul><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/about/">Gelibolu hakkında</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/teams/">Ekibimiz</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/topluluk/">Topluluk ve kurallar</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/topluluk/#contribute">Katkıda bulun</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/hall-of-fame/">Onur Listesi</a></li><li><a class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" href="/tr/contact/">İletişim</a></li></ul></div><div class="col-span-2 min-w-0 sm:col-span-1"><h2 class="mb-2 text-sm font-semibold tracking-wide text-ink">Bizi takip et</h2><ul class="grid grid-cols-2 gap-x-4 sm:grid-cols-1"><li><a href="https://t.me/gallipolixyz" class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink" data-track="join_click" data-placement="footer"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send shrink-0 text-brand" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>Telegram<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right shrink-0 text-muted/80" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://www.youtube.com/@gallipolixyz" class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-youtube shrink-0 text-brand" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>YouTube<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right shrink-0 text-muted/80" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://www.linkedin.com/company/gallipolixyz/" class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin shrink-0 text-brand" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right shrink-0 text-muted/80" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://github.com/gallipolixyz" class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github shrink-0 text-brand" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>GitHub<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right shrink-0 text-muted/80" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="/feed.xml" class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-muted transition-colors hover:text-brand focus-visible:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rss shrink-0 text-brand" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>RSS akışı</a></li></ul></div></nav></div><div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-line py-3.5 text-xs text-muted sm:grid-cols-[1fr_auto_1fr]"><p>© 2026 Gelibolu</p><p class="col-start-1 row-start-2 leading-relaxed sm:col-start-2 sm:row-start-1"><a href="https://www.zeroknowledges.com/" class="rounded-sm font-medium text-brand hover:underline">Zero Knowledge Security</a> desteğiyle</p><a href="#top" class="col-start-2 row-span-2 row-start-1 inline-flex min-h-10 items-center gap-2 justify-self-end rounded-md px-2 text-sm transition-colors hover:text-brand sm:col-start-3 sm:row-span-1">Başa dön <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up text-brand" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div></div></footer></div></div><script id="initial-article" type="application/json">{"slug":"gobuster-dirb-web-icerik-kesfi","content":"\n![Gobuster ile web içerik keşfi — kapak görseli](/blogs/img/gobuster-dirb-web-icerik-kesfi/00-kapak.webp)\n\nBir web sitesini ziyaret ettiğimizde karşımıza çıkan sayfalar, o uygulamanın sunduğu bütün içerikleri temsil eder mi? Ana sayfada bağlantısı bulunmayan bir dizine erişilebilir mi? Bir web sunucusundan `403 Forbidden` yanıtı almak, gerçekten gizli bir kaynak keşfettiğimiz anlamına gelir mi?\n\nWeb güvenliği araştırmalarında bu soruların yanıtlarını bulmak için kullanılan yöntemlerden biri **Web Content Discovery (Web İçerik Keşfi)** olarak adlandırılır.\n\nWeb içerik keşfi, bir web sunucusunun veya uygulamasının sunduğu URL yollarını, dosyaları ve diğer kaynakları sistematik biçimde araştırma sürecidir. Bu işlemler için kullanılan araçlar arasında **Gobuster** ve **DIRB** önemli bir yere sahiptir.\n\nAncak bu araçları etkili kullanmak yalnızca terminalde birkaç komut çalıştırmaktan ibaret değildir. HTTP protokolünü, URL yapısını, wordlist mantığını ve sunucudan dönen yanıtların nasıl yorumlanacağını anlamak gerekir.\n\nÖrneğin Gobuster ile `/admin/` yolunu keşfetmek, uygulamada bir yönetici hesabına erişilebileceğini göstermez. Benzer şekilde bir URL'nin `200 OK` yanıtı döndürmesi, ilgili adreste ayrı bir kaynak bulunduğunu her zaman kanıtlamaz.\n\nBu yazıda önce web içerik keşfinin çalışma mantığını inceleyeceğiz. Ardından Gobuster ve DIRB'nin kullanımını, önemli parametrelerini, HTTP yanıtlarının analizini ve karşılaşılabilecek yanıltıcı sonuçları ele alacağız. Son bölümde ise **kendi bilgisayarımızda oluşturacağımız kontrollü bir web laboratuvarı** üzerinden öğrendiğimiz kavramları uygulayacağız.\n\n> **Kapsam ve etik kullanım:** Gobuster ve DIRB, web sunucularına doğrudan HTTP istekleri gönderen aktif keşif araçlarıdır. Bu yazıdaki işlemler yalnızca kişisel sistemlerde, eğitim laboratuvarlarında ve açıkça test izni verilmiş ortamlarda uygulanmalıdır.\n\n## İçindekiler\n\n- **[I. Web İçerik Keşfinin Temelleri](#i-web-içerik-keşfinin-temelleri)**\n  - [1. Web Content Discovery Nedir?](#1-web-content-discovery-nedir)\n  - [2. Aktif ve Pasif Bilgi Toplama](#2-aktif-ve-pasif-bilgi-toplama)\n  - [3. URL Yapısı ve Fiziksel Dizin Ayrımı](#3-url-yapısı-ve-fiziksel-dizin-ayrımı)\n- **[II. Wordlist ve Keşif Mekanizması](#ii-wordlist-ve-keşif-mekanizması)**\n  - [4. Wordlist Nedir?](#4-wordlist-nedir)\n  - [5. Wordlist Seçimi Neden Önemlidir?](#5-wordlist-seçimi-neden-önemlidir)\n- **[III. Gobuster ile Web İçerik Keşfi](#iii-gobuster-ile-web-içerik-keşfi)**\n  - [6. Gobuster Nedir?](#6-gobuster-nedir)\n  - [7. Temel Komut Yapısı ve Parametreler](#7-temel-komut-yapısı-ve-parametreler)\n  - [8. Dosya Uzantıları ve Alt Dizin Keşfi](#8-dosya-uzantıları-ve-alt-dizin-keşfi)\n  - [9. Tarama Yoğunluğu ve Sonuçların Kaydedilmesi](#9-tarama-yoğunluğu-ve-sonuçların-kaydedilmesi)\n- **[IV. DIRB ve Araçların Karşılaştırılması](#iv-dirb-ve-araçların-karşılaştırılması)**\n  - [10. DIRB Nedir ve Nasıl Kullanılır?](#10-dirb-nedir-ve-nasıl-kullanılır)\n  - [11. Recursive Enumeration](#11-recursive-enumeration)\n  - [12. Gobuster ve DIRB Arasındaki Farklar](#12-gobuster-ve-dirb-arasındaki-farklar)\n- **[V. HTTP Yanıt Analizi](#v-http-yanıt-analizi)**\n  - [13. HTTP Yanıtları Nasıl Okunur?](#13-http-yanıtları-nasıl-okunur)\n  - [14. HTTP Durum Kodlarının Anlamları](#14-http-durum-kodlarının-anlamları)\n  - [15. Redirect ve Location Başlığı](#15-redirect-ve-location-başlığı)\n  - [16. Soft 404 ve Wildcard Davranışı](#16-soft-404-ve-wildcard-davranışı)\n  - [17. Yanlış Pozitif ve Yanlış Negatif Sonuçlar](#17-yanlış-pozitif-ve-yanlış-negatif-sonuçlar)\n- **[VI. Uygulamalı Web İçerik Keşfi Laboratuvarı](#vi-uygulamalı-web-içerik-keşfi-laboratuvarı)**\n  - [18. Laboratuvar Ortamının Hazırlanması](#18-laboratuvar-ortamının-hazırlanması)\n  - [19. Gobuster ile İlk Keşif](#19-gobuster-ile-ilk-keşif)\n  - [20. HTTP Yanıtlarının Doğrulanması](#20-http-yanıtlarının-doğrulanması)\n  - [21. DIRB ile Karşılaştırmalı Analiz](#21-dirb-ile-karşılaştırmalı-analiz)\n- **[VII. Hata Analizi ve Savunma](#vii-hata-analizi-ve-savunma)**\n  - [22. Sık Karşılaşılan Hatalar](#22-sık-karşılaşılan-hatalar)\n  - [23. Web İçerik Keşfinin Güvenlik Açısından Değerlendirilmesi](#23-web-içerik-keşfinin-güvenlik-açısından-değerlendirilmesi)\n- **[VIII. Sonuç ve Kaynaklar](#viii-sonuç-ve-kaynaklar)**\n  - [24. Sonuç](#24-sonuç)\n  - [Kaynaklar](#kaynaklar)\n\n---\n\n## I. Web İçerik Keşfinin Temelleri\n\n### 1. Web Content Discovery Nedir?\n\nBir web sitesinin ana sayfasında genellikle kullanıcıların erişmesi istenen bağlantılar bulunur. Örneğin bir uygulamanın ana sayfasını ziyaret ettiğimizde aşağıdaki bağlantılarla karşılaşabiliriz:\n\n```text\nhttps://example.com/\n\nHome\nAbout\nContact\n```\n\nAncak bu bağlantılar, uygulamanın sunduğu bütün kaynakları temsil etmek zorunda değildir. Sunucu aynı zamanda aşağıdaki URL yollarını da sunuyor olabilir:\n\n```text\nhttps://example.com/docs/\nhttps://example.com/images/\nhttps://example.com/downloads/\nhttps://example.com/help/\n```\n\nBu yollar kullanıcı arayüzünde gösterilmemelerine rağmen HTTP üzerinden erişilebilir durumda bulunabilir. **Web Content Discovery**, bu tür kaynakları araştırmak için kullanılan yöntemlerin genel adıdır.\n\nBurada önemli bir ayrım vardır: Bir URL yolunun kullanıcı arayüzünde görünmemesi, onun güvenlik açığı olduğu anlamına gelmez. Örneğin `/docs/` adresi herkese açık olması amaçlanan bir dokümantasyon sayfası olabilir. Bununla birlikte erişim kontrolü gerektiren bir kaynağın yanlışlıkla herkese açık bırakılması güvenlik riski oluşturabilir. Bu iki durum birbirinden ayrılmalıdır.\n\n#### 1.1. Content Discovery ve Vulnerability Discovery farkı\n\nWeb güvenliğinde içerik keşfi ile güvenlik açığı keşfi zaman zaman birbirine karıştırılmaktadır.\n\n| Kavram | Amaç |\n|---|---|\n| Content Discovery | Web uygulamasındaki kaynakları belirlemek |\n| Vulnerability Discovery | Potansiyel güvenlik zayıflıklarını araştırmak |\n| Vulnerability Validation | Belirlenen zayıflığın gerçek etkisini doğrulamak |\n\nÖrneğin bir araç yardımıyla `/login/` sayfasını keşfettiğimizi düşünelim. Bu noktada yalnızca ilgili URL'nin bir HTTP yanıtı döndürdüğünü biliyoruz. Ancak giriş mekanizmasının güvenli olup olmadığı hakkında henüz yeterli bilgiye sahip değiliz. Dolayısıyla keşif sonucunu doğrudan doğrulanmış güvenlik açığı olarak değerlendiremeyiz.\n\n### 2. Aktif ve Pasif Bilgi Toplama\n\nSiber güvenlik araştırmalarında kullanılan bilgi toplama yöntemleri genel olarak **aktif ve pasif keşif** olmak üzere iki başlık altında incelenebilir.\n\n**Pasif bilgi toplama (Passive Reconnaissance)**, araştırılan sisteme doğrudan keşif trafiği göndermeden mevcut kaynaklar üzerinden bilgi edinmeyi amaçlar. Arama motoru sonuçları, kamuya açık dokümantasyon, Certificate Transparency kayıtları ve internette yayımlanmış teknik bilgiler buna örnektir.\n\nDaha önce ele aldığımız **[Google Dorking](https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/)**, bu yaklaşımın örneklerinden biridir. Google Dorking sırasında arama motorunun sunduğu sonuçlar belirli operatörlerle incelenir.\n\n**Aktif bilgi toplama (Active Reconnaissance)** ise araştırılan sisteme doğrudan ağ istekleri gönderilmesini içerir. Gobuster ve DIRB web sunucusuna belirli URL yolları için HTTP istekleri gönderdiğinden aktif keşif araçlarıdır.\n\n| Özellik | Google Dorking | Gobuster ve DIRB |\n|---|---|---|\n| Temel çalışma alanı | Arama motoru sonuçları | Hedef web sunucusu |\n| Yöntem | Arama operatörleri | Wordlist tabanlı HTTP istekleri |\n| Hedefe doğrudan keşif isteği | Genellikle gönderilmez | Gönderilir |\n| Araştırılan kaynaklar | Arama motorunun bildiği içerikler | Wordlist ile oluşturulan aday URL'ler |\n| Önemli sınırlama | Arama motorunun sonuç kapsamı | Wordlist, sunucu davranışı ve yetkili test kapsamı |\n\nBu iki yöntem birbirinin doğrudan alternatifi değildir; farklı keşif aşamalarında birbirini tamamlayabilir. Ancak arama motorunda bir bilginin bulunması, o sistem üzerinde aktif güvenlik testi yapma yetkisi vermez.\n\n### 3. URL Yapısı ve Fiziksel Dizin Ayrımı\n\nGobuster veya DIRB kullanmadan önce hedef URL'nin doğru belirlenmesi gerekir.\n\n```text\nhttps://lab.example:8443/docs/\n```\n\n| Bileşen | Değer | Açıklama |\n|---|---|---|\n| Scheme | `https` | Kullanılan protokol |\n| Host | `lab.example` | Hedef alan adı |\n| Port | `8443` | Bağlantı portu |\n| Path | `/docs/` | İstenen kaynak yolu |\n\nHTTP'nin varsayılan portu 80, HTTPS'nin varsayılan portu ise 443'tür; ancak farklı portlarda da web uygulamaları bulunabilir. Örneğin aşağıdaki temsili Nmap sonucunda iki HTTP servisi görünmektedir:\n\n```text\nPORT      STATE SERVICE\n22/tcp    open  ssh\n80/tcp    open  http\n8080/tcp  open  http\n```\n\n80 ve 8080 numaralı portların aynı uygulamayı sunduğu varsayılamaz. Ayrıca aynı IP adresindeki farklı host adları, virtual host yapılandırmasına göre farklı içerikler döndürebilir.\n\n#### 3.1. Her URL fiziksel bir dizin midir?\n\nHayır. Örneğin sunucudaki `/var/www/html/about.html` dosyası `/about.html` URL'sinden sunulabilir. Ancak modern uygulamalarda:\n\n```text\nhttps://example.com/products/123\n```\n\nadresi, aynı isimde fiziksel bir dizine değil uygulamanın yönlendirme mekanizmasına karşılık gelebilir.\n\n```text\nHTTP Request\n     |\n     v\nApplication Router\n     |\n     v\nController / Handler\n     |\n     v\nDatabase veya başka veri kaynağı\n     |\n     v\nHTTP Response\n```\n\nBu nedenle Gobuster çıktısında bir URL yolunun bulunması, sunucuda aynı isimde fiziksel klasör bulunduğunu kanıtlamaz.\n\n---\n\n## II. Wordlist ve Keşif Mekanizması\n\n### 4. Wordlist Nedir?\n\nGobuster ve DIRB'nin temel çalışma mantığında **wordlist** bulunur. Wordlist, araştırılacak aday isimlerin satır satır yer aldığı metin dosyasıdır.\n\nÖrneğin bir web içerik keşfi listesinde şu değerler bulunabilir:\n\n```text\ndocs\nimages\nadmin\nbackup\nlogin\nuploads\nconfig\nassets\nrobots.txt\nsitemap.xml\n```\n\nAşağıdaki fotoğraf, bu makale için Kali Linux terminalinde hazırlanan gerçek bir URL yolu aday listesini göstermektedir:\n\n![Kali Linux terminalinde web-paths.txt içeriği — web URL yolu adaylarından oluşan wordlist](/blogs/img/gobuster-dirb-web-icerik-kesfi/01-web-paths-wordlist.webp)\n\n*Şekil 2: Kali Linux terminalinde oluşturulmuş, Gobuster ve DIRB ile web içerik keşfinde kullanılabilecek URL yolu adaylarını içeren `web-paths.txt` dosyası.*\n\nAraç, listeden okuduğu her adayı temel URL'ye ekleyerek HTTP isteği oluşturur. Temel adresin `http://127.0.0.1:8000/` olduğunu düşünelim:\n\n```text\nhttp://127.0.0.1:8000/docs\nhttp://127.0.0.1:8000/images\nhttp://127.0.0.1:8000/admin\nhttp://127.0.0.1:8000/backup\n```\n\nHer URL için dönen HTTP yanıtları değerlendirilir. Örneğin:\n\n```text\n/docs      → 301\n/images    → 403\n/admin     → 200\n/backup    → 404\n```\n\nAraç, yanıt filtrelerine göre bazı sonuçları listeler. Wordlist'te yer almayan bir URL'nin bu işlemle bulunması beklenmez; dolayısıyla **sonuç bulunmaması, sunucuda başka kaynak bulunmadığını göstermez**.\n\n#### 4.1. Wordlist her zaman aynı amaçla mı kullanılır?\n\nHayır. Wordlist, farklı araç ve amaçlar için aday değerler içerebilir. Parola aday listeleri ile web URL yolu aday listeleri aynı şey değildir. Gobuster ve DIRB'de kullanılacak listenin `docs`, `images`, `admin`, `help` gibi olası URL parçaları veya dosya isimleri içermesi beklenir.\n\n### 5. Wordlist Seçimi Neden Önemlidir?\n\nListe büyüdükçe araştırılabilecek aday sayısı artabilir; ancak daha fazla istek, daha uzun tarama ve sunucuda daha fazla yük anlamına gelir.\n\n| Wordlist türü | Kullanım amacı |\n|---|---|\n| Küçük | Yaygın kaynakları az sayıda istekle araştırmak |\n| Orta | Daha geniş aday kümesi |\n| Büyük | Kapsamlı fakat daha yoğun keşif |\n| Özel | Uygulamanın yapısıyla ilişkili adayları denemek |\n\nKali Linux üzerinde sık kullanılan listeler çoğunlukla `/usr/share/wordlists/` altında bulunur. Örneğin DIRB kurulumlarında sık görülen bir yol şudur:\n\n```text\n/usr/share/wordlists/dirb/common.txt\n```\n\nDosyayı kontrol etmek için:\n\n```bash\nls -lh /usr/share/wordlists/dirb/common.txt\nhead -n 10 /usr/share/wordlists/dirb/common.txt\nwc -l /usr/share/wordlists/dirb/common.txt\n```\n\nDosya adında `dirb` yazması, listenin yalnızca DIRB ile kullanılabileceği anlamına gelmez: Gobuster da bu tür düz metin listelerini kullanabilir. **Araç ile araçta kullanılan veri dosyası farklı şeylerdir.**\n\n---\n\n## III. Gobuster ile Web İçerik Keşfi\n\n### 6. Gobuster Nedir?\n\nGobuster, Go programlama diliyle geliştirilmiş, farklı keşif modları olan bir araçtır. Web içerik keşfinin yanı sıra DNS ve virtual host araştırmaları gibi amaçlarla da kullanılabilir.\n\n| Mod | Temel kullanım |\n|---|---|\n| `dir` | URL yolu ve dosya keşfi |\n| `dns` | DNS isimlerinin araştırılması |\n| `vhost` | Virtual host keşfi |\n| `fuzz` | Belirlenen alanlara aday değerlerin uygulanması |\n\nBu yazıda **`dir` modu** üzerinde duracağız. Kali Linux üzerinde kurulum ve kontrol için:\n\n```bash\nsudo apt update\nsudo apt install gobuster\ncommand -v gobuster\ngobuster version\ngobuster dir --help\n```\n\nBazı parametrelerin isimleri veya varsayılan davranışları sürüme göre değişebildiğinden, komutlar kullanılmadan önce kurulu sürümün yardım ekranı kontrol edilmelidir.\n\n### 7. Temel Komut Yapısı ve Parametreler\n\nGobuster ile dizin ve dosya yolu keşfinin genel sözdizimi:\n\n```bash\ngobuster dir -u URL -w WORDLIST\n```\n\n| Parça | İşlev |\n|---|---|\n| `gobuster` | Aracı çalıştırır |\n| `dir` | URL yolu keşfi modunu seçer |\n| `-u` | Hedef URL'yi belirtir |\n| `-w` | Wordlist dosyasını belirtir |\n\nYerel laboratuvar örneği:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/ \\\n  -w paths.txt\n```\n\nLinux kabuğunda satır sonundaki `\\` karakteri komutun sonraki satırda devam etmesini sağlar. Komut tek satırda da çalıştırılabilir:\n\n```bash\ngobuster dir -u http://127.0.0.1:8000/ -w paths.txt\n```\n\n#### 7.1. Gobuster çıktısı nasıl yorumlanır?\n\nAşağıdaki örnek çıktı temsilidir:\n\n```text\n/docs       (Status: 301) [Size: 182]\n/about.html (Status: 200) [Size: 1480]\n/images     (Status: 403) [Size: 153]\n```\n\n`Status`, HTTP yanıt kodunu; `Size`, aracın raporladığı yanıt boyutunu gösterir. `/docs` için `301` yanıtı, sunucunun isteği başka bir adrese yönlendirdiğine işaret edebilir. `/images` için `403` yanıtı, isteğin reddedildiğini belirtir. Bu sonuçlar henüz güvenlik açığı tespiti değildir.\n\n#### 7.2. Önemli Gobuster parametreleri\n\n| Parametre | Açıklama |\n|---|---|\n| `-u` | Hedef URL |\n| `-w` | Wordlist |\n| `-x` | Dosya uzantıları |\n| `-t` | Eşzamanlı iş parçacığı sayısı |\n| `-o` | Sonuç dosyası |\n| `-q` | Daha sade çıktı |\n| `-r` | HTTP yönlendirmelerini takip etme |\n| `--timeout` | HTTP istek zaman aşımı |\n| `--delay` | İstekler arasında bekleme |\n| `--exclude-length` | Belirli yanıt uzunluklarını filtreleme |\n\nHer parametre her komutta gerekli değildir. Özellikle yönlendirme ve filtreleme seçenekleri çıktının yorumunu değiştirebilir. Örneğin yanlış bir uzunluk filtresi anlamlı bir sonucu gizleyebilir.\n\n### 8. Dosya Uzantıları ve Alt Dizin Keşfi\n\nWeb uygulamaları `/about.html`, `/documentation.txt` gibi uzantılı kaynaklar sunabilir. Gobuster'da `-x` ile adaylara uzantılar eklenebilir:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/ \\\n  -w paths.txt \\\n  -x html,txt\n```\n\nWordlist'te `about` bulunduğunda araç `/about`, `/about.html` ve `/about.txt` gibi adayları değerlendirebilir. 1.000 kelimelik bir listenin iki uzantıyla kullanılması yaklaşık 3.000 temel aday isteğe karşılık gelebilir; gerçek sayı ön kontroller ve yönlendirmeler nedeniyle değişebilir.\n\n#### 8.1. Alt dizinleri araştırmak\n\nAşağıdaki yapıyı düşünelim:\n\n```text\n/\n├── index.html\n├── images/\n└── docs/\n    ├── guide.txt\n    └── examples/\n        └── sample.html\n```\n\nKök dizinde yapılan bir tarama `/docs/` yolunu keşfedebilir; ancak bu, `/docs/` altındaki bütün kaynakların otomatik olarak araştırıldığı anlamına gelmez. Alt dizini başlangıç URL'si yaparak adaylar bu yol altında denenebilir:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/docs/ \\\n  -w paths.txt \\\n  -x txt\n```\n\nBaşlangıç URL'si değiştikçe oluşturulan aday adresler de değişir. Yeni bir alt dizini araştırmadan önce test kapsamının o yolu içerdiğinden emin olunmalıdır.\n\n### 9. Tarama Yoğunluğu ve Sonuçların Kaydedilmesi\n\nGobuster'daki `-t` seçeneği eşzamanlı iş parçacığı sayısını belirler:\n\n```bash\n-t 2\n```\n\nAncak iş parçacığı sayısı saniyedeki istek sayısıyla aynı şey değildir; sunucu yanıt süresi, ağ gecikmesi, bağlantı hataları, zaman aşımı ve bekleme ayarları gerçek hızı değiştirir. Yüksek eşzamanlılık gereksiz yük oluşturabileceği için yetki verilen hız sınırları gözetilmelidir.\n\nSonuçların dosyaya kaydedilmesi, manuel doğrulama ve karşılaştırmayı kolaylaştırır:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/ \\\n  -w paths.txt \\\n  -t 2 \\\n  -o gobuster-results.txt\n```\n\n---\n\n## IV. DIRB ve Araçların Karşılaştırılması\n\n### 10. DIRB Nedir ve Nasıl Kullanılır?\n\nDIRB, web sunucularında dosya ve URL yolu keşfi için kullanılan wordlist tabanlı araçlardan biridir. Gobuster ile amacı benzer olsa da komut yapısı, bazı seçenekleri ve recursive davranışı farklıdır.\n\nKali Linux'ta kurulumu ve kılavuz kontrolü:\n\n```bash\nsudo apt install dirb\ncommand -v dirb\nman dirb\n```\n\nDIRB'nin genel sözdizimi şöyledir:\n\n```bash\ndirb URL WORDLIST\n```\n\nYerel laboratuvar örneği:\n\n```bash\ndirb http://127.0.0.1:8000/ paths.txt\n```\n\nGobuster'da URL ve wordlist sırasıyla `-u` ve `-w` ile belirtilirken, DIRB'de doğrudan konumsal argümanlardır.\n\nAşağıdaki ekran görüntüsü Kali Linux üzerinde DIRB'nin bir test uygulaması için başlatılmasını göstermektedir:\n\n![Kali Linux terminalinde DIRB komutunun çalıştırılması](/blogs/img/gobuster-dirb-web-icerik-kesfi/02-dirb-terminal.webp)\n\n*Şekil 3: DIRB'nin laboratuvar hedefinde başlatılması. `URL_BASE` hedefi, `WORDLIST_FILES` ise kullanılan aday listesini gösterir. Görsel keşif sonuçlarını değil, taramanın başlangıcını göstermektedir.*\n\n#### 10.1. Örnek DIRB çıktısı\n\nAşağıdaki çıktı temsilidir; makaledeki örnek `paths.txt` listesiyle uyumludur:\n\n```text\nURL_BASE: http://127.0.0.1:8000/\nWORDLIST_FILES: paths.txt\n\n---- Scanning URL ----\n\n==> DIRECTORY: http://127.0.0.1:8000/docs/\n\n+ http://127.0.0.1:8000/robots.txt\n  (CODE:200|SIZE:33)\n```\n\n`DIRECTORY` ifadesi, aracın ilgili URL'yi dizin adayı olarak değerlendirdiğini gösterir; aynı isimde fiziksel klasör olduğunu tek başına kanıtlamaz. Farklı sürümler çıktıyı farklı biçimde gösterebilir.\n\n### 11. Recursive Enumeration\n\n**Recursive Enumeration**, keşfedilen dizinlerin altındaki URL adaylarının da araştırılmasıdır. Örneğin `/docs/` bulunduğunda bu yol altında `/examples/` gibi alt yollar denenebilir. Recursive çalışma istek sayısını artırabileceğinden kapsam ve yoğunluk dikkatli belirlenmelidir.\n\nDIRB'de `-r` seçeneği recursive taramayı kapatır:\n\n```bash\ndirb http://127.0.0.1:8000/ paths.txt -r\n```\n\nBu örnek özellikle iki aracın parametrelerinin karıştırılmaması gerektiğini gösterir.\n\n### 12. Gobuster ve DIRB Arasındaki Farklar\n\n| Özellik | Gobuster | DIRB |\n|---|---|---|\n| Temel kullanım | Web ve diğer keşif modları | Web içerik keşfi |\n| URL belirtme | `-u` | Doğrudan |\n| Wordlist belirtme | `-w` | Doğrudan |\n| Uzantı belirtme | `-x` | `-X` |\n| Sonuç kaydetme | `-o` | `-o` |\n| Recursive araştırma | Alt URL'ler ayrıca araştırılabilir | Recursive tarama desteklenir |\n| `-r` | Redirect takip etme | Recursive taramayı kapatma |\n\nGobuster, farklı keşif modları ve çıktı filtreleriyle esnek kullanım sağlar. DIRB ise klasik web içerik keşfi ve recursive araştırmayı incelemek için kullanılabilir. Her ikisinde de sonucun anlamlandırılması, aracın adından daha önemlidir.\n\n---\n\n## V. HTTP Yanıt Analizi\n\n### 13. HTTP Yanıtları Nasıl Okunur?\n\nWeb içerik keşfi sırasında en önemli becerilerden biri sunucunun yanıtını yorumlamaktır. HTTP yanıtı yalnızca durum kodundan oluşmaz:\n\n```http\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 44\n\n\u003chtml>\u003cbody>Documentation page\u003c/body>\u003c/html>\n```\n\nBu örnek üç temel parçaya ayrılır: **Status Line** (yanıtın durumu), **Response Headers** (yanıtın başlıkları) ve **Response Body** (dönen içerik). `Content-Length` gövdenin bayt uzunluğudur; yukarıdaki örnekte 44 bayttır.\n\nYalnızca duruma bakmak yerine yanıt gövdesi, boyut ve yönlendirmeler de değerlendirilmelidir.\n\n### 14. HTTP Durum Kodlarının Anlamları\n\n| Kod | Anlamı | Değerlendirme |\n|---|---|---|\n| `200` | OK | Başarılı yanıt; içerik ayrıca incelenmeli |\n| `301` | Moved Permanently | Kalıcı yönlendirme |\n| `302` | Found | Geçici yönlendirme |\n| `401` | Unauthorized | Kimlik doğrulama gereksinimi |\n| `403` | Forbidden | İstek yerine getirilmiyor |\n| `404` | Not Found | Kaynak bulunamadı veya varlığı açıklanmıyor |\n| `429` | Too Many Requests | İstek sınırlaması |\n| `500` | Internal Server Error | Sunucu tarafında hata |\n\nÖrneğin:\n\n```text\n/docs       → 301\n/about.html → 200\n/private    → 403\n/notfound   → 404\n```\n\nÖzellikle `403`, tek başına gizli bir klasörün bulunduğunu kanıtlamaz. Aynı şekilde `200`, uygulamanın beklenen içeriği döndürdüğünü garanti etmez. Bunlar **araştırma ipuçlarıdır**.\n\n### 15. Redirect ve Location Başlığı\n\nBir HTTP yönlendirmesi örneği:\n\n```http\nHTTP/1.1 301 Moved Permanently\nLocation: /docs/\n```\n\nBurada `Location` başlığı, istemcinin yönlendirilmesi gereken adresi bildirir:\n\n```text\n/docs\n   |\n   | 301\n   v\n/docs/\n   |\n   | 200\n   v\nHTML Document\n```\n\nYerel test sunucusunda ilk yanıtı incelemek için:\n\n```bash\ncurl -i http://127.0.0.1:8000/docs\n```\n\nYönlendirmeyi izlemek için:\n\n```bash\ncurl -L http://127.0.0.1:8000/docs\n```\n\nkullanılabilir. Yönlendirme hedefi test kapsamı dışındaysa otomatik olarak araştırılmamalıdır.\n\n### 16. Soft 404 ve Wildcard Davranışı\n\nWeb keşfi sırasında yanıltıcı sonuçlara yol açabilen bir durum **Soft 404** davranışıdır.\n\nNormalde bulunmayan bir kaynak için:\n\n```http\nHTTP/1.1 404 Not Found\n\nPage not found\n```\n\nbeklenebilir. Ancak bazı uygulamalar aynı hata mesajıyla `200 OK` döndürür:\n\n```http\nHTTP/1.1 200 OK\n\nPage not found\n```\n\nİkinci durumda HTTP düzeyinde istek başarılı görünse de gövde, sayfanın bulunamadığını söylemektedir. Çok sayıda adayın `200` dönmesi, aracın hepsini anlamlı kaynak gibi raporlamasına neden olabilir.\n\n#### 16.1. Yanıltıcı sonuçları ayırt etmek\n\nBöyle bir durumda yanıt gövdesini, sayfa başlığını, yönlendirmeyi ve yanıt uzunluğunu karşılaştırmak gerekir. Örneğin bilinçli olarak var olmayan bir URL isteği, genel yanıt davranışına ilişkin kontrol görevi görebilir.\n\n#### 16.2. Wildcard ve Catch-all nedir?\n\nBazı uygulamalar çok sayıda URL'yi tek bir varsayılan sayfayla karşılar:\n\n```text\n/docs        → Documentation\n/about       → About\nDiğer yollar → Default Application Page\n```\n\nÖzellikle Single Page Application (SPA) mimarisinde farklı URL'ler için aynı HTML başlangıç belgesi sunulabilir. Bu davranış her URL'nin ayrı dosya veya sayfa olduğunu göstermez. Gobuster'ın bazı sürümleri tarama öncesi rastgele URL'lerle bu tip yanıtları kontrol edebilir; çıkan uyarı görmezden gelinmemelidir.\n\n#### 16.3. Yanıt uzunluğu neden önemlidir?\n\n```text\n/docs           (Status: 200) [Size: 1840]\n/not-real-a     (Status: 200) [Size: 950]\n/not-real-b     (Status: 200) [Size: 950]\n```\n\nSon iki yanıtın eşit boyutta olması, aynı varsayılan sayfanın döndürüldüğüne işaret edebilir. Ancak eşit uzunluk, eşit içerik anlamına gelmez. `--exclude-length` gibi filtreler dikkatli kullanılmalıdır; yanlış filtre gerçek kaynakları da gizleyebilir.\n\n### 17. Yanlış Pozitif ve Yanlış Negatif Sonuçlar\n\n**False Positive (Yanlış Pozitif):** Gerçekte anlamlı kaynak bulunmadığı hâlde URL'nin bulgu adayı görünmesidir. Örneğin olmayan iki yolun da aynı hata sayfasıyla `200` dönmesi.\n\n**False Negative (Yanlış Negatif):** Var olan bir kaynağın araştırma sonucunda görünmemesidir. Yanlış URL veya port, uygun olmayan wordlist, filtreleme, bağlantı sorunları ya da beklenmeyen HTTP davranışı buna neden olabilir.\n\nBu nedenle otomatik çıktıların **manuel doğrulamayla** desteklenmesi gerekir.\n\n---\n\n## VI. Uygulamalı Web İçerik Keşfi Laboratuvarı\n\nArtık kavramları kendi bilgisayarımızda çalışan kontrollü bir web uygulamasında gözlemleyelim. Amacımız yalnızca komut çalıştırmak değil, her sonucun neden oluştuğunu anlamaktır. Örnekler `127.0.0.1` adresini kullanır; üçüncü taraf sistemleri hedeflemez.\n\n### 18. Laboratuvar Ortamının Hazırlanması\n\nLinux terminalinde çalışma dizinlerini oluşturalım:\n\n```bash\nmkdir -p ~/web-discovery-lab/site/docs\nmkdir -p ~/web-discovery-lab/site/images\nmkdir -p ~/web-discovery-lab/results\n```\n\n#### 18.1. Örnek sayfaları oluşturalım\n\nAna sayfa:\n\n```bash\nprintf '\u003ch1>Local Web Discovery Lab\u003c/h1>\\n' \\\n  > ~/web-discovery-lab/site/index.html\n```\n\nDokümantasyon dosyası:\n\n```bash\nprintf 'This is a test document.\\n' \\\n  > ~/web-discovery-lab/site/docs/guide.txt\n```\n\nBaşka bir HTML sayfası:\n\n```bash\nprintf '\u003ch1>About this test application\u003c/h1>\\n' \\\n  > ~/web-discovery-lab/site/about.html\n```\n\n`robots.txt` dosyası:\n\n```bash\nprintf 'User-agent: *\\nDisallow: /images/\\n' \\\n  > ~/web-discovery-lab/site/robots.txt\n```\n\nArtık yapımız şu şekildedir:\n\n```text\nweb-discovery-lab/\n├── site/\n│   ├── index.html\n│   ├── about.html\n│   ├── robots.txt\n│   ├── docs/\n│   │   └── guide.txt\n│   └── images/\n└── results/\n```\n\n#### 18.2. Wordlist oluşturalım\n\nTest ortamında aranacak adayları içeren `paths.txt` dosyasını hazırlayalım:\n\n```bash\ncd ~/web-discovery-lab\nprintf '%s\\n' docs images about guide robots.txt nonexistent > paths.txt\ncat paths.txt\n```\n\nBu liste altı aday içermektedir. Makaledeki gerçek terminal fotoğrafında gösterilen `web-paths.txt` ise daha geniş bir örnek listedir; laboratuvarda sonuçları daha kolay yorumlamak için bu küçük `paths.txt` listesini kullanıyoruz.\n\n#### 18.3. Python HTTP sunucusunu başlatalım\n\n```bash\npython3 -m http.server 8000 \\\n  --bind 127.0.0.1 \\\n  --directory \"$HOME/web-discovery-lab/site\"\n```\n\n| Parametre | Açıklama |\n|---|---|\n| `python3` | Python yorumlayıcısı |\n| `-m http.server` | Basit HTTP sunucusu modülü |\n| `8000` | Dinlenecek port |\n| `--bind 127.0.0.1` | Yalnızca yerel bağlantılarda dinler |\n| `--directory` | Sunulacak dosyaların klasörü |\n\nSunucu çalışırken **başka bir terminalde** şu kontrolü yapabiliriz:\n\n```bash\ncurl -i http://127.0.0.1:8000/\n```\n\nBeklenen sonuç `200 OK` ve oluşturduğumuz ana sayfanın içeriğidir.\n\n### 19. Gobuster ile İlk Keşif\n\nİkinci terminalde:\n\n```bash\ncd ~/web-discovery-lab\ngobuster dir \\\n  -u http://127.0.0.1:8000/ \\\n  -w paths.txt \\\n  -t 2\n```\n\nkullanalım. Sürüme göre biçimi değişebilmekle birlikte olası sonuçlar şunlardır:\n\n```text\n/docs       (Status: 301)\n/images     (Status: 301)\n/robots.txt (Status: 200)\n```\n\n#### 19.1. `/docs` neden 301 döndürdü?\n\nPython'un basit HTTP sunucusu dizin adresini sonuna `/` ekleyerek yönlendirebilir:\n\n```text\n/docs  → 301 → /docs/\n```\n\nBu yanıt `/docs` yolunun aynı isimde fiziksel bir klasöre karşılık geldiği bu **özel test ortamında** beklenir; her web uygulaması aynı şekilde çalışmak zorunda değildir.\n\n#### 19.2. `/images` neden 301 döndürdü?\n\nLaboratuvarda `images` adında boş bir dizin oluşturduk. Sunucu, içinde dosya olmasa da dizin yolunu sonuna `/` eklenmiş adrese yönlendirebilir. Bu sonuç, dizinde hassas dosyalar bulunduğunu göstermez.\n\n#### 19.3. `/about.html` neden ilk taramada görünmedi?\n\nGerçek dosyamız `about.html` iken wordlist'te `about` bulunuyor. İlk taramada uzantı belirtmediğimiz için dosya adı denenmemiş olabilir. Şimdi uzantı ekleyelim:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/ \\\n  -w paths.txt \\\n  -x html,txt \\\n  -t 2\n```\n\nArtık `/about.html` için `200` yanıtı beklenebilir. Bu fark, **wordlist içeriği ve uzantı seçeneklerinin** keşif sonucunu nasıl etkilediğini gösterir.\n\n#### 19.4. Alt dizindeki dosyayı bulalım\n\nBaşlangıç URL'sini `/docs/` ile değiştirelim:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/docs/ \\\n  -w paths.txt \\\n  -x txt \\\n  -t 2\n```\n\nWordlist'te `guide` bulunduğu için `/guide.txt` adayının değerlendirilmesi beklenir. Tam adres:\n\n```text\nhttp://127.0.0.1:8000/docs/guide.txt\n```\n\nolacaktır. Böylece kök dizin taramasıyla alt yol taraması arasındaki farkı gözlemleriz.\n\n### 20. HTTP Yanıtlarının Doğrulanması\n\n#### 20.1. Yönlendirme davranışını inceleyelim\n\n```bash\ncurl -i http://127.0.0.1:8000/docs\n```\n\nYanıtta aşağıdakine benzer başlıklar görülebilir:\n\n```http\nHTTP/1.0 301 Moved Permanently\nLocation: /docs/\n```\n\nBöylece Gobuster'ın gördüğü `301` kodunun sebebini doğrulamış oluruz.\n\n#### 20.2. Directory Listing davranışını inceleyelim\n\n```bash\ncurl http://127.0.0.1:8000/docs/\n```\n\n`docs` altında `index.html` bulunmadığından Python'un basit sunucusu dizin listeleme sayfası gösterebilir. Örneğin `guide.txt` bağlantısı görünür. **Directory Listing**, kendi başına güvenlik açığı değildir; sunulan içeriğin niteliği ve erişim gereksinimi önemlidir.\n\n#### 20.3. robots.txt dosyasını inceleyelim\n\n```bash\ncurl http://127.0.0.1:8000/robots.txt\n```\n\nBeklenen içerik:\n\n```text\nUser-agent: *\nDisallow: /images/\n```\n\nBu yönerge, kurallara uyan botlara `/images/` yolunun taranmaması gerektiğini bildirir. Ancak HTTP erişimini engelleyen bir yetkilendirme mekanizması değildir. Daha ayrıntılı açıklama için **[Google Dorking yazımızdaki robots.txt bölümüne](https://gallipoli.xyz/blog/google-dorking-arama-motorlariyla-osint/)** bakılabilir.\n\n### 21. DIRB ile Karşılaştırmalı Analiz\n\nAynı test uygulamasını DIRB ile, recursive araştırmayı kapatarak inceleyelim:\n\n```bash\ndirb http://127.0.0.1:8000/ paths.txt -r\n```\n\nÇıktıdaki bulunan URL'leri, kodları, boyutları ve dizin gösterimini Gobuster ile karşılaştırabiliriz. Araçların varsayılan davranışları aynı olmayabileceği için farklı görünen sonuçlar otomatik olarak çelişki anlamına gelmez.\n\n#### 21.1. Sonuçları dosyaya kaydetmek\n\nGobuster:\n\n```bash\ngobuster dir \\\n  -u http://127.0.0.1:8000/ \\\n  -w paths.txt \\\n  -t 2 \\\n  -o results/gobuster-root.txt\n```\n\nDIRB:\n\n```bash\ndirb http://127.0.0.1:8000/ paths.txt -r -o results/dirb-root.txt\n```\n\nDosyaları kontrol edelim:\n\n```bash\nls -lh results/\n```\n\nSunucuyu çalıştıran terminalde `Ctrl+C` ile laboratuvarı durdurabiliriz.\n\n#### 21.2. Bu laboratuvarda öğrendiklerimiz\n\nBu uygulama; wordlist seçiminin, uzantıların ve başlangıç URL'sinin sonuçları nasıl değiştirdiğini; `301` yönlendirmesinin nasıl ortaya çıktığını; Directory Listing'in nasıl görüntülendiğini; Gobuster ve DIRB çıktılarının nasıl karşılaştırılacağını ve yanıtların neden ayrıca doğrulanması gerektiğini göstermiş oldu.\n\n---\n\n## VII. Hata Analizi ve Savunma\n\n### 22. Sık Karşılaşılan Hatalar\n\nAraçların oluşturduğu problemler her zaman Gobuster veya DIRB'den kaynaklanmaz. Hedef adres, ağ bağlantısı, port ve dosya yolu gibi unsurlar da kontrol edilmelidir.\n\n#### 22.1. Command Not Found\n\n```text\ngobuster: command not found\n```\n\nAracın kurulu olmadığını veya PATH içinde bulunmadığını gösterebilir. Kontrol için:\n\n```bash\ncommand -v gobuster\n```\n\n#### 22.2. Wordlist Not Found\n\n```text\nNo such file or directory\n```\n\nDosya yanlış yerde olabilir. Çalışma dizinini ve dosya yolunu kontrol edin:\n\n```bash\npwd\nls -lh\nls -lh /usr/share/wordlists/dirb/common.txt\n```\n\n#### 22.3. Connection Refused\n\nYanlış port, çalışmayan servis veya farklı bir dinleme adresinden kaynaklanabilir. Yerel sistemde dinleyen servisleri görmek için:\n\n```bash\nss -ltnp\n```\n\n#### 22.4. Connection Timed Out\n\nBağlantının ya da yanıtın belirlenen süre içinde tamamlanamadığını gösterir. Ağ bağlantısı, VPN, güvenlik duvarı, doğru protokol ve sunucu yanıt süresi incelenmelidir. Zaman aşımı değerini rastgele artırmak yerine nedeni araştırmak gerekir.\n\n#### 22.5. Wildcard uyarısı\n\nBulunmayan URL'ler beklenmedik biçimde `200` gibi sonuçlar dönüyorsa, sunucunun Soft 404 veya Catch-all davranışı gösterip göstermediği kontrol edilmelidir. Uyarıyı doğrudan kapatmak yerine yanıtlar karşılaştırılmalıdır.\n\n#### 22.6. Tarama hiçbir sonuç vermiyorsa\n\nSistematik biçimde şu sorular değerlendirilmelidir: URL, port ve protokol doğru mu? Wordlist var mı? Başlangıç yolu doğru mu? Sonuç filtreleri geçerli yanıtları gizliyor olabilir mi? Sunucunun genel yanıt davranışı nasıl?\n\n### 23. Web İçerik Keşfinin Güvenlik Açısından Değerlendirilmesi\n\nBir URL'nin `200 OK` döndürmesi tek başına güvenlik açığı değildir. Güvenlik etkisi değerlendirilirken kaynağın amacı, herkese açık olması gerekip gerekmediği, kimlik doğrulama ve yetkilendirme ihtiyacı, veri hassasiyeti ve doğrulanabilir erişim etkisi incelenmelidir.\n\nÖrneğin `/docs/` yolundaki herkese açık teknik belge normal olabilir. Ancak özel kalması gereken belgeler doğru yetkilendirme olmadan sunuluyorsa bu farklı değerlendirilir.\n\n#### 23.1. Security Through Obscurity\n\nBir sayfanın adresini tahmin edilmesi zor bir isimle değiştirmek güvenliği tek başına sağlamaz:\n\n```text\n/very-unusual-private-page/\n```\n\nKaynağa erişim yalnızca URL'nin bilinmemesine dayanıyorsa sunucu tarafında gerekli yetkilendirme kontrolleri eksik olabilir. **Gizlilik, erişim kontrolünün yerine geçmez.**\n\n#### 23.2. Savunma açısından önlemler\n\n- **Erişim kontrolü:** Hassas sayfalara yalnızca yetkili kullanıcılar ulaşabilmelidir.\n- **Directory Listing:** Gerekli olmayan otomatik listeleme kapatılmalıdır.\n- **Dosya yönetimi:** Yapılandırma, yedek ve özel belgeler gereksiz yere web üzerinden sunulmamalıdır.\n- **Hata mesajları:** İç sistem ayrıntıları gereksiz yere açıklanmamalıdır.\n- **İstek sınırlama:** Uygun rate limiting ve izleme mekanizmaları kullanılmalıdır.\n- **Log analizi:** Beklenmeyen istek davranışları incelenmelidir.\n\nAncak çok sayıda URL isteği tek başına kötü niyet göstergesi değildir; yetkili güvenlik testleri ve normal tarayıcı botları da benzer trafik oluşturabilir. Bağlam gözetilmelidir.\n\n---\n\n## VIII. Sonuç ve Kaynaklar\n\n### 24. Sonuç\n\nGobuster ve DIRB, web uygulamalarında URL yolu ve dosya keşfi gerçekleştirmek için kullanılan araçlardır. Ancak etkili bir web güvenliği araştırması yalnızca bu araçları çalıştırmaktan ibaret değildir.\n\nÖncelikle doğru web servisinin belirlenmesi; ardından uygun wordlist seçimi, parametrelerin anlaşılması ve HTTP yanıtlarının yorumlanması gerekir. `200 OK`, `301 Moved Permanently` ve `403 Forbidden` gibi durum kodları, Soft 404, Catch-all Route veya yanlış filtreleme nedeniyle yanıltıcı olabilir. Bu nedenle otomatik sonuçların manuel olarak doğrulanması önemlidir.\n\nOluşturduğumuz yerel laboratuvarda temel URL'nin, wordlist'in ve uzantıların keşif sonuçlarını nasıl değiştirdiğini gözlemledik. Google Dorking ile arama motorlarının sunduğu sonuçları incelerken, Gobuster ve DIRB ile **izin verilmiş web uygulamalarına doğrudan HTTP istekleri göndererek** farklı bir keşif yaklaşımını ele aldık.\n\n**Güvenilir bir teknik sonuca ulaşmak, yalnızca bilgi toplamayı değil; elde edilen bilgileri doğru yorumlamayı ve doğrulamayı gerektirir.**\n\nWeb güvenliğinde önemli olan yalnızca URL bulmak değil, URL'nin ne sunduğunu, nasıl çalıştığını ve güvenlik açısından ne anlama geldiğini anlayabilmektir.\n\n## Kaynaklar\n\n**Gobuster**\n\n- [Gobuster — Resmî GitHub Deposu](https://github.com/OJ/gobuster)\n- [Gobuster — Kali Linux Tools](https://www.kali.org/tools/gobuster/)\n\n**DIRB**\n\n- [DIRB — Kali Linux Tools](https://www.kali.org/tools/dirb/)\n\n**HTTP ve Web Temelleri**\n\n- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)\n- [MDN — HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)\n\n**Web Güvenliği**\n\n- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)\n- [RFC 9309 — Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html)\n\n**Diğer Teknik Kaynaklar**\n\n- [curl — Resmî Dokümantasyon](https://curl.se/docs/manpage.html)\n- [Python — http.server](https://docs.python.org/3/library/http.server.html)\n\n---\n\n**Yazar:** Yusuf Sercan İşci  \n**Konu:** Web Security · Content Discovery · Gobuster · DIRB  \n**Kapsam:** Web içerik keşfi, HTTP yanıt analizi, manuel doğrulama ve kontrollü laboratuvar uygulamaları.\n","sourceTitle":"Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine","headingId":"gobuster-ve-dirb-web-i̇çerik-keşfinden-http-yanıt-analizine"}</script>
+</body>
+
+</html>

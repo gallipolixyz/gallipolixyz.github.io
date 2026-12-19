@@ -6,6 +6,19 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Gobuster ve DIRB: Web İçerik Keşfinden HTTP Yanıt Analizine</title>
+    <link>https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/gobuster-dirb-web-icerik-kesfi/</guid>
+    <description>Gobuster ve DIRB araçlarının çalışma mantığını, wordlist kullanımını, HTTP yanıt analizini ve uygulamalı web içerik keşfini ele alan kapsamlı teknik rehber.</description>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Yusuf Sercan İşci</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Gobuster</category>
+    <category>DIRB</category>
+    <category>Web Security</category>
+    <category>Content Discovery</category>
+  </item>
+  <item>
     <title>Agentic Security’ye Giriş ve OWASP Top 10 Agentic AI 2026</title>
     <link>https://gallipoli.xyz/blog/agentic-security-owasp-top-10-2026/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/agentic-security-owasp-top-10-2026/</guid>
@@ -381,17 +394,6 @@
     <dc:language>tr</dc:language>
     <category>bulut bilişim</category>
     <category>AWS</category>
-  </item>
-  <item>
-    <title>Letter - TryHackMe Writeup</title>
-    <link>https://gallipoli.xyz/blog/letter-thm-osint-writeup/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/letter-thm-osint-writeup/</guid>
-    <description>Bir zarftaki posta barkodundan başlayıp gazete küpürü ve tarihi arşiv kayıtlarına uzanan, beginner-friendly bir OSINT meydan okumasının adım adım çözümü.</description>
-    <pubDate>Sun, 30 Aug 2026 14:27:52 GMT</pubDate>
-    <dc:creator>Meryem şahin</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>osint</category>
-    <category>tryhackme</category>
   </item>
 </channel>
 </rss>

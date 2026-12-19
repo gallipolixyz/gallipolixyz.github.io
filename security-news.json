@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-19T01:24:39.637750+00:00",
+  "updatedAt": "2026-12-19T07:55:11.792793+00:00",
   "articles": [
+    {
+      "title": "OpenWrt: Changes to the Security Support Policy",
+      "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
+      "publishedAt": "2026-12-19T02:05:49+00:00"
+    },
     {
       "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
       "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
@@ -25,11 +30,6 @@
       "title": "macOS securityd hands the System keychain master key to any process",
       "url": "https://seriot.ch/security/macos_securityd_system.html",
       "publishedAt": "2026-12-17T22:02:08+00:00"
-    },
-    {
-      "title": "Engineering for Continuity in RPKI Certification",
-      "url": "https://labs.ripe.net/author/job/engineering-for-continuity-in-rpki-certification/",
-      "publishedAt": "2026-12-17T20:54:21+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "OpenWrt: Changes to the Security Support Policy",
+        "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
+        "publishedAt": "2026-12-19T02:05:49+00:00"
+      },
       {
         "title": "Formally Verifying Signal's Security at the Machine-Code Level",
         "url": "https://arxiv.org/abs/2612.26424",
@@ -88,6 +93,11 @@
         "title": "Own Your Phone initiative",
         "url": "https://www.ownyourphone.org/",
         "publishedAt": "2026-12-16T19:08:26+00:00"
+      },
+      {
+        "title": "Fund for Project Maintainers to Make Security Patches",
+        "url": "https://www.herodevs.com/sustainability-fund",
+        "publishedAt": "2026-12-16T15:15:11+00:00"
       },
       {
         "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
@@ -153,16 +163,6 @@
         "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
         "publishedAt": "2026-12-10T16:16:55+00:00"
-      },
-      {
-        "title": "Unpatched critical vulnerabilities in orjson",
-        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-        "publishedAt": "2026-12-10T15:16:49+00:00"
-      },
-      {
-        "title": "libexpat and Sorona.xyz are not on the same team",
-        "url": "https://blog.hartwork.org/posts/libexpat-and-soronaxyz-are-not-on-the-same-team/",
-        "publishedAt": "2026-12-10T13:45:45+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-19T01:24:39.637750+00:00",
+      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-19T01:24:39.637750+00:00",
+      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-19T01:24:39.637750+00:00",
+      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-19T01:24:39.637750+00:00",
+      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
       "ok": true
     }
   }
