@@ -12,6 +12,16 @@ export interface Blog {
 }
 
 export const blogs: Blog[] = [
+  {
+    slug: 'fristileaks',
+    publishedAt: '2026-12-19T18:00:00Z',
+    language: 'tr',
+    title: 'FristiLeaks 1.3 Writeup',
+    excerpt: 'VulnHub üzerindeki FristiLeaks 1.3 makinesinde web keşfi, komut çalıştırma ve yetki yükseltme adımlarının uygulamalı incelemesi.',
+    author: 'Burak Kıraç',
+    tags: ['VulnHub', 'Write-up', 'Privilege Escalation', 'Linux'],
+    image: '/blogs/img/fristileaks-blog-writeup/01-ifconfig.png',
+  },
 
  {
   slug: 'gobuster-dirb-web-icerik-kesfi',
