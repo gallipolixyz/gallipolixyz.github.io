@@ -22,7 +22,16 @@ export const blogs: Blog[] = [
     tags: ['VulnHub', 'Write-up', 'Privilege Escalation', 'Linux'],
     image: '/blogs/img/fristileaks-blog-writeup/01-ifconfig.png',
   },
-
+  {
+    slug: 'pivoting-tunneling-port-forwarding',
+    publishedAt: '2026-12-19T18:00:00Z',
+    language: 'tr',
+    title: 'Görünmeyen Sunucuya Giden Yol: Port Forwarding, Tunneling ve Pivoting',
+    excerpt: 'IP, port ve paket mantığından başlayarak port forwarding, tunneling ve pivoting kavramlarının uygulamalı anlatımı.',
+    author: 'Burak Kıraç',
+    tags: ['Networking', 'Pivoting', 'Tunneling', 'Port Forwarding'],
+    image: '/blogs/img/pivoting-blog-makalesi/kapak.png',
+  },
  {
   slug: 'gobuster-dirb-web-icerik-kesfi',
   publishedAt: '2026-12-17T09:00:00Z',
