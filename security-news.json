@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:55:11.792793+00:00",
+  "updatedAt": "2026-12-19T08:03:35.247251+00:00",
   "articles": [
     {
       "title": "OpenWrt: Changes to the Security Support Policy",
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
+      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
+      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
+      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-19T07:55:11.792793+00:00",
+      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
       "ok": true
     }
   }
