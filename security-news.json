@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-19T08:03:35.247251+00:00",
+  "updatedAt": "2026-12-19T14:18:50.002048+00:00",
   "articles": [
+    {
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "publishedAt": "2026-12-19T11:09:47+00:00"
+    },
+    {
+      "title": "XMPP Channel Binding",
+      "url": "https://blog.prosody.im/channel-binding/",
+      "publishedAt": "2026-12-19T10:50:04+00:00"
+    },
     {
       "title": "OpenWrt: Changes to the Security Support Policy",
       "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
@@ -20,16 +30,6 @@
       "title": "Formally Verifying Signal's Security at the Machine-Code Level",
       "url": "https://arxiv.org/abs/2612.26424",
       "publishedAt": "2026-12-18T10:58:13+00:00"
-    },
-    {
-      "title": "ObfusCache: Fast and Secure LLC Caches via Spatial Windows",
-      "url": "https://gruss.cc/files/obfuscache.pdf",
-      "publishedAt": "2026-12-18T08:01:08+00:00"
-    },
-    {
-      "title": "macOS securityd hands the System keychain master key to any process",
-      "url": "https://seriot.ch/security/macos_securityd_system.html",
-      "publishedAt": "2026-12-17T22:02:08+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,16 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+        "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+        "publishedAt": "2026-12-19T11:09:47+00:00"
+      },
+      {
+        "title": "XMPP Channel Binding",
+        "url": "https://blog.prosody.im/channel-binding/",
+        "publishedAt": "2026-12-19T10:50:04+00:00"
+      },
       {
         "title": "OpenWrt: Changes to the Security Support Policy",
         "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
@@ -153,16 +163,6 @@
         "title": "Blue Collar Security in the Quantum Age",
         "url": "https://fly.io/blog/post-quantum-blue-collar-security/",
         "publishedAt": "2026-12-10T22:56:40+00:00"
-      },
-      {
-        "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
-        "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
-        "publishedAt": "2026-12-10T19:51:39+00:00"
-      },
-      {
-        "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
-        "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
-        "publishedAt": "2026-12-10T16:16:55+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
+      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
+      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
+      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-19T08:03:35.247251+00:00",
+      "lastSuccessAt": "2026-12-19T14:18:50.002048+00:00",
       "ok": true
     }
   }
