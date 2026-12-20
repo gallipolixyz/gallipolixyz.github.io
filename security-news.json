@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-20T12:34:54.859936+00:00",
+  "updatedAt": "2026-12-20T18:30:10.748133+00:00",
   "articles": [
+    {
+      "title": "Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19",
+      "url": "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593",
+      "publishedAt": "2026-12-20T15:41:11+00:00"
+    },
+    {
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "publishedAt": "2026-12-20T15:26:44+00:00"
+    },
     {
       "title": "Pwning the Wii: Contentbomb",
       "url": "https://layle.me/posts/contentbomb/",
@@ -17,19 +27,9 @@
       "publishedAt": "2026-12-19T15:26:32+00:00"
     },
     {
-      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-      "publishedAt": "2026-12-19T15:17:34+00:00"
-    },
-    {
       "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
       "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
       "publishedAt": "2026-12-19T11:09:47+00:00"
-    },
-    {
-      "title": "XMPP Channel Binding",
-      "url": "https://blog.prosody.im/channel-binding/",
-      "publishedAt": "2026-12-19T10:50:04+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19",
+        "url": "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593",
+        "publishedAt": "2026-12-20T15:41:11+00:00"
+      },
       {
         "title": "Pwning the Wii: Contentbomb",
         "url": "https://layle.me/posts/contentbomb/",
@@ -158,14 +163,14 @@
         "title": "Update on the May 2026 GitHub security incident",
         "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
         "publishedAt": "2026-12-11T08:28:11+00:00"
-      },
-      {
-        "title": "Breaking HDCP 2.x - Keys in the Firmware",
-        "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
-        "publishedAt": "2026-12-11T06:28:21+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+        "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+        "publishedAt": "2026-12-20T15:26:44+00:00"
+      },
       {
         "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
         "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
@@ -230,11 +235,6 @@
         "title": "Germany sends Android device alerts to Keenadu malware victims",
         "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
         "publishedAt": "2026-12-17T17:32:37+00:00"
-      },
-      {
-        "title": "PHP fixes two critical RCE flaws in Apache mod_php",
-        "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
-        "publishedAt": "2026-12-17T16:38:25+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
+      "lastSuccessAt": "2026-12-20T18:30:10.748133+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
+      "lastSuccessAt": "2026-12-20T18:30:10.748133+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
+      "lastSuccessAt": "2026-12-20T18:30:10.748133+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
+      "lastSuccessAt": "2026-12-20T18:30:10.748133+00:00",
       "ok": true
     }
   }

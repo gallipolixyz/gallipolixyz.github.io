@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T12:35:12.290Z",
+  "updatedAt": "2026-12-20T18:30:21.787Z",
   "contributors": [
     {
       "login": "CanerKoyuncu",
@@ -258,6 +258,15 @@
       "name": "Yusuf Sercan",
       "commits": 16,
       "firstContribution": "2026-11-29",
+      "repos": [
+        "gallipolixyz.github.io"
+      ]
+    },
+    {
+      "login": "gokhantonkal0",
+      "name": "gokhan tonkal",
+      "commits": 2,
+      "firstContribution": "2026-12-20",
       "repos": [
         "gallipolixyz.github.io"
       ]
