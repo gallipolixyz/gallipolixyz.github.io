@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-20T05:16:05.596007+00:00",
+  "updatedAt": "2026-12-20T12:34:54.859936+00:00",
   "articles": [
+    {
+      "title": "Pwning the Wii: Contentbomb",
+      "url": "https://layle.me/posts/contentbomb/",
+      "publishedAt": "2026-12-20T08:49:29+00:00"
+    },
     {
       "title": "Nitrokey is now FIDO Level 2 certified",
       "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
@@ -25,11 +30,6 @@
       "title": "XMPP Channel Binding",
       "url": "https://blog.prosody.im/channel-binding/",
       "publishedAt": "2026-12-19T10:50:04+00:00"
-    },
-    {
-      "title": "OpenWrt: Changes to the Security Support Policy",
-      "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
-      "publishedAt": "2026-12-19T02:05:49+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Pwning the Wii: Contentbomb",
+        "url": "https://layle.me/posts/contentbomb/",
+        "publishedAt": "2026-12-20T08:49:29+00:00"
+      },
       {
         "title": "Nitrokey is now FIDO Level 2 certified",
         "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
@@ -158,11 +163,6 @@
         "title": "Breaking HDCP 2.x - Keys in the Firmware",
         "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
         "publishedAt": "2026-12-11T06:28:21+00:00"
-      },
-      {
-        "title": "GitLab Pushes a Prompt Injection to Every Instance",
-        "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-        "publishedAt": "2026-12-11T04:04:41+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-20T05:16:05.596007+00:00",
+      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-20T05:16:05.596007+00:00",
+      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-20T05:16:05.596007+00:00",
+      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-20T05:16:05.596007+00:00",
+      "lastSuccessAt": "2026-12-20T12:34:54.859936+00:00",
       "ok": true
     }
   }
