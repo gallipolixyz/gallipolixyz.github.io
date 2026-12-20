@@ -191,7 +191,7 @@ const rawProfiles: GallipoliProfile[] = [
     domains: [],
     image: '/img/gton.webp',
     evidences: [],
-    links: {},
+    links: { linkedin: 'https://www.linkedin.com/in/gokhan-tonkal0/' },
   },
 ];
 
