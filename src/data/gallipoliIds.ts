@@ -182,6 +182,17 @@ const rawProfiles: GallipoliProfile[] = [
     ],
     links: { linkedin: 'https://www.linkedin.com/in/beratocal7' },
   },
+  {
+    gid: 'GID-15',
+    username: 'gokhan',
+    displayName: 'Gökhan',
+    github: 'gokhantonkal0',
+    role: 'Champions Team Member',
+    domains: [],
+    image: '/img/gton.webp',
+    evidences: [],
+    links: { linkedin: 'https://www.linkedin.com/in/gokhan-tonkal0/' },
+  },
 ];
 
 // Official CVE records only. GitHub advisories are matched by path below.
