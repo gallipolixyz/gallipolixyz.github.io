@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T23:05:12.441363+00:00",
+  "updatedAt": "2026-12-21T23:06:37.409556+00:00",
   "articles": [
     {
       "title": "Yazio data breach exposes personal data of 26.5 million users",
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
+      "lastSuccessAt": "2026-12-21T23:06:37.409556+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
+      "lastSuccessAt": "2026-12-21T23:06:37.409556+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
+      "lastSuccessAt": "2026-12-21T23:06:37.409556+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
+      "lastSuccessAt": "2026-12-21T23:06:37.409556+00:00",
       "ok": true
     }
   }
