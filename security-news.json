@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-20T23:40:49.674290+00:00",
+  "updatedAt": "2026-12-21T05:52:29.976338+00:00",
   "articles": [
+    {
+      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "publishedAt": "2026-12-21T03:53:54+00:00"
+    },
+    {
+      "title": "We're probably looking at the end of running \"stable versions\"",
+      "url": "https://utcc.utoronto.ca/~cks/space/blog/sysadmin/StableVersionsLikelyNoMore",
+      "publishedAt": "2026-12-21T02:13:03+00:00"
+    },
+    {
+      "title": "yubikey-agent, Now with Post-Quantum SSH Keys",
+      "url": "https://words.filippo.io/yubikey-agent-pqc/",
+      "publishedAt": "2026-12-21T01:56:05+00:00"
+    },
     {
       "title": "Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19",
       "url": "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593",
@@ -15,21 +30,6 @@
       "title": "Pwning the Wii: Contentbomb",
       "url": "https://layle.me/posts/contentbomb/",
       "publishedAt": "2026-12-20T08:49:29+00:00"
-    },
-    {
-      "title": "Nitrokey is now FIDO Level 2 certified",
-      "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
-      "publishedAt": "2026-12-19T21:14:39+00:00"
-    },
-    {
-      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "publishedAt": "2026-12-19T15:26:32+00:00"
-    },
-    {
-      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
-      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
-      "publishedAt": "2026-12-19T11:09:47+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,16 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "We're probably looking at the end of running \"stable versions\"",
+        "url": "https://utcc.utoronto.ca/~cks/space/blog/sysadmin/StableVersionsLikelyNoMore",
+        "publishedAt": "2026-12-21T02:13:03+00:00"
+      },
+      {
+        "title": "yubikey-agent, Now with Post-Quantum SSH Keys",
+        "url": "https://words.filippo.io/yubikey-agent-pqc/",
+        "publishedAt": "2026-12-21T01:56:05+00:00"
+      },
       {
         "title": "Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19",
         "url": "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593",
@@ -153,19 +163,14 @@
         "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
         "url": "https://subjective.work/blog/saenguine/en.html",
         "publishedAt": "2026-12-12T23:29:40+00:00"
-      },
-      {
-        "title": "Sony's Camera BootROM Backdoor",
-        "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
-        "publishedAt": "2026-12-11T16:46:39+00:00"
-      },
-      {
-        "title": "Update on the May 2026 GitHub security incident",
-        "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-        "publishedAt": "2026-12-11T08:28:11+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+        "publishedAt": "2026-12-21T03:53:54+00:00"
+      },
       {
         "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
         "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
@@ -230,11 +235,6 @@
         "title": "Redis suffers security breach exposing customer database backups",
         "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
         "publishedAt": "2026-12-17T19:24:00+00:00"
-      },
-      {
-        "title": "Germany sends Android device alerts to Keenadu malware victims",
-        "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
-        "publishedAt": "2026-12-17T17:32:37+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-20T23:40:49.674290+00:00",
+      "lastSuccessAt": "2026-12-21T05:52:29.976338+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-20T23:40:49.674290+00:00",
+      "lastSuccessAt": "2026-12-21T05:52:29.976338+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-20T23:40:49.674290+00:00",
+      "lastSuccessAt": "2026-12-21T05:52:29.976338+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-20T23:40:49.674290+00:00",
+      "lastSuccessAt": "2026-12-21T05:52:29.976338+00:00",
       "ok": true
     }
   }
