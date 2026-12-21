@@ -13,6 +13,15 @@ export interface Blog {
 
 export const blogs: Blog[] = [
   {
+  slug: 'htb-unified-writeup',
+  publishedAt: '2026-12-22T07:40:01Z',
+  title: 'HTB Unified Write-up & Log4shell',
+  excerpt: 'Bu yazıda Hackthebox platformundaki Unified makinesini çözüyor ve log4j(log4shell) zafiyetini ele alıyoruz.',
+  author: 'Berat Öcal',
+  tags: ['Log4Shell', 'Write-up', 'hackthebox'],
+  image: '/blogs/img/htb-unified-writeup/Unified-kapak.png',
+   },
+  {
     slug: 'red-team-pentest-farki',
     publishedAt: '2026-12-22T09:00:00Z',
     language: 'tr',
