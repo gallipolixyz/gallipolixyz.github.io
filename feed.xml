@@ -6,6 +6,19 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Red Team ≠ Pentest: Bir Red Team Operasyonu Nasıl Planlanır?</title>
+    <link>https://gallipoli.xyz/blog/red-team-pentest-farki/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/red-team-pentest-farki/</guid>
+    <description>Bu yazıda pentest ile red team arasındaki farkı netleştiriyor; bir red team operasyonunun hedef belirlemeden angajman kurallarına, kontrol ekibinden raporlamaya kadar nasıl ilerlediğini inceliyoruz.</description>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Kerem Gürel</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Red Team</category>
+    <category>Pentest</category>
+    <category>Metodoloji</category>
+    <category>Purple Team</category>
+  </item>
+  <item>
     <title>FristiLeaks 1.3 Writeup</title>
     <link>https://gallipoli.xyz/blog/fristileaks/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/fristileaks/</guid>
@@ -384,19 +397,6 @@
     <category>Cloud Security</category>
     <category>SSRF</category>
     <category>AWS</category>
-  </item>
-  <item>
-    <title>QR Kodun Arkasında Ne Var? Quishing Saldırıları Nasıl Çalışır?</title>
-    <link>https://gallipoli.xyz/blog/qr-kodlar-ve-quishing/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/qr-kodlar-ve-quishing/</guid>
-    <description>QR kodların görünmeyen bağlantıları nasıl taşıdığını, quishing saldırılarının neden ikna edici olduğunu ve taramadan önce yapılabilecek basit kontrolleri anlatan başlangıç rehberi.</description>
-    <pubDate>Tue, 15 Sep 2026 06:56:57 GMT</pubDate>
-    <dc:creator>Toprak Yavuz</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>phishing</category>
-    <category>quishing</category>
-    <category>social-engineering</category>
-    <category>beginner</category>
   </item>
 </channel>
 </rss>

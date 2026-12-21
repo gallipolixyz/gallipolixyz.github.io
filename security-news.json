@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-21T15:44:08.514165+00:00",
+  "updatedAt": "2026-12-21T22:52:16.968163+00:00",
   "articles": [
     {
-      "title": "Coinbase data breach exposes customer KYC verification information",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
-      "publishedAt": "2026-12-21T15:26:55+00:00"
+      "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+      "publishedAt": "2026-12-21T21:02:55+00:00"
     },
     {
-      "title": "Nestlé data breach exposed information of 1 million accounts",
-      "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
-      "publishedAt": "2026-12-21T12:56:24+00:00"
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+      "publishedAt": "2026-12-21T19:02:59+00:00"
     },
     {
       "title": "GitHub Apps now trust Actions workflows as credentials",
@@ -167,8 +167,23 @@
     ],
     "bleepingcomputer": [
       {
-        "title": "Coinbase data breach exposes customer KYC verification information",
-        "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+        "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+        "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+        "publishedAt": "2026-12-21T21:02:55+00:00"
+      },
+      {
+        "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+        "publishedAt": "2026-12-21T19:02:59+00:00"
+      },
+      {
+        "title": "LastPass warns of new phishing attacks targeting master passwords",
+        "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+        "publishedAt": "2026-12-21T16:01:21+00:00"
+      },
+      {
+        "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
         "publishedAt": "2026-12-21T15:26:55+00:00"
       },
       {
@@ -220,16 +235,6 @@
         "title": "Side-channel attack could leak 1Password vault data to any site",
         "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
         "publishedAt": "2026-12-18T19:54:51+00:00"
-      },
-      {
-        "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-        "publishedAt": "2026-12-18T11:24:48+00:00"
-      },
-      {
-        "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-        "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-        "publishedAt": "2026-12-18T10:20:40+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-21T15:44:08.514165+00:00",
+      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-21T15:44:08.514165+00:00",
+      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-21T15:44:08.514165+00:00",
+      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-21T15:44:08.514165+00:00",
+      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
       "ok": true
     }
   }
