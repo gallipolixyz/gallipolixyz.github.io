@@ -20,6 +20,16 @@ export const blogs: Blog[] = [
   author: 'Berat Öcal',
   tags: ['Log4Shell', 'Write-up', 'hackthebox'],
   image: '/blogs/img/htb-unified-writeup/Unified-kapak.png',
+   },
+  {
+    slug: 'red-team-pentest-farki',
+    publishedAt: '2026-12-22T09:00:00Z',
+    language: 'tr',
+    title: 'Red Team ≠ Pentest: Bir Red Team Operasyonu Nasıl Planlanır?',
+    excerpt: 'Bu yazıda pentest ile red team arasındaki farkı netleştiriyor; bir red team operasyonunun hedef belirlemeden angajman kurallarına, kontrol ekibinden raporlamaya kadar nasıl ilerlediğini inceliyoruz.',
+    author: 'Kerem Gürel',
+    tags: ['Red Team', 'Pentest', 'Metodoloji', 'Purple Team'],
+    image: '/blogs/img/red-team-pentest-farki/kapak.png',
   },
   {
     slug: 'fristileaks',
