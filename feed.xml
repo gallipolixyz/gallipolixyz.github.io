@@ -6,6 +6,18 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>HTB Unified Write-up &amp; Log4shell</title>
+    <link>https://gallipoli.xyz/blog/htb-unified-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/htb-unified-writeup/</guid>
+    <description>Bu yazıda Hackthebox platformundaki Unified makinesini çözüyor ve log4j(log4shell) zafiyetini ele alıyoruz.</description>
+    <pubDate>Tue, 22 Dec 2026 07:40:01 GMT</pubDate>
+    <dc:creator>Berat Öcal</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Log4Shell</category>
+    <category>Write-up</category>
+    <category>hackthebox</category>
+  </item>
+  <item>
     <title>Red Team ≠ Pentest: Bir Red Team Operasyonu Nasıl Planlanır?</title>
     <link>https://gallipoli.xyz/blog/red-team-pentest-farki/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/red-team-pentest-farki/</guid>
@@ -384,19 +396,6 @@
     <category>ss7</category>
     <category>ss7-attack</category>
     <category>vulnerability</category>
-  </item>
-  <item>
-    <title>SSRF Bulutta Neden Bu Kadar Tehlikeli?</title>
-    <link>https://gallipoli.xyz/blog/cloud-ssrf-metadata-risks/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/cloud-ssrf-metadata-risks/</guid>
-    <description>Bulut ortamlarında SSRF zafiyetlerinin anatomisi, IMDS servisleri, credential sızdırma senaryoları ve savunma yöntemleri.</description>
-    <pubDate>Tue, 15 Sep 2026 07:04:41 GMT</pubDate>
-    <dc:creator>Meryem Şahin</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>Siber Güvenlik</category>
-    <category>Cloud Security</category>
-    <category>SSRF</category>
-    <category>AWS</category>
   </item>
 </channel>
 </rss>

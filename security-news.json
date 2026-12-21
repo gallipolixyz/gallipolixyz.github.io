@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-21T22:52:16.968163+00:00",
+  "updatedAt": "2026-12-21T23:05:12.441363+00:00",
   "articles": [
     {
-      "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
-      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-      "publishedAt": "2026-12-21T21:02:55+00:00"
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
+      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "publishedAt": "2026-12-21T23:00:16+00:00"
     },
     {
-      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-      "publishedAt": "2026-12-21T19:02:59+00:00"
+      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+      "publishedAt": "2026-12-21T21:02:55+00:00"
     },
     {
       "title": "GitHub Apps now trust Actions workflows as credentials",
@@ -167,7 +167,12 @@
     ],
     "bleepingcomputer": [
       {
-        "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+        "title": "Yazio data breach exposes personal data of 26.5 million users",
+        "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+        "publishedAt": "2026-12-21T23:00:16+00:00"
+      },
+      {
+        "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
         "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
         "publishedAt": "2026-12-21T21:02:55+00:00"
       },
@@ -230,11 +235,6 @@
         "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
         "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
         "publishedAt": "2026-12-18T20:12:09+00:00"
-      },
-      {
-        "title": "Side-channel attack could leak 1Password vault data to any site",
-        "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-        "publishedAt": "2026-12-18T19:54:51+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
+      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
+      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
+      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-21T22:52:16.968163+00:00",
+      "lastSuccessAt": "2026-12-21T23:05:12.441363+00:00",
       "ok": true
     }
   }
