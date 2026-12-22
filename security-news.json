@@ -1,20 +1,25 @@
 {
-  "updatedAt": "2026-12-22T06:50:31.571783+00:00",
+  "updatedAt": "2026-12-22T15:57:04.997213+00:00",
   "articles": [
+    {
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "publishedAt": "2026-12-22T15:36:47+00:00"
+    },
+    {
+      "title": "Archetyp dark web marketplace admin gets nine years in prison",
+      "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+      "publishedAt": "2026-12-22T12:17:34+00:00"
+    },
+    {
+      "title": "Escaping the Lean web editor's sandbox",
+      "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+      "publishedAt": "2026-12-22T12:00:00+00:00"
+    },
     {
       "title": "How to search documents we can’t read",
       "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
       "publishedAt": "2026-12-22T06:41:05+00:00"
-    },
-    {
-      "title": "Yazio data breach exposes personal data of 26.5 million users",
-      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-      "publishedAt": "2026-12-21T23:00:16+00:00"
-    },
-    {
-      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
-      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-      "publishedAt": "2026-12-21T21:02:55+00:00"
     },
     {
       "title": "GitHub Apps now trust Actions workflows as credentials",
@@ -25,11 +30,6 @@
       "title": "We're probably looking at the end of running \"stable versions\"",
       "url": "https://utcc.utoronto.ca/~cks/space/blog/sysadmin/StableVersionsLikelyNoMore",
       "publishedAt": "2026-12-21T02:13:03+00:00"
-    },
-    {
-      "title": "yubikey-agent, Now with Post-Quantum SSH Keys",
-      "url": "https://words.filippo.io/yubikey-agent-pqc/",
-      "publishedAt": "2026-12-21T01:56:05+00:00"
     }
   ],
   "alert": {
@@ -167,6 +167,31 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+        "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+        "publishedAt": "2026-12-22T15:36:47+00:00"
+      },
+      {
+        "title": "Archetyp dark web marketplace admin gets nine years in prison",
+        "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+        "publishedAt": "2026-12-22T12:17:34+00:00"
+      },
+      {
+        "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+        "publishedAt": "2026-12-22T11:11:31+00:00"
+      },
+      {
+        "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+        "publishedAt": "2026-12-22T10:05:05+00:00"
+      },
+      {
+        "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
+        "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+        "publishedAt": "2026-12-22T09:01:11+00:00"
+      },
+      {
         "title": "Yazio data breach exposes personal data of 26.5 million users",
         "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
         "publishedAt": "2026-12-21T23:00:16+00:00"
@@ -210,34 +235,14 @@
         "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
         "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
         "publishedAt": "2026-12-20T15:26:44+00:00"
-      },
-      {
-        "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-        "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-        "publishedAt": "2026-12-19T15:26:32+00:00"
-      },
-      {
-        "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-        "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-        "publishedAt": "2026-12-19T15:17:34+00:00"
-      },
-      {
-        "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-        "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-        "publishedAt": "2026-12-18T22:41:27+00:00"
-      },
-      {
-        "title": "FreshBooks takes accounting platform offline after security threat",
-        "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-        "publishedAt": "2026-12-18T21:11:31+00:00"
-      },
-      {
-        "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
-        "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-        "publishedAt": "2026-12-18T20:12:09+00:00"
       }
     ],
     "trailofbits": [
+      {
+        "title": "Escaping the Lean web editor's sandbox",
+        "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+        "publishedAt": "2026-12-22T12:00:00+00:00"
+      },
       {
         "title": "Unpatched critical vulnerabilities in orjson",
         "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
@@ -332,11 +337,6 @@
         "title": "Building secure Uniswap v4 hooks",
         "url": "https://blog.trailofbits.com/2026/07/30/building-secure-uniswap-v4-hooks/",
         "publishedAt": "2026-07-30T11:00:00+00:00"
-      },
-      {
-        "title": "How we use /goal to find bugs in Patch the Planet",
-        "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
-        "publishedAt": "2026-07-28T11:00:00+00:00"
       }
     ],
     "ncsc": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-22T06:50:31.571783+00:00",
+      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-22T06:50:31.571783+00:00",
+      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-22T06:50:31.571783+00:00",
+      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-22T06:50:31.571783+00:00",
+      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
       "ok": true
     }
   }
