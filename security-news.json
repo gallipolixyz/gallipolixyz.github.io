@@ -1,15 +1,20 @@
 {
-  "updatedAt": "2026-12-22T15:57:04.997213+00:00",
+  "updatedAt": "2026-12-22T21:33:07.946422+00:00",
   "articles": [
     {
-      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
-      "publishedAt": "2026-12-22T15:36:47+00:00"
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "publishedAt": "2026-12-22T21:25:12+00:00"
     },
     {
-      "title": "Archetyp dark web marketplace admin gets nine years in prison",
-      "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
-      "publishedAt": "2026-12-22T12:17:34+00:00"
+      "title": "The Rising Cost of Securing hyper",
+      "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
+      "publishedAt": "2026-12-22T18:05:54+00:00"
+    },
+    {
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "publishedAt": "2026-12-22T16:32:08+00:00"
     },
     {
       "title": "Escaping the Lean web editor's sandbox",
@@ -25,20 +30,20 @@
       "title": "GitHub Apps now trust Actions workflows as credentials",
       "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
       "publishedAt": "2026-12-21T12:23:37+00:00"
-    },
-    {
-      "title": "We're probably looking at the end of running \"stable versions\"",
-      "url": "https://utcc.utoronto.ca/~cks/space/blog/sysadmin/StableVersionsLikelyNoMore",
-      "publishedAt": "2026-12-21T02:13:03+00:00"
     }
   ],
   "alert": {
-    "title": "Acronis Acronis Backup · CVE-2026-152070",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070",
-    "dateAdded": "2026-12-18"
+    "title": "ServiceNow ServiceNow AI Platform · CVE-2026-138442",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
+    "dateAdded": "2026-12-22"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "The Rising Cost of Securing hyper",
+        "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
+        "publishedAt": "2026-12-22T18:05:54+00:00"
+      },
       {
         "title": "How to search documents we can’t read",
         "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
@@ -158,14 +163,19 @@
         "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
         "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
         "publishedAt": "2026-12-14T23:01:42+00:00"
-      },
-      {
-        "title": "Kill Your Darlings: Your Network Edge Needs to Go",
-        "url": "https://taggart-tech.com/edge/",
-        "publishedAt": "2026-12-14T22:52:24+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+        "publishedAt": "2026-12-22T21:25:12+00:00"
+      },
+      {
+        "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+        "publishedAt": "2026-12-22T16:32:08+00:00"
+      },
       {
         "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
         "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
@@ -220,21 +230,6 @@
         "title": "Nestlé data breach exposed information of 1 million accounts",
         "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
         "publishedAt": "2026-12-21T12:56:24+00:00"
-      },
-      {
-        "title": "European railway operator Eurostar discloses data breach",
-        "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
-        "publishedAt": "2026-12-21T11:38:02+00:00"
-      },
-      {
-        "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
-        "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-        "publishedAt": "2026-12-21T03:53:54+00:00"
-      },
-      {
-        "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-        "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-        "publishedAt": "2026-12-20T15:26:44+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
+      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
+      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
+      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-22T15:57:04.997213+00:00",
+      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
       "ok": true
     }
   }
