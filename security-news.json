@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-23T02:33:53.910727+00:00",
+  "updatedAt": "2026-12-23T11:37:17.441839+00:00",
   "articles": [
     {
-      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-      "publishedAt": "2026-12-22T22:32:06+00:00"
+      "title": "Financial services giant Voya discloses data breach affecting advisors",
+      "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+      "publishedAt": "2026-12-23T10:40:05+00:00"
     },
     {
-      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-      "publishedAt": "2026-12-22T21:25:12+00:00"
+      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "publishedAt": "2026-12-23T09:34:17+00:00"
     },
     {
       "title": "The Rising Cost of Securing hyper",
@@ -167,6 +167,21 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Financial services giant Voya discloses data breach affecting advisors",
+        "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+        "publishedAt": "2026-12-23T10:40:05+00:00"
+      },
+      {
+        "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+        "publishedAt": "2026-12-23T09:34:17+00:00"
+      },
+      {
+        "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+        "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
+        "publishedAt": "2026-12-23T08:30:49+00:00"
+      },
+      {
         "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
         "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
         "publishedAt": "2026-12-22T22:32:06+00:00"
@@ -220,16 +235,6 @@
         "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
         "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
         "publishedAt": "2026-12-21T19:02:59+00:00"
-      },
-      {
-        "title": "LastPass warns of new phishing attacks targeting master passwords",
-        "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
-        "publishedAt": "2026-12-21T16:01:21+00:00"
-      },
-      {
-        "title": "Coinbase discloses vendor data breach exposing KYC verification info",
-        "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
-        "publishedAt": "2026-12-21T15:26:55+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
+      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
+      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
+      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
+      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
       "ok": true
     }
   }
