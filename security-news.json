@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-22T21:33:07.946422+00:00",
+  "updatedAt": "2026-12-23T02:33:53.910727+00:00",
   "articles": [
+    {
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "publishedAt": "2026-12-22T22:32:06+00:00"
+    },
     {
       "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
       "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
@@ -10,11 +15,6 @@
       "title": "The Rising Cost of Securing hyper",
       "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
       "publishedAt": "2026-12-22T18:05:54+00:00"
-    },
-    {
-      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
-      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
-      "publishedAt": "2026-12-22T16:32:08+00:00"
     },
     {
       "title": "Escaping the Lean web editor's sandbox",
@@ -167,6 +167,11 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+        "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+        "publishedAt": "2026-12-22T22:32:06+00:00"
+      },
+      {
         "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
         "publishedAt": "2026-12-22T21:25:12+00:00"
@@ -225,11 +230,6 @@
         "title": "Coinbase discloses vendor data breach exposing KYC verification info",
         "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
         "publishedAt": "2026-12-21T15:26:55+00:00"
-      },
-      {
-        "title": "Nestlé data breach exposed information of 1 million accounts",
-        "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
-        "publishedAt": "2026-12-21T12:56:24+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
+      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
+      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
+      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-22T21:33:07.946422+00:00",
+      "lastSuccessAt": "2026-12-23T02:33:53.910727+00:00",
       "ok": true
     }
   }
