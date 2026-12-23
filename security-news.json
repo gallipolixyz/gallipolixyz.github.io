@@ -1,15 +1,20 @@
 {
-  "updatedAt": "2026-12-23T11:37:17.441839+00:00",
+  "updatedAt": "2026-12-23T19:06:43.928140+00:00",
   "articles": [
     {
-      "title": "Financial services giant Voya discloses data breach affecting advisors",
-      "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
-      "publishedAt": "2026-12-23T10:40:05+00:00"
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "publishedAt": "2026-12-23T18:33:14+00:00"
     },
     {
-      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-      "publishedAt": "2026-12-23T09:34:17+00:00"
+      "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+      "publishedAt": "2026-12-23T17:40:49+00:00"
+    },
+    {
+      "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+      "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+      "publishedAt": "2026-12-23T12:00:00+00:00"
     },
     {
       "title": "The Rising Cost of Securing hyper",
@@ -25,17 +30,12 @@
       "title": "How to search documents we can’t read",
       "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
       "publishedAt": "2026-12-22T06:41:05+00:00"
-    },
-    {
-      "title": "GitHub Apps now trust Actions workflows as credentials",
-      "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
-      "publishedAt": "2026-12-21T12:23:37+00:00"
     }
   ],
   "alert": {
-    "title": "ServiceNow ServiceNow AI Platform · CVE-2026-138442",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
-    "dateAdded": "2026-12-22"
+    "title": "Quantum CatDV · CVE-2026-156442",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+    "dateAdded": "2026-12-23"
   },
   "feeds": {
     "lobsters": [
@@ -158,14 +158,29 @@
         "title": "PSA: Upcoming changes to default text format in Qt",
         "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
         "publishedAt": "2026-12-15T13:58:30+00:00"
-      },
-      {
-        "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
-        "publishedAt": "2026-12-14T23:01:42+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "W3C resets all account passwords after hackers breach its systems",
+        "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+        "publishedAt": "2026-12-23T18:33:14+00:00"
+      },
+      {
+        "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+        "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+        "publishedAt": "2026-12-23T17:40:49+00:00"
+      },
+      {
+        "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+        "publishedAt": "2026-12-23T15:00:10+00:00"
+      },
+      {
+        "title": "Game marketplace itch.io discloses data breach affecting early users",
+        "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+        "publishedAt": "2026-12-23T13:54:39+00:00"
+      },
       {
         "title": "Financial services giant Voya discloses data breach affecting advisors",
         "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
@@ -215,29 +230,14 @@
         "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
         "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
         "publishedAt": "2026-12-22T10:05:05+00:00"
-      },
-      {
-        "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
-        "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
-        "publishedAt": "2026-12-22T09:01:11+00:00"
-      },
-      {
-        "title": "Yazio data breach exposes personal data of 26.5 million users",
-        "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-        "publishedAt": "2026-12-21T23:00:16+00:00"
-      },
-      {
-        "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
-        "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-        "publishedAt": "2026-12-21T21:02:55+00:00"
-      },
-      {
-        "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-        "publishedAt": "2026-12-21T19:02:59+00:00"
       }
     ],
     "trailofbits": [
+      {
+        "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+        "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+        "publishedAt": "2026-12-23T12:00:00+00:00"
+      },
       {
         "title": "Escaping the Lean web editor's sandbox",
         "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
@@ -332,11 +332,6 @@
         "title": "A few notes on AWS Nitro Enclaves: KMS integration",
         "url": "https://blog.trailofbits.com/2026/08/05/a-few-notes-on-aws-nitro-enclaves-kms-integration/",
         "publishedAt": "2026-08-05T11:00:00+00:00"
-      },
-      {
-        "title": "Building secure Uniswap v4 hooks",
-        "url": "https://blog.trailofbits.com/2026/07/30/building-secure-uniswap-v4-hooks/",
-        "publishedAt": "2026-07-30T11:00:00+00:00"
       }
     ],
     "ncsc": [
@@ -444,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
+      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
+      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
+      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-23T11:37:17.441839+00:00",
+      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
       "ok": true
     }
   }
