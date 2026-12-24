@@ -6,6 +6,19 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Madness — TryHackMe Write-up</title>
+    <link>https://gallipoli.xyz/blog/madness-writeup/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/madness-writeup/</guid>
+    <description>Bu yazıda TryHackMe’nin Alice Harikalar Diyarı temalı Madness odasını çözüyor; gizli ipuçları, SSH erişimi ve SUID yetki yükseltme adımlarını ele alıyoruz.</description>
+    <pubDate>Thu, 24 Dec 2026 15:15:00 GMT</pubDate>
+    <dc:creator>Burak Kıraç</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>TryHackMe</category>
+    <category>Write-up</category>
+    <category>SUID</category>
+    <category>Steganografi</category>
+  </item>
+  <item>
     <title>HTB Unified Write-up &amp; Log4shell</title>
     <link>https://gallipoli.xyz/blog/htb-unified-writeup/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/htb-unified-writeup/</guid>
@@ -384,18 +397,6 @@
     <category>Web Security</category>
     <category>OWASP</category>
     <category>Cloud Security</category>
-  </item>
-  <item>
-    <title>SS7 Açığı Nedir? Telefonlarımız Bizi Nasıl Ele Veriyor?</title>
-    <link>https://gallipoli.xyz/blog/ss7-acigi/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/ss7-acigi/</guid>
-    <description>Bu yazıda ss7 açığını ve hackerlerin bu açığı istismar ederek nasıl telefonlarımızı dinlediğini öğreneceğiz.</description>
-    <pubDate>Fri, 18 Sep 2026 14:53:43 GMT</pubDate>
-    <dc:creator>Abdulkadir Kayacan</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>ss7</category>
-    <category>ss7-attack</category>
-    <category>vulnerability</category>
   </item>
 </channel>
 </rss>
