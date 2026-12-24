@@ -1,15 +1,25 @@
 {
-  "updatedAt": "2026-12-23T19:06:43.928140+00:00",
+  "updatedAt": "2026-12-24T00:29:24.762596+00:00",
   "articles": [
     {
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "publishedAt": "2026-12-23T18:33:14+00:00"
+      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+      "publishedAt": "2026-12-23T21:50:56+00:00"
     },
     {
-      "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-      "publishedAt": "2026-12-23T17:40:49+00:00"
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "publishedAt": "2026-12-23T20:56:29+00:00"
+    },
+    {
+      "title": "Australian agencies pause online services over holidays to thwart hackers",
+      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "publishedAt": "2026-12-23T20:19:22+00:00"
+    },
+    {
+      "title": "Paged Out! Issue #10",
+      "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+      "publishedAt": "2026-12-23T19:59:45+00:00"
     },
     {
       "title": "It’s 10 p.m. Do you know what your crypto is doing?",
@@ -20,16 +30,6 @@
       "title": "The Rising Cost of Securing hyper",
       "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
       "publishedAt": "2026-12-22T18:05:54+00:00"
-    },
-    {
-      "title": "Escaping the Lean web editor's sandbox",
-      "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
-      "publishedAt": "2026-12-22T12:00:00+00:00"
-    },
-    {
-      "title": "How to search documents we can’t read",
-      "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
-      "publishedAt": "2026-12-22T06:41:05+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,16 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+        "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+        "publishedAt": "2026-12-23T21:50:56+00:00"
+      },
+      {
+        "title": "Paged Out! Issue #10",
+        "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+        "publishedAt": "2026-12-23T19:59:45+00:00"
+      },
       {
         "title": "The Rising Cost of Securing hyper",
         "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
@@ -148,19 +158,19 @@
         "title": "Fund for Project Maintainers to Make Security Patches",
         "url": "https://www.herodevs.com/sustainability-fund",
         "publishedAt": "2026-12-16T15:15:11+00:00"
-      },
-      {
-        "title": "TunnelVX - A VM-Based Backdoor That Streams Bytecode From The C2 In Realtime",
-        "url": "https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html",
-        "publishedAt": "2026-12-16T01:24:12+00:00"
-      },
-      {
-        "title": "PSA: Upcoming changes to default text format in Qt",
-        "url": "https://www.qt.io/blog/psa-upcoming-changes-to-default-text-format-in-qt",
-        "publishedAt": "2026-12-15T13:58:30+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+        "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+        "publishedAt": "2026-12-23T20:56:29+00:00"
+      },
+      {
+        "title": "Australian agencies pause online services over holidays to thwart hackers",
+        "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+        "publishedAt": "2026-12-23T20:19:22+00:00"
+      },
       {
         "title": "W3C resets all account passwords after hackers breach its systems",
         "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
@@ -220,16 +230,6 @@
         "title": "Archetyp dark web marketplace admin gets nine years in prison",
         "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
         "publishedAt": "2026-12-22T12:17:34+00:00"
-      },
-      {
-        "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
-        "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
-        "publishedAt": "2026-12-22T11:11:31+00:00"
-      },
-      {
-        "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-        "publishedAt": "2026-12-22T10:05:05+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
+      "lastSuccessAt": "2026-12-24T00:29:24.762596+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
+      "lastSuccessAt": "2026-12-24T00:29:24.762596+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
+      "lastSuccessAt": "2026-12-24T00:29:24.762596+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-23T19:06:43.928140+00:00",
+      "lastSuccessAt": "2026-12-24T00:29:24.762596+00:00",
       "ok": true
     }
   }
