@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:07:53.070833+00:00",
+  "updatedAt": "2026-12-24T19:51:59.705951+00:00",
   "articles": [
     {
       "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
@@ -27,7 +27,7 @@
       "publishedAt": "2026-12-23T19:59:45+00:00"
     },
     {
-      "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+      "title": "Build a cryptographic inventory with Cryptogrep",
       "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
       "publishedAt": "2026-12-23T12:00:00+00:00"
     }
@@ -239,7 +239,7 @@
     ],
     "trailofbits": [
       {
-        "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+        "title": "Build a cryptographic inventory with Cryptogrep",
         "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
         "publishedAt": "2026-12-23T12:00:00+00:00"
       },
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-24T19:07:53.070833+00:00",
+      "lastSuccessAt": "2026-12-24T19:51:59.705951+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-24T19:07:53.070833+00:00",
+      "lastSuccessAt": "2026-12-24T19:51:59.705951+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-24T19:07:53.070833+00:00",
+      "lastSuccessAt": "2026-12-24T19:51:59.705951+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-24T19:07:53.070833+00:00",
+      "lastSuccessAt": "2026-12-24T19:51:59.705951+00:00",
       "ok": true
     }
   }

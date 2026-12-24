@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:08:07.304Z",
+  "updatedAt": "2026-12-24T19:52:06.160Z",
   "contributors": [
     {
       "login": "CanerKoyuncu",
@@ -99,7 +99,7 @@
     {
       "login": "simge-yigit",
       "name": "simge yiğit",
-      "commits": 77,
+      "commits": 78,
       "firstContribution": "2025-11-30",
       "repos": [
         "gallipolixyz.github.io",
