@@ -13,6 +13,16 @@ export interface Blog {
 
 export const blogs: Blog[] = [
   {
+    slug: 'madness-writeup',
+    publishedAt: '2026-12-24T15:15:00Z',
+    language: 'tr',
+    title: 'Madness — TryHackMe Write-up',
+    excerpt: 'Bu yazıda TryHackMe’nin Alice Harikalar Diyarı temalı Madness odasını çözüyor; gizli ipuçları, SSH erişimi ve SUID yetki yükseltme adımlarını ele alıyoruz.',
+    author: 'Burak Kıraç',
+    tags: ['TryHackMe', 'Write-up', 'SUID', 'Steganografi'],
+    image: '/blogs/img/tryhackme_madness_writeup/01-nmap-ilk-tarama.png',
+  },
+  {
   slug: 'htb-unified-writeup',
   publishedAt: '2026-12-22T07:40:01Z',
   title: 'HTB Unified Write-up & Log4shell',
