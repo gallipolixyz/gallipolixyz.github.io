@@ -19,6 +19,7 @@ export type AllowedSkill =
   | 'Digital Forensics'
   | 'Network Security'
   | 'AI Security'
+  | 'Mobile Application Security'
   | 'Cloud Security'
   | 'Linux & System Security'
   | 'OSINT'
