@@ -65,6 +65,8 @@ const rawProfiles: GallipoliProfile[] = [
     gid: 'GID-5',
     username: 'simi',
     displayName: 'simi',
+    authorName: 'Simge Yiğit',
+    github: 'simge-yigit',
     role: 'Alpha Team Lead',
     domains: ['Application Security','Mobile Security','Research'],
     image: '/img/simi.jpg',
@@ -93,7 +95,6 @@ const rawProfiles: GallipoliProfile[] = [
     ],
     links: { linkedin: 'https://www.linkedin.com/in/simge-yigit-simiv/' },
   },
- 
   {
     gid: 'GID-6',
     username: 'bade',
