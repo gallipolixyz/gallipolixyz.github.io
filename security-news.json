@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-24T08:58:39.444817+00:00",
+  "updatedAt": "2026-12-24T17:20:23.584534+00:00",
   "articles": [
+    {
+      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "publishedAt": "2026-12-24T14:00:43+00:00"
+    },
+    {
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "publishedAt": "2026-12-24T13:02:50+00:00"
+    },
     {
       "title": "Lock SSH keys to your laptop by using its Trusted Platform Module",
       "url": "https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html",
@@ -10,16 +20,6 @@
       "title": "An 8-year-old Linux kernel flaw gives attackers root access",
       "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
       "publishedAt": "2026-12-23T21:50:56+00:00"
-    },
-    {
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "publishedAt": "2026-12-23T20:56:29+00:00"
-    },
-    {
-      "title": "Australian agencies pause online services over holidays to thwart hackers",
-      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "publishedAt": "2026-12-23T20:19:22+00:00"
     },
     {
       "title": "Paged Out! Issue #10",
@@ -162,6 +162,26 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+        "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+        "publishedAt": "2026-12-24T14:00:43+00:00"
+      },
+      {
+        "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+        "publishedAt": "2026-12-24T13:02:50+00:00"
+      },
+      {
+        "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+        "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+        "publishedAt": "2026-12-24T10:50:25+00:00"
+      },
+      {
+        "title": "MongoDB warns of critical flaw enabling admin password resets",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+        "publishedAt": "2026-12-24T09:49:51+00:00"
+      },
+      {
         "title": "Casio says Yotpo breach exposed 1.35 million customer records",
         "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
         "publishedAt": "2026-12-23T20:56:29+00:00"
@@ -215,21 +235,6 @@
         "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
         "publishedAt": "2026-12-22T21:25:12+00:00"
-      },
-      {
-        "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
-        "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
-        "publishedAt": "2026-12-22T16:32:08+00:00"
-      },
-      {
-        "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-        "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
-        "publishedAt": "2026-12-22T15:36:47+00:00"
-      },
-      {
-        "title": "Archetyp dark web marketplace admin gets nine years in prison",
-        "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
-        "publishedAt": "2026-12-22T12:17:34+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-24T08:58:39.444817+00:00",
+      "lastSuccessAt": "2026-12-24T17:20:23.584534+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-24T08:58:39.444817+00:00",
+      "lastSuccessAt": "2026-12-24T17:20:23.584534+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-24T08:58:39.444817+00:00",
+      "lastSuccessAt": "2026-12-24T17:20:23.584534+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-24T08:58:39.444817+00:00",
+      "lastSuccessAt": "2026-12-24T17:20:23.584534+00:00",
       "ok": true
     }
   }
