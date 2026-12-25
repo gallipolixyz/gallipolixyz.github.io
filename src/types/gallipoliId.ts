@@ -16,6 +16,7 @@ export type AllowedSkill =
   | 'Code Review'
   | 'Vulnerability Research'
   | 'Offensive Security'
+  | 'Defensive Security'
   | 'Digital Forensics'
   | 'Network Security'
   | 'AI Security'
