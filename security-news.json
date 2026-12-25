@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:48:33.153298+00:00",
+  "updatedAt": "2026-12-25T21:22:49.067047+00:00",
   "articles": [
     {
       "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
+      "lastSuccessAt": "2026-12-25T21:22:49.067047+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
+      "lastSuccessAt": "2026-12-25T21:22:49.067047+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
+      "lastSuccessAt": "2026-12-25T21:22:49.067047+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
+      "lastSuccessAt": "2026-12-25T21:22:49.067047+00:00",
       "ok": true
     }
   }
