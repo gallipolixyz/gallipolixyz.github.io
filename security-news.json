@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-25T06:23:31.189890+00:00",
+  "updatedAt": "2026-12-25T15:48:33.153298+00:00",
   "articles": [
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "publishedAt": "2026-12-25T15:21:32+00:00"
+    },
+    {
+      "title": "ZeroTier data security incident",
+      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+      "publishedAt": "2026-12-25T07:32:57+00:00"
+    },
     {
       "title": "AirDrop Me If You Can",
       "url": "https://calif.io/research/airdrop",
@@ -17,19 +27,9 @@
       "publishedAt": "2026-12-24T20:11:52+00:00"
     },
     {
-      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-      "publishedAt": "2026-12-24T14:00:43+00:00"
-    },
-    {
       "title": "Lock SSH keys to your laptop by using its Trusted Platform Module",
       "url": "https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html",
       "publishedAt": "2026-12-24T08:18:22+00:00"
-    },
-    {
-      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-      "publishedAt": "2026-12-23T21:50:56+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "ZeroTier data security incident",
+        "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+        "publishedAt": "2026-12-25T07:32:57+00:00"
+      },
       {
         "title": "AirDrop Me If You Can",
         "url": "https://calif.io/research/airdrop",
@@ -153,14 +158,14 @@
         "title": "Upcoming Critical PHP Security Release",
         "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
         "publishedAt": "2026-12-16T23:51:47+00:00"
-      },
-      {
-        "title": "MariaDB Post-Auth RCE",
-        "url": "https://brosu.dev/posts/mariadb-postauth-rce/",
-        "publishedAt": "2026-12-16T23:22:38+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+        "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+        "publishedAt": "2026-12-25T15:21:32+00:00"
+      },
       {
         "title": "Singapore healthcare data breach impacts 1.1 million people",
         "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
@@ -230,11 +235,6 @@
         "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
         "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
         "publishedAt": "2026-12-23T08:30:49+00:00"
-      },
-      {
-        "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-        "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-        "publishedAt": "2026-12-22T22:32:06+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
+      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
+      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
+      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
+      "lastSuccessAt": "2026-12-25T15:48:33.153298+00:00",
       "ok": true
     }
   }
