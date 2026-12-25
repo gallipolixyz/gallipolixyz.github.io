@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:03:16.281519+00:00",
+  "updatedAt": "2026-12-25T06:23:31.189890+00:00",
   "articles": [
     {
       "title": "AirDrop Me If You Can",
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-24T23:03:16.281519+00:00",
+      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-24T23:03:16.281519+00:00",
+      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-24T23:03:16.281519+00:00",
+      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-24T23:03:16.281519+00:00",
+      "lastSuccessAt": "2026-12-25T06:23:31.189890+00:00",
       "ok": true
     }
   }
