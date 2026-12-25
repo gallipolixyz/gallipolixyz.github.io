@@ -12,6 +12,16 @@ export interface Blog {
 }
 
 export const blogs: Blog[] = [
+   {
+    slug: 'bilge',
+    publishedAt: '2026-12-26T18:00:00Z',
+    language: 'tr',
+    title: 'TÜBİTAK BİLGE: Türkçe Yapay Zekâ Modellerinde Yeni Bir Adım',
+    excerpt: 'TÜBİTAK tarafından geliştirilen BİLGE\'yi, Türkçe odaklı yapay zekâ yaklaşımını, teknik özelliklerini ve geliştiricilere sunduğu imkânlarıyla yakından inceliyoruz.',
+    author: 'Güven Emre Keskin',
+    tags: ['AI', 'LLM', 'Yapay Zeka', 'Open Source', 'Açık Kaynak'],
+    image: '/blogs/img/bilge/bilge_banner.png',
+  },
   {
     slug: 'madness-writeup',
     publishedAt: '2026-12-24T15:15:00Z',
