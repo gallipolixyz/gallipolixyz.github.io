@@ -71,7 +71,7 @@ const rawProfiles: GallipoliProfile[] = [
       articleEvidence('modsecurity', ['Defensive Security','Technical Writing']),
       articleEvidence('network-devices', ['Defensive Security','Technical Writing','Network Security']),
       articleEvidence('lazarus', ['Defensive Security','Technical Writing']),
-
+      articleEvidence('bilge', ['Technical Writing']),
     ],
     links: { linkedin: 'https://www.linkedin.com/in/güven-emre-keskin-553160294/' },
   },
