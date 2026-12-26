@@ -1,10 +1,15 @@
 {
-  "updatedAt": "2026-12-26T11:04:45.729330+00:00",
+  "updatedAt": "2026-12-26T17:44:02.330022+00:00",
   "articles": [
     {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "publishedAt": "2026-12-25T15:21:32+00:00"
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "publishedAt": "2026-12-26T16:49:38+00:00"
+    },
+    {
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "publishedAt": "2026-12-26T15:32:34+00:00"
     },
     {
       "title": "ZeroTier data security incident",
@@ -15,11 +20,6 @@
       "title": "AirDrop Me If You Can",
       "url": "https://calif.io/research/airdrop",
       "publishedAt": "2026-12-24T22:22:00+00:00"
-    },
-    {
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "publishedAt": "2026-12-24T20:35:45+00:00"
     },
     {
       "title": "backdoor in upstream anacron since Dec 2025",
@@ -162,6 +162,21 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+        "publishedAt": "2026-12-26T16:49:38+00:00"
+      },
+      {
+        "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+        "publishedAt": "2026-12-26T15:32:34+00:00"
+      },
+      {
+        "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+        "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+        "publishedAt": "2026-12-26T14:31:40+00:00"
+      },
+      {
         "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
         "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
         "publishedAt": "2026-12-25T15:21:32+00:00"
@@ -220,21 +235,6 @@
         "title": "Game marketplace itch.io discloses data breach affecting early users",
         "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
         "publishedAt": "2026-12-23T13:54:39+00:00"
-      },
-      {
-        "title": "Financial services giant Voya discloses data breach affecting advisors",
-        "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
-        "publishedAt": "2026-12-23T10:40:05+00:00"
-      },
-      {
-        "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-        "publishedAt": "2026-12-23T09:34:17+00:00"
-      },
-      {
-        "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
-        "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
-        "publishedAt": "2026-12-23T08:30:49+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-26T11:04:45.729330+00:00",
+      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-26T11:04:45.729330+00:00",
+      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-26T11:04:45.729330+00:00",
+      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-26T11:04:45.729330+00:00",
+      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
       "ok": true
     }
   }
