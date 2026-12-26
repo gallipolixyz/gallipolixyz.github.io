@@ -6,6 +6,20 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Kriptoloji: Sezar Şifresinden Kuantum Sonrası Algoritmalara</title>
+    <link>https://gallipoli.xyz/blog/kriptoloji/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/kriptoloji/</guid>
+    <description>Kriptolojinin temellerinden Sezar şifresine, AES ve TLS 1.3’ten kuantum sonrası kriptografi standartlarına kadar güvenli iletişimin nasıl çalıştığını ve nerede kırıldığını inceliyoruz.</description>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Abdulkadir Kayacan</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>Kriptoloji</category>
+    <category>Kriptografi</category>
+    <category>Kuantum Sonrası</category>
+    <category>TLS</category>
+    <category>Siber Güvenlik</category>
+  </item>
+  <item>
     <title>Madness — TryHackMe Write-up</title>
     <link>https://gallipoli.xyz/blog/madness-writeup/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/madness-writeup/</guid>
@@ -384,19 +398,6 @@
     <category>RCE</category>
     <category>Node.js</category>
     <category>Linux</category>
-  </item>
-  <item>
-    <title>SSRF: Sunucuyu Kendi Silahına Çevirmek</title>
-    <link>https://gallipoli.xyz/blog/ssrf-sunucuyu-silahlandirmak/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/ssrf-sunucuyu-silahlandirmak/</guid>
-    <description>Server-Side Request Forgery (SSRF) nedir, nasıl çalışır ve nasıl önlenir — örneklerle.</description>
-    <pubDate>Fri, 18 Sep 2026 15:00:30 GMT</pubDate>
-    <dc:creator>Burak Kıraç</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>SSRF</category>
-    <category>Web Security</category>
-    <category>OWASP</category>
-    <category>Cloud Security</category>
   </item>
 </channel>
 </rss>
