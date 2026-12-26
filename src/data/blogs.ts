@@ -13,6 +13,16 @@ export interface Blog {
 
 export const blogs: Blog[] = [
   {
+    slug: 'kriptoloji',
+    publishedAt: '2026-12-25T09:00:00Z',
+    language: 'tr',
+    title: 'Kriptoloji: Sezar Şifresinden Kuantum Sonrası Algoritmalara',
+    excerpt: 'Kriptolojinin temellerinden Sezar şifresine, AES ve TLS 1.3’ten kuantum sonrası kriptografi standartlarına kadar güvenli iletişimin nasıl çalıştığını ve nerede kırıldığını inceliyoruz.',
+    author: 'Abdulkadir Kayacan',
+    tags: ['Kriptoloji', 'Kriptografi', 'Kuantum Sonrası', 'TLS', 'Siber Güvenlik'],
+    image: '/blogs/img/kriptoloji/1.jpeg',
+  },
+  {
     slug: 'madness-writeup',
     publishedAt: '2026-12-24T15:15:00Z',
     language: 'tr',
