@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T17:44:02.330022+00:00",
+  "updatedAt": "2026-12-26T21:15:18.076532+00:00",
   "articles": [
     {
       "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
+      "lastSuccessAt": "2026-12-26T21:15:18.076532+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
+      "lastSuccessAt": "2026-12-26T21:15:18.076532+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
+      "lastSuccessAt": "2026-12-26T21:15:18.076532+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-26T17:44:02.330022+00:00",
+      "lastSuccessAt": "2026-12-26T21:15:18.076532+00:00",
       "ok": true
     }
   }
