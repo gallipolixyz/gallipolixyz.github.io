@@ -6,6 +6,20 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>TÜBİTAK BİLGE: Türkçe Yapay Zekâ Modellerinde Yeni Bir Adım</title>
+    <link>https://gallipoli.xyz/blog/bilge/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/bilge/</guid>
+    <description>TÜBİTAK tarafından geliştirilen BİLGE&#39;yi, Türkçe odaklı yapay zekâ yaklaşımını, teknik özelliklerini ve geliştiricilere sunduğu imkânlarıyla yakından inceliyoruz.</description>
+    <pubDate>Sat, 26 Dec 2026 18:00:00 GMT</pubDate>
+    <dc:creator>Güven Emre Keskin</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>AI</category>
+    <category>LLM</category>
+    <category>Yapay Zeka</category>
+    <category>Open Source</category>
+    <category>Açık Kaynak</category>
+  </item>
+  <item>
     <title>Kriptoloji: Sezar Şifresinden Kuantum Sonrası Algoritmalara</title>
     <link>https://gallipoli.xyz/blog/kriptoloji/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/kriptoloji/</guid>
@@ -384,20 +398,6 @@
     <category>SQLi</category>
     <category>Web Security</category>
     <category>Log Analysis</category>
-  </item>
-  <item>
-    <title>Reactor: Sıfır Tıklamalı Bir RCE&#39;den Root Shell&#39;e</title>
-    <link>https://gallipoli.xyz/blog/htb-reactor-writeup/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/htb-reactor-writeup/</guid>
-    <description>HTB Reactor makinesini CVE-2025-55182 ve Node.js debug portu ile root etme süreci.</description>
-    <pubDate>Fri, 18 Sep 2026 15:05:28 GMT</pubDate>
-    <dc:creator>Burak Kıraç</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>HTB</category>
-    <category>CTF</category>
-    <category>RCE</category>
-    <category>Node.js</category>
-    <category>Linux</category>
   </item>
 </channel>
 </rss>
