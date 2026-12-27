@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:59:47.062849+00:00",
+  "updatedAt": "2026-12-27T22:26:30.671271+00:00",
   "articles": [
     {
       "title": "Vodafone data breach exposes banking details of some UK customers",
@@ -58,11 +58,6 @@
         "title": "Lock SSH keys to your laptop by using its Trusted Platform Module",
         "url": "https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html",
         "publishedAt": "2026-12-24T08:18:22+00:00"
-      },
-      {
-        "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-        "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-        "publishedAt": "2026-12-23T21:50:56+00:00"
       },
       {
         "title": "Paged Out! Issue #10",
@@ -158,6 +153,11 @@
         "title": "Upcoming Critical PHP Security Release",
         "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
         "publishedAt": "2026-12-16T23:51:47+00:00"
+      },
+      {
+        "title": "MariaDB Post-Auth RCE",
+        "url": "https://brosu.dev/posts/mariadb-postauth-rce/",
+        "publishedAt": "2026-12-16T23:22:38+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
+      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
+      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
+      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
+      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
       "ok": true
     }
   }
