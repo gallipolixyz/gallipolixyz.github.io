@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-27T08:58:31.395124+00:00",
+  "updatedAt": "2026-12-27T16:59:47.062849+00:00",
   "articles": [
     {
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "publishedAt": "2026-12-26T16:49:38+00:00"
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "publishedAt": "2026-12-27T16:40:59+00:00"
     },
     {
-      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "publishedAt": "2026-12-26T15:32:34+00:00"
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "publishedAt": "2026-12-27T15:37:46+00:00"
     },
     {
       "title": "ZeroTier data security incident",
@@ -162,6 +162,16 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Vodafone data breach exposes banking details of some UK customers",
+        "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+        "publishedAt": "2026-12-27T16:40:59+00:00"
+      },
+      {
+        "title": "Rogers warns of data breach impacting internet and TV customers",
+        "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+        "publishedAt": "2026-12-27T15:37:46+00:00"
+      },
+      {
         "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
         "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
         "publishedAt": "2026-12-26T16:49:38+00:00"
@@ -225,16 +235,6 @@
         "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
         "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
         "publishedAt": "2026-12-23T17:40:49+00:00"
-      },
-      {
-        "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-        "publishedAt": "2026-12-23T15:00:10+00:00"
-      },
-      {
-        "title": "Game marketplace itch.io discloses data breach affecting early users",
-        "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
-        "publishedAt": "2026-12-23T13:54:39+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-27T08:58:31.395124+00:00",
+      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-27T08:58:31.395124+00:00",
+      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-27T08:58:31.395124+00:00",
+      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-27T08:58:31.395124+00:00",
+      "lastSuccessAt": "2026-12-27T16:59:47.062849+00:00",
       "ok": true
     }
   }
