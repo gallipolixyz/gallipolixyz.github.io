@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:26:30.671271+00:00",
+  "updatedAt": "2026-12-28T06:54:26.528026+00:00",
   "articles": [
     {
       "title": "Vodafone data breach exposes banking details of some UK customers",
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
+      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
+      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
+      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-27T22:26:30.671271+00:00",
+      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
       "ok": true
     }
   }
