@@ -1,15 +1,25 @@
 {
-  "updatedAt": "2026-12-28T06:54:26.528026+00:00",
+  "updatedAt": "2026-12-28T19:13:36.522795+00:00",
   "articles": [
     {
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "publishedAt": "2026-12-27T16:40:59+00:00"
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "publishedAt": "2026-12-28T15:45:22+00:00"
     },
     {
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "publishedAt": "2026-12-27T15:37:46+00:00"
+      "title": "Jucheware: Inside the Everyday Software of North Korean IT Workers [Video]",
+      "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
+      "publishedAt": "2026-12-28T15:29:19+00:00"
+    },
+    {
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "publishedAt": "2026-12-28T15:23:54+00:00"
+    },
+    {
+      "title": "Insecure RSA Keys in China's Passport-issuing certificates",
+      "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
+      "publishedAt": "2026-12-28T11:08:43+00:00"
     },
     {
       "title": "ZeroTier data security incident",
@@ -20,25 +30,25 @@
       "title": "AirDrop Me If You Can",
       "url": "https://calif.io/research/airdrop",
       "publishedAt": "2026-12-24T22:22:00+00:00"
-    },
-    {
-      "title": "backdoor in upstream anacron since Dec 2025",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-      "publishedAt": "2026-12-24T20:11:52+00:00"
-    },
-    {
-      "title": "Lock SSH keys to your laptop by using its Trusted Platform Module",
-      "url": "https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html",
-      "publishedAt": "2026-12-24T08:18:22+00:00"
     }
   ],
   "alert": {
-    "title": "Quantum CatDV · CVE-2026-156442",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
-    "dateAdded": "2026-12-23"
+    "title": "SonicWall SMA1000 Appliances · CVE-2026-152654",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+    "dateAdded": "2026-12-28"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Jucheware: Inside the Everyday Software of North Korean IT Workers [Video]",
+        "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
+        "publishedAt": "2026-12-28T15:29:19+00:00"
+      },
+      {
+        "title": "Insecure RSA Keys in China's Passport-issuing certificates",
+        "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
+        "publishedAt": "2026-12-28T11:08:43+00:00"
+      },
       {
         "title": "ZeroTier data security incident",
         "url": "https://status.zerotier.com/posts/details/PEAUZTB",
@@ -148,19 +158,29 @@
         "title": "Oracle24Shell",
         "url": "https://oracle24shell.com/",
         "publishedAt": "2026-12-17T10:21:53+00:00"
-      },
-      {
-        "title": "Upcoming Critical PHP Security Release",
-        "url": "https://www.php.net/archive/2026.php#2026-12-16-1",
-        "publishedAt": "2026-12-16T23:51:47+00:00"
-      },
-      {
-        "title": "MariaDB Post-Auth RCE",
-        "url": "https://brosu.dev/posts/mariadb-postauth-rce/",
-        "publishedAt": "2026-12-16T23:22:38+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Mistral AI discloses breach, asks users to rotate credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+        "publishedAt": "2026-12-28T15:45:22+00:00"
+      },
+      {
+        "title": "Anthropic removes Claude app system scanner after privacy backlash",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+        "publishedAt": "2026-12-28T15:23:54+00:00"
+      },
+      {
+        "title": "Microsoft to disable Exchange Online basic auth by default in January",
+        "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+        "publishedAt": "2026-12-28T14:39:18+00:00"
+      },
+      {
+        "title": "Academic publishing giant Springer Nature hit by cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+        "publishedAt": "2026-12-28T12:23:41+00:00"
+      },
       {
         "title": "Vodafone data breach exposes banking details of some UK customers",
         "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
@@ -210,31 +230,6 @@
         "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
         "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
         "publishedAt": "2026-12-24T10:50:25+00:00"
-      },
-      {
-        "title": "MongoDB warns of critical flaw enabling admin password resets",
-        "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-        "publishedAt": "2026-12-24T09:49:51+00:00"
-      },
-      {
-        "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-        "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-        "publishedAt": "2026-12-23T20:56:29+00:00"
-      },
-      {
-        "title": "Australian agencies pause online services over holidays to thwart hackers",
-        "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-        "publishedAt": "2026-12-23T20:19:22+00:00"
-      },
-      {
-        "title": "W3C resets all account passwords after hackers breach its systems",
-        "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-        "publishedAt": "2026-12-23T18:33:14+00:00"
-      },
-      {
-        "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-        "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-        "publishedAt": "2026-12-23T17:40:49+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
+      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
+      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
+      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-28T06:54:26.528026+00:00",
+      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
       "ok": true
     }
   }
