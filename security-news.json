@@ -1,10 +1,25 @@
 {
-  "updatedAt": "2026-12-28T19:13:36.522795+00:00",
+  "updatedAt": "2026-12-29T03:03:13.871358+00:00",
   "articles": [
     {
-      "title": "Mistral AI discloses breach, asks users to rotate credentials",
-      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-      "publishedAt": "2026-12-28T15:45:22+00:00"
+      "title": "The recovery of the Morris Worm's original source code, after 38 years",
+      "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+      "publishedAt": "2026-12-29T02:54:04+00:00"
+    },
+    {
+      "title": "Using Merkle trees as a final line of defense (and a challenge!)",
+      "url": "https://blog.magnolia-ca.eu/signer/",
+      "publishedAt": "2026-12-29T02:09:25+00:00"
+    },
+    {
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "publishedAt": "2026-12-28T22:51:08+00:00"
+    },
+    {
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "publishedAt": "2026-12-28T21:37:41+00:00"
     },
     {
       "title": "Jucheware: Inside the Everyday Software of North Korean IT Workers [Video]",
@@ -12,24 +27,9 @@
       "publishedAt": "2026-12-28T15:29:19+00:00"
     },
     {
-      "title": "Anthropic removes Claude app system scanner after privacy backlash",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-      "publishedAt": "2026-12-28T15:23:54+00:00"
-    },
-    {
       "title": "Insecure RSA Keys in China's Passport-issuing certificates",
       "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
       "publishedAt": "2026-12-28T11:08:43+00:00"
-    },
-    {
-      "title": "ZeroTier data security incident",
-      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
-      "publishedAt": "2026-12-25T07:32:57+00:00"
-    },
-    {
-      "title": "AirDrop Me If You Can",
-      "url": "https://calif.io/research/airdrop",
-      "publishedAt": "2026-12-24T22:22:00+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,16 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "The recovery of the Morris Worm's original source code, after 38 years",
+        "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+        "publishedAt": "2026-12-29T02:54:04+00:00"
+      },
+      {
+        "title": "Using Merkle trees as a final line of defense (and a challenge!)",
+        "url": "https://blog.magnolia-ca.eu/signer/",
+        "publishedAt": "2026-12-29T02:09:25+00:00"
+      },
       {
         "title": "Jucheware: Inside the Everyday Software of North Korean IT Workers [Video]",
         "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
@@ -148,19 +158,24 @@
         "title": "Engineering for Continuity in RPKI Certification",
         "url": "https://labs.ripe.net/author/job/engineering-for-continuity-in-rpki-certification/",
         "publishedAt": "2026-12-17T20:54:21+00:00"
-      },
-      {
-        "title": "Technical analysis of the November 2026 security incident",
-        "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
-        "publishedAt": "2026-12-17T17:29:52+00:00"
-      },
-      {
-        "title": "Oracle24Shell",
-        "url": "https://oracle24shell.com/",
-        "publishedAt": "2026-12-17T10:21:53+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Japan suspends some online services after My Number Portal breach",
+        "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+        "publishedAt": "2026-12-28T22:51:08+00:00"
+      },
+      {
+        "title": "Blackboard confirms security breach behind global LMS outage",
+        "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+        "publishedAt": "2026-12-28T21:37:41+00:00"
+      },
+      {
+        "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+        "publishedAt": "2026-12-28T19:59:35+00:00"
+      },
       {
         "title": "Mistral AI discloses breach, asks users to rotate credentials",
         "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
@@ -215,21 +230,6 @@
         "title": "Singapore healthcare data breach impacts 1.1 million people",
         "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
         "publishedAt": "2026-12-24T20:35:45+00:00"
-      },
-      {
-        "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-        "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-        "publishedAt": "2026-12-24T14:00:43+00:00"
-      },
-      {
-        "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-        "publishedAt": "2026-12-24T13:02:50+00:00"
-      },
-      {
-        "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-        "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-        "publishedAt": "2026-12-24T10:50:25+00:00"
       }
     ],
     "trailofbits": [
@@ -439,19 +439,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
+      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
+      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
+      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-28T19:13:36.522795+00:00",
+      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
       "ok": true
     }
   }
