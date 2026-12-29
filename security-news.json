@@ -1,44 +1,69 @@
 {
-  "updatedAt": "2026-12-29T12:45:35.982277+00:00",
+  "updatedAt": "2026-12-29T21:18:48.628732+00:00",
   "articles": [
     {
-      "title": "Red Hat takes Ansible Galaxy offline following security breach",
-      "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
-      "publishedAt": "2026-12-29T12:28:42+00:00"
+      "title": "glibc local privilege escalation bug",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "publishedAt": "2026-12-29T20:41:35+00:00"
     },
     {
-      "title": "Microsoft Defender fails to block malicious sites on iPhones",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
-      "publishedAt": "2026-12-29T10:56:50+00:00"
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+      "publishedAt": "2026-12-29T20:36:45+00:00"
     },
     {
-      "title": "The recovery of the Morris Worm's original source code, after 38 years",
-      "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
-      "publishedAt": "2026-12-29T02:54:04+00:00"
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "publishedAt": "2026-12-29T19:17:32+00:00"
     },
     {
-      "title": "Using Merkle trees as a final line of defense (and a challenge!)",
-      "url": "https://blog.magnolia-ca.eu/signer/",
-      "publishedAt": "2026-12-29T02:09:25+00:00"
+      "title": "When a Google AI Overview sends you to Baidu URLs and… there's something “strange”",
+      "url": "https://www.mjcachon.com/en/blog/ai-overviews-baidu/",
+      "publishedAt": "2026-12-29T17:59:41+00:00"
     },
     {
-      "title": "Jucheware: Inside the Everyday Software of North Korean IT Workers [Video]",
-      "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
-      "publishedAt": "2026-12-28T15:29:19+00:00"
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "publishedAt": "2026-12-29T17:48:51+00:00"
     },
     {
-      "title": "Insecure RSA Keys in China's Passport-issuing certificates",
-      "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
-      "publishedAt": "2026-12-28T11:08:43+00:00"
+      "title": "The rising threat of destructive embedded wiper malware against critical infrastructure",
+      "url": "https://streaming.media.ccc.de/40c3/relive/54799172-8fe8-5049-854c-e37132393760",
+      "publishedAt": "2026-12-29T16:46:41+00:00"
     }
   ],
   "alert": {
-    "title": "SonicWall SMA1000 Appliances · CVE-2026-152654",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
-    "dateAdded": "2026-12-28"
+    "title": "Validator Nu.Validator · CVE-2026-161211",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211",
+    "dateAdded": "2026-12-29"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "glibc local privilege escalation bug",
+        "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+        "publishedAt": "2026-12-29T20:41:35+00:00"
+      },
+      {
+        "title": "When a Google AI Overview sends you to Baidu URLs and… there's something “strange”",
+        "url": "https://www.mjcachon.com/en/blog/ai-overviews-baidu/",
+        "publishedAt": "2026-12-29T17:59:41+00:00"
+      },
+      {
+        "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+        "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+        "publishedAt": "2026-12-29T17:48:51+00:00"
+      },
+      {
+        "title": "The rising threat of destructive embedded wiper malware against critical infrastructure",
+        "url": "https://streaming.media.ccc.de/40c3/relive/54799172-8fe8-5049-854c-e37132393760",
+        "publishedAt": "2026-12-29T16:46:41+00:00"
+      },
+      {
+        "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "publishedAt": "2026-12-29T15:03:43+00:00"
+      },
       {
         "title": "The recovery of the Morris Worm's original source code, after 38 years",
         "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
@@ -133,34 +158,34 @@
         "title": "XMPP Channel Binding",
         "url": "https://blog.prosody.im/channel-binding/",
         "publishedAt": "2026-12-19T10:50:04+00:00"
-      },
-      {
-        "title": "OpenWrt: Changes to the Security Support Policy",
-        "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
-        "publishedAt": "2026-12-19T02:05:49+00:00"
-      },
-      {
-        "title": "Formally Verifying Signal's Security at the Machine-Code Level",
-        "url": "https://arxiv.org/abs/2612.26424",
-        "publishedAt": "2026-12-18T10:58:13+00:00"
-      },
-      {
-        "title": "ObfusCache: Fast and Secure LLC Caches via Spatial Windows",
-        "url": "https://gruss.cc/files/obfuscache.pdf",
-        "publishedAt": "2026-12-18T08:01:08+00:00"
-      },
-      {
-        "title": "macOS securityd hands the System keychain master key to any process",
-        "url": "https://seriot.ch/security/macos_securityd_system.html",
-        "publishedAt": "2026-12-17T22:02:08+00:00"
-      },
-      {
-        "title": "Engineering for Continuity in RPKI Certification",
-        "url": "https://labs.ripe.net/author/job/engineering-for-continuity-in-rpki-certification/",
-        "publishedAt": "2026-12-17T20:54:21+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "publishedAt": "2026-12-29T20:36:45+00:00"
+      },
+      {
+        "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+        "publishedAt": "2026-12-29T19:17:32+00:00"
+      },
+      {
+        "title": "Wyoming declares state of emergency after flood of cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+        "publishedAt": "2026-12-29T16:32:43+00:00"
+      },
+      {
+        "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+        "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+        "publishedAt": "2026-12-29T15:00:16+00:00"
+      },
+      {
+        "title": "Hidden Claude Code data collector used on less than 10% of users",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+        "publishedAt": "2026-12-29T14:43:10+00:00"
+      },
       {
         "title": "Red Hat takes Ansible Galaxy offline following security breach",
         "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
@@ -210,26 +235,6 @@
         "title": "Microsoft to disable Exchange Online basic auth by default in January",
         "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
         "publishedAt": "2026-12-28T14:39:18+00:00"
-      },
-      {
-        "title": "Academic publishing giant Springer Nature hit by cyberattack",
-        "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
-        "publishedAt": "2026-12-28T12:23:41+00:00"
-      },
-      {
-        "title": "Vodafone data breach exposes banking details of some UK customers",
-        "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-        "publishedAt": "2026-12-27T16:40:59+00:00"
-      },
-      {
-        "title": "Rogers warns of data breach impacting internet and TV customers",
-        "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-        "publishedAt": "2026-12-27T15:37:46+00:00"
-      },
-      {
-        "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-        "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-        "publishedAt": "2026-12-26T16:49:38+00:00"
       }
     ],
     "trailofbits": [
@@ -381,13 +386,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -426,32 +431,32 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "Executive Summary: Defending against China-nexus covert networks of compromised devices",
-        "url": "https://www.ncsc.gov.uk/news/executive-summary-defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "title": "NCSC: Leave passwords in the past - passkeys are the future",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       },
       {
-        "title": "Defending against China-nexus covert networks of compromised devices",
-        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
+        "title": "International cyber agencies share fresh advice to defend against China-linked covert networks",
+        "url": "https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       }
     ]
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
+      "lastSuccessAt": "2026-12-29T21:18:48.628732+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
+      "lastSuccessAt": "2026-12-29T21:18:48.628732+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
+      "lastSuccessAt": "2026-12-29T21:18:48.628732+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
+      "lastSuccessAt": "2026-12-29T21:18:48.628732+00:00",
       "ok": true
     }
   }
