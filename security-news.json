@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-29T03:03:13.871358+00:00",
+  "updatedAt": "2026-12-29T12:45:35.982277+00:00",
   "articles": [
+    {
+      "title": "Red Hat takes Ansible Galaxy offline following security breach",
+      "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+      "publishedAt": "2026-12-29T12:28:42+00:00"
+    },
+    {
+      "title": "Microsoft Defender fails to block malicious sites on iPhones",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "publishedAt": "2026-12-29T10:56:50+00:00"
+    },
     {
       "title": "The recovery of the Morris Worm's original source code, after 38 years",
       "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
@@ -10,16 +20,6 @@
       "title": "Using Merkle trees as a final line of defense (and a challenge!)",
       "url": "https://blog.magnolia-ca.eu/signer/",
       "publishedAt": "2026-12-29T02:09:25+00:00"
-    },
-    {
-      "title": "Japan suspends some online services after My Number Portal breach",
-      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-      "publishedAt": "2026-12-28T22:51:08+00:00"
-    },
-    {
-      "title": "Blackboard confirms security breach behind global LMS outage",
-      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-      "publishedAt": "2026-12-28T21:37:41+00:00"
     },
     {
       "title": "Jucheware: Inside the Everyday Software of North Korean IT Workers [Video]",
@@ -162,6 +162,26 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Red Hat takes Ansible Galaxy offline following security breach",
+        "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+        "publishedAt": "2026-12-29T12:28:42+00:00"
+      },
+      {
+        "title": "Microsoft Defender fails to block malicious sites on iPhones",
+        "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+        "publishedAt": "2026-12-29T10:56:50+00:00"
+      },
+      {
+        "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+        "publishedAt": "2026-12-29T09:16:32+00:00"
+      },
+      {
+        "title": "Citrix discloses breach, urges customers to rotate credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+        "publishedAt": "2026-12-29T08:14:58+00:00"
+      },
+      {
         "title": "Japan suspends some online services after My Number Portal breach",
         "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
         "publishedAt": "2026-12-28T22:51:08+00:00"
@@ -210,26 +230,6 @@
         "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
         "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
         "publishedAt": "2026-12-26T16:49:38+00:00"
-      },
-      {
-        "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-        "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-        "publishedAt": "2026-12-26T15:32:34+00:00"
-      },
-      {
-        "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
-        "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-        "publishedAt": "2026-12-26T14:31:40+00:00"
-      },
-      {
-        "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-        "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-        "publishedAt": "2026-12-25T15:21:32+00:00"
-      },
-      {
-        "title": "Singapore healthcare data breach impacts 1.1 million people",
-        "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-        "publishedAt": "2026-12-24T20:35:45+00:00"
       }
     ],
     "trailofbits": [
@@ -381,13 +381,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -426,32 +426,32 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "NCSC: Leave passwords in the past - passkeys are the future",
-        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
+        "title": "Executive Summary: Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/executive-summary-defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       },
       {
-        "title": "International cyber agencies share fresh advice to defend against China-linked covert networks",
-        "url": "https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks",
+        "title": "Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       }
     ]
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
+      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
+      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
+      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-29T03:03:13.871358+00:00",
+      "lastSuccessAt": "2026-12-29T12:45:35.982277+00:00",
       "ok": true
     }
   }
