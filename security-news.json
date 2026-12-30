@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-30T02:46:41.731395+00:00",
+  "updatedAt": "2026-12-30T11:59:05.321410+00:00",
   "articles": [
+    {
+      "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+      "publishedAt": "2026-12-30T09:16:32+00:00"
+    },
+    {
+      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+      "publishedAt": "2026-12-30T08:14:11+00:00"
+    },
+    {
+      "title": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice",
+      "url": "https://pentester.ca/blog/troomi",
+      "publishedAt": "2026-12-30T06:40:17+00:00"
+    },
     {
       "title": "File descriptors with strings attached",
       "url": "https://lwn.net/SubscriberLink/1114754/fc455c25ce466a37/",
@@ -15,21 +30,6 @@
       "title": "glibc local privilege escalation bug",
       "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
       "publishedAt": "2026-12-29T20:41:35+00:00"
-    },
-    {
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "publishedAt": "2026-12-29T20:36:45+00:00"
-    },
-    {
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "publishedAt": "2026-12-29T19:17:32+00:00"
-    },
-    {
-      "title": "When a Google AI Overview sends you to Baidu URLs and… there's something “strange”",
-      "url": "https://www.mjcachon.com/en/blog/ai-overviews-baidu/",
-      "publishedAt": "2026-12-29T17:59:41+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,11 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice",
+        "url": "https://pentester.ca/blog/troomi",
+        "publishedAt": "2026-12-30T06:40:17+00:00"
+      },
       {
         "title": "File descriptors with strings attached",
         "url": "https://lwn.net/SubscriberLink/1114754/fc455c25ce466a37/",
@@ -153,14 +158,19 @@
         "title": "Pwning the Wii: Contentbomb",
         "url": "https://layle.me/posts/contentbomb/",
         "publishedAt": "2026-12-20T08:49:29+00:00"
-      },
-      {
-        "title": "Nitrokey is now FIDO Level 2 certified",
-        "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
-        "publishedAt": "2026-12-19T21:14:39+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+        "publishedAt": "2026-12-30T09:16:32+00:00"
+      },
+      {
+        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+        "publishedAt": "2026-12-30T08:14:11+00:00"
+      },
       {
         "title": "PaperCut patches seven flaws exploited in zero-day attacks",
         "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
@@ -225,16 +235,6 @@
         "title": "Mistral AI discloses breach, asks users to rotate credentials",
         "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
         "publishedAt": "2026-12-28T15:45:22+00:00"
-      },
-      {
-        "title": "Anthropic removes Claude app system scanner after privacy backlash",
-        "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-        "publishedAt": "2026-12-28T15:23:54+00:00"
-      },
-      {
-        "title": "Microsoft to disable Exchange Online basic auth by default in January",
-        "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
-        "publishedAt": "2026-12-28T14:39:18+00:00"
       }
     ],
     "trailofbits": [
@@ -386,13 +386,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -431,32 +431,32 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "NCSC: Leave passwords in the past - passkeys are the future",
-        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
+        "title": "Defending against China-nexus covert networks of compromised devices",
+        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       },
       {
-        "title": "International cyber agencies share fresh advice to defend against China-linked covert networks",
-        "url": "https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks",
+        "title": "NCSC: Leave passwords in the past - passkeys are the future",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
         "publishedAt": "2026-04-23T12:00:00+00:00"
       }
     ]
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-30T02:46:41.731395+00:00",
+      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-30T02:46:41.731395+00:00",
+      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-30T02:46:41.731395+00:00",
+      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-30T02:46:41.731395+00:00",
+      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
       "ok": true
     }
   }
