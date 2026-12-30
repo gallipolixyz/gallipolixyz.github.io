@@ -1,44 +1,59 @@
 {
-  "updatedAt": "2026-12-30T11:59:05.321410+00:00",
+  "updatedAt": "2026-12-30T19:42:04.412624+00:00",
   "articles": [
     {
-      "title": "Coinbase says Christmas Day hack didn't affect customer funds",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
-      "publishedAt": "2026-12-30T09:16:32+00:00"
+      "title": "Fonts can do WHAT?",
+      "url": "https://techiavellian.com/fonts-can-do-what/",
+      "publishedAt": "2026-12-30T17:38:27+00:00"
     },
     {
-      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-      "publishedAt": "2026-12-30T08:14:11+00:00"
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "publishedAt": "2026-12-30T16:31:42+00:00"
+    },
+    {
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "publishedAt": "2026-12-30T15:26:18+00:00"
+    },
+    {
+      "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and TERM=xterm-256color",
+      "url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
+      "publishedAt": "2026-12-30T14:34:53+00:00"
+    },
+    {
+      "title": "Upgrading SSH keys",
+      "url": "https://hugovk.dev/blog/2026/upgrading-ssh-keys/",
+      "publishedAt": "2026-12-30T12:03:40+00:00"
     },
     {
       "title": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice",
       "url": "https://pentester.ca/blog/troomi",
       "publishedAt": "2026-12-30T06:40:17+00:00"
-    },
-    {
-      "title": "File descriptors with strings attached",
-      "url": "https://lwn.net/SubscriberLink/1114754/fc455c25ce466a37/",
-      "publishedAt": "2026-12-30T02:08:21+00:00"
-    },
-    {
-      "title": "oss-security - CVE-2026-157840 \"ConfusedTCP\": Linux remote kernel memory corruption on default configuration from v3.6 (2012-09-30) to v7.4",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
-      "publishedAt": "2026-12-29T22:02:02+00:00"
-    },
-    {
-      "title": "glibc local privilege escalation bug",
-      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
-      "publishedAt": "2026-12-29T20:41:35+00:00"
     }
   ],
   "alert": {
-    "title": "Validator Nu.Validator · CVE-2026-161211",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211",
-    "dateAdded": "2026-12-29"
+    "title": "Trellix Trellix HX Console · CVE-2026-107105",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105",
+    "dateAdded": "2026-12-30"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Fonts can do WHAT?",
+        "url": "https://techiavellian.com/fonts-can-do-what/",
+        "publishedAt": "2026-12-30T17:38:27+00:00"
+      },
+      {
+        "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and TERM=xterm-256color",
+        "url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
+        "publishedAt": "2026-12-30T14:34:53+00:00"
+      },
+      {
+        "title": "Upgrading SSH keys",
+        "url": "https://hugovk.dev/blog/2026/upgrading-ssh-keys/",
+        "publishedAt": "2026-12-30T12:03:40+00:00"
+      },
       {
         "title": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice",
         "url": "https://pentester.ca/blog/troomi",
@@ -143,24 +158,34 @@
         "title": "We're probably looking at the end of running \"stable versions\"",
         "url": "https://utcc.utoronto.ca/~cks/space/blog/sysadmin/StableVersionsLikelyNoMore",
         "publishedAt": "2026-12-21T02:13:03+00:00"
-      },
-      {
-        "title": "yubikey-agent, Now with Post-Quantum SSH Keys",
-        "url": "https://words.filippo.io/yubikey-agent-pqc/",
-        "publishedAt": "2026-12-21T01:56:05+00:00"
-      },
-      {
-        "title": "Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19",
-        "url": "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593",
-        "publishedAt": "2026-12-20T15:41:11+00:00"
-      },
-      {
-        "title": "Pwning the Wii: Contentbomb",
-        "url": "https://layle.me/posts/contentbomb/",
-        "publishedAt": "2026-12-20T08:49:29+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Princess Cruises phishing emails use real customer booking data",
+        "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+        "publishedAt": "2026-12-30T16:31:42+00:00"
+      },
+      {
+        "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+        "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+        "publishedAt": "2026-12-30T15:26:18+00:00"
+      },
+      {
+        "title": "Apache Software Foundation discloses breach, resets credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+        "publishedAt": "2026-12-30T13:58:29+00:00"
+      },
+      {
+        "title": "Webinar: Why protecting passwords is no longer enough",
+        "url": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/",
+        "publishedAt": "2026-12-30T13:10:18+00:00"
+      },
+      {
+        "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+        "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+        "publishedAt": "2026-12-30T12:51:52+00:00"
+      },
       {
         "title": "Coinbase says Christmas Day hack didn't affect customer funds",
         "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
@@ -210,31 +235,6 @@
         "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
         "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
         "publishedAt": "2026-12-29T09:16:32+00:00"
-      },
-      {
-        "title": "Citrix discloses breach, urges customers to rotate credentials",
-        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-        "publishedAt": "2026-12-29T08:14:58+00:00"
-      },
-      {
-        "title": "Japan suspends some online services after My Number Portal breach",
-        "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-        "publishedAt": "2026-12-28T22:51:08+00:00"
-      },
-      {
-        "title": "Blackboard confirms security breach behind global LMS outage",
-        "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-        "publishedAt": "2026-12-28T21:37:41+00:00"
-      },
-      {
-        "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-        "publishedAt": "2026-12-28T19:59:35+00:00"
-      },
-      {
-        "title": "Mistral AI discloses breach, asks users to rotate credentials",
-        "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-        "publishedAt": "2026-12-28T15:45:22+00:00"
       }
     ],
     "trailofbits": [
@@ -386,13 +386,13 @@
         "publishedAt": "2026-09-28T12:00:00+00:00"
       },
       {
-        "title": "Iranian cyber targeting of dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
+        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
-        "title": "UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
-        "url": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
+        "title": "Iranian cyber targeting of dissidents, activists and journalists",
+        "url": "https://www.ncsc.gov.uk/news/iranian-cyber-targeting-of-dissidents-activists-and-journalists",
         "publishedAt": "2026-09-15T12:00:00+00:00"
       },
       {
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
+      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
+      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
+      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-30T11:59:05.321410+00:00",
+      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
       "ok": true
     }
   }
