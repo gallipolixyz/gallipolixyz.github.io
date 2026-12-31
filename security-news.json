@@ -1,44 +1,69 @@
 {
-  "updatedAt": "2026-12-31T14:12:01.054229+00:00",
+  "updatedAt": "2026-12-31T17:57:20.877578+00:00",
   "articles": [
     {
-      "title": "New Vim flaw allows Linux, macOS command execution when opening files",
-      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
-      "publishedAt": "2026-12-31T08:15:23+00:00"
+      "title": "What the new US guidance on cryptography means for your SSH Keys ·",
+      "url": "https://pushin.eu/blog/2026-12-31-ssh-keys-and-quantum-computers",
+      "publishedAt": "2026-12-31T17:05:44+00:00"
     },
     {
-      "title": "Cryptographic Algorithm Transitions",
-      "url": "https://csrc.nist.gov/projects/crypto-transitions",
-      "publishedAt": "2026-12-31T00:47:14+00:00"
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "publishedAt": "2026-12-31T16:52:31+00:00"
     },
     {
-      "title": "I just stole $960 from the lemmy.1095.me spambots",
-      "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
-      "publishedAt": "2026-12-31T00:07:36+00:00"
+      "title": "From Finding Bugs to Shipping Fixes: Scaling Firefox Security in the Age of LLMs",
+      "url": "https://media.ccc.de/v/40c3-3109-from-finding-bugs-to-shipping-fixes-scaling-firefox-security-in-the-age-of-llms",
+      "publishedAt": "2026-12-31T16:50:12+00:00"
     },
     {
-      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
-      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
-      "publishedAt": "2026-12-30T22:47:28+00:00"
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "publishedAt": "2026-12-31T16:14:11+00:00"
     },
     {
-      "title": "Fonts can do WHAT?",
-      "url": "https://techiavellian.com/fonts-can-do-what/",
-      "publishedAt": "2026-12-30T17:38:27+00:00"
+      "title": "Sysadmins: Just use RSA-4096 and stop caring",
+      "url": "https://just-use-rsa-4096-and-stop-caring.com/",
+      "publishedAt": "2026-12-31T16:04:45+00:00"
     },
     {
-      "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and TERM=xterm-256color",
-      "url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
-      "publishedAt": "2026-12-30T14:34:53+00:00"
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "publishedAt": "2026-12-31T15:49:47+00:00"
     }
   ],
   "alert": {
-    "title": "Trellix Trellix HX Console · CVE-2026-107105",
-    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105",
-    "dateAdded": "2026-12-30"
+    "title": "Halo Service Solutions HaloPSA · CVE-2026-160777",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777",
+    "dateAdded": "2026-12-31"
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "What the new US guidance on cryptography means for your SSH Keys ·",
+        "url": "https://pushin.eu/blog/2026-12-31-ssh-keys-and-quantum-computers",
+        "publishedAt": "2026-12-31T17:05:44+00:00"
+      },
+      {
+        "title": "ChatGPT Desktop uploads local code with training and analytics off",
+        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "publishedAt": "2026-12-31T16:52:31+00:00"
+      },
+      {
+        "title": "From Finding Bugs to Shipping Fixes: Scaling Firefox Security in the Age of LLMs",
+        "url": "https://media.ccc.de/v/40c3-3109-from-finding-bugs-to-shipping-fixes-scaling-firefox-security-in-the-age-of-llms",
+        "publishedAt": "2026-12-31T16:50:12+00:00"
+      },
+      {
+        "title": "Sysadmins: Just use RSA-4096 and stop caring",
+        "url": "https://just-use-rsa-4096-and-stop-caring.com/",
+        "publishedAt": "2026-12-31T16:04:45+00:00"
+      },
+      {
+        "title": "Maybe We're All A Bit Liable?",
+        "url": "https://leejo.github.io/2026/12/31/liability/",
+        "publishedAt": "2026-12-31T14:24:59+00:00"
+      },
       {
         "title": "Cryptographic Algorithm Transitions",
         "url": "https://csrc.nist.gov/projects/crypto-transitions",
@@ -138,29 +163,24 @@
         "title": "backdoor in upstream anacron since Dec 2025",
         "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
         "publishedAt": "2026-12-24T20:11:52+00:00"
-      },
-      {
-        "title": "Lock SSH keys to your laptop by using its Trusted Platform Module",
-        "url": "https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html",
-        "publishedAt": "2026-12-24T08:18:22+00:00"
-      },
-      {
-        "title": "Paged Out! Issue #10",
-        "url": "https://pagedout.institute/download/PagedOut_010.pdf",
-        "publishedAt": "2026-12-23T19:59:45+00:00"
-      },
-      {
-        "title": "The Rising Cost of Securing hyper",
-        "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
-        "publishedAt": "2026-12-22T18:05:54+00:00"
-      },
-      {
-        "title": "How to search documents we can’t read",
-        "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
-        "publishedAt": "2026-12-22T06:41:05+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+        "publishedAt": "2026-12-31T16:14:11+00:00"
+      },
+      {
+        "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+        "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+        "publishedAt": "2026-12-31T15:49:47+00:00"
+      },
+      {
+        "title": "Zoho confirms data breach after hackers compromise employee accounts",
+        "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+        "publishedAt": "2026-12-31T14:45:30+00:00"
+      },
       {
         "title": "New Vim flaw allows Linux, macOS command execution when opening files",
         "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
@@ -220,21 +240,6 @@
         "title": "Wyoming declares state of emergency after flood of cyberattacks",
         "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
         "publishedAt": "2026-12-29T16:32:43+00:00"
-      },
-      {
-        "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-        "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-        "publishedAt": "2026-12-29T15:00:16+00:00"
-      },
-      {
-        "title": "Hidden Claude Code data collector used on less than 10% of users",
-        "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
-        "publishedAt": "2026-12-29T14:43:10+00:00"
-      },
-      {
-        "title": "Red Hat takes Ansible Galaxy offline following security breach",
-        "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
-        "publishedAt": "2026-12-29T12:28:42+00:00"
       }
     ],
     "trailofbits": [
@@ -444,19 +449,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-31T14:12:01.054229+00:00",
+      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-31T14:12:01.054229+00:00",
+      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-31T14:12:01.054229+00:00",
+      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-31T14:12:01.054229+00:00",
+      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
       "ok": true
     }
   }
