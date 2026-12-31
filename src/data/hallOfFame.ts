@@ -33,7 +33,14 @@ export interface Volunteer {
 }
 
 /** Researchers who reported a vulnerability in Gallipoli's own sites or tools. Add them in the pull request that ships the fix. */
-export const securityReports: SecurityReport[] = [];
+export const securityReports: SecurityReport[] = [
+  {
+    name: 'Efe Kırbaş',
+    github: 'efekirbas',
+    date: '2026-12-31',
+    summary: { tr: 'Sorumlu güvenlik bildirimi için teşekkür ederiz.', en: 'Thank you for the responsible security report.' },
+  },
+];
 
 /** Work that leaves no article, talk or commit behind: moderation, design, event production, translation. Added by pull request. */
 export const volunteers: Volunteer[] = [];
