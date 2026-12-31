@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-31T17:57:20.877578+00:00",
+  "updatedAt": "2026-12-31T23:43:11.643864+00:00",
   "articles": [
+    {
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "publishedAt": "2026-12-31T20:56:54+00:00"
+    },
     {
       "title": "What the new US guidance on cryptography means for your SSH Keys ·",
       "url": "https://pushin.eu/blog/2026-12-31-ssh-keys-and-quantum-computers",
@@ -25,11 +30,6 @@
       "title": "Sysadmins: Just use RSA-4096 and stop caring",
       "url": "https://just-use-rsa-4096-and-stop-caring.com/",
       "publishedAt": "2026-12-31T16:04:45+00:00"
-    },
-    {
-      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-      "publishedAt": "2026-12-31T15:49:47+00:00"
     }
   ],
   "alert": {
@@ -167,6 +167,11 @@
     ],
     "bleepingcomputer": [
       {
+        "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+        "publishedAt": "2026-12-31T20:56:54+00:00"
+      },
+      {
         "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
         "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
         "publishedAt": "2026-12-31T16:14:11+00:00"
@@ -235,11 +240,6 @@
         "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
         "publishedAt": "2026-12-29T19:17:32+00:00"
-      },
-      {
-        "title": "Wyoming declares state of emergency after flood of cyberattacks",
-        "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-        "publishedAt": "2026-12-29T16:32:43+00:00"
       }
     ],
     "trailofbits": [
@@ -449,19 +449,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
+      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
+      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
+      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-31T17:57:20.877578+00:00",
+      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
       "ok": true
     }
   }
