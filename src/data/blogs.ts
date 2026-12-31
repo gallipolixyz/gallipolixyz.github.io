@@ -13,6 +13,16 @@ export interface Blog {
 
 export const blogs: Blog[] = [
    {
+   slug: 'artex',
+   title: 'ARTEX: FBI,Google,Microsoft ve CrowdStrike gözünden',
+   excerpt: 'ARTEX’in mimarisini, ajanların kullandığı araçları ve gerçek vakalarda güvenlik ekiplerinin hangi izleri gördüğünü inceliyoruz.',
+   author: 'Berat Öcal',
+   tags: ['ARTEX', 'AOF', 'CTI'],
+   image: '/blogs/img/artex/artex-kapak.jpeg',
+   language: 'tr',
+   publishedAt: '2026-12-27T15:00:00Z',
+   },
+   {
     slug: 'bilge',
     publishedAt: '2026-12-26T18:00:00Z',
     language: 'tr',
