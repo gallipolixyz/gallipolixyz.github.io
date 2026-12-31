@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-30T19:42:04.412624+00:00",
+  "updatedAt": "2026-12-31T01:07:39.484293+00:00",
   "articles": [
+    {
+      "title": "Cryptographic Algorithm Transitions",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "publishedAt": "2026-12-31T00:47:14+00:00"
+    },
+    {
+      "title": "I just stole $960 from the lemmy.1095.me spambots",
+      "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+      "publishedAt": "2026-12-31T00:07:36+00:00"
+    },
+    {
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "publishedAt": "2026-12-30T22:47:28+00:00"
+    },
+    {
+      "title": "The NSA just dropped more info on cryptography breakthroughs and urging everyone to migrate to PQC",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+      "publishedAt": "2026-12-30T22:46:17+00:00"
+    },
     {
       "title": "Fonts can do WHAT?",
       "url": "https://techiavellian.com/fonts-can-do-what/",
@@ -10,26 +30,6 @@
       "title": "Princess Cruises phishing emails use real customer booking data",
       "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
       "publishedAt": "2026-12-30T16:31:42+00:00"
-    },
-    {
-      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
-      "publishedAt": "2026-12-30T15:26:18+00:00"
-    },
-    {
-      "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and TERM=xterm-256color",
-      "url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
-      "publishedAt": "2026-12-30T14:34:53+00:00"
-    },
-    {
-      "title": "Upgrading SSH keys",
-      "url": "https://hugovk.dev/blog/2026/upgrading-ssh-keys/",
-      "publishedAt": "2026-12-30T12:03:40+00:00"
-    },
-    {
-      "title": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice",
-      "url": "https://pentester.ca/blog/troomi",
-      "publishedAt": "2026-12-30T06:40:17+00:00"
     }
   ],
   "alert": {
@@ -39,6 +39,21 @@
   },
   "feeds": {
     "lobsters": [
+      {
+        "title": "Cryptographic Algorithm Transitions",
+        "url": "https://csrc.nist.gov/projects/crypto-transitions",
+        "publishedAt": "2026-12-31T00:47:14+00:00"
+      },
+      {
+        "title": "I just stole $960 from the lemmy.1095.me spambots",
+        "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+        "publishedAt": "2026-12-31T00:07:36+00:00"
+      },
+      {
+        "title": "The NSA just dropped more info on cryptography breakthroughs and urging everyone to migrate to PQC",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+        "publishedAt": "2026-12-30T22:46:17+00:00"
+      },
       {
         "title": "Fonts can do WHAT?",
         "url": "https://techiavellian.com/fonts-can-do-what/",
@@ -143,24 +158,14 @@
         "title": "The Rising Cost of Securing hyper",
         "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
         "publishedAt": "2026-12-22T18:05:54+00:00"
-      },
-      {
-        "title": "How to search documents we can’t read",
-        "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
-        "publishedAt": "2026-12-22T06:41:05+00:00"
-      },
-      {
-        "title": "GitHub Apps now trust Actions workflows as credentials",
-        "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
-        "publishedAt": "2026-12-21T12:23:37+00:00"
-      },
-      {
-        "title": "We're probably looking at the end of running \"stable versions\"",
-        "url": "https://utcc.utoronto.ca/~cks/space/blog/sysadmin/StableVersionsLikelyNoMore",
-        "publishedAt": "2026-12-21T02:13:03+00:00"
       }
     ],
     "bleepingcomputer": [
+      {
+        "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+        "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+        "publishedAt": "2026-12-30T22:47:28+00:00"
+      },
       {
         "title": "Princess Cruises phishing emails use real customer booking data",
         "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
@@ -230,11 +235,6 @@
         "title": "Microsoft Defender fails to block malicious sites on iPhones",
         "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
         "publishedAt": "2026-12-29T10:56:50+00:00"
-      },
-      {
-        "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
-        "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-        "publishedAt": "2026-12-29T09:16:32+00:00"
       }
     ],
     "trailofbits": [
@@ -341,6 +341,11 @@
     ],
     "ncsc": [
       {
+        "title": "NCSC statement on algorithms requiring post-quantum cryptography migration",
+        "url": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration",
+        "publishedAt": "2026-12-30T12:00:00+00:00"
+      },
+      {
         "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
         "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
         "publishedAt": "2026-12-09T12:00:00+00:00"
@@ -431,11 +436,6 @@
         "publishedAt": "2026-06-17T12:00:00+00:00"
       },
       {
-        "title": "Defending against China-nexus covert networks of compromised devices",
-        "url": "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices",
-        "publishedAt": "2026-04-23T12:00:00+00:00"
-      },
-      {
         "title": "NCSC: Leave passwords in the past - passkeys are the future",
         "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future",
         "publishedAt": "2026-04-23T12:00:00+00:00"
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
+      "lastSuccessAt": "2026-12-31T01:07:39.484293+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
+      "lastSuccessAt": "2026-12-31T01:07:39.484293+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
+      "lastSuccessAt": "2026-12-31T01:07:39.484293+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-30T19:42:04.412624+00:00",
+      "lastSuccessAt": "2026-12-31T01:07:39.484293+00:00",
       "ok": true
     }
   }
