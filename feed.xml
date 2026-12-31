@@ -6,6 +6,18 @@
   <description>Cybersecurity articles in Turkish and English from the Gallipoli community.</description>
   <atom:link href="https://gallipoli.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>ARTEX: FBI,Google,Microsoft ve CrowdStrike gözünden</title>
+    <link>https://gallipoli.xyz/blog/artex/</link>
+    <guid isPermaLink="true">https://gallipoli.xyz/blog/artex/</guid>
+    <description>ARTEX’in mimarisini, ajanların kullandığı araçları ve gerçek vakalarda güvenlik ekiplerinin hangi izleri gördüğünü inceliyoruz.</description>
+    <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+    <dc:creator>Berat Öcal</dc:creator>
+    <dc:language>tr</dc:language>
+    <category>ARTEX</category>
+    <category>AOF</category>
+    <category>CTI</category>
+  </item>
+  <item>
     <title>TÜBİTAK BİLGE: Türkçe Yapay Zekâ Modellerinde Yeni Bir Adım</title>
     <link>https://gallipoli.xyz/blog/bilge/</link>
     <guid isPermaLink="true">https://gallipoli.xyz/blog/bilge/</guid>
@@ -385,19 +397,6 @@
     <category>RAG</category>
     <category>RAG Poisoning</category>
     <category>AppSec</category>
-  </item>
-  <item>
-    <title>Bir SQLi Saldırısını Access Log&#39;da Nasıl Okursunuz?</title>
-    <link>https://gallipoli.xyz/blog/bir-sqli-saldirisini-access-logda-nasil-okursunuz/</link>
-    <guid isPermaLink="true">https://gallipoli.xyz/blog/bir-sqli-saldirisini-access-logda-nasil-okursunuz/</guid>
-    <description>Bir SQL injection saldırısı access log&#39;a nasıl yansır? DVWA üzerinde adım adım SQLi denemeleri, log analizi, URL decode tuzakları ve Wireshark ile kör noktaların nasıl doldurulduğunu anlatan bir yazı.</description>
-    <pubDate>Fri, 18 Sep 2026 15:13:23 GMT</pubDate>
-    <dc:creator>Onur Kütük</dc:creator>
-    <dc:language>tr</dc:language>
-    <category>Siber Güvenlik</category>
-    <category>SQLi</category>
-    <category>Web Security</category>
-    <category>Log Analysis</category>
   </item>
 </channel>
 </rss>

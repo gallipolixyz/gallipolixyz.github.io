@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T09:34:52.604312+00:00",
+  "updatedAt": "2026-12-31T12:38:06.898343+00:00",
   "articles": [
     {
-      "title": "Vim flaw lets a crafted text file run commands when opened",
+      "title": "New Vim flaw allows Linux, macOS command execution when opening files",
       "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
       "publishedAt": "2026-12-31T08:15:23+00:00"
     },
@@ -162,7 +162,7 @@
     ],
     "bleepingcomputer": [
       {
-        "title": "Vim flaw lets a crafted text file run commands when opened",
+        "title": "New Vim flaw allows Linux, macOS command execution when opening files",
         "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
         "publishedAt": "2026-12-31T08:15:23+00:00"
       },
@@ -444,19 +444,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-31T09:34:52.604312+00:00",
+      "lastSuccessAt": "2026-12-31T12:38:06.898343+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-31T09:34:52.604312+00:00",
+      "lastSuccessAt": "2026-12-31T12:38:06.898343+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-31T09:34:52.604312+00:00",
+      "lastSuccessAt": "2026-12-31T12:38:06.898343+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-31T09:34:52.604312+00:00",
+      "lastSuccessAt": "2026-12-31T12:38:06.898343+00:00",
       "ok": true
     }
   }
