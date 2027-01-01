@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:43:11.643864+00:00",
+  "updatedAt": "2027-01-01T07:12:09.707829+00:00",
   "articles": [
     {
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
@@ -449,19 +449,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
+      "lastSuccessAt": "2027-01-01T07:12:09.707829+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
+      "lastSuccessAt": "2027-01-01T07:12:09.707829+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
+      "lastSuccessAt": "2027-01-01T07:12:09.707829+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2026-12-31T23:43:11.643864+00:00",
+      "lastSuccessAt": "2027-01-01T07:12:09.707829+00:00",
       "ok": true
     }
   }
