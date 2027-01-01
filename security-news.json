@@ -1,15 +1,10 @@
 {
-  "updatedAt": "2027-01-01T16:47:48.094131+00:00",
+  "updatedAt": "2027-01-01T23:50:16.372650+00:00",
   "articles": [
     {
       "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "publishedAt": "2027-01-01T13:31:39+00:00"
-    },
-    {
-      "title": "Keeping SSH keys off my laptop",
-      "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
-      "publishedAt": "2027-01-01T08:25:07+00:00"
     },
     {
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
@@ -30,6 +25,11 @@
       "title": "From Finding Bugs to Shipping Fixes: Scaling Firefox Security in the Age of LLMs",
       "url": "https://media.ccc.de/v/40c3-3109-from-finding-bugs-to-shipping-fixes-scaling-firefox-security-in-the-age-of-llms",
       "publishedAt": "2026-12-31T16:50:12+00:00"
+    },
+    {
+      "title": "Sysadmins: Just use RSA-4096 and stop caring",
+      "url": "https://just-use-rsa-4096-and-stop-caring.com/",
+      "publishedAt": "2026-12-31T16:04:45+00:00"
     }
   ],
   "alert": {
@@ -39,11 +39,6 @@
   },
   "feeds": {
     "lobsters": [
-      {
-        "title": "Keeping SSH keys off my laptop",
-        "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
-        "publishedAt": "2027-01-01T08:25:07+00:00"
-      },
       {
         "title": "What the new US guidance on cryptography means for your SSH Keys ·",
         "url": "https://pushin.eu/blog/2026-12-31-ssh-keys-and-quantum-computers",
@@ -163,6 +158,11 @@
         "title": "AirDrop Me If You Can",
         "url": "https://calif.io/research/airdrop",
         "publishedAt": "2026-12-24T22:22:00+00:00"
+      },
+      {
+        "title": "backdoor in upstream anacron since Dec 2025",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+        "publishedAt": "2026-12-24T20:11:52+00:00"
       }
     ],
     "bleepingcomputer": [
@@ -449,19 +449,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2027-01-01T16:47:48.094131+00:00",
+      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2027-01-01T16:47:48.094131+00:00",
+      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2027-01-01T16:47:48.094131+00:00",
+      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2027-01-01T16:47:48.094131+00:00",
+      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
       "ok": true
     }
   }
