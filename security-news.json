@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:50:16.372650+00:00",
+  "updatedAt": "2027-01-02T06:42:55.674554+00:00",
   "articles": [
     {
       "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
@@ -449,19 +449,19 @@
   },
   "sourceStatus": {
     "bleepingcomputer": {
-      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
+      "lastSuccessAt": "2027-01-02T06:42:55.674554+00:00",
       "ok": true
     },
     "trailofbits": {
-      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
+      "lastSuccessAt": "2027-01-02T06:42:55.674554+00:00",
       "ok": true
     },
     "ncsc": {
-      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
+      "lastSuccessAt": "2027-01-02T06:42:55.674554+00:00",
       "ok": true
     },
     "lobsters": {
-      "lastSuccessAt": "2027-01-01T23:50:16.372650+00:00",
+      "lastSuccessAt": "2027-01-02T06:42:55.674554+00:00",
       "ok": true
     }
   }
