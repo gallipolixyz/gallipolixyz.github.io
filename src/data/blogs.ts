@@ -12,6 +12,16 @@ export interface Blog {
 }
 
 export const blogs: Blog[] = [
+    {
+    slug: 'spf-dkim-dmarc-ve-email-header-analizi',
+    title: 'SPF, DKIM, DMARC ve Email Header Analizi',
+    excerpt: 'E-posta güvenliğinin temelleri olan SPF, DKIM ve DMARC mekanizmalarının çalışma mantığı, hizalama kuralları ve adım adım ham başlık (email header) analizi.',
+    author: 'Mehmet Can Duman',
+    tags: ['SPF', 'DKIM', 'DMARC', 'Email Header', 'SMTP', 'DNS'],
+    image: '/blogs/img/spf-dkim-dmarc-ve-email-header-analizi/spf-dkim-dmarc-akis.jpeg',
+    language: 'tr',
+    publishedAt: '2027-01-02T12:00:00Z',
+   },
    {
    slug: 'artex',
    title: 'ARTEX: FBI,Google,Microsoft ve CrowdStrike gözünden',
